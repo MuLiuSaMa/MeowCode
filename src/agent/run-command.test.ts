@@ -14,7 +14,13 @@ describe("run_command timeout promotion", () => {
     const started = Date.now();
     const result = await executeTool(
       "run_command",
-      { command: "Start-Sleep -Seconds 5; Write-Output 'finished'", timeout_ms: 700 },
+      {
+        command:
+          process.platform === "win32"
+            ? "Start-Sleep -Seconds 5; Write-Output 'finished'"
+            : "sleep 5; printf 'finished\\n'",
+        timeout_ms: 700,
+      },
       tmpdir(),
       { jobs },
     );
@@ -38,7 +44,10 @@ describe("run_command timeout promotion", () => {
     const jobs = runtimeJobs();
     const result = await executeTool(
       "run_command",
-      { command: "Write-Output 'quick'", timeout_ms: 30_000 },
+      {
+        command: process.platform === "win32" ? "Write-Output 'quick'" : "printf 'quick\\n'",
+        timeout_ms: 30_000,
+      },
       tmpdir(),
       { jobs },
     );
@@ -52,7 +61,10 @@ describe("run_command timeout promotion", () => {
     const jobs = runtimeJobs();
     const result = await executeTool(
       "run_command",
-      { command: "Write-Output 'quick'", timeout_ms: 10_000_000 },
+      {
+        command: process.platform === "win32" ? "Write-Output 'quick'" : "printf 'quick\\n'",
+        timeout_ms: 10_000_000,
+      },
       tmpdir(),
       { jobs },
     );
@@ -64,7 +76,13 @@ describe("run_command timeout promotion", () => {
     const jobs = runtimeJobs();
     const result = await executeTool(
       "run_command",
-      { command: "Start-Sleep -Seconds 3; Write-Output 'done'", timeout_ms: 30_000 },
+      {
+        command:
+          process.platform === "win32"
+            ? "Start-Sleep -Seconds 3; Write-Output 'done'"
+            : "sleep 3; printf 'done\\n'",
+        timeout_ms: 30_000,
+      },
       tmpdir(),
       { jobs },
     );

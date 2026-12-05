@@ -1,5 +1,6 @@
 import { commandEnv, withPlainOutputEnv, withPythonUtf8Env } from "./env.js";
 import { decodeCommandOutput, getLegacyOutputLabel } from "./encoding.js";
+import { posixShellArgv, resolvePosixShellSync } from "./posix-shell.js";
 import { powerShellArgv, resolvePowerShell } from "./powershell.js";
 import { runCapture } from "./capture.js";
 import { getSandboxSettings } from "../sandbox/policy.js";
@@ -20,7 +21,7 @@ export type ShellRunResult = ExecResult & {
   sandboxed: boolean;
 };
 
-/** PowerShell 命令执行：组装 argv / env，采集后按 UTF-8 + 系统码页回退解码。 */
+/** Shell 命令执行：Windows 走 PowerShell，POSIX 走系统 shell，采集后按 UTF-8 + 系统码页回退解码。 */
 export async function runShellCommand(options: {
   workspace: string;
   command: string;
@@ -30,16 +31,18 @@ export async function runShellCommand(options: {
   /** 超时不杀：把子进程交给调用方继续当后台任务跑 */
   onTimeout?: ExecSpec["onTimeout"];
 }): Promise<ShellRunResult> {
-  const executable = await resolvePowerShell();
+  const isWindows = process.platform === "win32";
+  const executable = isWindows ? await resolvePowerShell() : resolvePosixShellSync();
+  const args = isWindows ? powerShellArgv(options.command) : posixShellArgv(options.command);
   const legacyLabel = await getLegacyOutputLabel();
+  const baseEnv = withPythonUtf8Env(commandEnv());
   let spec: ExecSpec = {
     file: executable,
-    args: powerShellArgv(options.command),
+    args,
     cwd: options.workspace,
-    env: withPlainOutputEnv({
-      ...withPythonUtf8Env(commandEnv()),
-      POWERSHELL_TELEMETRY_OPTOUT: "1",
-    }),
+    env: withPlainOutputEnv(
+      isWindows ? { ...baseEnv, POWERSHELL_TELEMETRY_OPTOUT: "1" } : baseEnv,
+    ),
     timeoutMs: options.timeoutMs ?? DEFAULT_COMMAND_TIMEOUT_MS,
     maxCaptureBytes: MAX_COMMAND_OUTPUT_BYTES,
     // 没有 stdin 通道：交互式命令（Read-Host / pause / git commit 无 -m）必须立刻拿 EOF，
@@ -80,7 +83,10 @@ export async function runShellCommand(options: {
     if (!tail?.length) return head;
     const tailText = decodeCommandOutput(tail, legacyLabel);
     if (!tailText) return head;
-    return `${head}\n... [${omitted ?? 0} bytes omitted here; output kept its first and last part — filter it in the command (Select-Object -First, Select-String) to see the middle]\n${tailText}`;
+    const filterHint = isWindows
+      ? "Select-Object -First, Select-String"
+      : "head, tail, grep";
+    return `${head}\n... [${omitted ?? 0} bytes omitted here; output kept its first and last part — filter it in the command (${filterHint}) to see the middle]\n${tailText}`;
   };
   const stdoutText = mergeTail(
     decodeCommandOutput(result.stdout, legacyLabel),

@@ -17,15 +17,15 @@ const CATEGORY_LEVEL: Record<CommandRiskCategory, "medium" | "high"> = {
 
 /** 磁盘根目录 / 系统目录 / 系统盘变量；用于递归删除类命令的二次判定。 */
 const DANGEROUS_TARGET =
-  /(?:[a-z]:[\\/](?=$|[\s*?"'])|%systemdrive%|\$env:systemdrive|[a-z]:[\\/]windows\b)/i;
+  /(?:[a-z]:[\\/](?=$|[\s*?"'])|%systemdrive%|\$env:systemdrive|[a-z]:[\\/]windows\b|(?:^|[\s"'`=])\/(?:\*?(?=$|[\s"'`;|&])|(?:system|library|applications|users|etc|usr|bin|sbin|var|private|dev|boot|root)(?=$|[\s/"'`;|&])))/i;
 
-/** 工作区外/用户目录/家目录：递归删除命中即弹审批（相对 node_modules 等不拦）。 */
+/** 工作区外/用户目录/家目录/绝对路径：递归删除命中即弹审批（避开 Windows /s /q 单字符开关，相对 node_modules 等不拦）。 */
 const OUTSIDE_TARGET =
-  /(?:^|[\s"'`=])(?:[a-z]:[\\/]|\\\\|~[\\/]|~(?=\s|$)|\$home\b|%userprofile%|\$env:userprofile|\.\.(?:[\\/]|(?=\s|$)))/i;
+  /(?:^|[\s"'`=])(?:[a-z]:[\\/]|\\\\|\/(?:$|[\s"'`;|&*]|[^\s"'`;|&]{2,}|[^\s"'`;|&]\/)|~[\\/]|~(?=\s|$)|\$home\b|%userprofile%|\$env:userprofile|\.\.(?:[\\/]|(?=\s|$)))/i;
 
 /** 本机凭据目录：命令能直接读到它们时，auto 模式必须停下来问一次。 */
 const CREDENTIAL_PATH =
-  /(?:^|[\s"'`=])(?:~[\\/]|\$home[\\/]|%userprofile%[\\/]|\$env:userprofile[\\/]|[a-z]:\\users\\[^\\\s"'`]+[\\/])(?:\.ssh\b|\.aws\b|\.azure\b|\.kube\b|\.docker\b|\.config\\gcloud\b|\.gnupg\b)/i;
+  /(?:^|[\s"'`=])(?:~[\\/]|\$home[\\/]|%userprofile%[\\/]|\$env:userprofile[\\/]|[a-z]:\\users\\[^\\\s"'`]+[\\/]|\/(?:users|home)\/[^/\s"'`]+\/)(?:\.ssh\b|\.aws\b|\.azure\b|\.kube\b|\.docker\b|\.config[\\/]gcloud\b|\.gnupg\b)/i;
 const CREDENTIAL_FILE =
   /\b(?:id_rsa|id_dsa|id_ecdsa|id_ed25519|\.git-credentials|\.netrc|_netrc|\.pypirc|\.npmrc)\b/i;
 const ENV_DUMP =
@@ -38,7 +38,7 @@ const INLINE_EXEC =
   /\b(?:iex|invoke-expression)\s*(?:\(|\s)|(?:^|\s)-encodedcommand\b|\bcertutil\b[^\r\n]*-urlcache/i;
 
 const SYSTEM_COMMANDS =
-  /^\s*(?:&|\.)?\s*(?:setx|reg(?:\.exe)?\s+(?:add|delete|import|copy|restore)|schtasks(?:\.exe)?|sc(?:\.exe)?\s+(?:config|start|stop|delete|failure)|new-service|set-executionpolicy|icacls(?:\.exe)?|takeown(?:\.exe)?|netsh(?:\.exe)?|dism(?:\.exe)?|wmic(?:\.exe)?|gpupdate|mountvol|diskpart|bcdedit|vssadmin)\b/i;
+  /^\s*(?:&|\.)?\s*(?:setx|reg(?:\.exe)?\s+(?:add|delete|import|copy|restore)|schtasks(?:\.exe)?|sc(?:\.exe)?\s+(?:config|start|stop|delete|failure)|new-service|set-executionpolicy|icacls(?:\.exe)?|takeown(?:\.exe)?|netsh(?:\.exe)?|dism(?:\.exe)?|wmic(?:\.exe)?|gpupdate|mountvol|diskpart|bcdedit|vssadmin|launchctl\s+(?:unload|bootout|remove|disable)|csrutil|nvram|spctl\s+--master-disable|defaults\s+delete\s+-g)\b/i;
 const PRIVILEGE = /^\s*(?:sudo|runas|gsudo)\b|^\s*start-process\b[^\r\n]*-verb\s+runas\b/i;
 const PROCESS_KILL = /^\s*(?:taskkill(?:\.exe)?|stop-process|pkill|killall)\b/i;
 
@@ -50,20 +50,32 @@ const PUBLISH_OR_DEPLOY =
 
 const RECURSIVE_DELETE =
   /^\s*(?:&|\.)?\s*(?:remove-item|rm|rd|rmdir|del|erase)(?:\.exe)?\b/i;
-const RECURSIVE_FLAG = /(?:^|\s)(?:-recurse\b|-[a-z]*r[a-z]*(?=\s|$))|(?:^|\s)\/s(?:\s|$)/i;
+const RECURSIVE_FLAG = /(?:^|\s)(?:-recurse\b|--recursive\b|-[a-z]*r[a-z]*(?=\s|$))|(?:^|\s)\/s(?:\s|$)/i;
 const MIRROR_COPY = /^\s*robocopy\b[^\r\n]*\/mir\b/i;
 
-/** 去掉 `&`、`cmd /c`、`powershell -Command` 外壳：内层命令也要按首词判定。 */
+function unwrapQuotes(text: string): string {
+  if (text.length >= 2) {
+    const first = text[0];
+    const last = text[text.length - 1];
+    if ((first === '"' && last === '"') || (first === "'" && last === "'")) {
+      return text.slice(1, -1).trim();
+    }
+  }
+  return text;
+}
+
+/** 去掉 `&`、`cmd /c`、`powershell -Command`、`sh/bash/zsh -c` 外壳：内层命令也要按首词判定。 */
 function normalizeSegment(segment: string): string {
   let next = segment.trim().replace(/^&\s*/, "");
   for (;;) {
     const prev = next;
-    next = next
+    const stripped = next
       .replace(
-        /^(?:cmd(?:\.exe)?\s+\/c|powershell(?:\.exe)?\s+(?:-command|-c)|pwsh(?:\.exe)?\s+(?:-command|-c))\s+/i,
+        /^(?:cmd(?:\.exe)?\s+\/c|powershell(?:\.exe)?\s+(?:-command|-c)|pwsh(?:\.exe)?\s+(?:-command|-c)|(?:\/(?:usr\/)?bin\/)?(?:sh|bash|zsh)\s+-[a-z]*c)\s+/i,
         "",
       )
       .trim();
+    next = stripped !== prev ? unwrapQuotes(stripped) : stripped;
     if (next === prev) return next;
   }
 }
@@ -77,6 +89,18 @@ function segmentsOf(text: string): string[] {
 }
 
 /**
+ * 去掉提权包装（sudo）与绝对路径前缀（/bin/、/usr/bin/），仅用于内层删除/系统命令识别；
+ * normalizeSegment 保留 sudo 以便 PRIVILEGE 规则照常命中。
+ */
+function stripCommandWrappers(segment: string): string {
+  return segment
+    .trim()
+    .replace(/^(?:sudo\s+(?:-[a-zA-Z]+\s+)*)+/i, "")
+    .replace(/^["']+/, "")
+    .replace(/^\/(?:usr\/)?(?:s?bin)\//i, "");
+}
+
+/**
  * 文件/目录删除命令识别（用于「文件删除确认」设置）。
  * 复用 segmentsOf 的 shell 解包与分段，避免长命令里藏后半段；
  * 只做启发式，不参与风险分级。
@@ -86,7 +110,7 @@ const FILE_DELETE_SEGMENT =
 
 export function isFileDeletionCommand(command: string): boolean {
   return segmentsOf(command).some((segment) =>
-    FILE_DELETE_SEGMENT.test(segment.replace(/^["']+/, "")),
+    FILE_DELETE_SEGMENT.test(stripCommandWrappers(segment)),
   );
 }
 
@@ -111,6 +135,18 @@ export function assessCommandRisk(command: string): CommandRisk | undefined {
   const segments = segmentsOf(text);
 
   add("disk_system", "diskpart 可以修改磁盘分区", /\bdiskpart(?:\.exe)?\b/i.test(text));
+  add(
+    "disk_system",
+    "diskutil 擦除或重分区会破坏磁盘数据",
+    /\bdiskutil\s+(?:erasedisk|erasevolume|partitiondisk|zerodisk|secureerase|apfs\s+deletecontainer)\b/i.test(
+      text,
+    ),
+  );
+  add(
+    "disk_system",
+    "mkfs / dd 写裸设备会破坏磁盘数据",
+    /\bmkfs(?:\.[a-z0-9]+)?\b|\bdd\b[^\r\n]*\bof=\/dev\//i.test(text),
+  );
   add("disk_system", "format 会格式化磁盘", /(?:^|[;&|\r\n]\s*)format(?:\.com)?\s+[a-z]:/i.test(text));
   add(
     "disk_system",
@@ -122,8 +158,9 @@ export function assessCommandRisk(command: string): CommandRisk | undefined {
   add("disk_system", "bcdedit 会修改启动配置", /\bbcdedit(?:\.exe)?\b/i.test(text));
   add(
     "system_config",
-    "关机会中断当前系统会话",
-    /\b(?:shutdown(?:\.exe)?|restart-computer|stop-computer|reset-computer)\b/i.test(text),
+    "关机或重启会中断当前系统会话",
+    /\b(?:shutdown(?:\.exe)?|restart-computer|stop-computer|reset-computer)\b/i.test(text) ||
+      segments.some((segment) => /^\s*(?:reboot|halt|poweroff)\b/i.test(segment)),
   );
   add(
     "disk_system",
@@ -139,22 +176,14 @@ export function assessCommandRisk(command: string): CommandRisk | undefined {
   add(
     "recursive_delete",
     "递归删除磁盘根目录或系统目录",
-    segments.some(
-      (segment) =>
-        /\b(?:remove-item|rm)\b/i.test(segment) &&
-        /-recurse\b/i.test(segment) &&
-        DANGEROUS_TARGET.test(segment),
-    ),
-  );
-  add(
-    "recursive_delete",
-    "递归删除磁盘根目录",
-    segments.some(
-      (segment) =>
-        /\b(?:del|erase|rd|rmdir)(?:\.exe)?\b/i.test(segment) &&
-        /(?:^|\s)\/s(?:\s|$)/i.test(segment) &&
-        DANGEROUS_TARGET.test(segment),
-    ),
+    segments.some((segment) => {
+      const inner = stripCommandWrappers(segment);
+      return (
+        RECURSIVE_DELETE.test(inner) &&
+        RECURSIVE_FLAG.test(inner) &&
+        DANGEROUS_TARGET.test(inner)
+      );
+    }),
   );
 
   add("credential_access", "会读取本机凭据（SSH / 云平台 / 包管理器）", CREDENTIAL_PATH.test(text));
@@ -164,19 +193,20 @@ export function assessCommandRisk(command: string): CommandRisk | undefined {
   add("inline_exec", "会在当前 shell 内动态执行代码", INLINE_EXEC.test(text));
 
   for (const segment of segments) {
-    add("system_config", "会修改系统或安全配置", SYSTEM_COMMANDS.test(segment));
+    const inner = stripCommandWrappers(segment);
+    add("system_config", "会修改系统或安全配置", SYSTEM_COMMANDS.test(inner));
     add("privilege_escalation", "会尝试提权", PRIVILEGE.test(segment));
-    add("process_kill", "会结束其他进程", PROCESS_KILL.test(segment));
-    add("destructive_git", "会执行破坏性 git 操作（强制推送 / 硬重置 / 强制清理）", DESTRUCTIVE_GIT.test(segment));
-    add("publish_deploy", "会发布或部署到远端", PUBLISH_OR_DEPLOY.test(segment));
+    add("process_kill", "会结束其他进程", PROCESS_KILL.test(inner));
+    add("destructive_git", "会执行破坏性 git 操作（强制推送 / 硬重置 / 强制清理）", DESTRUCTIVE_GIT.test(inner));
+    add("publish_deploy", "会发布或部署到远端", PUBLISH_OR_DEPLOY.test(inner));
     add(
       "recursive_delete",
       "会递归删除工作区外的路径",
-      RECURSIVE_DELETE.test(segment) &&
-        RECURSIVE_FLAG.test(segment) &&
-        OUTSIDE_TARGET.test(segment),
+      RECURSIVE_DELETE.test(inner) &&
+        RECURSIVE_FLAG.test(inner) &&
+        OUTSIDE_TARGET.test(inner),
     );
-    add("recursive_delete", "robocopy /MIR 会镜像删除目标目录内容", MIRROR_COPY.test(segment));
+    add("recursive_delete", "robocopy /MIR 会镜像删除目标目录内容", MIRROR_COPY.test(inner));
   }
 
   if (!reasons.length) return undefined;

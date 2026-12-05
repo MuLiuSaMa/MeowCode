@@ -4967,7 +4967,7 @@ export async function startServer(options: { port?: number; token?: string } = {
               ? body.confirmDelete
               : current.confirmDelete,
         });
-        if (next.enabled && process.platform !== "win32") {
+        if (enabled && process.platform !== "win32") {
           sendError(
             response,
             400,

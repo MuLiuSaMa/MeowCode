@@ -9,6 +9,8 @@
  * 等于每个子请求都多付一遍 token。
  */
 
+import { defaultShellLabel } from "./exec/posix-shell.js";
+
 export type EnvironmentFacts = {
   workspace: string;
   platform?: NodeJS.Platform;
@@ -29,10 +31,11 @@ const APPROVAL_LABELS: Record<string, string> = {
 
 /** 环境一行流：模型不该靠猜知道自己在哪个目录、什么平台、什么审批档。 */
 export function buildEnvironmentSegment(facts: EnvironmentFacts): string {
+  const platform = facts.platform ?? process.platform;
   const parts = [
     `workspace ${facts.workspace}`,
-    facts.platform ?? process.platform,
-    `shell ${facts.shell ?? "PowerShell"}`,
+    platform,
+    `shell ${facts.shell ?? defaultShellLabel(platform)}`,
     `approval ${APPROVAL_LABELS[facts.approvalMode ?? "ask"] ?? facts.approvalMode}`,
     `today ${facts.today ?? today()}`,
   ];
