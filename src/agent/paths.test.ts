@@ -16,25 +16,25 @@ async function tempDir(prefix: string): Promise<string> {
 }
 
 const linkType = process.platform === "win32" ? "junction" : "dir";
+const WORK_DIR = process.platform === "win32" ? "D:/work" : "/work";
+const OTHER_FILE = process.platform === "win32" ? "D:/other/file.txt" : "/other/file.txt";
 
 describe("workspace path guard", () => {
   it("allows paths inside the workspace", async () => {
-    expect(isWithinWorkspace("D:/work", "D:/work/file.txt")).toBe(true);
-    expect(await resolveWithinWorkspace("D:/work", "src/file.txt")).toContain("work");
+    expect(isWithinWorkspace(WORK_DIR, `${WORK_DIR}/file.txt`)).toBe(true);
+    expect(await resolveWithinWorkspace(WORK_DIR, "src/file.txt")).toContain("work");
   });
 
   it("rejects paths outside the workspace", async () => {
-    expect(isWithinWorkspace("D:/work", "D:/other/file.txt")).toBe(false);
-    await expect(resolveWithinWorkspace("D:/work", "../other/file.txt")).rejects.toThrow();
+    expect(isWithinWorkspace(WORK_DIR, OTHER_FILE)).toBe(false);
+    await expect(resolveWithinWorkspace(WORK_DIR, "../other/file.txt")).rejects.toThrow();
   });
 
   it("allows outside paths only in full access mode", async () => {
-    await expect(resolveToolPath("D:/work", "D:/other/file.txt")).rejects.toThrow();
-    expect(await resolveToolPath("D:/work", "D:/other/file.txt", true)).toBe(
-      path.resolve("D:/other/file.txt"),
-    );
-    expect(await resolveToolPath("D:/work", "src/a.ts", true)).toBe(
-      path.resolve("D:/work/src/a.ts"),
+    await expect(resolveToolPath(WORK_DIR, OTHER_FILE)).rejects.toThrow();
+    expect(await resolveToolPath(WORK_DIR, OTHER_FILE, true)).toBe(path.resolve(OTHER_FILE));
+    expect(await resolveToolPath(WORK_DIR, "src/a.ts", true)).toBe(
+      path.resolve(`${WORK_DIR}/src/a.ts`),
     );
   });
 
@@ -155,7 +155,7 @@ describe("workspace path guard", () => {
   });
 
   it("displays outside paths as absolute paths", () => {
-    expect(displayPath("D:/work", "src/a.ts").replace(/\\/g, "/")).toBe("src/a.ts");
-    expect(displayPath("D:/work", "D:/other/file.txt")).toBe(path.resolve("D:/other/file.txt"));
+    expect(displayPath(WORK_DIR, "src/a.ts").replace(/\\/g, "/")).toBe("src/a.ts");
+    expect(displayPath(WORK_DIR, OTHER_FILE)).toBe(path.resolve(OTHER_FILE));
   });
 });

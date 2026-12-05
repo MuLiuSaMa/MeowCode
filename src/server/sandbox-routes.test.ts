@@ -53,7 +53,7 @@ afterAll(async () => {
   delete process.env.MEOWCODE_PROVIDERS;
 });
 
-describe("sandbox config routes", () => {
+describe.skipIf(process.platform !== "win32")("sandbox config routes", () => {
   it("probes once when enabling and returns the live settings", async () => {
     const response = await fetch(`${baseUrl}/config/sandbox`, {
       method: "PUT",
@@ -142,5 +142,35 @@ describe("sandbox config routes", () => {
     expect(response.status).toBe(400);
     const get = await fetch(`${baseUrl}/config/sandbox`, { headers: auth });
     expect(await get.json()).toMatchObject({ enabled: true, writableRoots: [] });
+  });
+});
+
+describe.skipIf(process.platform === "win32")("sandbox config routes on non-Windows", () => {
+  it("reports sandbox as unsupported and rejects enabling it", async () => {
+    const get = await fetch(`${baseUrl}/config/sandbox`, { headers: auth });
+    expect(get.status).toBe(200);
+    expect(await get.json()).toMatchObject({
+      enabled: false,
+      supported: false,
+      platform: process.platform,
+    });
+
+    const put = await fetch(`${baseUrl}/config/sandbox`, {
+      method: "PUT",
+      headers: auth,
+      body: JSON.stringify({ enabled: true }),
+    });
+    expect(put.status).toBe(400);
+    const body = (await put.json()) as { error?: { code?: string } };
+    expect(body.error?.code).toBe("sandbox_unavailable");
+
+    // 不启用沙箱时，仅修改非启用项（如 confirmDelete）仍可成功保存且保持 enabled=false
+    const patch = await fetch(`${baseUrl}/config/sandbox`, {
+      method: "PUT",
+      headers: auth,
+      body: JSON.stringify({ confirmDelete: true }),
+    });
+    expect(patch.status).toBe(200);
+    expect(await patch.json()).toMatchObject({ enabled: false, confirmDelete: true });
   });
 });

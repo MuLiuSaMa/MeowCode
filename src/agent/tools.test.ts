@@ -16,6 +16,8 @@ import {
   listDynamicToolDefinitions,
   promoteDynamicTool,
   registerDynamicTool,
+  runCommandToolDescription,
+  shellMisuseHint,
   truncateMiddle,
   unregisterDynamicTool,
 } from "./tools";
@@ -160,7 +162,9 @@ describe("tools", () => {
         "run_command",
         {
           command:
-            "Write-Output ('P=' + $env:MEOWCODE_PROVIDERS); Write-Output ('V=' + $env:MEOW_TEST_VISIBLE)",
+            process.platform === "win32"
+              ? "Write-Output ('P=' + $env:MEOWCODE_PROVIDERS); Write-Output ('V=' + $env:MEOW_TEST_VISIBLE)"
+              : 'printf "P=%s\\nV=%s\\n" "$MEOWCODE_PROVIDERS" "$MEOW_TEST_VISIBLE"',
         },
         root,
       );
@@ -205,9 +209,14 @@ describe("tools", () => {
     const root = await mkdtemp(path.join(tmpdir(), "meowcode-tools-"));
     const controller = new AbortController();
     const started = Date.now();
-    const pending = executeTool("run_command", { command: "Start-Sleep -Seconds 30" }, root, {
-      signal: controller.signal,
-    });
+    const pending = executeTool(
+      "run_command",
+      { command: process.platform === "win32" ? "Start-Sleep -Seconds 30" : "sleep 30" },
+      root,
+      {
+        signal: controller.signal,
+      },
+    );
     setTimeout(() => controller.abort(), 100);
 
     const result = await pending;
@@ -218,7 +227,11 @@ describe("tools", () => {
 
   it("keeps Chinese command output readable", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "meowcode-tools-"));
-    const result = await executeTool("run_command", { command: "Write-Output '中文测试'" }, root);
+    const result = await executeTool(
+      "run_command",
+      { command: process.platform === "win32" ? "Write-Output '中文测试'" : "printf '中文测试\\n'" },
+      root,
+    );
     expect(result.ok).toBe(true);
     expect(result.output).toContain("中文测试");
     expect(result.output).not.toContain(String.fromCharCode(0xfffd));
@@ -245,7 +258,12 @@ describe("tools", () => {
     try {
       const result = await executeTool(
         "run_command",
-        { command: "Write-Output ($env:PYTHONUTF8 + '|' + $env:PYTHONIOENCODING)" },
+        {
+          command:
+            process.platform === "win32"
+              ? "Write-Output ($env:PYTHONUTF8 + '|' + $env:PYTHONIOENCODING)"
+              : 'printf "%s|%s\\n" "$PYTHONUTF8" "$PYTHONIOENCODING"',
+        },
         root,
       );
       expect(result.ok).toBe(true);
@@ -259,7 +277,11 @@ describe("tools", () => {
 
   it("truncates long output", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "meowcode-tools-"));
-    const result = await executeTool("run_command", { command: "1..1000" }, root);
+    const result = await executeTool(
+      "run_command",
+      { command: process.platform === "win32" ? "1..1000" : "seq 1 1000" },
+      root,
+    );
     expect(result.output.length).toBeLessThanOrEqual(20_100);
   });
 
@@ -274,7 +296,16 @@ describe("tools", () => {
 
   it("persists the captured command output for follow-up reads", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "meowcode-tools-"));
-    const result = await executeTool("run_command", { command: "'x' * 20000" }, root);
+    const result = await executeTool(
+      "run_command",
+      {
+        command:
+          process.platform === "win32"
+            ? "'x' * 20000"
+            : `"${process.execPath}" -e "process.stdout.write('x'.repeat(20000))"`,
+      },
+      root,
+    );
     expect(result.ok).toBe(true);
     expect(result.output).toContain("the log is saved to .meowcode/tool-output/");
     expect(result.spilled).toContain(".meowcode/tool-output/run_command-");
@@ -286,24 +317,53 @@ describe("tools", () => {
     const root = await mkdtemp(path.join(tmpdir(), "meowcode-tools-"));
     // PowerShell 自己永远退 0；不把 $LASTEXITCODE 变成进程退出码的话，
     // 失败的 git/npm/test 会被当成成功（模型据此宣布"构建通过"）
-    const green = await executeTool("run_command", { command: "cmd /c exit 0" }, root);
+    const green = await executeTool(
+      "run_command",
+      { command: process.platform === "win32" ? "cmd /c exit 0" : "exit 0" },
+      root,
+    );
     expect(green.ok).toBe(true);
-    const red = await executeTool("run_command", { command: "cmd /c exit 7" }, root);
+    const red = await executeTool(
+      "run_command",
+      { command: process.platform === "win32" ? "cmd /c exit 7" : "exit 7" },
+      root,
+    );
     expect(red.ok).toBe(false);
   });
 
-  it("hints at the PowerShell equivalent when a bash-style command is used", async () => {
+  it("hints at the platform shell equivalent when wrong-shell syntax is used", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "meowcode-tools-"));
-    const result = await executeTool("run_command", { command: "export FOO=bar" }, root);
-    expect(result.output).toContain("[hint]");
-    expect(result.output).toMatch(/PowerShell doesn't have that command|env vars/);
+    if (process.platform === "win32") {
+      const result = await executeTool("run_command", { command: "export FOO=bar" }, root);
+      expect(result.output).toContain("[hint]");
+      expect(result.output).toMatch(/PowerShell doesn't have that command|env vars/);
+    } else {
+      const result = await executeTool("run_command", { command: "Get-ChildItem" }, root);
+      expect(result.output).toContain("[hint]");
+      expect(result.output).toContain("POSIX shell, not PowerShell");
+      // POSIX 下合法命令不误报 PowerShell hint
+      const exportOk = await executeTool("run_command", { command: "export FOO=bar && echo $FOO" }, root);
+      expect(exportOk.ok).toBe(true);
+      expect(exportOk.output).not.toContain("[hint]");
+    }
+    // 跨平台纯函数验证：两套平台的误用规则与工具描述在任一 OS 上都能回归
+    expect(shellMisuseHint("export FOO=bar", "win32")).toContain("env vars");
+    expect(shellMisuseHint("export FOO=bar", "darwin")).toBeUndefined();
+    expect(shellMisuseHint("zsh:1: command not found: Get-ChildItem", "darwin")).toContain("POSIX shell");
+    expect(runCommandToolDescription("win32")).toContain("PowerShell");
+    expect(runCommandToolDescription("darwin")).not.toContain("PowerShell");
   });
 
   it("strips ANSI escapes out of command output", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "meowcode-tools-"));
     const result = await executeTool(
       "run_command",
-      { command: "$e=[char]27; Write-Output ($e + '[31mred' + $e + '[0m done')" },
+      {
+        command:
+          process.platform === "win32"
+            ? "$e=[char]27; Write-Output ($e + '[31mred' + $e + '[0m done')"
+            : "printf '\\033[31mred\\033[0m done\\n'",
+      },
       root,
     );
     expect(result.output).toContain("red done");
@@ -314,7 +374,11 @@ describe("tools", () => {
   it("does not wait for stdin when a command prompts for input", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "meowcode-tools-"));
     const started = Date.now();
-    const result = await executeTool("run_command", { command: "Read-Host 'name'" }, root);
+    const result = await executeTool(
+      "run_command",
+      { command: process.platform === "win32" ? "Read-Host 'name'" : "read name" },
+      root,
+    );
     // 以前 stdin 从不关闭，这里会挂满 120s 才被杀
     expect(Date.now() - started).toBeLessThan(20_000);
     expect(result.output).not.toContain("timed out");

@@ -152,8 +152,10 @@ describe("release 带安装包", () => {
       expect(result.latest.assets).toHaveLength(2);
       // 不可达的 test.gitcode.net 已被换成主站
       expect(result.latest.assets[0].url).toBe("https://gitcode.com/dl/MeowCode-0.2.0.exe");
-      // 当前平台（测试机是 win32）挑 exe
-      expect(result.latest.asset?.name).toBe("MeowCode-0.2.0.exe");
+      // 按当前平台挑对应格式安装包（win32 挑 exe，darwin 挑 dmg）
+      const expectedAsset =
+        process.platform === "darwin" ? "MeowCode-0.2.0.dmg" : "MeowCode-0.2.0.exe";
+      expect(result.latest.asset?.name).toBe(expectedAsset);
     } finally {
       globalThis.fetch = original;
     }

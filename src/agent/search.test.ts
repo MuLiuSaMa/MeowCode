@@ -70,11 +70,17 @@ describe("searchGlob", () => {
 describe("searchGrep", () => {
   it("finds matches with line numbers and respects ignore rules", async () => {
     const root = await makeWorkspace();
+    await mkdir(path.join(root, "build"), { recursive: true });
+    await mkdir(path.join(root, "src", "build"), { recursive: true });
+    await writeFile(path.join(root, "build", "generated.ts"), "export const alpha = 88;\n");
+    await writeFile(path.join(root, "src", "build", "keep.ts"), "export const alpha = 77;\n");
     const result = await searchGrep(root, ".", "alpha", { fixed: true, maxResults: 10 });
     expect(result.ok).toBe(true);
     expect(result.output).toContain(path.join("src", "alpha.ts"));
+    expect(result.output).toContain(path.join("src", "build", "keep.ts"));
     expect(result.output).toContain("export const alpha = 1;");
     expect(result.output).not.toContain("node_modules");
+    expect(result.output).not.toContain("generated.ts");
   });
 
   it("supports ignore-case and context lines", async () => {

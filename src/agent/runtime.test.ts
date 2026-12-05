@@ -3004,7 +3004,9 @@ describe("abort safety", () => {
               type: "function",
               function: {
                 name: "run_command",
-                arguments: JSON.stringify({ command: "Start-Sleep -Seconds 30" }),
+                arguments: JSON.stringify({
+                  command: process.platform === "win32" ? "Start-Sleep -Seconds 30" : "sleep 30",
+                }),
               },
             },
             {
@@ -3403,7 +3405,11 @@ describe("approval mode: writable roots", () => {
   it("auto-runs a routine command without prompting", async () => {
     const { runtime, events } = await setup();
     streamMock
-      .mockResolvedValueOnce(toolCall("c1", "run_command", { command: "Get-Location" }))
+      .mockResolvedValueOnce(
+        toolCall("c1", "run_command", {
+          command: process.platform === "win32" ? "Get-Location" : "pwd",
+        }),
+      )
       .mockResolvedValueOnce({ message: { role: "assistant", content: "done" } });
 
     await runtime.prompt("go");
@@ -3449,8 +3455,9 @@ describe("approval mode: writable roots", () => {
 
   it("runs meow.run in the sandbox under the same auto rule", async () => {
     const { runtime, events } = await setup();
+    const routineCmd = process.platform === "win32" ? "Get-Location" : "pwd";
     const code = `
-      const r = await meow.run("Get-Location");
+      const r = await meow.run(${JSON.stringify(routineCmd)});
       return r.ok ? "auto-ran" : "blocked:" + r.output;
     `;
     streamMock

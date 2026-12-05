@@ -1,4 +1,4 @@
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -102,7 +102,7 @@ afterEach(() => {
 });
 
 describe("request snapshot", () => {
-  it("matches the pinned first-turn request snapshot", async () => {
+  it.skipIf(process.platform !== "win32")("matches the pinned first-turn request snapshot", async () => {
     const sessionsDir = await mkdtemp(path.join(tmpdir(), "meowcode-snap-"));
     const workspace = await mkdtemp(path.join(tmpdir(), "meowcode-snap-ws-"));
     await writeFile(
@@ -132,6 +132,51 @@ describe("request snapshot", () => {
     ]);
     expect(snapshot).toMatchSnapshot();
   });
+
+  it.skipIf(process.platform === "win32")(
+    "builds a consistent POSIX first-turn request without Windows/PowerShell drift",
+    async () => {
+      const sessionsDir = await mkdtemp(path.join(tmpdir(), "meowcode-snap-posix-"));
+      const workspace = await mkdtemp(path.join(tmpdir(), "meowcode-snap-posix-ws-"));
+      try {
+        await writeFile(
+          path.join(workspace, "AGENTS.md"),
+          "Always run the tests before claiming success.\n",
+        );
+
+        const runtime = new AgentRuntime({
+          providers: [provider],
+          sessionsDir,
+          workspace,
+          homeDir: sessionsDir,
+        });
+        await runtime.newSession(workspace);
+        runtime.setApprovalMode("full");
+        streamMock.mockResolvedValue({ message: { role: "assistant", content: "ok" } });
+
+        await runtime.prompt("snapshot me");
+
+        expect(streamMock.mock.calls.length).toBeGreaterThanOrEqual(1);
+        const call = streamMock.mock.calls[0][0] as RequestOptions;
+        const snapshot = snapshotOf(provider, call, [
+          [sessionsDir, "<sessions>"],
+          [workspace, "<workspace>"],
+          [localDate(), "<today>"],
+        ]);
+        expect(snapshot.system).toHaveLength(4);
+        expect(snapshot.system[0]?.head).not.toContain("on Windows");
+        expect(snapshot.system[3]?.head).toContain(process.platform);
+        expect(snapshot.system[3]?.head).not.toContain("PowerShell");
+        const runCmdTool = call.tools.find((tool) => tool.function.name === "run_command");
+        expect(runCmdTool?.function.description).toContain("POSIX shell");
+        expect(runCmdTool?.function.description).not.toContain("PowerShell");
+        expect(snapshot.messages).toHaveLength(2);
+      } finally {
+        await rm(sessionsDir, { recursive: true, force: true });
+        await rm(workspace, { recursive: true, force: true });
+      }
+    },
+  );
 
   it("keeps model-visible content identical across cache profiles", async () => {
     const sessionsDir = await mkdtemp(path.join(tmpdir(), "meowcode-snap2-"));

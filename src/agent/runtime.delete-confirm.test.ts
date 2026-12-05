@@ -83,7 +83,9 @@ function enableWorkspaceWrite(confirmDelete: boolean) {
 }
 
 describe("file deletion confirmation", () => {
-  it("asks before a deletion in workspace-write mode even in full approval mode", async () => {
+  it.skipIf(process.platform !== "win32")(
+    "asks before a deletion in workspace-write mode even in full approval mode",
+    async () => {
     enableWorkspaceWrite(true);
     const runtime = await readyRuntime();
     streamMock
@@ -106,7 +108,9 @@ describe("file deletion confirmation", () => {
     expect(executeToolMock).toHaveBeenCalledTimes(1);
   });
 
-  it("does not execute a deletion when the confirmation is denied", async () => {
+  it.skipIf(process.platform !== "win32")(
+    "does not execute a deletion when the confirmation is denied",
+    async () => {
     enableWorkspaceWrite(true);
     const runtime = await readyRuntime();
     streamMock

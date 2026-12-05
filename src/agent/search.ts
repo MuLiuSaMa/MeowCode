@@ -105,8 +105,9 @@ function ignoredGlobArgs(): string[] {
 }
 
 /**
- * 搜索根：先用 realpath 做越界校验，再返回调用方拼写的词法路径。
- * rg 的 cwd 是 workspace，两者拼写不一致（8.3 短路径 / junction）会让 --glob 忽略规则失效。
+ * 搜索根：先用 realpath 做越界校验，再返回工作区内相对路径（越界模式则返回绝对路径）。
+ * rg 的 cwd 是 workspace：传工作区内相对路径可避免 8.3 短路径、junction 或 macOS
+ * /var -> /private/var 符号链接导致 rg getcwd() 与绝对路径不匹配、使 --glob 忽略规则失效。
  */
 async function searchRoot(
   workspace: string,
@@ -115,7 +116,11 @@ async function searchRoot(
   extraRoots: readonly string[] = [],
 ): Promise<string> {
   await resolveToolPath(workspace, target, allowOutsideWorkspace, extraRoots);
-  return path.resolve(workspace, target);
+  const absolute = path.resolve(workspace, target);
+  const relative = path.relative(path.resolve(workspace), absolute);
+  if (!relative) return ".";
+  if (!relative.startsWith("..") && !path.isAbsolute(relative)) return relative;
+  return absolute;
 }
 
 /** code mode（run_code 沙箱）用的结构化 grep 结果；只含 match 事件，不含 context 行。 */
@@ -226,7 +231,7 @@ export async function listWorkspaceFiles(workspace: string): Promise<string[]> {
   const executable = await resolveRipgrepPath();
   const run = await spawnRipgrep(
     executable,
-    ["--files", "--no-messages", "--color=never", "--no-require-git", ...ignoredGlobArgs(), "--", workspace],
+    ["--files", "--no-messages", "--color=never", "--no-require-git", ...ignoredGlobArgs(), "--", "."],
     workspace,
     undefined,
   );

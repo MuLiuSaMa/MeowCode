@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { estimateTokens, estimateToolDefinitionsTokens } from "./context.js";
 import { COMPACTION_INSTRUCTION, COMPACTION_SYSTEM_PROMPT, TOOL_DIGEST_SYSTEM_PROMPT } from "./compaction.js";
 import { BASE_SYSTEM_PROMPT } from "./runtime.js";
-import { COMPLEX_SYSTEM_PROMPT, MINIMAL_SYSTEM_PROMPT } from "./agent-profiles.js";
+import {
+  COMPLEX_SYSTEM_PROMPT,
+  MINIMAL_SYSTEM_PROMPT,
+  baseSystemPromptFor,
+  minimalSystemPromptFor,
+} from "./agent-profiles.js";
 import { BEHAVIOR_SEGMENT, buildEnvironmentSegment } from "./prompt-segments.js";
 import {
   listDynamicToolDefinitions,
@@ -21,15 +26,22 @@ describe("prompt budget", () => {
     // （数据不是指令 / 没跑过就说没跑 / 只改被要求的 / 歧义问一次 / 用用户的语言）。
     // 旧版 12 条平铺祈使句里没有一条能拦住「假完成」和「顺手重构」。
     // 再要加内容，先删等量的旧句子，不要把这条上限往上推。
-    const tokens = estimateTokens(BASE_SYSTEM_PROMPT);
-    expect(tokens).toBeLessThan(360);
+    expect(estimateTokens(BASE_SYSTEM_PROMPT)).toBeLessThan(360);
+    expect(estimateTokens(baseSystemPromptFor("win32"))).toBeLessThan(360);
+    expect(estimateTokens(baseSystemPromptFor("darwin"))).toBeLessThan(360);
   });
 
 
   it("边界后增量段保持轻量（行为段 < 220 token，环境段 < 60）", () => {
     // 段不进前缀缓存，随每轮请求重发；膨胀了就是静默加价。
     expect(estimateTokens(BEHAVIOR_SEGMENT)).toBeLessThan(220);
-    expect(estimateTokens(buildEnvironmentSegment({ workspace: "D:/MeowCode" }))).toBeLessThan(60);
+    const winEnv = buildEnvironmentSegment({ workspace: "D:/MeowCode", platform: "win32" });
+    expect(winEnv).toContain("shell PowerShell");
+    expect(estimateTokens(winEnv)).toBeLessThan(60);
+    const macEnv = buildEnvironmentSegment({ workspace: "/Users/dev/MeowCode", platform: "darwin" });
+    expect(macEnv).toContain("darwin");
+    expect(macEnv).not.toContain("PowerShell");
+    expect(estimateTokens(macEnv)).toBeLessThan(60);
   });
 
   it("compaction prompts stay under 2500 chars", () => {
@@ -85,11 +97,21 @@ describe("system prompt anti-drift", () => {
     }
   });
 
-  it("minimal profile keeps the PowerShell write warning", () => {
-    // Set-Content / Out-File / '>' 会改行尾、加 BOM、写 UTF-16 —— 这条丢了
+  it("minimal profile keeps platform-appropriate write guidance", () => {
+    // Windows：Set-Content / Out-File / '>' 会改行尾、加 BOM、写 UTF-16 —— 这条丢了
     // 模型就会用它们写文件，破坏仓库的行尾约定（runtime.ts / tools.ts 是 CRLF）。
-    expect(MINIMAL_SYSTEM_PROMPT).toContain("[System.IO.File]::WriteAllText");
-    expect(MINIMAL_SYSTEM_PROMPT).toContain("never Set-Content, Out-File or '>'");
+    const winMinimal = minimalSystemPromptFor("win32");
+    expect(winMinimal).toContain("[System.IO.File]::WriteAllText");
+    expect(winMinimal).toContain("never Set-Content, Out-File or '>'");
+
+    // macOS / POSIX：不引导 PowerShell cmdlet，强调 UTF-8 与行尾安全
+    const macMinimal = minimalSystemPromptFor("darwin");
+    expect(macMinimal).toContain("on macOS");
+    expect(macMinimal).toContain("UTF-8");
+    expect(macMinimal).not.toContain("PowerShell");
+    expect(macMinimal).not.toContain("WriteAllText");
+
+    expect(MINIMAL_SYSTEM_PROMPT).toBe(minimalSystemPromptFor(process.platform));
   });
 
   it("complex profile extends the base instead of replacing it", () => {
