@@ -1,9 +1,33 @@
 import { createRequire } from "node:module";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
-const { jobShellArgv, shellArgs, shellCandidates } = require("./terminals.cjs") as {
+const {
+  ensurePtySpawnHelperExecutable,
+  jobShellArgv,
+  resolveDefaultCwd,
+  resolveShell,
+  shellArgs,
+  shellCandidates,
+} = require("./terminals.cjs") as {
+  ensurePtySpawnHelperExecutable: (
+    platform?: NodeJS.Platform,
+    arch?: string,
+    options?: { pkgDir?: string; fsImpl?: Record<string, unknown> },
+  ) => boolean;
   jobShellArgv: (shell: string, command: string) => string[];
+  resolveDefaultCwd: (
+    requestedCwd: string,
+    env?: NodeJS.ProcessEnv,
+    platform?: NodeJS.Platform,
+    existsSync?: (p: string) => boolean,
+  ) => string;
+  resolveShell: (
+    env?: NodeJS.ProcessEnv,
+    platform?: NodeJS.Platform,
+    isExecutable?: (p: string) => boolean,
+  ) => string;
   shellArgs: (shell: string) => string[];
   shellCandidates: (env?: NodeJS.ProcessEnv) => string[];
 };
@@ -76,5 +100,55 @@ describe("job shell argv", () => {
       "echo hi",
     ]);
     expect(jobShellArgv("/bin/bash", "echo hi")).toEqual(["-lc", "echo hi"]);
+  });
+});
+
+describe("POSIX / macOS terminal fallbacks", () => {
+  it("prefers $SHELL on darwin and falls back to /bin/zsh -> /bin/bash -> /bin/sh", () => {
+    expect(
+      resolveShell({ SHELL: "/opt/homebrew/bin/zsh" }, "darwin", (p) => p === "/opt/homebrew/bin/zsh"),
+    ).toBe("/opt/homebrew/bin/zsh");
+    expect(resolveShell({}, "darwin", (p) => p === "/bin/zsh")).toBe("/bin/zsh");
+    expect(resolveShell({ SHELL: "/missing/shell" }, "darwin", (p) => p === "/bin/bash")).toBe("/bin/bash");
+  });
+
+  it("falls back to HOME on macOS/Linux and USERPROFILE on Windows", () => {
+    expect(resolveDefaultCwd("", { HOME: "/Users/dev" }, "darwin", () => false)).toBe("/Users/dev");
+    expect(resolveDefaultCwd("", { USERPROFILE: "C:\\Users\\dev" }, "win32", () => false)).toBe(
+      "C:\\Users\\dev",
+    );
+    expect(resolveDefaultCwd("/custom/ws", { HOME: "/Users/dev" }, "darwin", () => true)).toBe(
+      "/custom/ws",
+    );
+  });
+
+  it("chmods app.asar.unpacked spawn-helper without double-suffixing or aborting on app.asar errors", () => {
+    const chmodCalls: Array<[string, number]> = [];
+    const resources = path.join("Applications", "MeowCode.app", "Contents", "Resources");
+    const pkgDir = path.join(resources, "app.asar", "node_modules", "node-pty");
+    const unpackedHelper = path.join(
+      resources,
+      "app.asar.unpacked",
+      "node_modules",
+      "node-pty",
+      "prebuilds",
+      "darwin-arm64",
+      "spawn-helper",
+    );
+    const asarSegment = `${path.sep}app.asar${path.sep}`;
+    const updated = ensurePtySpawnHelperExecutable("darwin", "arm64", {
+      pkgDir,
+      fsImpl: {
+        existsSync: (p: string) => p === unpackedHelper || p.includes(asarSegment),
+        statSync: () => ({ mode: 0o100644 }),
+        chmodSync: (p: string, mode: number) => {
+          if (p.includes(asarSegment)) throw new Error("EROFS");
+          chmodCalls.push([p, mode]);
+        },
+      },
+    });
+    expect(updated).toBe(true);
+    expect(chmodCalls).toEqual([[unpackedHelper, 0o755]]);
+    expect(ensurePtySpawnHelperExecutable("win32", "x64")).toBe(false);
   });
 });

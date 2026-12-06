@@ -92,6 +92,12 @@ const {
   verifyClientCredentials: verifyOauthPlatformCredentials,
 } = require("./oauth-platforms.cjs");
 const { registerCommunitySubmitIpc } = require("./community-submit.cjs");
+const {
+  buildMacApplicationMenuTemplate,
+  buildSshTerminalCommand,
+  resolveSshBinary,
+  syncMacLoginShellPath,
+} = require("./macos-env.cjs");
 const { fork, execFile, execFileSync } = require("node:child_process");
 const { promisify } = require("node:util");
 const execFileAsync = promisify(execFile);
@@ -1316,12 +1322,13 @@ function marketplaceDir() {
   return path.join(process.resourcesPath, "marketplace");
 }
 
-/** 应用图标：多尺寸 ICO（≤36px 为对称标记，≥48px 为完整 Logo），打包后落在 icons/icon.ico。 */
+/** 应用图标：Windows 用多尺寸 icon.ico；macOS/Linux 用完整 Logo icon.png。 */
 function iconPath() {
   const root = devRepoRoot();
+  const file = process.platform === "win32" ? "icon.ico" : "icon.png";
   return root
-    ? path.join(root, "resources", "icon.ico")
-    : path.join(process.resourcesPath, "icons", "icon.ico");
+    ? path.join(root, "resources", file)
+    : path.join(process.resourcesPath, "icons", file);
 }
 
 function resolveTheme(preference) {
@@ -2919,12 +2926,15 @@ function flushTrayAction() {
   mainWindow.webContents.send(action.channel, action.payload);
 }
 
-/** 独立托盘 ICO：内含 16–64 各 DPI 帧，由 scripts/make-tray-icons.mjs 从 resources/icon.png 生成。 */
+/** 独立托盘图标：Windows 用 tray.ico；macOS 用 18px/36px(@2x) PNG（Electron 自动加载 @2x）。 */
 function trayIconPath() {
   const root = devRepoRoot();
-  return root
-    ? path.join(root, "resources", "tray", "tray.ico")
-    : path.join(process.resourcesPath, "icons", "tray", "tray.ico");
+  const file = process.platform === "win32" ? "tray.ico" : "tray.png";
+  const candidate = root
+    ? path.join(root, "resources", "tray", file)
+    : path.join(process.resourcesPath, "icons", "tray", file);
+  if (fs.existsSync(candidate)) return candidate;
+  return iconPath();
 }
 
 function trayImage() {
@@ -2935,8 +2945,11 @@ function createTray() {
   if (tray) return;
   tray = new Tray(trayImage());
   tray.setToolTip("MeowCode");
-  tray.on("click", showMainWindow);
-  tray.on("double-click", showMainWindow);
+  // macOS 上 setContextMenu 已接管左键点击；额外绑 click 会导致菜单弹出与抢窗冲突
+  if (process.platform === "win32") {
+    tray.on("click", showMainWindow);
+    tray.on("double-click", showMainWindow);
+  }
   updateTrayMenu();
   // 窗口首帧还没渲染时菜单里也要有内容：直接问一次 agent server
   void refreshTraySessions();
@@ -4854,24 +4867,6 @@ ipcMain.handle("meow:worktree-delete", async (_event, target, referencedPaths) =
   }
 });
 
-/** 系统 ssh 可执行文件：优先 Win10+ 自带的 OpenSSH，其次 PATH。 */
-function resolveSshBinary() {
-  const systemRoot = process.env.SystemRoot ?? "C:\\Windows";
-  const candidates = [path.join(systemRoot, "System32", "OpenSSH", "ssh.exe")];
-  for (const entry of (process.env.PATH ?? "").split(";")) {
-    const trimmed = entry.trim().replace(/^"|"$/g, "");
-    if (trimmed) candidates.push(path.join(trimmed, "ssh.exe"));
-  }
-  for (const candidate of candidates) {
-    try {
-      if (fs.existsSync(candidate)) return candidate;
-    } catch {
-      // 继续找下一个
-    }
-  }
-  return "ssh";
-}
-
 /** 校验 SSH 连接字段；非法返回 null（防命令行注入）。 */
 function sshFields(connection) {
   const host = typeof connection?.host === "string" ? connection.host.trim() : "";
@@ -4888,15 +4883,11 @@ function sshFields(connection) {
   return { host, username, port, key, target: username ? `${username}@${host}` : host };
 }
 
-/** 拼出可直接在终端里执行的 ssh 命令行（Windows 走 PowerShell，路径用单引号）。 */
+/** 拼出可直接在终端里执行的 ssh 命令行（Windows 走 PowerShell，POSIX 走单引号转义）。 */
 ipcMain.handle("meow:ssh-command", (_event, connection) => {
   const fields = sshFields(connection);
   if (!fields) return { ok: false, error: "invalid" };
-  const binary = resolveSshBinary();
-  const parts = [binary.includes("\\") || binary.includes(" ") ? `& '${binary}'` : binary, "-p", String(fields.port)];
-  if (fields.key) parts.push("-i", `'${fields.key}'`);
-  parts.push(fields.target);
-  return { ok: true, command: parts.join(" ") };
+  return { ok: true, command: buildSshTerminalCommand(resolveSshBinary(), fields) };
 });
 
 /** 无交互测试（BatchMode，只对密钥/Agent 有效；密码方式请在终端里试）。 */
@@ -5949,7 +5940,7 @@ ipcMain.handle("meow:remove-custom-font", async (_event, family) => {
 
 // ---- 更新检查 / 下载 / 安装（逻辑见 update-check.cjs、update-download.cjs，可单测）----
 const { checkForUpdate } = require("./update-check.cjs");
-const { downloadToFile, safeAssetFileName } = require("./update-download.cjs");
+const { defaultAssetFileName, downloadToFile, safeAssetFileName } = require("./update-download.cjs");
 
 // 商店版（MSIX）标记：更新由 Microsoft Store 接管，渲染层据此隐藏检查更新入口
 ipcMain.on("meow:store-managed", (event) => {
@@ -5976,7 +5967,7 @@ let activeUpdateDownload = null;
 ipcMain.handle("meow:download-update", async (_event, payload) => {
   const url = String(payload?.url || "");
   if (!/^https?:\/\//i.test(url)) throw new Error("下载地址不合法");
-  const fileName = safeAssetFileName(String(payload?.fileName || "MeowCode-Setup.exe"));
+  const fileName = safeAssetFileName(String(payload?.fileName || defaultAssetFileName()));
 
   const current = activeUpdateDownload;
   if (current) {
@@ -6157,6 +6148,10 @@ if (!hasSingleInstanceLock) {
     // 不用等下面那趟网络请求
     loadCachedModelProfiles();
     loadCachedModelsDev();
+    if (process.platform === "darwin") {
+      // macOS 应用菜单：保证输入框与 webview 的 Cmd+C/V/X/A/Z 正常，且不暴露 DevTools 入口
+      Menu.setApplicationMenu(Menu.buildFromTemplate(buildMacApplicationMenuTemplate()));
+    }
     createWindow();
     createTray();
     // Windows toast 的输入框回复：注册一次全局激活回调（冷启动也走这里）
@@ -6222,6 +6217,10 @@ if (!hasSingleInstanceLock) {
       // 桥起不来不阻塞应用启动：agent 侧电脑控制工具会自动降级为不可用
       console.error("[MeowCode] Failed to start computer host:", error);
     }
+    if (process.platform === "darwin") {
+      // 从 Finder / Dock 启动时继承登录 shell 的完整 PATH（Homebrew / nvm 等），供 agent server、终端与 LSP 使用
+      await syncMacLoginShellPath();
+    }
     try {
       await startServer();
     } catch (error) {
@@ -6236,7 +6235,13 @@ if (!hasSingleInstanceLock) {
     }
 
     app.on("activate", () => {
-      if (BrowserWindow.getAllWindows().length === 0) createWindow();
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        showMainWindow();
+        return;
+      }
+      if (BrowserWindow.getAllWindows().length === 0 || !mainWindow || mainWindow.isDestroyed()) {
+        createWindow();
+      }
     });
   });
 }

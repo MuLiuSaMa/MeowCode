@@ -13,6 +13,7 @@
  *    这样「运行中」完全等价于进程活着，概览里的条目随进程消失。
  */
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { execFile } = require("node:child_process");
 
@@ -25,7 +26,48 @@ let emit = () => {};
 const BUFFER_MAX_CHARS = 256 * 1024;
 const EXIT_RETENTION_MS = 5 * 60 * 1000;
 
+/**
+ * node-pty@1.1.0 的 darwin prebuilds/spawn-helper 在 npm tarball 里缺少 +x 执行位，
+ * 不补权会导致 macOS 下所有 PTY 会话报 posix_spawnp failed。
+ */
+function ensurePtySpawnHelperExecutable(
+  platform = process.platform,
+  arch = process.arch,
+  options = {},
+) {
+  if (platform !== "darwin") return false;
+  const fsImpl = options.fsImpl || fs;
+  let pkgDir = options.pkgDir;
+  if (!pkgDir) {
+    try {
+      pkgDir = path.dirname(require.resolve("node-pty/package.json"));
+    } catch {
+      return false;
+    }
+  }
+  const unpackedDir = pkgDir.replace(/app\.asar(?!\.unpacked)/, "app.asar.unpacked");
+  const candidates = [...new Set([
+    path.join(unpackedDir, "prebuilds", `darwin-${arch}`, "spawn-helper"),
+    path.join(pkgDir, "prebuilds", `darwin-${arch}`, "spawn-helper"),
+  ])];
+  let updated = false;
+  for (const helper of candidates) {
+    try {
+      if (!fsImpl.existsSync(helper)) continue;
+      const mode = fsImpl.statSync(helper).mode & 0o777;
+      if ((mode & 0o111) === 0) {
+        fsImpl.chmodSync(helper, mode | 0o755);
+        updated = true;
+      }
+    } catch {
+      // app.asar 虚拟路径不可 chmod 时继续尝试下一个候选
+    }
+  }
+  return updated;
+}
+
 function loadPty() {
+  ensurePtySpawnHelperExecutable();
   try {
     return require("node-pty");
   } catch (error) {
@@ -96,9 +138,37 @@ function jobShellArgv(shell, command) {
   return ["-lc", command];
 }
 
-function resolveShell(env = process.env) {
-  if (process.platform !== "win32") return env.SHELL || "bash";
+function isExecutablePosixShell(candidate) {
+  try {
+    fs.accessSync(candidate, fs.constants.X_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function resolveShell(
+  env = process.env,
+  platform = process.platform,
+  isExecutable = isExecutablePosixShell,
+) {
+  if (platform !== "win32") {
+    const fallbacks = platform === "darwin" ? ["/bin/zsh", "/bin/bash", "/bin/sh"] : ["/bin/bash", "/bin/sh"];
+    const candidates = [env.SHELL, ...fallbacks].filter(Boolean);
+    return candidates.find((candidate) => isExecutable(candidate)) ?? fallbacks[0];
+  }
   return shellCandidates(env).find(isSpawnableCandidate) ?? "cmd.exe";
+}
+
+function resolveDefaultCwd(
+  requestedCwd,
+  env = process.env,
+  platform = process.platform,
+  existsSync = fs.existsSync,
+) {
+  if (requestedCwd && existsSync(requestedCwd)) return requestedCwd;
+  if (platform === "win32") return env.USERPROFILE || process.cwd();
+  return env.HOME || os.homedir() || env.USERPROFILE || process.cwd();
 }
 
 function appendBuffer(entry, data) {
@@ -131,10 +201,7 @@ function flushPending(entry) {
 function createSession(options = {}) {
   const pty = loadPty();
   const requestedCwd = typeof options.cwd === "string" ? options.cwd : "";
-  const cwd =
-    requestedCwd && fs.existsSync(requestedCwd)
-      ? requestedCwd
-      : process.env.USERPROFILE || process.cwd();
+  const cwd = resolveDefaultCwd(requestedCwd);
   const cols = Math.max(20, Math.floor(Number(options.cols) || 80));
   const rows = Math.max(5, Math.floor(Number(options.rows) || 24));
   const command = typeof options.command === "string" ? options.command.trim() : "";
@@ -402,6 +469,8 @@ function registerTerminalIpc(ipcMain, getWindow) {
 
 module.exports = {
   registerTerminalIpc,
+  ensurePtySpawnHelperExecutable,
+  resolveDefaultCwd,
   resolveShell,
   shellArgs,
   jobShellArgv,

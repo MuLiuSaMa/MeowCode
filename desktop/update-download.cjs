@@ -43,14 +43,20 @@ function normalizeAssetUrl(url) {
   return String(url || "").replace("https://test.gitcode.net/", "https://gitcode.com/");
 }
 
+function defaultAssetFileName(platform = process.platform) {
+  if (platform === "darwin") return "MeowCode.dmg";
+  if (platform === "linux") return "MeowCode.AppImage";
+  return "MeowCode-Setup.exe";
+}
+
 /** 把资产名清洗成安全的文件名（去掉路径分隔符与 Windows 非法字符） */
-function safeAssetFileName(name) {
+function safeAssetFileName(name, platform = process.platform) {
   const base = String(name || "")
     .split(/[\\/]/)
     .pop()
     .replace(/[<>:"/\\|?*\x00-\x1f]/g, "_")
     .trim();
-  return base || "MeowCode-Setup.exe";
+  return base || defaultAssetFileName(platform);
 }
 
 /** 把 release.assets 规整成 {name,url,size} 列表 */
@@ -103,6 +109,7 @@ async function downloadToFile({ url, target, onProgress, fetchImpl = fetch, sign
 
 module.exports = {
   PLATFORM_EXTENSIONS,
+  defaultAssetFileName,
   pickInstallerAsset,
   normalizeAssetUrl,
   safeAssetFileName,
