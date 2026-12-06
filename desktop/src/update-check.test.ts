@@ -138,6 +138,11 @@ describe("release 带安装包", () => {
             size: 88_000_000,
           },
           { name: "MeowCode-0.2.0.dmg", browser_download_url: "https://gitcode.com/x.dmg", size: 90_000_000 },
+          {
+            name: "MeowCode-0.2.0.AppImage",
+            browser_download_url: "https://gitcode.com/x.AppImage",
+            size: 92_000_000,
+          },
         ],
       }),
     })) as unknown as typeof fetch;
@@ -149,12 +154,16 @@ describe("release 带安装包", () => {
           asset: { name: string; url: string; size: number } | null;
         };
       };
-      expect(result.latest.assets).toHaveLength(2);
+      expect(result.latest.assets).toHaveLength(3);
       // 不可达的 test.gitcode.net 已被换成主站
       expect(result.latest.assets[0].url).toBe("https://gitcode.com/dl/MeowCode-0.2.0.exe");
-      // 按当前平台挑对应格式安装包（win32 挑 exe，darwin 挑 dmg）
+      // 按当前平台挑对应格式安装包（win32 挑 exe，darwin 挑 dmg，linux 挑 AppImage）
       const expectedAsset =
-        process.platform === "darwin" ? "MeowCode-0.2.0.dmg" : "MeowCode-0.2.0.exe";
+        process.platform === "darwin"
+          ? "MeowCode-0.2.0.dmg"
+          : process.platform === "linux"
+            ? "MeowCode-0.2.0.AppImage"
+            : "MeowCode-0.2.0.exe";
       expect(result.latest.asset?.name).toBe(expectedAsset);
     } finally {
       globalThis.fetch = original;

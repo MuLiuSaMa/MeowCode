@@ -2,13 +2,13 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const ResEdit = require("resedit");
 const { execFileSync } = require("node:child_process");
 
 /** 2052 = 中文（简体），与 scripts/brand-electron.mjs 的开发态产物保持一致 */
 const VERSION_LANG = 2052;
 
 function applyVersionInfo(file, info) {
+  const ResEdit = require("resedit");
   const exe = ResEdit.NtExecutable.from(fs.readFileSync(file), { ignoreCert: true });
   const resource = ResEdit.NtExecutableResource.from(exe);
   const versionInfos = ResEdit.Resource.VersionInfo.fromEntries(resource.entries);
@@ -65,10 +65,42 @@ exports.beforePack = async function beforePack() {
     execFileSync("pnpm", args, { cwd: root, stdio: "inherit" });
   }
 };
+function ensureExecutable(file) {
+  if (!fs.existsSync(file)) return;
+  fs.chmodSync(file, 0o755);
+}
+
+function fixMacBundledExecutables(appBundle) {
+  const resourcesDir = path.join(appBundle, "Contents", "Resources");
+  ensureExecutable(path.join(resourcesDir, "agent-server", "ripgrep", "rg"));
+  const prebuildsDir = path.join(
+    resourcesDir,
+    "app.asar.unpacked",
+    "node_modules",
+    "node-pty",
+    "prebuilds",
+  );
+  if (fs.existsSync(prebuildsDir)) {
+    for (const entry of fs.readdirSync(prebuildsDir)) {
+      if (!entry.startsWith("darwin-")) continue;
+      ensureExecutable(path.join(prebuildsDir, entry, "spawn-helper"));
+    }
+  }
+}
+
 exports.afterPack = async function afterPack(context) {
-  if (process.platform !== "win32") return;
   const appInfo = context.packager?.appInfo;
   const productName = appInfo?.productName || "MeowCode";
+  if (process.platform === "darwin") {
+    const appBundle = path.join(context.appOutDir, `${productName}.app`);
+    if (!fs.existsSync(appBundle)) return;
+    fixMacBundledExecutables(appBundle);
+    execFileSync(process.execPath, [path.join(__dirname, "../scripts/release-smoke.mjs"), appBundle], {
+      stdio: "inherit",
+    });
+    return;
+  }
+  if (process.platform !== "win32") return;
   const exePath = path.join(context.appOutDir, `${productName}.exe`);
   if (!fs.existsSync(exePath)) return;
   const author = appInfo?.companyName || "MuLiuSaMa";

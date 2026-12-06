@@ -12,6 +12,9 @@
     "start": "pnpm build && electron .",
     "package:win": "pnpm build && electron-builder --win --x64",
     "package:msix": "pnpm build && electron-builder --win --x64 --config electron-builder.msix.config.cjs",
+    "package:mac": "pnpm build && electron-builder --mac --config electron-builder.mac.config.cjs",
+    "package:mac:arm64": "pnpm build && electron-builder --mac --arm64 --config electron-builder.mac.config.cjs",
+    "package:mac:x64": "pnpm build && electron-builder --mac --x64 --config electron-builder.mac.config.cjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

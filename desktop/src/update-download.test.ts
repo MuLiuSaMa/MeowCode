@@ -10,18 +10,20 @@ import { afterEach, describe, expect, it } from "vitest";
  */
 const require = createRequire(import.meta.url);
 const {
+  defaultAssetFileName,
   pickInstallerAsset,
   normalizeAssetUrl,
   safeAssetFileName,
   normalizeAssets,
   downloadToFile,
 } = require("../update-download.cjs") as {
+  defaultAssetFileName: (platform?: string) => string;
   pickInstallerAsset: (
     assets: Array<{ name: string }> | null,
     platform?: string,
   ) => { name: string } | null;
   normalizeAssetUrl: (url: string) => string;
-  safeAssetFileName: (name: string) => string;
+  safeAssetFileName: (name: string, platform?: string) => string;
   normalizeAssets: (assets: unknown) => Array<{ name: string; url: string; size: number }>;
   downloadToFile: (options: {
     url: string;
@@ -84,10 +86,13 @@ describe("下载地址", () => {
 });
 
 describe("文件名清洗", () => {
-  it("去掉路径与非法字符", () => {
+  it("去掉路径与非法字符，并按平台给出默认兜底文件名", () => {
     expect(safeAssetFileName("../../evil.exe")).toBe("evil.exe");
     expect(safeAssetFileName("a:b*c?.exe")).toBe("a_b_c_.exe");
-    expect(safeAssetFileName("")).toBe("MeowCode-Setup.exe");
+    expect(safeAssetFileName("", "win32")).toBe("MeowCode-Setup.exe");
+    expect(safeAssetFileName("", "darwin")).toBe("MeowCode.dmg");
+    expect(safeAssetFileName("", "linux")).toBe("MeowCode.AppImage");
+    expect(safeAssetFileName("")).toBe(defaultAssetFileName());
   });
 });
 

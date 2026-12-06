@@ -2,14 +2,40 @@ import assert from "node:assert/strict";
 import { execFileSync, fork, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { once } from "node:events";
+import { constants as fsConstants, existsSync } from "node:fs";
 import fs from "node:fs/promises";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const file = fileURLToPath(import.meta.url);
-const release = path.resolve(process.argv[2] || path.join(path.dirname(file), "../desktop/release/win-unpacked"));
-const executable = path.join(release, "MeowCode.exe");
+const defaultReleaseDir =
+  process.platform === "darwin"
+    ? path.join(
+        path.dirname(file),
+        `../desktop/release/${process.arch === "arm64" ? "mac-arm64" : "mac"}/MeowCode.app`,
+      )
+    : path.join(path.dirname(file), "../desktop/release/win-unpacked");
+
+function resolveReleaseLayout(inputPath) {
+  const resolved = path.resolve(inputPath || defaultReleaseDir);
+  if (process.platform === "darwin") {
+    const appBundle = resolved.endsWith(".app") ? resolved : path.join(resolved, "MeowCode.app");
+    return {
+      release: appBundle,
+      executable: path.join(appBundle, "Contents", "MacOS", "MeowCode"),
+      resourcesDir: path.join(appBundle, "Contents", "Resources"),
+    };
+  }
+  return {
+    release: resolved,
+    executable: path.join(resolved, "MeowCode.exe"),
+    resourcesDir: path.join(resolved, "resources"),
+  };
+}
+
+const { release, executable, resourcesDir } = resolveReleaseLayout(process.argv[2]);
 
 // 与生产环境一样使用同一份 Electron Node 运行时，避免 V8 IPC 序列化版本不同。
 if (!process.versions.electron) {
@@ -28,19 +54,58 @@ if (process.platform === "win32") {
   }
 }
 
+if (process.platform === "darwin") {
+  // 校验内置 ripgrep 与 node-pty 在打包后的 Electron ABI / 权限下真实可用
+  const bundledRg = path.join(resourcesDir, "agent-server", "ripgrep", "rg");
+  await fs.access(bundledRg, fsConstants.X_OK);
+  const rgVersion = execFileSync(bundledRg, ["--version"], { encoding: "utf8" });
+  assert.match(rgVersion, /ripgrep/i);
+
+  const ptyDir = path.join(resourcesDir, "app.asar.unpacked", "node_modules", "node-pty");
+  const spawnHelper = path.join(ptyDir, "prebuilds", `darwin-${process.arch}`, "spawn-helper");
+  await fs.access(spawnHelper, fsConstants.X_OK);
+  // 走与生产主进程一致的 app.asar 解析链路，验证 node-pty 能真实拉起 PTY 会话
+  const requireFromAsar = createRequire(path.join(resourcesDir, "app.asar", "package.json"));
+  const pty = requireFromAsar("node-pty");
+  assert.equal(typeof pty.spawn, "function");
+  const ptyResult = await new Promise((resolve, reject) => {
+    const proc = pty.spawn("/bin/zsh", ["-c", "echo MEOWCODE_SMOKE_PTY_OK"], {
+      cols: 80,
+      rows: 24,
+      cwd: os.tmpdir(),
+    });
+    let output = "";
+    const timer = setTimeout(() => {
+      try { proc.kill(); } catch {}
+      reject(new Error(`Packaged node-pty smoke timed out.\n${output}`));
+    }, 10_000);
+    proc.onData((chunk) => { output += chunk; });
+    proc.onExit(({ exitCode }) => {
+      clearTimeout(timer);
+      resolve({ exitCode, output });
+    });
+  });
+  assert.equal(ptyResult.exitCode, 0);
+  assert.match(ptyResult.output, /MEOWCODE_SMOKE_PTY_OK/);
+
+  // 确认 Windows 专属沙箱依赖 koffi 已被过滤出 macOS 产物
+  assert.equal(existsSync(path.join(resourcesDir, "agent-server", "node_modules", "koffi")), false);
+}
+
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), "meowcode-release-smoke-"));
 let child;
 try {
   const runtime = path.join(temp, "agent-server");
-  await fs.cp(path.join(release, "resources", "agent-server"), runtime, { recursive: true, dereference: true });
+  await fs.cp(path.join(resourcesDir, "agent-server"), runtime, { recursive: true, dereference: true });
   const pkg = JSON.parse(await fs.readFile(path.join(runtime, "package.json"), "utf8"));
   assert.equal(pkg.type, "module");
   const workspace = path.join(temp, "workspace");
   await fs.mkdir(workspace);
   const token = randomBytes(24).toString("hex");
   const env = {
-    SystemRoot: process.env.SystemRoot,
-    WINDIR: process.env.WINDIR,
+    ...(process.platform === "win32"
+      ? { SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR }
+      : { TMPDIR: temp }),
     PATH: process.env.PATH,
     TEMP: temp,
     TMP: temp,
