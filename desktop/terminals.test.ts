@@ -1,4 +1,5 @@
 import { createRequire } from "node:module";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
@@ -123,14 +124,25 @@ describe("POSIX / macOS terminal fallbacks", () => {
 
   it("chmods app.asar.unpacked spawn-helper without double-suffixing or aborting on app.asar errors", () => {
     const chmodCalls: Array<[string, number]> = [];
-    const unpackedHelper = "/Applications/MeowCode.app/Contents/Resources/app.asar.unpacked/node_modules/node-pty/prebuilds/darwin-arm64/spawn-helper";
+    const resources = path.join("Applications", "MeowCode.app", "Contents", "Resources");
+    const pkgDir = path.join(resources, "app.asar", "node_modules", "node-pty");
+    const unpackedHelper = path.join(
+      resources,
+      "app.asar.unpacked",
+      "node_modules",
+      "node-pty",
+      "prebuilds",
+      "darwin-arm64",
+      "spawn-helper",
+    );
+    const asarSegment = `${path.sep}app.asar${path.sep}`;
     const updated = ensurePtySpawnHelperExecutable("darwin", "arm64", {
-      pkgDir: "/Applications/MeowCode.app/Contents/Resources/app.asar/node_modules/node-pty",
+      pkgDir,
       fsImpl: {
-        existsSync: (p: string) => p === unpackedHelper || p.includes("app.asar/"),
+        existsSync: (p: string) => p === unpackedHelper || p.includes(asarSegment),
         statSync: () => ({ mode: 0o100644 }),
         chmodSync: (p: string, mode: number) => {
-          if (p.includes("app.asar/")) throw new Error("EROFS");
+          if (p.includes(asarSegment)) throw new Error("EROFS");
           chmodCalls.push([p, mode]);
         },
       },

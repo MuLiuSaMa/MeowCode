@@ -163,7 +163,10 @@ describe("release packaging", () => {
     expect(macConfig.mac.artifactName).toBe("${productName}-${version}-${arch}.${ext}");
     expect(macConfig.dmg.artifactName).toBe("${productName}-${version}-${arch}.dmg");
     expect(macConfig.files).toContain("!**/node_modules/node-pty/prebuilds/win32-*/**");
-    // macOS 产物不包含 Windows 专用资源与 koffi 沙箱依赖
+    // macOS 产物不包含 Windows 专用资源与 koffi 沙箱依赖，且包含内置 ripgrep
+    expect(
+      macConfig.extraResources.some((entry: { to?: string }) => entry.to === "agent-server/ripgrep/rg"),
+    ).toBe(true);
     expect(
       macConfig.extraResources.some((entry: { to?: string }) => entry.to === "agent-server/ripgrep/rg.exe"),
     ).toBe(false);
@@ -175,6 +178,37 @@ describe("release packaging", () => {
     );
     expect(agentRes?.filter).toContain("!**/koffi/**");
     expect(agentRes?.filter).toContain("!**/@koromix/koffi-*/**");
+
+    // 模拟 darwin + 不带 --arm64/--x64 参数加载配置，防止 defaultArch TDZ 导致静默丢失 rg
+    const macConfigSource = readFileSync(path.join(desktop, "electron-builder.mac.config.cjs"), "utf8");
+    const loadMacConfigInVm = (argv: string[], rgPath: string) => {
+      const mod: { exports: Record<string, unknown> } = { exports: {} };
+      vm.runInNewContext(macConfigSource, {
+        module: mod,
+        exports: mod.exports,
+        process: { platform: "darwin", arch: "arm64", argv, env: {} },
+        require(id: string) {
+          if (id === "./package.json") return pkg;
+          if (id === "@vscode/ripgrep") return { rgPath };
+          throw new Error(`Unexpected module ${id}`);
+        },
+      });
+      return mod.exports as { extraResources: Array<{ from?: string; to?: string }> };
+    };
+    const simulated = loadMacConfigInVm(
+      ["node", "electron-builder", "--mac"],
+      "/fake/@vscode/ripgrep-darwin-arm64/bin/rg",
+    );
+    expect(simulated.extraResources).toContainEqual({
+      from: "/fake/@vscode/ripgrep-darwin-arm64/bin/rg",
+      to: "agent-server/ripgrep/rg",
+    });
+    expect(() =>
+      loadMacConfigInVm(
+        ["node", "electron-builder", "--mac", "--x64"],
+        "/fake/@vscode/ripgrep-darwin-arm64/bin/rg",
+      ),
+    ).toThrow(/Cannot cross-package macOS x64 on arm64/);
 
     // macOS 图标与权限清单文件存在且格式正确
     const icnsHeader = readFileSync(path.join(root, "resources", "icon.icns")).subarray(0, 4).toString("ascii");

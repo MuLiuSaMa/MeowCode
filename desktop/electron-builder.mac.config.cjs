@@ -10,32 +10,33 @@
  *  - 配置了 Developer ID 证书（CSC_LINK 或 CSC_NAME）时自动启用 hardenedRuntime 与 entitlements。
  */
 const base = require("./package.json").build;
+const hasSigningIdentity = Boolean(process.env.CSC_LINK || process.env.CSC_NAME);
+const defaultArch = process.arch === "x64" ? "x64" : "arm64";
 
 function resolveBundledRipgrep() {
+  let resolved;
   try {
-    const resolved = require("@vscode/ripgrep").rgPath;
-    if (process.platform === "darwin" && resolved) {
-      const requestedArch = process.argv.includes("--x64")
-        ? "x64"
-        : process.argv.includes("--arm64")
-          ? "arm64"
-          : defaultArch;
-      if (requestedArch !== process.arch && resolved.includes(`darwin-${process.arch}`)) {
-        throw new Error(
-          `Cannot cross-package macOS ${requestedArch} on ${process.arch}: bundled @vscode/ripgrep is ${resolved}. Build on a matching ${requestedArch} host or install @vscode/ripgrep-darwin-${requestedArch}.`,
-        );
-      }
-    }
-    return resolved;
+    resolved = require("@vscode/ripgrep").rgPath;
   } catch (error) {
-    if (error && /Cannot cross-package/.test(String(error.message))) throw error;
-    return null;
+    if (error && error.code === "MODULE_NOT_FOUND") return null;
+    throw error;
   }
+  if (process.platform === "darwin" && resolved) {
+    const requestedArch = process.argv.includes("--x64")
+      ? "x64"
+      : process.argv.includes("--arm64")
+        ? "arm64"
+        : defaultArch;
+    if (requestedArch !== process.arch && resolved.includes(`darwin-${process.arch}`)) {
+      throw new Error(
+        `Cannot cross-package macOS ${requestedArch} on ${process.arch}: bundled @vscode/ripgrep is ${resolved}. Build on a matching ${requestedArch} host or install @vscode/ripgrep-darwin-${requestedArch}.`,
+      );
+    }
+  }
+  return resolved;
 }
 
 const rgPath = resolveBundledRipgrep();
-const hasSigningIdentity = Boolean(process.env.CSC_LINK || process.env.CSC_NAME);
-const defaultArch = process.arch === "x64" ? "x64" : "arm64";
 
 const extraResources = (base.extraResources || [])
   .filter(
