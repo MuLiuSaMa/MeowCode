@@ -460,7 +460,7 @@ node scripts/release-smoke.mjs
 - `pnpm test`（此时 agent 侧测试应已只剩 C 类模块的测试）；
 - `pnpm package` + 安装包跑真实回合（含一次审批、一次压缩、一次子代理）。
 
-### 批次 5 — HTTP 宿主与配置面（约 7k 行）✅ 2026-12-12 随批次 4 完成（server.ts 已删，Node 只剩薄插件宿主）
+### 批次 5 — HTTP 宿主与配置面（约 7k 行）✅ 2026-12-12 随批次 4 完成（server.ts 已删，Node 只剩薄插件宿主；release-smoke 已重写为「Rust + 薄宿主」）
 
 **前置**：A 类路由全部迁完；`/config/*` 22 条有 Rust 控制面（当前 Node 的配置是进程内变量，`settings.json` 归 Electron main）；插件路由 `/plugins*`、`/marketplace/mine`、`/plugin-ui/*` 有 plugin-host 出口（`/mcp/installed` 只读市场存储，可直接补一条 Rust 路由）；`/provider/models`、`/workspace/files`、`/git/commit-message` 三条「明确不迁/暂缓」的路由已做产品决策（保留 Node 代理或删除功能）。
 
