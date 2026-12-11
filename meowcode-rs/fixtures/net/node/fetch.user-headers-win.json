@@ -1,0 +1,15 @@
+{
+  "kind": "fetch",
+  "calls": [
+    {
+      "requestId": "mine",
+      "userAgent": "custom"
+    }
+  ],
+  "distinctRequestIds": 1,
+  "delays": [],
+  "result": {
+    "status": 200
+  },
+  "error": null
+}

@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"disk_system\"],\"reasons\":[\"mkfs / dd 写裸设备会破坏磁盘数据\"]}",
+  "throws": false
+}

@@ -1,0 +1,16 @@
+[package]
+name = "meow-tools"
+description = "MeowCode 的工具注册表（对齐 src/agent/tools.ts 的 toolDefinitions）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# 定义树是 serde_json::Value（preserve_order 保证键序）；不手写 Serialize，也不引别的依赖。
+serde_json = { workspace = true }
+meow-store = { path = "../meow-store" }
+
+[dev-dependencies]
+serde = { workspace = true }

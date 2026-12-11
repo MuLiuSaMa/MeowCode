@@ -1,0 +1,43 @@
+{
+  "name": "read.corrupt-json-falls-back-to-latest",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "seedState": "{\"version\":1,\"lastSessionFile\":",
+  "steps": [
+    {
+      "label": "startup",
+      "ops": [
+        {
+          "op": "remember",
+          "file": "<root>/sessions/b.jsonl"
+        }
+      ],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYi5qc29ubCIsInVwZGF0ZWRBdCI6IjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiJ9",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/b.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "label": "GET /session",
+      "ops": [],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYi5qc29ubCIsInVwZGF0ZWRBdCI6IjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiJ9",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/b.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      },
+      "observation": {
+        "status": 200,
+        "body": {
+          "cwd": "<root>/workspace",
+          "filePath": "<root>/sessions/b.jsonl"
+        }
+      }
+    }
+  ]
+}

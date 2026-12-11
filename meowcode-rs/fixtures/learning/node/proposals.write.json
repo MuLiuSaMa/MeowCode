@@ -1,0 +1,65 @@
+{
+  "name": "proposals.write",
+  "steps": [
+    {
+      "op": "writeProposal",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "writeProposal",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "writeProposal",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "writeProposal",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "writeProposal",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "writeProposal",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/proposals/long-one.md": {
+      "utf8": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+    },
+    "workspace/.meowcode/learning/proposals/split-ci.md": {
+      "utf8": "覆盖后的建议\n"
+    },
+    "workspace/.meowcode/learning/proposals/split-surrogate.md": {
+      "utf8": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀tail\n"
+    }
+  }
+}

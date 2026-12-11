@@ -1,0 +1,123 @@
+{
+  "name": "ledger.record-effects",
+  "steps": [
+    {
+      "op": "recordEffect",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:27.000Z",
+        "2026-01-01T00:00:28.000Z"
+      ],
+      "ret": "{\"promoted\":[],\"retired\":[]}",
+      "error": null
+    },
+    {
+      "op": "recordEffect",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:29.000Z",
+        "2026-01-01T00:00:30.000Z"
+      ],
+      "ret": "{\"promoted\":[],\"retired\":[]}",
+      "error": null
+    },
+    {
+      "op": "recordEffect",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:31.000Z",
+        "2026-01-01T00:00:32.000Z"
+      ],
+      "ret": "{\"promoted\":[\"project:skill:publish\"],\"retired\":[]}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"publish\",\"description\":\"发布流程\",\"status\":\"active\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm publish --tag latest\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\publish\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "recordEffect",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:33.000Z",
+        "2026-01-01T00:00:34.000Z"
+      ],
+      "ret": "{\"promoted\":[],\"retired\":[]}",
+      "error": null
+    },
+    {
+      "op": "recordEffect",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:35.000Z",
+        "2026-01-01T00:00:36.000Z"
+      ],
+      "ret": "{\"promoted\":[],\"retired\":[\"project:guideline:abc\"]}",
+      "error": null
+    },
+    {
+      "op": "recordEffect",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:37.000Z",
+        "2026-01-01T00:00:38.000Z"
+      ],
+      "ret": "{\"promoted\":[],\"retired\":[]}",
+      "error": null
+    },
+    {
+      "op": "recordEffect",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:39.000Z",
+        "2026-01-01T00:00:40.000Z"
+      ],
+      "ret": "{\"promoted\":[],\"retired\":[\"project:skill:other\"]}",
+      "error": null
+    },
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"2026-01-01T00:00:40.000Z\",\"perAdaptation\":{\"project:skill:publish\":{\"helped\":3,\"hurt\":0,\"applied\":3,\"status\":\"active\",\"revision\":1,\"lastOutcomeAt\":\"2026-01-01T00:00:31.000Z\"},\"project:guideline:abc\":{\"helped\":1,\"hurt\":3,\"applied\":4,\"status\":\"retired\",\"revision\":1,\"lastOutcomeAt\":\"2026-01-01T00:00:37.000Z\"},\"project:skill:other\":{\"helped\":0,\"hurt\":2,\"applied\":2,\"status\":\"retired\",\"revision\":1,\"lastOutcomeAt\":\"2026-01-01T00:00:39.000Z\"}},\"dailyCalls\":{\"date\":\"\",\"count\":0}}",
+      "error": null
+    },
+    {
+      "op": "recordApplied",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:41.000Z"
+      ],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "recordApplied",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"2026-01-01T00:00:41.000Z\",\"perAdaptation\":{\"project:skill:publish\":{\"helped\":3,\"hurt\":0,\"applied\":4,\"status\":\"active\",\"revision\":1,\"lastOutcomeAt\":\"2026-01-01T00:00:31.000Z\"},\"project:guideline:abc\":{\"helped\":1,\"hurt\":3,\"applied\":4,\"status\":\"retired\",\"revision\":1,\"lastOutcomeAt\":\"2026-01-01T00:00:37.000Z\"},\"project:skill:other\":{\"helped\":0,\"hurt\":2,\"applied\":2,\"status\":\"retired\",\"revision\":1,\"lastOutcomeAt\":\"2026-01-01T00:00:39.000Z\"},\"project:proposal:p\":{\"helped\":0,\"hurt\":0,\"applied\":1,\"status\":\"tentative\",\"revision\":1,\"lastOutcomeAt\":\"\"}},\"dailyCalls\":{\"date\":\"\",\"count\":0}}",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/ledger.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"updatedAt\": \"2026-01-01T00:00:41.000Z\",\n  \"perAdaptation\": {\n    \"project:skill:publish\": {\n      \"helped\": 3,\n      \"hurt\": 0,\n      \"applied\": 4,\n      \"status\": \"active\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"2026-01-01T00:00:31.000Z\"\n    },\n    \"project:guideline:abc\": {\n      \"helped\": 1,\n      \"hurt\": 3,\n      \"applied\": 4,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"2026-01-01T00:00:37.000Z\"\n    },\n    \"project:skill:other\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"2026-01-01T00:00:39.000Z\"\n    },\n    \"project:proposal:p\": {\n      \"helped\": 0,\n      \"hurt\": 0,\n      \"applied\": 1,\n      \"status\": \"tentative\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}"
+    },
+    "workspace/.meowcode/learning/skills/other/SKILL.md": {
+      "utf8": "---\nname: other\ndescription: 另一个\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "workspace/.meowcode/learning/skills/publish/SKILL.md": {
+      "utf8": "---\nname: publish\ndescription: 发布流程\norigin: learned\nstatus: active\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm publish --tag latest\n"
+    }
+  }
+}

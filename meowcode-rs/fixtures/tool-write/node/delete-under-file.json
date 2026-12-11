@@ -1,0 +1,14 @@
+{
+  "name": "delete-under-file",
+  "tool": "delete_file",
+  "result": {
+    "output": "ENOENT: no such file or directory, lstat '<root>\\f.txt\\x'",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "f.txt": "eA=="
+    }
+  }
+}

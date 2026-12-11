@@ -1,0 +1,14 @@
+{
+  "name": "write-guard-allows-big-change",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote big.txt (439 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "big.txt": "b3RoZXIgMApvdGhlciAxCm90aGVyIDIKb3RoZXIgMwpvdGhlciA0Cm90aGVyIDUKb3RoZXIgNgpvdGhlciA3Cm90aGVyIDgKb3RoZXIgOQpvdGhlciAxMApvdGhlciAxMQpvdGhlciAxMgpvdGhlciAxMwpvdGhlciAxNApvdGhlciAxNQpvdGhlciAxNgpvdGhlciAxNwpvdGhlciAxOApvdGhlciAxOQpvdGhlciAyMApvdGhlciAyMQpvdGhlciAyMgpvdGhlciAyMwpvdGhlciAyNApvdGhlciAyNQpvdGhlciAyNgpvdGhlciAyNwpvdGhlciAyOApvdGhlciAyOQpvdGhlciAzMApvdGhlciAzMQpvdGhlciAzMgpvdGhlciAzMwpvdGhlciAzNApvdGhlciAzNQpvdGhlciAzNgpvdGhlciAzNwpvdGhlciAzOApvdGhlciAzOQpvdGhlciA0MApvdGhlciA0MQpvdGhlciA0MgpvdGhlciA0MwpvdGhlciA0NApvdGhlciA0NQpvdGhlciA0NgpvdGhlciA0NwpvdGhlciA0OApvdGhlciA0OQ=="
+    }
+  }
+}

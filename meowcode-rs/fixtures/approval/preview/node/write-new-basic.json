@@ -1,0 +1,4 @@
+{
+  "resultText": "--- /dev/null\n+++ b/a.txt\n@@\n+ hello",
+  "throws": false
+}

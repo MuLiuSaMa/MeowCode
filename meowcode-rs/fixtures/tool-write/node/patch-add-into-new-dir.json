@@ -1,0 +1,17 @@
+{
+  "name": "patch-add-into-new-dir",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nadded deep/er/new.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [
+      "deep",
+      "deep/er"
+    ],
+    "files": {
+      "deep/er/new.txt": "aGVsbG8K"
+    }
+  }
+}

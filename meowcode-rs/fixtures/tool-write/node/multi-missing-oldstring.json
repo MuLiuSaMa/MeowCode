@@ -1,0 +1,14 @@
+{
+  "name": "multi-missing-oldstring",
+  "tool": "multi_edit",
+  "result": {
+    "output": "edit #1 is missing \"oldString\".",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

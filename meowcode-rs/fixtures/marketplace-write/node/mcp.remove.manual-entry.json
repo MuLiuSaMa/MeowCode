@@ -1,0 +1,20 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_managed\",\"message\":\"mcp/demo-manual is managed by the marketplace\"}}",
+      "body": {
+        "error": {
+          "code": "not_managed",
+          "message": "mcp/demo-manual is managed by the marketplace"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/manual-mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"target\":\"mcp.json\",\"addedAt\":\"<now>\"}",
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/manual\"}}}"
+  }
+}

@@ -33,3 +33,38 @@ jobs:
 
       # vitest.config.ts 在 CI 下自带 retry:1，吸收残余网络级抖动
       - run: pnpm test
+
+  # Rust 工作区（server/）的门禁：fmt / clippy / 单测 / 协议类型同形。
+  # 与 test job 并行；需要自己的 pnpm install——typecheck:protocol 跑的是 tsc。
+  rust:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: meowcode-rs
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: cargo fmt --all --check --manifest-path meowcode-rs/Cargo.toml
+
+      - run: cargo clippy --workspace --all-targets --manifest-path meowcode-rs/Cargo.toml -- -D warnings
+
+      - run: pnpm test:rust
+
+      # ts-rs 生成的 TS 绑定必须与 src/agent 里手写的类型同形
+      - run: pnpm typecheck:protocol

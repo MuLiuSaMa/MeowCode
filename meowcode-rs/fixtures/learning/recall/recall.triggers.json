@@ -1,0 +1,61 @@
+{
+  "name": "recall.triggers",
+  "steps": [
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"kw\",\"text\":\"重构前先看类型\",\"trigger\":{\"keyword\":\"重构\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"}]",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"err\",\"text\":\"锁文件冲突先删 node_modules\",\"trigger\":{\"error\":\"ETIMEDOUT\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"}]",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"cmd\",\"text\":\"提交前先跑测试\",\"trigger\":{\"command\":\"git commit\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"}]",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"re\",\"text\":\"别动生成目录\",\"trigger\":{\"regex\":\"^generated/\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"}]",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"fp\",\"text\":\"测试文件要加用例\",\"trigger\":{\"filePattern\":\"**/*.test.ts\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"}]",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"cmd\",\"text\":\"提交前先跑测试\",\"trigger\":{\"command\":\"git commit\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"}]",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"fp\",\"text\":\"测试文件要加用例\",\"trigger\":{\"filePattern\":\"**/*.test.ts\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"}]",
+      "error": null
+    }
+  ]
+}

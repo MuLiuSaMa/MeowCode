@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "invalid_harness",
+          "message": "Gate node \"G4\" loop-to target \"nope\" does not exist in nodes.\nEdge \"e1\" target \"ghost\" does not exist in nodes."
+        }
+      },
+      "tree": {}
+    }
+  ]
+}

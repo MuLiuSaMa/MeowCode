@@ -1,0 +1,40 @@
+{
+  "name": "signals.recovery-pairs",
+  "steps": [
+    {
+      "op": "deriveRecoveryPairs",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"failed\":\"pnpm build\",\"recovered\":\"pnpm install\"}]",
+      "error": null
+    },
+    {
+      "op": "deriveRecoveryPairs",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    },
+    {
+      "op": "deriveRecoveryPairs",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    },
+    {
+      "op": "deriveRecoveryPairs",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"failed\":\"cmd2 build\",\"recovered\":\"cmd2 fix\"},{\"failed\":\"cmd3 build\",\"recovered\":\"cmd3 fix\"},{\"failed\":\"cmd4 build\",\"recovered\":\"cmd4 fix\"},{\"failed\":\"cmd5 build\",\"recovered\":\"cmd5 fix\"},{\"failed\":\"cmd6 build\",\"recovered\":\"cmd6 fix\"}]",
+      "error": null
+    },
+    {
+      "op": "repeatedFailures",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"command\":\"pnpm build\",\"count\":2}]",
+      "error": null
+    }
+  ]
+}

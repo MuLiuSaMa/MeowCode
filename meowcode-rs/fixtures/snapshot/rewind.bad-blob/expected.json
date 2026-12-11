@@ -1,0 +1,137 @@
+{
+  "steps": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp1.json",
+        "count": 2,
+        "bytes": 4,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-46lrowns",
+        "mode": "code",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1
+          },
+          {
+            "path": "b.txt",
+            "action": "restore",
+            "target": "7dc96f776c8423e57a2785489a3f9c43fb6e756876d6ad9a9cac4aa4e72ec193",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [],
+        "requiresForce": false
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": false,
+      "code": "blob_missing",
+      "message": "快照内容缺失：b.txt"
+    },
+    {
+      "ok": true,
+      "json": {
+        "a.txt": "2c3a4249d77070058649dbd822dcaf7957586fce428cfb2ca88b94741eda8b07",
+        "b.txt": "4814d92093ac8a0f4a2163ab87dee509ba306a58f5888be0edcb2fcd0712028b"
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-3un4w8kk",
+        "mode": "code",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1
+          }
+        ],
+        "skipped": [
+          {
+            "path": "b.txt",
+            "reason": "unreadable"
+          }
+        ],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [],
+        "requiresForce": false
+      }
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true,
+      "text": "b2"
+    }
+  ]
+}

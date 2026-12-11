@@ -1,0 +1,120 @@
+{
+  "provider": {
+    "id": "p",
+    "name": "P",
+    "protocol": "openai-chat-completions",
+    "baseUrl": "http://localhost/v1",
+    "apiKey": "contract-key",
+    "model": "m",
+    "contextWindow": 128000,
+    "maxTokens": 4096
+  },
+  "cases": [
+    {
+      "name": "stream-interrupt",
+      "kind": "runtime",
+      "prompt": "write a long answer",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "read_file"
+      ],
+      "expect": {
+        "actions": [],
+        "recovered": false,
+        "interrupted": false,
+        "lastError": "stream exploded"
+      }
+    },
+    {
+      "name": "tool-killed",
+      "kind": "store",
+      "expect": {
+        "actions": [
+          "repaired 1 tool call(s)",
+          "closed interrupted turn"
+        ],
+        "recovered": true,
+        "interrupted": true,
+        "lastError": null,
+        "lastUsageInputTokens": 321,
+        "lastUsageAnchor": {
+          "inputTokens": 321,
+          "messageCount": 2
+        }
+      }
+    },
+    {
+      "name": "resume-open",
+      "kind": "store",
+      "expect": {
+        "actions": [
+          "restored user message",
+          "closed interrupted turn",
+          "denied pending approval for write_file",
+          "repaired 1 tool call(s)",
+          "recovered partial assistant response",
+          "closed interrupted turn",
+          "closed compaction with summary",
+          "marked interrupted compaction"
+        ],
+        "recovered": true,
+        "interrupted": true,
+        "lastError": null
+      }
+    },
+    {
+      "name": "resume-usage-anchor",
+      "kind": "store",
+      "expect": {
+        "actions": [],
+        "recovered": false,
+        "interrupted": false,
+        "lastError": null,
+        "lastUsageInputTokens": 777,
+        "lastUsageAnchor": {
+          "inputTokens": 777,
+          "messageCount": 4
+        }
+      }
+    },
+    {
+      "name": "resume-complete",
+      "kind": "store",
+      "expect": {
+        "actions": [],
+        "recovered": false,
+        "interrupted": false,
+        "lastError": null,
+        "lastUsageInputTokens": 1234,
+        "lastUsageAnchor": {
+          "inputTokens": 1234,
+          "messageCount": 2
+        }
+      }
+    },
+    {
+      "name": "dangling-user",
+      "kind": "store",
+      "expect": {
+        "actions": [
+          "closed dangling user message"
+        ],
+        "recovered": true,
+        "interrupted": true,
+        "lastError": null
+      }
+    },
+    {
+      "name": "partial-already-persisted",
+      "kind": "store",
+      "expect": {
+        "actions": [
+          "closed interrupted turn"
+        ],
+        "recovered": true,
+        "interrupted": true,
+        "lastError": null
+      }
+    }
+  ]
+}

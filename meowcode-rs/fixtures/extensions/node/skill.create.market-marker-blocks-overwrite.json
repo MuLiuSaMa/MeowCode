@@ -1,0 +1,10 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"技能 market 已存在且不是 AI 创建的，拒绝覆盖\"}",
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-market.json": "{\"id\":\"market\",\"type\":\"skill\",\"target\":\"skills/market\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/.marketplace/skill-market.json": "{\"id\":\"market\",\"type\":\"skill\"}",
+    ".meowcode/skills/market/SKILL.md": "---\nname: market\ndescription: market\n---\n"
+  },
+  "skillCalls": 0,
+  "reloadIds": []
+}

@@ -1,0 +1,3369 @@
+{
+  "cases": [
+    {
+      "op": "askOptionLabel",
+      "raw": "plain",
+      "limit": null,
+      "result": "plain"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "plain",
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "plain",
+      "limit": 120,
+      "result": "plain"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "plain",
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "plain",
+      "limit": 200,
+      "result": "plain"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "plain",
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "plain",
+      "limit": 5,
+      "result": "plain"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "plain",
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "plain",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "plain",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "plain",
+      "limit": 1000,
+      "result": "plain"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "plain",
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "  padded  ",
+      "limit": null,
+      "result": "padded"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "  padded  ",
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "  padded  ",
+      "limit": 120,
+      "result": "padded"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "  padded  ",
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "  padded  ",
+      "limit": 200,
+      "result": "padded"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "  padded  ",
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "  padded  ",
+      "limit": 5,
+      "result": "padde"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "  padded  ",
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "  padded  ",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "  padded  ",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "  padded  ",
+      "limit": 1000,
+      "result": "padded"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "  padded  ",
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "",
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "",
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "",
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "",
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "",
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "",
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "",
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "",
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "",
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "",
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "   ",
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "   ",
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "   ",
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "   ",
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "   ",
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "   ",
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "   ",
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "   ",
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "   ",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "   ",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "   ",
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "   ",
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": null,
+      "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 120,
+      "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 200,
+      "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 5,
+      "result": "xxxxx"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 1000,
+      "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": null,
+      "result": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 120,
+      "result": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 200,
+      "result": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 5,
+      "result": "中文中文中"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 1000,
+      "result": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文",
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 42,
+      "limit": null,
+      "result": "42"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 42,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 42,
+      "limit": 120,
+      "result": "42"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 42,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 42,
+      "limit": 200,
+      "result": "42"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 42,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 42,
+      "limit": 5,
+      "result": "42"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 42,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 42,
+      "limit": 0,
+      "result": "42"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 42,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 42,
+      "limit": 1000,
+      "result": "42"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 42,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 0,
+      "limit": null,
+      "result": "0"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 0,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 0,
+      "limit": 120,
+      "result": "0"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 0,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 0,
+      "limit": 200,
+      "result": "0"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 0,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 0,
+      "limit": 5,
+      "result": "0"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 0,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 0,
+      "limit": 0,
+      "result": "0"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 0,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 0,
+      "limit": 1000,
+      "result": "0"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 0,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": -1.5,
+      "limit": null,
+      "result": "-1.5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": -1.5,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": -1.5,
+      "limit": 120,
+      "result": "-1.5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": -1.5,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": -1.5,
+      "limit": 200,
+      "result": "-1.5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": -1.5,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": -1.5,
+      "limit": 5,
+      "result": "-1.5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": -1.5,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": -1.5,
+      "limit": 0,
+      "result": "-1.5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": -1.5,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": -1.5,
+      "limit": 1000,
+      "result": "-1.5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": -1.5,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 1e+21,
+      "limit": null,
+      "result": "1e+21"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 1e+21,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 1e+21,
+      "limit": 120,
+      "result": "1e+21"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 1e+21,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 1e+21,
+      "limit": 200,
+      "result": "1e+21"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 1e+21,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 1e+21,
+      "limit": 5,
+      "result": "1e+21"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 1e+21,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 1e+21,
+      "limit": 0,
+      "result": "1e+21"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 1e+21,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": 1e+21,
+      "limit": 1000,
+      "result": "1e+21"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": 1e+21,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": true,
+      "limit": null,
+      "result": "true"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": true,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": true,
+      "limit": 120,
+      "result": "true"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": true,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": true,
+      "limit": 200,
+      "result": "true"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": true,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": true,
+      "limit": 5,
+      "result": "true"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": true,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": true,
+      "limit": 0,
+      "result": "true"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": true,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": true,
+      "limit": 1000,
+      "result": "true"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": true,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": false,
+      "limit": null,
+      "result": "false"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": false,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": false,
+      "limit": 120,
+      "result": "false"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": false,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": false,
+      "limit": 200,
+      "result": "false"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": false,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": false,
+      "limit": 5,
+      "result": "false"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": false,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": false,
+      "limit": 0,
+      "result": "false"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": false,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": false,
+      "limit": 1000,
+      "result": "false"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": false,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": null,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": null,
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": [
+        "a"
+      ],
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": [
+        "a"
+      ],
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": [
+        "a"
+      ],
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": [
+        "a"
+      ],
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": [
+        "a"
+      ],
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": [
+        "a"
+      ],
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": [
+        "a"
+      ],
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": [
+        "a"
+      ],
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": [
+        "a"
+      ],
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": [
+        "a"
+      ],
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": [
+        "a"
+      ],
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": [
+        "a"
+      ],
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {},
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {},
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {},
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {},
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {},
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {},
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {},
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {},
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {},
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {},
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {},
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {},
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L"
+      },
+      "limit": null,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 120,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 200,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 5,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 1000,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": null,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 120,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 200,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 5,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 1000,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "   ",
+        "text": "T"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": null,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 120,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 200,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 5,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 1000,
+      "result": "T"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "text": "T",
+        "title": "Ti"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": null,
+      "result": "Ti"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 120,
+      "result": "Ti"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 200,
+      "result": "Ti"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 5,
+      "result": "Ti"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 1000,
+      "result": "Ti"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "title": "Ti",
+        "value": "V"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": null,
+      "result": "V"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 120,
+      "result": "V"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 200,
+      "result": "V"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 5,
+      "result": "V"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 1000,
+      "result": "V"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "value": "V",
+        "option": "O"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": null,
+      "result": "O"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 120,
+      "result": "O"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 200,
+      "result": "O"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 5,
+      "result": "O"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 1000,
+      "result": "O"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "option": "O",
+        "name": "N"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "name": "N"
+      },
+      "limit": null,
+      "result": "N"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "name": "N"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 120,
+      "result": "N"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 200,
+      "result": "N"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 5,
+      "result": "N"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 1000,
+      "result": "N"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "name": "N"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": 5
+      },
+      "limit": null,
+      "result": "5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": 5
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": 5
+      },
+      "limit": 120,
+      "result": "5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": 5
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": 5
+      },
+      "limit": 200,
+      "result": "5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": 5
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": 5
+      },
+      "limit": 5,
+      "result": "5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": 5
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": 5
+      },
+      "limit": 0,
+      "result": "5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": 5
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": 5
+      },
+      "limit": 1000,
+      "result": "5"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": 5
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": true
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": true
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": true
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": true
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": true
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": true
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": true
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": true
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": true
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": true
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": true
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": true
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": null
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": null
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": null
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": null
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": null
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": null
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": null
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": null
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": null
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": null
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": null
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": null
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "D"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "D"
+      },
+      "limit": null,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 120,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 200,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 5,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "D"
+      },
+      "limit": 1000,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": null,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 120,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 200,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 5,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": "  D  ",
+        "detail": "X"
+      },
+      "limit": 1000,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": null,
+      "result": "X"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 120,
+      "result": "X"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 200,
+      "result": "X"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 5,
+      "result": "X"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "detail": "X",
+        "hint": "H"
+      },
+      "limit": 1000,
+      "result": "X"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": null,
+      "result": "H"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 120,
+      "result": "H"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 200,
+      "result": "H"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 5,
+      "result": "H"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "hint": "H",
+        "desc": "De"
+      },
+      "limit": 1000,
+      "result": "H"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": null,
+      "result": "De"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 120,
+      "result": "De"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 200,
+      "result": "De"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 5,
+      "result": "De"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "desc": "De",
+        "note": "N"
+      },
+      "limit": 1000,
+      "result": "De"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": null,
+      "result": "N"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 120,
+      "result": "N"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 200,
+      "result": "N"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 5,
+      "result": "N"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "note": "N",
+        "explanation": "E"
+      },
+      "limit": 1000,
+      "result": "N"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": null,
+      "result": "E"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 120,
+      "result": "E"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 200,
+      "result": "E"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 5,
+      "result": "E"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "explanation": "E"
+      },
+      "limit": 1000,
+      "result": "E"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": 7
+      },
+      "limit": null,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": 7
+      },
+      "limit": null,
+      "result": "7"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": 7
+      },
+      "limit": 120,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": 7
+      },
+      "limit": 120,
+      "result": "7"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": 7
+      },
+      "limit": 200,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": 7
+      },
+      "limit": 200,
+      "result": "7"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": 7
+      },
+      "limit": 5,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": 7
+      },
+      "limit": 5,
+      "result": "7"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": 7
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": 7
+      },
+      "limit": 0,
+      "result": "7"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "description": 7
+      },
+      "limit": 1000,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "description": 7
+      },
+      "limit": 1000,
+      "result": "7"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": null,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": null,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 120,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 120,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 200,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 200,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 5,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 5,
+      "result": "D"
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 0,
+      "result": ""
+    },
+    {
+      "op": "askOptionLabel",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 1000,
+      "result": "L"
+    },
+    {
+      "op": "askOptionDescription",
+      "raw": {
+        "label": "L",
+        "description": "D"
+      },
+      "limit": 1000,
+      "result": "D"
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {},
+      "result": []
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "question": "legacy?",
+        "options": [
+          "yes",
+          "no"
+        ]
+      },
+      "result": [
+        {
+          "question": "legacy?",
+          "options": [
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "question": "   ",
+        "options": [
+          "yes"
+        ]
+      },
+      "result": []
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "question": 5,
+        "options": [
+          "yes"
+        ]
+      },
+      "result": []
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "questions": "nope"
+      },
+      "result": []
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "questions": []
+      },
+      "result": []
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "questions": [
+          null,
+          5,
+          "text",
+          {
+            "question": "ok"
+          }
+        ]
+      },
+      "result": [
+        {
+          "question": "ok",
+          "options": []
+        }
+      ]
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "questions": [
+          {
+            "question": " Q1 ",
+            "options": [
+              "a",
+              {
+                "label": "b",
+                "description": "d"
+              },
+              {
+                "nope": 1
+              },
+              5,
+              true
+            ]
+          },
+          {
+            "question": "Q2",
+            "options": "not-array"
+          },
+          {
+            "question": "Q3",
+            "options": []
+          },
+          {
+            "question": "Q4"
+          },
+          {
+            "question": "Q5"
+          }
+        ]
+      },
+      "result": [
+        {
+          "question": "Q1",
+          "options": [
+            "a",
+            "b",
+            "5"
+          ],
+          "descriptions": [
+            "",
+            "d",
+            ""
+          ]
+        },
+        {
+          "question": "Q2",
+          "options": []
+        },
+        {
+          "question": "Q3",
+          "options": []
+        },
+        {
+          "question": "Q4",
+          "options": []
+        }
+      ]
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "questions": [
+          {
+            "question": "long",
+            "options": [
+              {
+                "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "description": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+              }
+            ]
+          }
+        ]
+      },
+      "result": [
+        {
+          "question": "long",
+          "options": [
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ],
+          "descriptions": [
+            "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+          ]
+        }
+      ]
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "question": "legacy-with-object-options",
+        "options": [
+          {
+            "label": "L",
+            "description": "D"
+          }
+        ]
+      },
+      "result": [
+        {
+          "question": "legacy-with-object-options",
+          "options": [
+            "L"
+          ],
+          "descriptions": [
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "question": "legacy",
+        "questions": [
+          {
+            "question": "array-wins",
+            "options": [
+              "z"
+            ]
+          }
+        ]
+      },
+      "result": [
+        {
+          "question": "array-wins",
+          "options": [
+            "z"
+          ]
+        }
+      ]
+    },
+    {
+      "op": "normalizeAskQuestions",
+      "input": {
+        "questions": [
+          {
+            "question": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+            "options": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "result": [
+        {
+          "question": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+          "options": [
+            "a"
+          ]
+        }
+      ]
+    }
+  ]
+}

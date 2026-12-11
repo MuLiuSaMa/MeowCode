@@ -1,0 +1,26 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"my-skill\",\"type\":\"skill\",\"name\":\"我的技能\",\"description\":\"本地描述\",\"category\":\"\",\"source\":\"local\",\"tags\":[],\"version\":\"\",\"entry\":\"skills/my-skill\",\"entryKind\":\"dir\"},\"detail\":\"本地正文\"}",
+      "body": {
+        "item": {
+          "id": "my-skill",
+          "type": "skill",
+          "name": "我的技能",
+          "description": "本地描述",
+          "category": "",
+          "source": "local",
+          "tags": [],
+          "version": "",
+          "entry": "skills/my-skill",
+          "entryKind": "dir"
+        },
+        "detail": "本地正文"
+      },
+      "requests": []
+    }
+  ]
+}

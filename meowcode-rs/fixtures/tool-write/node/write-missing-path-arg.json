@@ -1,0 +1,14 @@
+{
+  "name": "write-missing-path-arg",
+  "tool": "write_file",
+  "result": {
+    "output": "Created undefined (1 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "undefined": "eA=="
+    }
+  }
+}

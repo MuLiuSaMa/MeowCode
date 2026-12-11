@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_managed\",\"message\":\"skill/demo-skill is not managed by the marketplace\"}}",
+      "body": {
+        "error": {
+          "code": "not_managed",
+          "message": "skill/demo-skill is not managed by the marketplace"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/skills/demo-skill/SKILL.md": "手放的，不该动\n"
+  }
+}

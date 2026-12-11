@@ -1,0 +1,41 @@
+{
+  "name": "repair.torn-tail-is-backed-up-and-truncated",
+  "steps": [
+    {
+      "op": "load",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendTitle",
+      "uuids": [
+        "00000014-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:11.000Z",
+        "2026-01-01T00:00:12.000Z"
+      ],
+      "ret": "\"0000001400004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000015-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/.recovery/s.jsonl.2026-01-01T00-00-12-000Z.partial": {
+      "utf8": "{\"type\":\"title\",\"id\":\"a\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"title\":\"半截"
+    },
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"D:\\\\w\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"title\",\"id\":\"0000001400004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:11.000Z\",\"title\":\"接上\"}\n"
+    }
+  }
+}

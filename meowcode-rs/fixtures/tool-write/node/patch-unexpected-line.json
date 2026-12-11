@@ -1,0 +1,12 @@
+{
+  "name": "patch-unexpected-line",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: unexpected line outside a file section: stray line",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

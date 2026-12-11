@@ -1,0 +1,116 @@
+{
+  "name": "append.compaction-lifecycle-pins-message-index",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:37.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000041-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:38.000Z"
+      ],
+      "ret": "\"0000004100004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000042-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:39.000Z"
+      ],
+      "ret": "\"0000004200004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCompactionStarted",
+      "uuids": [
+        "00000043-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:40.000Z"
+      ],
+      "ret": "\"0000004300004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCompactionEnd",
+      "uuids": [
+        "00000044-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:41.000Z"
+      ],
+      "ret": "\"0000004400004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000045-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:42.000Z"
+      ],
+      "ret": "\"0000004500004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCompactionStarted",
+      "uuids": [
+        "00000046-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:43.000Z"
+      ],
+      "ret": "\"0000004600004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCompactionEnd",
+      "uuids": [
+        "00000047-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:44.000Z"
+      ],
+      "ret": "\"0000004700004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCompactionQuality",
+      "uuids": [
+        "00000048-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:45.000Z"
+      ],
+      "ret": "\"0000004800004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000049-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:37.000Z\"}\n{\"type\":\"message\",\"id\":\"0000004100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:38.000Z\",\"message\":{\"role\":\"user\",\"content\":\"一\"}}\n{\"type\":\"message\",\"id\":\"0000004200004000\",\"parentId\":\"0000004100004000\",\"timestamp\":\"2026-01-01T00:00:39.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"二\"}}\n{\"type\":\"compaction_started\",\"id\":\"0000004300004000\",\"parentId\":\"0000004200004000\",\"timestamp\":\"2026-01-01T00:00:40.000Z\",\"compactionId\":\"k1\",\"turnId\":\"t1\",\"reason\":\"manual\",\"messageIndex\":2}\n{\"type\":\"compaction_end\",\"id\":\"0000004400004000\",\"parentId\":\"0000004300004000\",\"timestamp\":\"2026-01-01T00:00:41.000Z\",\"compactionId\":\"k1\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"0000004500004000\",\"parentId\":\"0000004400004000\",\"timestamp\":\"2026-01-01T00:00:42.000Z\",\"message\":{\"role\":\"user\",\"content\":\"三\"}}\n{\"type\":\"compaction_started\",\"id\":\"0000004600004000\",\"parentId\":\"0000004500004000\",\"timestamp\":\"2026-01-01T00:00:43.000Z\",\"compactionId\":\"k2\",\"reason\":\"overflow\",\"messageIndex\":3}\n{\"type\":\"compaction_end\",\"id\":\"0000004700004000\",\"parentId\":\"0000004600004000\",\"timestamp\":\"2026-01-01T00:00:44.000Z\",\"compactionId\":\"k2\",\"status\":\"failed\",\"error\":\"超时\"}\n{\"type\":\"compaction_quality\",\"id\":\"0000004800004000\",\"parentId\":\"0000004700004000\",\"timestamp\":\"2026-01-01T00:00:45.000Z\",\"compactionId\":\"k1\",\"baselineCount\":4,\"rereadPaths\":[\"a.ts\",\"b.ts\"],\"windowTurns\":3}\n"
+    }
+  }
+}

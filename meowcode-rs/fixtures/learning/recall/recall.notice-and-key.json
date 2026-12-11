@@ -1,0 +1,40 @@
+{
+  "name": "recall.notice-and-key",
+  "steps": [
+    {
+      "op": "learningNotice",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"[learning] Background learning updated the knowledge base: learned project:guideline:abc, project:skill:release. New skills appear in the skill index from the next session; guidelines are recalled by trigger. Do not narrate this notice to the user.\"",
+      "error": null
+    },
+    {
+      "op": "learningNotice",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "recallNote",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"[learning] Relevant lessons from past sessions (apply unless they conflict with project rules):\\n- 第二条\\nDo not narrate this note to the user.\"",
+      "error": null
+    },
+    {
+      "op": "recallKey",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"a,b,c\"",
+      "error": null
+    },
+    {
+      "op": "recallKey",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"b,,\"",
+      "error": null
+    }
+  ]
+}

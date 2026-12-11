@@ -1,0 +1,105 @@
+{
+  "name": "append.turn-tool-and-approval-events",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:23.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendTurnStart",
+      "uuids": [
+        "00000027-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:24.000Z"
+      ],
+      "ret": "\"0000002700004000\"",
+      "error": null
+    },
+    {
+      "op": "appendToolCallStarted",
+      "uuids": [
+        "00000028-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:25.000Z"
+      ],
+      "ret": "\"0000002800004000\"",
+      "error": null
+    },
+    {
+      "op": "appendApprovalRequested",
+      "uuids": [
+        "00000029-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:26.000Z"
+      ],
+      "ret": "\"0000002900004000\"",
+      "error": null
+    },
+    {
+      "op": "appendApproval",
+      "uuids": [
+        "00000030-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:27.000Z"
+      ],
+      "ret": "\"0000003000004000\"",
+      "error": null
+    },
+    {
+      "op": "appendApproval",
+      "uuids": [
+        "00000031-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:28.000Z"
+      ],
+      "ret": "\"0000003100004000\"",
+      "error": null
+    },
+    {
+      "op": "appendTurnEnd",
+      "uuids": [
+        "00000032-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:29.000Z"
+      ],
+      "ret": "\"0000003200004000\"",
+      "error": null
+    },
+    {
+      "op": "appendTurnEnd",
+      "uuids": [
+        "00000033-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:30.000Z"
+      ],
+      "ret": "\"0000003300004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000034-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:23.000Z\"}\n{\"type\":\"turn_start\",\"id\":\"0000002700004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:24.000Z\",\"turnId\":\"t1\",\"queueId\":\"q1\",\"text\":\"改一下\",\"providerId\":\"p1\",\"model\":\"m1\",\"approvalMode\":\"ask\"}\n{\"type\":\"tool_call_started\",\"id\":\"0000002800004000\",\"parentId\":\"0000002700004000\",\"timestamp\":\"2026-01-01T00:00:25.000Z\",\"turnId\":\"t1\",\"callId\":\"c1\",\"tool\":\"write_file\",\"input\":{\"path\":\"a.ts\",\"content\":\"x\"}}\n{\"type\":\"approval_requested\",\"id\":\"0000002900004000\",\"parentId\":\"0000002800004000\",\"timestamp\":\"2026-01-01T00:00:26.000Z\",\"turnId\":\"t1\",\"callId\":\"c1\",\"tool\":\"write_file\",\"input\":{\"path\":\"a.ts\"},\"diff\":\"--- a.ts\\n+++ a.ts\\n\",\"risk\":\"high\",\"sandboxEscape\":{\"command\":\"rm -rf /\",\"detail\":\"越界\"}}\n{\"type\":\"approval\",\"id\":\"0000003000004000\",\"parentId\":\"0000002900004000\",\"timestamp\":\"2026-01-01T00:00:27.000Z\",\"callId\":\"c1\",\"tool\":\"write_file\",\"input\":{\"path\":\"a.ts\"},\"approved\":false,\"turnId\":\"t1\",\"reason\":\"denied\"}\n{\"type\":\"approval\",\"id\":\"0000003100004000\",\"parentId\":\"0000003000004000\",\"timestamp\":\"2026-01-01T00:00:28.000Z\",\"callId\":\"c2\",\"tool\":\"read_file\",\"approved\":true}\n{\"type\":\"turn_end\",\"id\":\"0000003200004000\",\"parentId\":\"0000003100004000\",\"timestamp\":\"2026-01-01T00:00:29.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"turn_end\",\"id\":\"0000003300004000\",\"parentId\":\"0000003200004000\",\"timestamp\":\"2026-01-01T00:00:30.000Z\",\"turnId\":\"t2\",\"status\":\"error\",\"error\":\"炸了\"}\n"
+    }
+  }
+}

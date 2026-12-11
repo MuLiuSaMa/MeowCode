@@ -1,0 +1,20 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "appId": "qoder",
+    "groups": [
+      {
+        "id": "skills",
+        "imported": [],
+        "skipped": [],
+        "failed": []
+      }
+    ],
+    "mcpChanged": false
+  },
+  "tree": {
+    ".meowcode/skills/present-skill/SKILL.md": "已经在的技能\n"
+  }
+}

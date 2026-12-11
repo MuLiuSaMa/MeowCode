@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"env_dump\",\"remote_exec\"],\"reasons\":[\"会导出全部环境变量（可能包含密钥）\",\"会下载并直接执行远程脚本\"]}",
+  "throws": false
+}

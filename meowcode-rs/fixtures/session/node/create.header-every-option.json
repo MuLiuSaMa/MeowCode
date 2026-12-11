@@ -1,0 +1,26 @@
+{
+  "name": "create.header-every-option",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000001-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-03-04T05:06:07.008Z\",\"parentSessionId\":\"parent-1\",\"rootSessionId\":\"root-1\",\"agentKind\":\"subagent\",\"agentType\":\"explorer\",\"forkedFrom\":\"fork-1\",\"parentCallId\":\"call-1\",\"description\":\"带全部可选字段的头部\",\"worktree\":{\"path\":\"D:/wt\",\"branch\":\"meow/x\",\"baseRef\":\"main\"},\"traceId\":\"trace-1\"}\n"
+    }
+  }
+}

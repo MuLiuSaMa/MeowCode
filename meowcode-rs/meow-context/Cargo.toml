@@ -1,0 +1,16 @@
+[package]
+name = "meow-context"
+description = "MeowCode 的上下文估算与压缩阈值（对齐 src/agent/context.ts）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+# 字符串长度按 UTF-16 码元计（↔ JS 的 String.prototype.length）、`String.prototype.trim`
+# 的空白集也必须与 Node 一致：这两个口径在 meow-store::js 里已经钉死并有单测，
+# 复制一份只会让两处各错一遍。
+meow-store = { path = "../meow-store" }

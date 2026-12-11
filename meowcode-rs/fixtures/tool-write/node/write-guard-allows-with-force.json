@@ -1,0 +1,14 @@
+{
+  "name": "write-guard-allows-with-force",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote big.txt (390 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgdGVuCmxpbmUgMTEKbGluZSAxMgpsaW5lIDEzCmxpbmUgMTQKbGluZSAxNQpsaW5lIDE2CmxpbmUgMTcKbGluZSAxOApsaW5lIDE5CmxpbmUgMjAKbGluZSAyMQpsaW5lIDIyCmxpbmUgMjMKbGluZSAyNApsaW5lIDI1CmxpbmUgMjYKbGluZSAyNwpsaW5lIDI4CmxpbmUgMjkKbGluZSAzMApsaW5lIDMxCmxpbmUgMzIKbGluZSAzMwpsaW5lIDM0CmxpbmUgMzUKbGluZSAzNgpsaW5lIDM3CmxpbmUgMzgKbGluZSAzOQpsaW5lIDQwCmxpbmUgNDEKbGluZSA0MgpsaW5lIDQzCmxpbmUgNDQKbGluZSA0NQpsaW5lIDQ2CmxpbmUgNDcKbGluZSA0OApsaW5lIDQ5"
+    }
+  }
+}

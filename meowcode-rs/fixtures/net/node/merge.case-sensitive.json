@@ -1,0 +1,7 @@
+{
+  "kind": "merge",
+  "headers": {
+    "x-api-key": "old",
+    "X-API-Key": "new"
+  }
+}

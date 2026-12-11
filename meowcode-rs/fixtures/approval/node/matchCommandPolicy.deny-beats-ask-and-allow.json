@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"action\":\"deny\",\"rule\":{\"id\":\"deny-force\",\"action\":\"deny\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"git push --force\"},\"reason\":\"禁止强推\"}}",
+  "throws": false
+}

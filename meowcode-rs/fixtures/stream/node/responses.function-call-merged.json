@@ -1,0 +1,24 @@
+{
+  "chunks": [
+    "{\"type\":\"tool_progress\",\"count\":1,\"tool\":\"f\",\"names\":[\"f\"],\"chars\":0}",
+    "{\"type\":\"tool_call_complete\",\"call\":{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"f\",\"arguments\":\"{\\\"k\\\":1}\"}}}",
+    "{\"type\":\"tool_progress\",\"count\":1,\"tool\":\"f\",\"names\":[\"f\"],\"chars\":7}",
+    "{\"type\":\"finished\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "c1",
+          "type": "function",
+          "function": {
+            "name": "f",
+            "arguments": "{\"k\":1}"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "op": "get",
+      "found": false
+    },
+    {
+      "op": "set"
+    }
+  ],
+  "tree": {
+    ".meowcode/plugin-data/demo.json": "{\n  \"x\": 1\n}"
+  }
+}

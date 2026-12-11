@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"binary\",\"name\":\"binary\",\"description\":\"d\",\"source\":\"project\",\"iconUrl\":\"data:image/svg+xml;base64,AAF/gP8=\"},{\"id\":\"one\",\"name\":\"one\",\"description\":\"d\",\"source\":\"project\",\"iconUrl\":\"data:image/png;base64,/w==\"},{\"id\":\"three\",\"name\":\"three\",\"description\":\"d\",\"source\":\"project\",\"iconUrl\":\"data:image/png;base64,//79\"},{\"id\":\"two\",\"name\":\"two\",\"description\":\"d\",\"source\":\"project\",\"iconUrl\":\"data:image/png;base64,//4=\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "binary",
+        "name": "binary",
+        "description": "d",
+        "source": "project",
+        "iconUrl": "data:image/svg+xml;base64,AAF/gP8="
+      },
+      {
+        "id": "one",
+        "name": "one",
+        "description": "d",
+        "source": "project",
+        "iconUrl": "data:image/png;base64,/w=="
+      },
+      {
+        "id": "three",
+        "name": "three",
+        "description": "d",
+        "source": "project",
+        "iconUrl": "data:image/png;base64,//79"
+      },
+      {
+        "id": "two",
+        "name": "two",
+        "description": "d",
+        "source": "project",
+        "iconUrl": "data:image/png;base64,//4="
+      }
+    ]
+  }
+}

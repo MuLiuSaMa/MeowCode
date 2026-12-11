@@ -1,0 +1,27 @@
+{
+  "name": "roots.layout",
+  "steps": [
+    {
+      "op": "learningRootFor",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"<root>\\\\workspace\\\\.meowcode\\\\learning\"",
+      "error": null
+    },
+    {
+      "op": "learningRootFor",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"<root>\\\\home\\\\.meowcode\\\\learning\"",
+      "error": null
+    },
+    {
+      "op": "learningRoots",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"user\":\"<root>\\\\home\\\\.meowcode\\\\learning\",\"project\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\"}",
+      "error": null
+    }
+  ],
+  "files": {}
+}

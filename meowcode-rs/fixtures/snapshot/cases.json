@@ -1,0 +1,1671 @@
+{
+  "cases": [
+    {
+      "name": "store.observe",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "maxBlobBytes": 8,
+        "gcInterval": 0,
+        "keepCheckpoints": 3
+      },
+      "sessions": {
+        "main": {
+          "id": "sess-main",
+          "filePath": "<root>/sessions/sess-main.jsonl",
+          "cwd": "<root>/ws",
+          "entries": [
+            {
+              "type": "session",
+              "id": "sess-main"
+            }
+          ],
+          "messageCount": 0,
+          "lastRewind": null
+        }
+      },
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "one"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "two\n"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/b.txt",
+          "content": "0123456789"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/d.txt",
+          "content": "same"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "d.txt",
+              "file": "<root>/ws/d.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/e.txt",
+          "content": "same"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "e.txt",
+              "file": "<root>/ws/e.txt"
+            }
+          ]
+        },
+        {
+          "op": "deleteFile",
+          "path": "<root>/ws/a.txt"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp1"
+        },
+        {
+          "op": "state"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp1.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/../base.json"
+        },
+        {
+          "op": "restart"
+        },
+        {
+          "op": "ensureState"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "three"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp2"
+        },
+        {
+          "op": "readBlob",
+          "sha": "not-a-sha"
+        },
+        {
+          "op": "readBlob",
+          "sha": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "op": "ensureBlob",
+          "content": "same"
+        },
+        {
+          "op": "ensureBlob",
+          "content": "different"
+        },
+        {
+          "op": "journalFile",
+          "name": "rw-abc_123"
+        },
+        {
+          "op": "journalFile",
+          "name": "../evil"
+        },
+        {
+          "op": "hashFile",
+          "path": "<root>/ws/a.txt"
+        },
+        {
+          "op": "buildTarget",
+          "index": {
+            "x.txt": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+            "y.txt": null
+          },
+          "base": {
+            "y.txt": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+            "z.txt": null
+          }
+        },
+        {
+          "op": "isTracked",
+          "path": "a.txt"
+        },
+        {
+          "op": "isTracked",
+          "path": "ghost.txt"
+        }
+      ],
+      "env": {
+        "planIds": [],
+        "rewindIds": []
+      }
+    },
+    {
+      "name": "store.gc-window",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "gcInterval": 0,
+        "keepCheckpoints": 3
+      },
+      "sessions": {},
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/keep.txt",
+          "content": "keep"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "keep.txt",
+              "file": "<root>/ws/keep.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "keep.txt",
+              "file": "<root>/ws/keep.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/orphan.txt",
+          "content": "orphan"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "orphan.txt",
+              "file": "<root>/ws/orphan.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/drop.txt",
+          "content": "drop"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "drop.txt",
+              "file": "<root>/ws/drop.txt"
+            }
+          ]
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp1"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/index/cp1.json",
+          "ms": 1767351839000
+        },
+        {
+          "op": "forget",
+          "path": "orphan.txt"
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp2"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/index/cp2.json",
+          "ms": 1767351840000
+        },
+        {
+          "op": "forget",
+          "path": "drop.txt"
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp3"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/index/cp3.json",
+          "ms": 1767351841000
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp4"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/index/cp4.json",
+          "ms": 1767351842000
+        },
+        {
+          "op": "ensureBlob",
+          "content": "journal-live"
+        },
+        {
+          "op": "ensureBlob",
+          "content": "journal-drop"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/blobs/aa/notasha",
+          "content": "junk"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/blobs/loose.txt",
+          "content": "loose"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j0.json",
+          "content": "{\"version\":1,\"rewindId\":\"j0\",\"createdAt\":\"2026-01-02T05:44:05.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"sess-main\",\"sourceFilePath\":\"sessions/sess-main.jsonl\",\"files\":[{\"path\":\"x.txt\",\"before\":null,\"after\":null}]}"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j0.json",
+          "ms": 1766660645000
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j1.json",
+          "content": "{\"version\":1,\"rewindId\":\"j1\",\"createdAt\":\"2026-01-02T05:44:05.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"sess-main\",\"sourceFilePath\":\"sessions/sess-main.jsonl\",\"files\":[{\"path\":\"x.txt\",\"before\":\"75138792a9ae9784ce2912d1a7764e4c434958cf25dfe763412e5bcd6943cd65\",\"after\":null}]}"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j1.json",
+          "ms": 1767265445000
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j2.json",
+          "content": "{\"version\":1,\"rewindId\":\"j2\",\"createdAt\":\"2026-01-02T05:44:05.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"sess-main\",\"sourceFilePath\":\"sessions/sess-main.jsonl\",\"files\":[{\"path\":\"x.txt\",\"before\":null,\"after\":null}]}"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j2.json",
+          "ms": 1767179045000
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j3.json",
+          "content": "{\"version\":1,\"rewindId\":\"j3\",\"createdAt\":\"2026-01-02T05:44:05.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"sess-main\",\"sourceFilePath\":\"sessions/sess-main.jsonl\",\"files\":[{\"path\":\"x.txt\",\"before\":null,\"after\":null}]}"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j3.json",
+          "ms": 1767092645000
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j4.json",
+          "content": "{\"version\":1,\"rewindId\":\"j4\",\"createdAt\":\"2026-01-02T05:44:05.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"sess-main\",\"sourceFilePath\":\"sessions/sess-main.jsonl\",\"files\":[{\"path\":\"x.txt\",\"before\":null,\"after\":null}]}"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j4.json",
+          "ms": 1767006245000
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j5.json",
+          "content": "{\"version\":1,\"rewindId\":\"j5\",\"createdAt\":\"2026-01-02T05:44:05.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"sess-main\",\"sourceFilePath\":\"sessions/sess-main.jsonl\",\"files\":[{\"path\":\"x.txt\",\"before\":null,\"after\":null}]}"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j5.json",
+          "ms": 1766919845000
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j6.json",
+          "content": "{\"version\":1,\"rewindId\":\"j6\",\"createdAt\":\"2026-01-02T05:44:05.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"sess-main\",\"sourceFilePath\":\"sessions/sess-main.jsonl\",\"files\":[{\"path\":\"x.txt\",\"before\":\"b374aab51428a279e845321d6a405d3e818c1c0cb705f7f3396ded837c093ba7\",\"after\":null}]}"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/journal/j6.json",
+          "ms": 1766833445000
+        },
+        {
+          "op": "gc",
+          "keep": 3
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp1.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp2.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp3.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp4.json"
+        },
+        {
+          "op": "readBlob",
+          "sha": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+        },
+        {
+          "op": "readBlob",
+          "sha": "88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7"
+        },
+        {
+          "op": "readBlob",
+          "sha": "d90ee9ccf6bea1d2942a7b21319338198dec2a746f8a0d0771621f00da2e0864"
+        },
+        {
+          "op": "readBlob",
+          "sha": "75138792a9ae9784ce2912d1a7764e4c434958cf25dfe763412e5bcd6943cd65"
+        },
+        {
+          "op": "readBlob",
+          "sha": "b374aab51428a279e845321d6a405d3e818c1c0cb705f7f3396ded837c093ba7"
+        }
+      ],
+      "env": {
+        "planIds": [],
+        "rewindIds": []
+      }
+    },
+    {
+      "name": "store.gc-auto",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "gcInterval": 2,
+        "keepCheckpoints": 2
+      },
+      "sessions": {},
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/orphan.txt",
+          "content": "orphan"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "orphan.txt",
+              "file": "<root>/ws/orphan.txt"
+            }
+          ]
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp1"
+        },
+        {
+          "op": "forget",
+          "path": "orphan.txt"
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp2"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp1.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp2.json"
+        },
+        {
+          "op": "readBlob",
+          "sha": "88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7"
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp3"
+        },
+        {
+          "op": "readBlob",
+          "sha": "88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7"
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp4"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp1.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp2.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp3.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp4.json"
+        },
+        {
+          "op": "readBlob",
+          "sha": "88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7"
+        }
+      ],
+      "env": {
+        "planIds": [],
+        "rewindIds": []
+      }
+    },
+    {
+      "name": "store.gc-off",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "gcInterval": 0,
+        "keepCheckpoints": 1
+      },
+      "sessions": {},
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/orphan.txt",
+          "content": "orphan"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "orphan.txt",
+              "file": "<root>/ws/orphan.txt"
+            }
+          ]
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp1"
+        },
+        {
+          "op": "forget",
+          "path": "orphan.txt"
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp2"
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp3"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp1.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp2.json"
+        },
+        {
+          "op": "readIndex",
+          "file": "index/cp3.json"
+        },
+        {
+          "op": "readBlob",
+          "sha": "88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7"
+        }
+      ],
+      "env": {
+        "planIds": [],
+        "rewindIds": []
+      }
+    },
+    {
+      "name": "store.state-seed",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "gcInterval": 0,
+        "keepCheckpoints": 5
+      },
+      "sessions": {},
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v1"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp1"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/index/cp1.json",
+          "ms": 1767351844000
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v2"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "checkpoint",
+          "id": "cp2"
+        },
+        {
+          "op": "setMtime",
+          "path": "<root>/sessions/snapshots/owner-1/index/cp2.json",
+          "ms": 1767351840000
+        },
+        {
+          "op": "deleteFile",
+          "path": "<root>/sessions/snapshots/owner-1/state.json"
+        },
+        {
+          "op": "restart"
+        },
+        {
+          "op": "ensureState"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v3"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "restart"
+        },
+        {
+          "op": "ensureState"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/state.json",
+          "content": "{bad"
+        },
+        {
+          "op": "restart"
+        },
+        {
+          "op": "ensureState"
+        }
+      ],
+      "env": {
+        "planIds": [],
+        "rewindIds": []
+      }
+    },
+    {
+      "name": "rewind.code",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "maxBlobBytes": 32,
+        "gcInterval": 0,
+        "keepCheckpoints": 5
+      },
+      "sessions": {
+        "main": {
+          "id": "sess-main",
+          "filePath": "<root>/sessions/sess-main.jsonl",
+          "cwd": "<root>/ws",
+          "entries": [
+            {
+              "type": "session",
+              "id": "sess-main"
+            }
+          ],
+          "messageCount": 0,
+          "lastRewind": null
+        }
+      },
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v1\nline2\n"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/b.txt",
+          "content": "old\n"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/too.txt",
+          "content": "this content is longer than sixteen"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/bin.dat",
+          "base64": "AAECA/8="
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            },
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            },
+            {
+              "path": "too.txt",
+              "file": "<root>/ws/too.txt"
+            },
+            {
+              "path": "bin.dat",
+              "file": "<root>/ws/bin.dat"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            },
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            },
+            {
+              "path": "too.txt",
+              "file": "<root>/ws/too.txt"
+            },
+            {
+              "path": "bin.dat",
+              "file": "<root>/ws/bin.dat"
+            }
+          ]
+        },
+        {
+          "op": "appendCheckpoint",
+          "session": "main",
+          "id": "cp1",
+          "label": "第一轮"
+        },
+        {
+          "op": "appendMessage",
+          "session": "main"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v2\nline2\nline3\n"
+        },
+        {
+          "op": "deleteFile",
+          "path": "<root>/ws/b.txt"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "c.txt",
+              "file": "<root>/ws/c.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/c.txt",
+          "content": "new\n"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "c.txt",
+              "file": "<root>/ws/c.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/bin.dat",
+          "base64": "AAkJCf8="
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "bin.dat",
+              "file": "<root>/ws/bin.dat"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "bin.dat",
+              "file": "<root>/ws/bin.dat"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/d.txt",
+          "content": "untouched-by-agent"
+        },
+        {
+          "op": "appendMessage",
+          "session": "main"
+        },
+        {
+          "op": "appendCheckpoint",
+          "session": "main",
+          "id": "cp2"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v3\nline2\nline3\nline4\n"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "f.txt",
+              "file": "<root>/ws/f.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/f.txt",
+          "content": "later\n"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "f.txt",
+              "file": "<root>/ws/f.txt"
+            }
+          ]
+        },
+        {
+          "op": "appendMessage",
+          "session": "main"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/c.txt",
+          "content": "externally-changed\n"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code"
+        },
+        {
+          "op": "applyRewind",
+          "force": false
+        },
+        {
+          "op": "applyRewind",
+          "force": true
+        },
+        {
+          "op": "state"
+        },
+        {
+          "op": "recordLastRewind",
+          "session": "main"
+        },
+        {
+          "op": "findUndoable",
+          "session": "main"
+        },
+        {
+          "op": "planUndo",
+          "session": "main"
+        },
+        {
+          "op": "applyUndo",
+          "force": true
+        },
+        {
+          "op": "state"
+        },
+        {
+          "op": "findUndoable",
+          "session": "main"
+        }
+      ],
+      "env": {
+        "planIds": [
+          "plan-mjwrnn9k-4o3xpqbr",
+          "plan-mjwrnn9k-q908mqs1"
+        ],
+        "rewindIds": [
+          "rw-mjwrnn9k-mbea2lmg"
+        ]
+      }
+    },
+    {
+      "name": "rewind.conflicts",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "maxBlobBytes": 1024,
+        "gcInterval": 0,
+        "keepCheckpoints": 5
+      },
+      "sessions": {
+        "main": {
+          "id": "sess-main",
+          "filePath": "<root>/sessions/sess-main.jsonl",
+          "cwd": "<root>/ws",
+          "entries": [
+            {
+              "type": "session",
+              "id": "sess-main"
+            }
+          ],
+          "messageCount": 0,
+          "lastRewind": null
+        }
+      },
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v1"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/outside.txt",
+          "content": "out-v1"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            },
+            {
+              "path": "<root>/ws/outside.txt",
+              "file": "<root>/ws/outside.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            },
+            {
+              "path": "<root>/ws/outside.txt",
+              "file": "<root>/ws/outside.txt"
+            }
+          ]
+        },
+        {
+          "op": "appendCheckpoint",
+          "session": "main",
+          "id": "cp1"
+        },
+        {
+          "op": "appendMessage",
+          "session": "main"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v2"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/outside.txt",
+          "content": "out-v2"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "n.txt",
+              "file": "<root>/ws/n.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/n.txt",
+          "content": "new"
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "n.txt",
+              "file": "<root>/ws/n.txt"
+            }
+          ]
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/n.txt",
+          "content": "new-external"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code",
+          "keepNewFiles": true
+        },
+        {
+          "op": "deleteFile",
+          "path": "<root>/sessions/snapshots/owner-1/state.json"
+        },
+        {
+          "op": "restart"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "conversation"
+        },
+        {
+          "op": "applyRewind",
+          "force": false
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code",
+          "keepNewFiles": true
+        },
+        {
+          "op": "applyRewind",
+          "force": true
+        },
+        {
+          "op": "state"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v2-again"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "both"
+        },
+        {
+          "op": "applyRewind",
+          "force": true,
+          "derive": {
+            "id": "sess-derived",
+            "filePath": "<root>/sessions/sess-derived.jsonl"
+          }
+        },
+        {
+          "op": "state"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v3"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "both"
+        },
+        {
+          "op": "applyRewind",
+          "force": true,
+          "derive": "fail",
+          "deriveMessage": "derive boom"
+        },
+        {
+          "op": "state"
+        }
+      ],
+      "env": {
+        "planIds": [
+          "plan-mjwrnn9k-vvua1j6u",
+          "plan-mjwrnn9k-9baecp97",
+          "plan-mjwrnn9k-4e2beafb",
+          "plan-mjwrnn9k-wx1w61tn",
+          "plan-mjwrnn9k-5eakyx7o",
+          "plan-mjwrnn9k-utj7l0q8",
+          "plan-mjwrnn9k-uvqf98vr"
+        ],
+        "rewindIds": [
+          "rw-mjwrnn9k-rrqe58fa",
+          "rw-mjwrnn9k-k6meusdh",
+          "rw-mjwrnn9k-kx7tmgsr"
+        ]
+      }
+    },
+    {
+      "name": "rewind.untracked-known",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "gcInterval": 0,
+        "keepCheckpoints": 5
+      },
+      "sessions": {
+        "main": {
+          "id": "sess-main",
+          "filePath": "<root>/sessions/sess-main.jsonl",
+          "cwd": "<root>/ws",
+          "entries": [
+            {
+              "type": "session",
+              "id": "sess-main"
+            }
+          ],
+          "messageCount": 0,
+          "lastRewind": null
+        }
+      },
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v1"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "appendCheckpoint",
+          "session": "main",
+          "id": "cp1"
+        },
+        {
+          "op": "appendMessage",
+          "session": "main"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/g.txt",
+          "content": "ghost"
+        },
+        {
+          "op": "assignState",
+          "state": {
+            "g.txt": "ead6ef03d61ee60c533d6d450c50a1e559a8a37f6b796a4094cd0dac6b744428"
+          }
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code",
+          "keepNewFiles": true
+        }
+      ],
+      "env": {
+        "planIds": [
+          "plan-mjwrnn9k-z6se38qg",
+          "plan-mjwrnn9k-pz7xzvyi"
+        ],
+        "rewindIds": []
+      }
+    },
+    {
+      "name": "rewind.errors",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "gcInterval": 0,
+        "keepCheckpoints": 5
+      },
+      "sessions": {
+        "main": {
+          "id": "sess-main",
+          "filePath": "<root>/sessions/sess-main.jsonl",
+          "cwd": "<root>/ws",
+          "entries": [
+            {
+              "type": "session",
+              "id": "sess-main"
+            }
+          ],
+          "messageCount": 0,
+          "lastRewind": null
+        }
+      },
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "v1"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            }
+          ]
+        },
+        {
+          "op": "appendCheckpoint",
+          "session": "main",
+          "id": "cp-ref"
+        },
+        {
+          "op": "appendCheckpointOnly",
+          "session": "main",
+          "id": "cp-noref"
+        },
+        {
+          "op": "appendMessage",
+          "session": "main"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp-noref",
+          "mode": "code"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp-noref",
+          "mode": "conversation"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "missing",
+          "mode": "code"
+        },
+        {
+          "op": "setSessionCwd",
+          "session": "main",
+          "cwd": "<root>/other"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp-ref",
+          "mode": "code"
+        },
+        {
+          "op": "setSessionCwd",
+          "session": "main",
+          "cwd": "<root>/ws"
+        },
+        {
+          "op": "deleteFile",
+          "path": "<root>/sessions/snapshots/owner-1/index/cp-ref.json"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp-ref",
+          "mode": "code"
+        },
+        {
+          "op": "planUndo",
+          "session": "main"
+        },
+        {
+          "op": "appendRewind",
+          "session": "main",
+          "journal": "rw-missing",
+          "checkpointId": "cp-ref",
+          "mode": "code",
+          "fileCount": 1
+        },
+        {
+          "op": "planUndo",
+          "session": "main"
+        },
+        {
+          "op": "findUndoable",
+          "session": "main"
+        },
+        {
+          "op": "appendRewind",
+          "session": "main",
+          "journal": "rw-mismatch",
+          "checkpointId": "cp-ref",
+          "mode": "code",
+          "fileCount": 2
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/sessions/snapshots/owner-1/journal/rw-mismatch.json",
+          "content": "{\"version\":1,\"rewindId\":\"rw-something-else\",\"createdAt\":\"2026-01-02T05:44:05.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp-ref\",\"sourceSessionId\":\"sess-main\",\"sourceFilePath\":\"sessions/sess-main.jsonl\",\"files\":[]}"
+        },
+        {
+          "op": "findUndoable",
+          "session": "main"
+        },
+        {
+          "op": "planUndo",
+          "session": "main"
+        },
+        {
+          "op": "planUndo",
+          "session": "main",
+          "rewindId": "rw-other"
+        }
+      ],
+      "env": {
+        "planIds": [
+          "plan-mjwrnn9k-l94ze3c7",
+          "plan-mjwrnn9k-7f9evv18"
+        ],
+        "rewindIds": []
+      }
+    },
+    {
+      "name": "rewind.bad-blob",
+      "clockMs": 1767351845000,
+      "store": {
+        "dir": "<root>/sessions/snapshots/owner-1",
+        "cwd": "<root>/ws",
+        "gcInterval": 0,
+        "keepCheckpoints": 5
+      },
+      "sessions": {
+        "main": {
+          "id": "sess-main",
+          "filePath": "<root>/sessions/sess-main.jsonl",
+          "cwd": "<root>/ws",
+          "entries": [
+            {
+              "type": "session",
+              "id": "sess-main"
+            }
+          ],
+          "messageCount": 0,
+          "lastRewind": null
+        }
+      },
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "a1"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/b.txt",
+          "content": "b1"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            },
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            },
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            }
+          ]
+        },
+        {
+          "op": "appendCheckpoint",
+          "session": "main",
+          "id": "cp1"
+        },
+        {
+          "op": "appendMessage",
+          "session": "main"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/a.txt",
+          "content": "a2"
+        },
+        {
+          "op": "writeFile",
+          "path": "<root>/ws/b.txt",
+          "content": "b2"
+        },
+        {
+          "op": "noteBefore",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            },
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            }
+          ]
+        },
+        {
+          "op": "noteAfter",
+          "targets": [
+            {
+              "path": "a.txt",
+              "file": "<root>/ws/a.txt"
+            },
+            {
+              "path": "b.txt",
+              "file": "<root>/ws/b.txt"
+            }
+          ]
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code"
+        },
+        {
+          "op": "deleteFile",
+          "path": "<root>/sessions/snapshots/owner-1/blobs/7d/7dc96f776c8423e57a2785489a3f9c43fb6e756876d6ad9a9cac4aa4e72ec193"
+        },
+        {
+          "op": "applyRewind",
+          "force": true
+        },
+        {
+          "op": "state"
+        },
+        {
+          "op": "planRewind",
+          "session": "main",
+          "checkpointId": "cp1",
+          "mode": "code"
+        },
+        {
+          "op": "readBlob",
+          "sha": "7dc96f776c8423e57a2785489a3f9c43fb6e756876d6ad9a9cac4aa4e72ec193"
+        },
+        {
+          "op": "readBlob",
+          "sha": "4814d92093ac8a0f4a2163ab87dee509ba306a58f5888be0edcb2fcd0712028b"
+        }
+      ],
+      "env": {
+        "planIds": [
+          "plan-mjwrnn9k-46lrowns",
+          "plan-mjwrnn9k-3un4w8kk"
+        ],
+        "rewindIds": [
+          "rw-mjwrnn9k-eab1fpzm"
+        ]
+      }
+    }
+  ]
+}

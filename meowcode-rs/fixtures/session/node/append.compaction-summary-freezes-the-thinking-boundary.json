@@ -1,0 +1,116 @@
+{
+  "name": "append.compaction-summary-freezes-the-thinking-boundary",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:46.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000050-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:47.000Z"
+      ],
+      "ret": "\"0000005000004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000051-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:48.000Z"
+      ],
+      "ret": "\"0000005100004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000052-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:49.000Z"
+      ],
+      "ret": "\"0000005200004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000053-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:50.000Z"
+      ],
+      "ret": "\"0000005300004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000054-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:51.000Z"
+      ],
+      "ret": "\"0000005400004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCompactionSummary",
+      "uuids": [
+        "00000055-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:52.000Z"
+      ],
+      "ret": "\"0000005500004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000056-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:53.000Z"
+      ],
+      "ret": "\"0000005600004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCompactionSummary",
+      "uuids": [
+        "00000057-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:54.000Z"
+      ],
+      "ret": "\"0000005700004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000058-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:46.000Z\"}\n{\"type\":\"message\",\"id\":\"0000005000004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:47.000Z\",\"message\":{\"role\":\"user\",\"content\":\"第一句\"}}\n{\"type\":\"message\",\"id\":\"0000005100004000\",\"parentId\":\"0000005000004000\",\"timestamp\":\"2026-01-01T00:00:48.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"回答\",\"anthropic_thinking\":[{\"type\":\"thinking\",\"thinking\":\"…\"}]}}\n{\"type\":\"message\",\"id\":\"0000005200004000\",\"parentId\":\"0000005100004000\",\"timestamp\":\"2026-01-01T00:00:49.000Z\",\"message\":{\"role\":\"user\",\"content\":\"[plan] 宿主注入的\"}}\n{\"type\":\"message\",\"id\":\"0000005300004000\",\"parentId\":\"0000005200004000\",\"timestamp\":\"2026-01-01T00:00:50.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"再回答\"}}\n{\"type\":\"message\",\"id\":\"0000005400004000\",\"parentId\":\"0000005300004000\",\"timestamp\":\"2026-01-01T00:00:51.000Z\",\"message\":{\"role\":\"user\",\"content\":\"第二句\"}}\n{\"type\":\"compaction_summary\",\"id\":\"0000005500004000\",\"parentId\":\"0000005400004000\",\"timestamp\":\"2026-01-01T00:00:52.000Z\",\"summary\":\"摘要正文\",\"keepRecentMessages\":3,\"thinkingKeepFromRetained\":2}\n{\"type\":\"message\",\"id\":\"0000005600004000\",\"parentId\":\"0000005500004000\",\"timestamp\":\"2026-01-01T00:00:53.000Z\",\"message\":{\"role\":\"user\",\"content\":\"压缩之后\"}}\n{\"type\":\"compaction_summary\",\"id\":\"0000005700004000\",\"parentId\":\"0000005600004000\",\"timestamp\":\"2026-01-01T00:00:54.000Z\",\"summary\":\"第二次摘要\"}\n"
+    }
+  }
+}

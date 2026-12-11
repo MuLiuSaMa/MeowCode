@@ -1,0 +1,15 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "anthropic_thinking": [
+        {
+          "type": "redacted_thinking",
+          "data": "enc"
+        }
+      ]
+    },
+    "usage": {}
+  }
+}

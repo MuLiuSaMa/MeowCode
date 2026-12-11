@@ -1,0 +1,1359 @@
+{
+  "name": "t2-six-lane-cap",
+  "harness": {
+    "kind": "default"
+  },
+  "maxRepairs": null,
+  "steps": [
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T2",
+        "task_shape": "six lanes",
+        "lanes": [
+          {
+            "id": "a",
+            "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "owned_paths": [
+              1,
+              null,
+              " src/a.ts ",
+              "   ",
+              "",
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ],
+            "verification_commands": [
+              "cmd-0",
+              "cmd-1",
+              "cmd-2",
+              "cmd-3",
+              "cmd-4",
+              "cmd-5",
+              "cmd-6",
+              "cmd-7",
+              "cmd-8",
+              "cmd-9",
+              "cmd-10",
+              "cmd-11",
+              "cmd-12",
+              "cmd-13"
+            ]
+          },
+          {
+            "id": "b",
+            "objective": "b",
+            "depends_on": [
+              "a"
+            ]
+          },
+          {
+            "id": "c",
+            "objective": "c"
+          },
+          {
+            "id": "d",
+            "objective": "d",
+            "depends_on": [
+              "c"
+            ]
+          },
+          {
+            "id": "e",
+            "objective": "e"
+          },
+          {
+            "id": "f",
+            "objective": "f"
+          },
+          {
+            "id": "!",
+            "objective": "ignored past the cap"
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T2, 6 lanes): six lanes\n- a [active]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\n- b [queued] (after a): b\n- c [active]: c\n- d [queued] (after c): d\n- e [active]: e\n- f [active]: f\nGate sequence per lane from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier). Dispatch with task(..., lane_id=<id>). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T2, 6 lanes): six lanes\\n- a [active]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\\n- b [queued] (after a): b\\n- c [active]: c\\n- d [queued] (after c): d\\n- e [active]: e\\n- f [active]: f\\nGate sequence per lane from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier). Dispatch with task(..., lane_id=<id>). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: six lanes\n- lane a [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane b [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/6 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ownedPaths": [
+                "src/a.ts",
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              "verificationCommands": [
+                "cmd-0",
+                "cmd-1",
+                "cmd-2",
+                "cmd-3",
+                "cmd-4",
+                "cmd-5",
+                "cmd-6",
+                "cmd-7",
+                "cmd-8",
+                "cmd-9",
+                "cmd-10",
+                "cmd-11"
+              ],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "a"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "c"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: six lanes\\n- lane a [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane b [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/6 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"ownedPaths\":[\"src/a.ts\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"],\"verificationCommands\":[\"cmd-0\",\"cmd-1\",\"cmd-2\",\"cmd-3\",\"cmd-4\",\"cmd-5\",\"cmd-6\",\"cmd-7\",\"cmd-8\",\"cmd-9\",\"cmd-10\",\"cmd-11\"],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"a\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"c\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "d",
+        "role": "implementer",
+        "agentId": "d0",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": false,
+        "verdict": "none",
+        "message": "Lane \"d\" has not started (dependencies pending)."
+      },
+      "expectJson": "{\"ok\":false,\"verdict\":\"none\",\"message\":\"Lane \\\"d\\\" has not started (dependencies pending).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: six lanes\n- lane a [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane b [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/6 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ownedPaths": [
+                "src/a.ts",
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              "verificationCommands": [
+                "cmd-0",
+                "cmd-1",
+                "cmd-2",
+                "cmd-3",
+                "cmd-4",
+                "cmd-5",
+                "cmd-6",
+                "cmd-7",
+                "cmd-8",
+                "cmd-9",
+                "cmd-10",
+                "cmd-11"
+              ],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "a"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "c"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: six lanes\\n- lane a [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane b [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/6 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"ownedPaths\":[\"src/a.ts\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"],\"verificationCommands\":[\"cmd-0\",\"cmd-1\",\"cmd-2\",\"cmd-3\",\"cmd-4\",\"cmd-5\",\"cmd-6\",\"cmd-7\",\"cmd-8\",\"cmd-9\",\"cmd-10\",\"cmd-11\"],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"a\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"c\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "implementer",
+        "agentId": "ia",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G4",
+        "message": "Gate G4 passed for lane \"a\". Next: G5 (独立评审, by reviewer)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G4\",\"message\":\"Gate G4 passed for lane \\\"a\\\". Next: G5 (独立评审, by reviewer).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: six lanes\n- lane a [active] await G5 (独立评审, by reviewer) (repairs 0/3)\n- lane b [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/6 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ownedPaths": [
+                "src/a.ts",
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              "verificationCommands": [
+                "cmd-0",
+                "cmd-1",
+                "cmd-2",
+                "cmd-3",
+                "cmd-4",
+                "cmd-5",
+                "cmd-6",
+                "cmd-7",
+                "cmd-8",
+                "cmd-9",
+                "cmd-10",
+                "cmd-11"
+              ],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "ia"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "a"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "c"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: six lanes\\n- lane a [active] await G5 (独立评审, by reviewer) (repairs 0/3)\\n- lane b [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/6 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"ownedPaths\":[\"src/a.ts\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"],\"verificationCommands\":[\"cmd-0\",\"cmd-1\",\"cmd-2\",\"cmd-3\",\"cmd-4\",\"cmd-5\",\"cmd-6\",\"cmd-7\",\"cmd-8\",\"cmd-9\",\"cmd-10\",\"cmd-11\"],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"ia\"},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"a\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"c\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "reviewer",
+        "agentId": "ra",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G5",
+        "message": "Gate G5 passed for lane \"a\". Next: G6 (验证, by verifier)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G5\",\"message\":\"Gate G5 passed for lane \\\"a\\\". Next: G6 (验证, by verifier).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: six lanes\n- lane a [active] await G6 (验证, by verifier) (repairs 0/3)\n- lane b [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/6 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ownedPaths": [
+                "src/a.ts",
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              "verificationCommands": [
+                "cmd-0",
+                "cmd-1",
+                "cmd-2",
+                "cmd-3",
+                "cmd-4",
+                "cmd-5",
+                "cmd-6",
+                "cmd-7",
+                "cmd-8",
+                "cmd-9",
+                "cmd-10",
+                "cmd-11"
+              ],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "ia",
+                "G5": "ra"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "a"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "c"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: six lanes\\n- lane a [active] await G6 (验证, by verifier) (repairs 0/3)\\n- lane b [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/6 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"ownedPaths\":[\"src/a.ts\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"],\"verificationCommands\":[\"cmd-0\",\"cmd-1\",\"cmd-2\",\"cmd-3\",\"cmd-4\",\"cmd-5\",\"cmd-6\",\"cmd-7\",\"cmd-8\",\"cmd-9\",\"cmd-10\",\"cmd-11\"],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"ia\",\"G5\":\"ra\"},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"a\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"c\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "verifier",
+        "agentId": "va",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [
+            {
+              "argv": "cmd-0",
+              "exitCode": 0
+            }
+          ],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G6",
+        "message": "Gate G6 passed for lane \"a\" — lane done."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G6\",\"message\":\"Gate G6 passed for lane \\\"a\\\" — lane done.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: six lanes\n- lane a [done] done (repairs 0/3)\n- lane b [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 1/6 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ownedPaths": [
+                "src/a.ts",
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              "verificationCommands": [
+                "cmd-0",
+                "cmd-1",
+                "cmd-2",
+                "cmd-3",
+                "cmd-4",
+                "cmd-5",
+                "cmd-6",
+                "cmd-7",
+                "cmd-8",
+                "cmd-9",
+                "cmd-10",
+                "cmd-11"
+              ],
+              "dependsOn": [],
+              "status": "done",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "closers": {
+                "G4": "ia",
+                "G5": "ra",
+                "G6": "va"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "a"
+              ],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [
+                "c"
+              ],
+              "status": "queued",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "six lanes",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "status": "done",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "c",
+              "objective": "c",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "status": "queued",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "e",
+              "objective": "e",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "f",
+              "objective": "f",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: six lanes\\n- lane a [done] done (repairs 0/3)\\n- lane b [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane c [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane d [queued] await G4 (实现, by implementer) (repairs 0/3)\\n- lane e [active] await G4 (实现, by implementer) (repairs 0/3)\\n- lane f [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 1/6 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"ownedPaths\":[\"src/a.ts\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"],\"verificationCommands\":[\"cmd-0\",\"cmd-1\",\"cmd-2\",\"cmd-3\",\"cmd-4\",\"cmd-5\",\"cmd-6\",\"cmd-7\",\"cmd-8\",\"cmd-9\",\"cmd-10\",\"cmd-11\"],\"dependsOn\":[],\"status\":\"done\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"closers\":{\"G4\":\"ia\",\"G5\":\"ra\",\"G6\":\"va\"},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"a\"],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[\"c\"],\"status\":\"queued\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"six lanes\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"done\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"repairCount\":0},{\"id\":\"b\",\"objective\":\"b\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"c\",\"objective\":\"c\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"d\",\"objective\":\"d\",\"status\":\"queued\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"e\",\"objective\":\"e\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"f\",\"objective\":\"f\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    }
+  ]
+}

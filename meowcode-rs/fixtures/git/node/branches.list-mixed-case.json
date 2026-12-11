@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"current\":\"main\",\"detached\":false,\"branches\":[{\"name\":\"alpha\",\"sha\":\"6120bb8\",\"current\":false},{\"name\":\"Beta\",\"sha\":\"6120bb8\",\"current\":false},{\"name\":\"main\",\"sha\":\"6120bb8\",\"upstream\":\"origin/main\",\"current\":true},{\"name\":\"Zeta\",\"sha\":\"6120bb8\",\"current\":false}]}"
+    }
+  ],
+  "shas": {}
+}

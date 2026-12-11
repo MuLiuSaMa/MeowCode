@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-wb-skill.json": "{\"id\":\"wb-skill\",\"type\":\"skill\",\"target\":\"skills/wb-skill\",\"addedAt\":\"<addedAt>\"}",
+    ".meowcode/skills/wb-skill/SKILL.md": "body\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-hunk-no-context",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: a.txt: hunk 1 has no context or removed lines",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "consolidate.gate-skip",
+  "steps": [
+    {
+      "op": "consolidateGate",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"ran\":false,\"dailyCount\":40}",
+      "error": null
+    },
+    {
+      "op": "consolidateGate",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"ran\":false,\"dailyCount\":40}",
+      "error": null
+    },
+    {
+      "op": "consolidateGate",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"ran\":false,\"dailyCount\":40}",
+      "error": null
+    },
+    {
+      "op": "consolidateGate",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:01.000Z"
+      ],
+      "ret": "{\"ran\":false,\"dailyCount\":40}",
+      "error": null
+    }
+  ]
+}

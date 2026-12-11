@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"isRepo\":true,\"root\":\"<root>\\\\repo\",\"name\":\"repo\",\"branch\":\"main\",\"detached\":false,\"ahead\":0,\"behind\":0,\"staged\":[{\"path\":\"README.md\",\"index\":\"deleted\",\"worktree\":null,\"added\":0,\"removed\":1,\"binary\":false},{\"path\":\"notes.txt\",\"index\":\"added\",\"worktree\":null,\"added\":1,\"removed\":0,\"binary\":false},{\"path\":\"src/a.txt\",\"index\":\"modified\",\"worktree\":\"modified\",\"added\":1,\"removed\":0,\"binary\":false},{\"path\":\"src/b.txt\",\"index\":\"added\",\"worktree\":null,\"added\":1,\"removed\":0,\"binary\":false}],\"unstaged\":[{\"path\":\"src/a.txt\",\"index\":\"modified\",\"worktree\":\"modified\",\"added\":1,\"removed\":0,\"binary\":false}],\"conflicted\":[],\"stagedCount\":4,\"unstagedCount\":1,\"conflictedCount\":0,\"addedTotal\":3,\"removedTotal\":1}"
+    }
+  ],
+  "shas": {}
+}

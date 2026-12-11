@@ -1,0 +1,14 @@
+{
+  "name": "patch-path-with-spaces",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nadded my file.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "my file.txt": "aGVsbG8K"
+    }
+  }
+}

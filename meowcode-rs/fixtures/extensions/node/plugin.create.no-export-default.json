@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"插件必须用 `export default (api) => { ... }` 导出工厂函数\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

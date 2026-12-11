@@ -1,0 +1,93 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "usage": {}
+  },
+  "request": {
+    "model": "claude-sonnet-4-5",
+    "max_tokens": 8192,
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "hi"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "context_management": {
+      "edits": [
+        {
+          "type": "clear_tool_uses_20250919",
+          "trigger": {
+            "type": "input_tokens",
+            "value": 30000
+          },
+          "keep": {
+            "type": "tool_uses",
+            "value": 3
+          },
+          "clear_at_least": {
+            "type": "input_tokens",
+            "value": 5000
+          }
+        }
+      ]
+    }
+  },
+  "requests": [
+    {
+      "model": "claude-sonnet-4-5",
+      "max_tokens": 8192,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "hi"
+            }
+          ]
+        }
+      ],
+      "stream": true,
+      "context_management": {
+        "edits": [
+          {
+            "type": "clear_tool_uses_20250919",
+            "trigger": {
+              "type": "input_tokens",
+              "value": 30000
+            },
+            "keep": {
+              "type": "tool_uses",
+              "value": 3
+            },
+            "clear_at_least": {
+              "type": "input_tokens",
+              "value": 5000
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "urls": [
+    "https://api.anthropic.com/v1/messages"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "anthropic-version": "2023-06-01",
+      "anthropic-beta": "context-management-2025-06-27",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

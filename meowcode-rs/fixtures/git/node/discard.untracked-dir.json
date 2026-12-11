@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"ok\":true,\"discarded\":1}"
+    },
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"isRepo\":true,\"root\":\"<root>\\\\repo\",\"name\":\"repo\",\"branch\":\"main\",\"detached\":false,\"ahead\":0,\"behind\":0,\"staged\":[],\"unstaged\":[],\"conflicted\":[],\"stagedCount\":0,\"unstagedCount\":0,\"conflictedCount\":0,\"addedTotal\":0,\"removedTotal\":0}"
+    }
+  ],
+  "shas": {}
+}

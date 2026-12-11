@@ -1,0 +1,643 @@
+{
+  "scenarios": [
+    {
+      "name": "lsp-basic",
+      "result": "{\"first\":{\"serverNames\":[\"fake\"],\"diagnostics\":[{\"file\":\"<ROOT>\\\\a.fake\",\"line\":1,\"column\":1,\"severity\":\"error\",\"code\":\"FAKE1\",\"message\":\"fake semantic error\",\"source\":\"fake\"}]},\"second\":{\"serverNames\":[\"fake\"],\"diagnostics\":[]}}",
+      "transcript": [
+        {
+          "event": "started",
+          "mode": "normal"
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "processId": "<PID>",
+              "clientInfo": {
+                "name": "MeowCode"
+              },
+              "rootUri": "<ROOT_URI>",
+              "rootPath": "<ROOT>",
+              "capabilities": {
+                "workspace": {
+                  "configuration": true,
+                  "workspaceFolders": true
+                },
+                "textDocument": {
+                  "synchronization": {
+                    "didSave": false,
+                    "dynamicRegistration": false
+                  },
+                  "publishDiagnostics": {
+                    "relatedInformation": false
+                  }
+                }
+              },
+              "workspaceFolders": [
+                {
+                  "uri": "<ROOT_URI>",
+                  "name": "meowcode-lsp-contract-lsp-basic"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "capabilities": {
+                "textDocumentSync": 1
+              }
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "initialized",
+            "params": {}
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "textDocument/didOpen",
+            "params": {
+              "textDocument": {
+                "uri": "<ROOT_URI>/a.fake",
+                "languageId": "plaintext",
+                "version": 1,
+                "text": "BAD\n"
+              }
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "textDocument/publishDiagnostics",
+            "params": {
+              "uri": "<ROOT_URI>/a.fake",
+              "version": 1,
+              "diagnostics": [
+                {
+                  "range": {
+                    "start": {
+                      "line": 0,
+                      "character": 0
+                    },
+                    "end": {
+                      "line": 0,
+                      "character": 3
+                    }
+                  },
+                  "severity": 1,
+                  "code": "FAKE1",
+                  "source": "fake",
+                  "message": "fake semantic error"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "textDocument/didChange",
+            "params": {
+              "textDocument": {
+                "uri": "<ROOT_URI>/a.fake",
+                "version": 2
+              },
+              "contentChanges": [
+                {
+                  "text": "OK\n"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "textDocument/publishDiagnostics",
+            "params": {
+              "uri": "<ROOT_URI>/a.fake",
+              "version": 2,
+              "diagnostics": []
+            }
+          }
+        }
+      ],
+      "aliveAfterDispose": false
+    },
+    {
+      "name": "lsp-no-publish-times-out",
+      "result": "{\"serverNames\":[],\"diagnostics\":[],\"unavailable\":\"fake: LSP diagnostics timed out after 1000ms.\"}",
+      "transcript": [
+        {
+          "event": "started",
+          "mode": "no-publish"
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "processId": "<PID>",
+              "clientInfo": {
+                "name": "MeowCode"
+              },
+              "rootUri": "<ROOT_URI>",
+              "rootPath": "<ROOT>",
+              "capabilities": {
+                "workspace": {
+                  "configuration": true,
+                  "workspaceFolders": true
+                },
+                "textDocument": {
+                  "synchronization": {
+                    "didSave": false,
+                    "dynamicRegistration": false
+                  },
+                  "publishDiagnostics": {
+                    "relatedInformation": false
+                  }
+                }
+              },
+              "workspaceFolders": [
+                {
+                  "uri": "<ROOT_URI>",
+                  "name": "meowcode-lsp-contract-lsp-no-publish-times-out"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "capabilities": {
+                "textDocumentSync": 1
+              }
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "initialized",
+            "params": {}
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "textDocument/didOpen",
+            "params": {
+              "textDocument": {
+                "uri": "<ROOT_URI>/a.fake",
+                "languageId": "plaintext",
+                "version": 1,
+                "text": "BAD\n"
+              }
+            }
+          }
+        }
+      ],
+      "aliveAfterDispose": false
+    },
+    {
+      "name": "lsp-command-missing",
+      "result": "{\"serverNames\":[],\"diagnostics\":[],\"unavailable\":\"missing: command not found.\"}",
+      "transcript": [],
+      "aliveAfterDispose": false
+    },
+    {
+      "name": "tsserver-basic",
+      "result": "{\"first\":{\"serverNames\":[\"typescript\"],\"diagnostics\":[{\"file\":\"<ROOT>\\\\a.ts\",\"line\":2,\"column\":3,\"severity\":\"error\",\"code\":\"TS2322\",\"message\":\"Type 'string' is not assignable to type 'number'.\",\"source\":\"typescript\"}]},\"second\":{\"serverNames\":[\"typescript\"],\"diagnostics\":[]}}",
+      "transcript": [
+        {
+          "event": "started"
+        },
+        {
+          "dir": "in",
+          "message": {
+            "seq": 1,
+            "type": "request",
+            "command": "open",
+            "arguments": {
+              "file": "<ROOT>\\a.ts",
+              "fileContent": "BAD\n",
+              "projectRootPath": "<ROOT>"
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "seq": 0,
+            "type": "response",
+            "request_seq": 1,
+            "success": true,
+            "body": {}
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "seq": 2,
+            "type": "request",
+            "command": "semanticDiagnosticsSync",
+            "arguments": {
+              "file": "<ROOT>\\a.ts"
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "seq": 0,
+            "type": "response",
+            "request_seq": 2,
+            "success": true,
+            "body": [
+              {
+                "start": {
+                  "line": 2,
+                  "offset": 3
+                },
+                "end": {
+                  "line": 2,
+                  "offset": 6
+                },
+                "text": "Type 'string' is not assignable to type 'number'.",
+                "code": 2322,
+                "category": "error",
+                "source": "typescript",
+                "fileName": "<ROOT>\\a.ts"
+              }
+            ]
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "seq": 3,
+            "type": "request",
+            "command": "syntacticDiagnosticsSync",
+            "arguments": {
+              "file": "<ROOT>\\a.ts"
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "seq": 0,
+            "type": "response",
+            "request_seq": 3,
+            "success": true,
+            "body": []
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "seq": 4,
+            "type": "request",
+            "command": "reload",
+            "arguments": {
+              "file": "<ROOT>\\a.ts"
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "seq": 0,
+            "type": "response",
+            "request_seq": 4,
+            "success": true,
+            "body": {}
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "seq": 5,
+            "type": "request",
+            "command": "semanticDiagnosticsSync",
+            "arguments": {
+              "file": "<ROOT>\\a.ts"
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "seq": 0,
+            "type": "response",
+            "request_seq": 5,
+            "success": true,
+            "body": []
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "seq": 6,
+            "type": "request",
+            "command": "syntacticDiagnosticsSync",
+            "arguments": {
+              "file": "<ROOT>\\a.ts"
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "seq": 0,
+            "type": "response",
+            "request_seq": 6,
+            "success": true,
+            "body": []
+          }
+        }
+      ],
+      "aliveAfterDispose": false
+    },
+    {
+      "name": "rpc-basic",
+      "result": "{\"initialize\":{\"capabilities\":{\"textDocumentSync\":1}},\"echo\":{\"echo\":\"echo\"},\"notifications\":[{\"method\":\"textDocument/publishDiagnostics\",\"params\":{\"uri\":\"<ROOT_URI>/a.fake\",\"version\":1,\"diagnostics\":[{\"range\":{\"start\":{\"line\":0,\"character\":0},\"end\":{\"line\":0,\"character\":3}},\"severity\":1,\"code\":\"FAKE1\",\"source\":\"fake\",\"message\":\"fake semantic error\"}]}}],\"requests\":[{\"method\":\"workspace/configuration\",\"params\":{\"items\":[{\"section\":\"fake\"},{\"section\":\"other\"}]}},{\"method\":\"window/showMessageRequest\",\"params\":{\"message\":\"hello\"}}],\"exits\":[],\"stderr\":\"\"}",
+      "transcript": [
+        {
+          "event": "started",
+          "mode": "normal"
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+              "processId": "<PID>",
+              "clientInfo": {
+                "name": "contract"
+              },
+              "rootUri": "<ROOT_URI>"
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "capabilities": {
+                "textDocumentSync": 1
+              }
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "initialized",
+            "params": {}
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 900,
+            "method": "workspace/configuration",
+            "params": {
+              "items": [
+                {
+                  "section": "fake"
+                },
+                {
+                  "section": "other"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 901,
+            "method": "window/showMessageRequest",
+            "params": {
+              "message": "hello"
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "textDocument/didOpen",
+            "params": {
+              "textDocument": {
+                "uri": "<ROOT_URI>/a.fake",
+                "languageId": "plaintext",
+                "version": 1,
+                "text": "BAD\n"
+              }
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "method": "textDocument/publishDiagnostics",
+            "params": {
+              "uri": "<ROOT_URI>/a.fake",
+              "version": 1,
+              "diagnostics": [
+                {
+                  "range": {
+                    "start": {
+                      "line": 0,
+                      "character": 0
+                    },
+                    "end": {
+                      "line": 0,
+                      "character": 3
+                    }
+                  },
+                  "severity": 1,
+                  "code": "FAKE1",
+                  "source": "fake",
+                  "message": "fake semantic error"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "echo",
+            "params": {
+              "a": 1
+            }
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "echo": "echo"
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 900,
+            "result": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 901,
+            "result": null
+          }
+        }
+      ],
+      "aliveAfterDispose": false
+    },
+    {
+      "name": "rpc-timeout-and-abort",
+      "result": "{\"timedOut\":{\"name\":\"RpcError\",\"message\":\"Language server request timed out: hang\"},\"aborted\":{\"name\":\"RpcError\",\"message\":\"Language server request aborted: hang\"},\"abortedWhilePending\":{\"name\":\"RpcError\",\"message\":\"Language server request aborted: hang\"}}",
+      "transcript": [
+        {
+          "event": "started",
+          "mode": "normal"
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {}
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "capabilities": {
+                "textDocumentSync": 1
+              }
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "hang",
+            "params": {}
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "hang",
+            "params": {}
+          }
+        }
+      ],
+      "aliveAfterDispose": false
+    },
+    {
+      "name": "rpc-disconnect",
+      "result": "{\"pending\":{\"name\":\"RpcError\",\"message\":\"Language server exited (0).\"},\"afterExit\":{\"name\":\"RpcError\",\"message\":\"Language server connection is closed.\"},\"notifyAfterExit\":null,\"exits\":[{\"code\":0,\"signal\":null}]}",
+      "transcript": [
+        {
+          "event": "started",
+          "mode": "exit-after"
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {}
+          }
+        },
+        {
+          "dir": "out",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "capabilities": {
+                "textDocumentSync": 1
+              }
+            }
+          }
+        },
+        {
+          "dir": "in",
+          "message": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "hang",
+            "params": {}
+          }
+        },
+        {
+          "event": "exited",
+          "code": 0
+        }
+      ],
+      "aliveAfterDispose": false
+    }
+  ]
+}

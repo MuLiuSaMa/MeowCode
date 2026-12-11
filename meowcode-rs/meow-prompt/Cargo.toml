@@ -1,0 +1,18 @@
+[package]
+name = "meow-prompt"
+description = "MeowCode 的提示词增量段与 shell 展示名（对齐 src/agent/prompt-segments.ts / exec/posix-shell.ts）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-store = { path = "../meow-store" }
+meow-context = { path = "../meow-context" }
+meow-learning = { path = "../meow-learning" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_SystemInformation"] }

@@ -1,0 +1,1304 @@
+{
+  "generatedBy": "scripts/rust-context-contract.mjs",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "locale": "zh-CN",
+  "count": 259,
+  "results": [
+    {
+      "name": "estimateTokens.empty",
+      "fn": "estimateTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateTokens.ascii-1",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.ascii-4",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.ascii-5",
+      "fn": "estimateTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateTokens.ascii-8",
+      "fn": "estimateTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateTokens.cjk-only",
+      "fn": "estimateTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateTokens.cjk-and-ascii",
+      "fn": "estimateTokens",
+      "json": "5"
+    },
+    {
+      "name": "estimateTokens.cjk-punctuation",
+      "fn": "estimateTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateTokens.fullwidth",
+      "fn": "estimateTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateTokens.hangul-syllable",
+      "fn": "estimateTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateTokens.hangul-jamo",
+      "fn": "estimateTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateTokens.kana",
+      "fn": "estimateTokens",
+      "json": "5"
+    },
+    {
+      "name": "estimateTokens.compat-ideograph",
+      "fn": "estimateTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateTokens.cjk-ext-a",
+      "fn": "estimateTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateTokens.edge-sweep",
+      "fn": "estimateTokens",
+      "json": "18"
+    },
+    {
+      "name": "estimateTokens.edge-10ff",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.edge-1200",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.edge-3100",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.edge-4dc0",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.edge-a000",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.edge-d7b0",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.edge-fb00",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.edge-fff0",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.emoji-1",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.emoji-3",
+      "fn": "estimateTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateTokens.emoji-cjk",
+      "fn": "estimateTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateTokens.emoji-only-boundary",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.whitespace",
+      "fn": "estimateTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateTokens.combining",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.long-mixed",
+      "fn": "estimateTokens",
+      "json": "6900"
+    },
+    {
+      "name": "estimateTokens.long-ascii",
+      "fn": "estimateTokens",
+      "json": "7500"
+    },
+    {
+      "name": "estimateTokens.long-cjk",
+      "fn": "estimateTokens",
+      "json": "15000"
+    },
+    {
+      "name": "estimateTokens.ratio-1",
+      "fn": "estimateTokens",
+      "json": "5"
+    },
+    {
+      "name": "estimateTokens.ratio-2",
+      "fn": "estimateTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateTokens.ratio-3",
+      "fn": "estimateTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateTokens.ratio-3.5",
+      "fn": "estimateTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateTokens.ratio-2.5-cjk",
+      "fn": "estimateTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateTokens.ratio-100",
+      "fn": "estimateTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateTokens.ratio-0.5",
+      "fn": "estimateTokens",
+      "json": "10"
+    },
+    {
+      "name": "estimateTokens.ratio-0.001",
+      "fn": "estimateTokens",
+      "json": "5000"
+    },
+    {
+      "name": "estimateTokens.ratio-zero",
+      "fn": "estimateTokens",
+      "json": "null"
+    },
+    {
+      "name": "estimateTokens.ratio-zero-cjk",
+      "fn": "estimateTokens",
+      "json": "null"
+    },
+    {
+      "name": "estimateTokens.ratio-negative",
+      "fn": "estimateTokens",
+      "json": "-2"
+    },
+    {
+      "name": "estimateJsonTokens.null",
+      "fn": "estimateJsonTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateJsonTokens.empty-string",
+      "fn": "estimateJsonTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateJsonTokens.string",
+      "fn": "estimateJsonTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateJsonTokens.string-json",
+      "fn": "estimateJsonTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateJsonTokens.number",
+      "fn": "estimateJsonTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateJsonTokens.zero",
+      "fn": "estimateJsonTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateJsonTokens.boolean",
+      "fn": "estimateJsonTokens",
+      "json": "2"
+    },
+    {
+      "name": "estimateJsonTokens.empty-array",
+      "fn": "estimateJsonTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateJsonTokens.empty-object",
+      "fn": "estimateJsonTokens",
+      "json": "1"
+    },
+    {
+      "name": "estimateJsonTokens.object",
+      "fn": "estimateJsonTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateJsonTokens.nested",
+      "fn": "estimateJsonTokens",
+      "json": "9"
+    },
+    {
+      "name": "estimateJsonTokens.array-of-objects",
+      "fn": "estimateJsonTokens",
+      "json": "6"
+    },
+    {
+      "name": "estimateJsonTokens.cjk-in-string",
+      "fn": "estimateJsonTokens",
+      "json": "5"
+    },
+    {
+      "name": "estimateJsonTokens.quote-escape",
+      "fn": "estimateJsonTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateJsonTokens.control-escape",
+      "fn": "estimateJsonTokens",
+      "json": "7"
+    },
+    {
+      "name": "estimateJsonTokens.emoji",
+      "fn": "estimateJsonTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateJsonTokens.number-exp",
+      "fn": "estimateJsonTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateJsonTokens.number-neg-zero",
+      "fn": "estimateJsonTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateJsonTokens.number-small",
+      "fn": "estimateJsonTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateJsonTokens.number-big-int",
+      "fn": "estimateJsonTokens",
+      "json": "9"
+    },
+    {
+      "name": "estimateJsonTokens.number-fraction",
+      "fn": "estimateJsonTokens",
+      "json": "3"
+    },
+    {
+      "name": "estimateJsonTokens.deep-nested",
+      "fn": "estimateJsonTokens",
+      "json": "769"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-1",
+      "fn": "estimateDocumentTokens",
+      "json": "4000"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-2",
+      "fn": "estimateDocumentTokens",
+      "json": "6000"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-1.5",
+      "fn": "estimateDocumentTokens",
+      "json": "6000"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-0.2",
+      "fn": "estimateDocumentTokens",
+      "json": "4000"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-0",
+      "fn": "estimateDocumentTokens",
+      "json": "4000"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-1000",
+      "fn": "estimateDocumentTokens",
+      "json": "3000000"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-string",
+      "fn": "estimateDocumentTokens",
+      "json": "9000"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-null",
+      "fn": "estimateDocumentTokens",
+      "json": "4000"
+    },
+    {
+      "name": "estimateDocumentTokens.pages-missing",
+      "fn": "estimateDocumentTokens",
+      "json": "4000"
+    },
+    {
+      "name": "estimateDocumentTokens.data-empty",
+      "fn": "estimateDocumentTokens",
+      "json": "4000"
+    },
+    {
+      "name": "estimateDocumentTokens.data-10",
+      "fn": "estimateDocumentTokens",
+      "json": "4000"
+    },
+    {
+      "name": "estimateDocumentTokens.data-40000",
+      "fn": "estimateDocumentTokens",
+      "json": "4000"
+    },
+    {
+      "name": "estimateDocumentTokens.data-40001",
+      "fn": "estimateDocumentTokens",
+      "json": "4001"
+    },
+    {
+      "name": "estimateDocumentTokens.data-250000",
+      "fn": "estimateDocumentTokens",
+      "json": "25000"
+    },
+    {
+      "name": "PromptTooLargeError.typical",
+      "fn": "PromptTooLargeError",
+      "json": "{\"name\":\"PromptTooLargeError\",\"message\":\"当前消息/附件约 250,000 tokens，超过模型窗口 200,000（已预留输出 8,192）。请拆分 PDF、减少附件，或改用文件工具分页读取。\",\"inputTokens\":250000,\"outputTokens\":8192,\"contextWindow\":200000}"
+    },
+    {
+      "name": "PromptTooLargeError.grouping",
+      "fn": "PromptTooLargeError",
+      "json": "{\"name\":\"PromptTooLargeError\",\"message\":\"当前消息/附件约 1,234,567 tokens，超过模型窗口 128,000（已预留输出 21,000）。请拆分 PDF、减少附件，或改用文件工具分页读取。\",\"inputTokens\":1234567,\"outputTokens\":21000,\"contextWindow\":128000}"
+    },
+    {
+      "name": "PromptTooLargeError.small",
+      "fn": "PromptTooLargeError",
+      "json": "{\"name\":\"PromptTooLargeError\",\"message\":\"当前消息/附件约 1 tokens，超过模型窗口 3（已预留输出 2）。请拆分 PDF、减少附件，或改用文件工具分页读取。\",\"inputTokens\":1,\"outputTokens\":2,\"contextWindow\":3}"
+    },
+    {
+      "name": "PromptTooLargeError.zero",
+      "fn": "PromptTooLargeError",
+      "json": "{\"name\":\"PromptTooLargeError\",\"message\":\"当前消息/附件约 0 tokens，超过模型窗口 0（已预留输出 0）。请拆分 PDF、减少附件，或改用文件工具分页读取。\",\"inputTokens\":0,\"outputTokens\":0,\"contextWindow\":0}"
+    },
+    {
+      "name": "PromptTooLargeError.huge",
+      "fn": "PromptTooLargeError",
+      "json": "{\"name\":\"PromptTooLargeError\",\"message\":\"当前消息/附件约 1,000,000,000,000,000,000,000 tokens，超过模型窗口 2,000,000,000,000,000,000,000（已预留输出 4,000）。请拆分 PDF、减少附件，或改用文件工具分页读取。\",\"inputTokens\":1e+21,\"outputTokens\":4000,\"contextWindow\":2e+21}"
+    },
+    {
+      "name": "estimateMessageTokens.system",
+      "fn": "estimateMessageTokens",
+      "json": "8"
+    },
+    {
+      "name": "estimateMessageTokens.user",
+      "fn": "estimateMessageTokens",
+      "json": "6"
+    },
+    {
+      "name": "estimateMessageTokens.assistant-null-content",
+      "fn": "estimateMessageTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateMessageTokens.assistant-empty",
+      "fn": "estimateMessageTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateMessageTokens.user-images-1",
+      "fn": "estimateMessageTokens",
+      "json": "1506"
+    },
+    {
+      "name": "estimateMessageTokens.user-images-3",
+      "fn": "estimateMessageTokens",
+      "json": "4506"
+    },
+    {
+      "name": "estimateMessageTokens.user-images-empty",
+      "fn": "estimateMessageTokens",
+      "json": "6"
+    },
+    {
+      "name": "estimateMessageTokens.user-images-null",
+      "fn": "estimateMessageTokens",
+      "json": "6"
+    },
+    {
+      "name": "estimateMessageTokens.user-documents",
+      "fn": "estimateMessageTokens",
+      "json": "10007"
+    },
+    {
+      "name": "estimateMessageTokens.assistant-tool-calls",
+      "fn": "estimateMessageTokens",
+      "json": "12"
+    },
+    {
+      "name": "estimateMessageTokens.assistant-tool-calls-cjk",
+      "fn": "estimateMessageTokens",
+      "json": "16"
+    },
+    {
+      "name": "estimateMessageTokens.assistant-tool-calls-empty",
+      "fn": "estimateMessageTokens",
+      "json": "6"
+    },
+    {
+      "name": "estimateMessageTokens.assistant-tool-calls-missing",
+      "fn": "estimateMessageTokens",
+      "json": "6"
+    },
+    {
+      "name": "estimateMessageTokens.tool",
+      "fn": "estimateMessageTokens",
+      "json": "8"
+    },
+    {
+      "name": "estimateMessageTokens.tool-images-documents",
+      "fn": "estimateMessageTokens",
+      "json": "10506"
+    },
+    {
+      "name": "estimateMessageTokens.native-compaction",
+      "fn": "estimateMessageTokens",
+      "json": "27"
+    },
+    {
+      "name": "estimateMessageTokens.thinking",
+      "fn": "estimateMessageTokens",
+      "json": "15"
+    },
+    {
+      "name": "estimateMessageTokens.reasoning-ignored",
+      "fn": "estimateMessageTokens",
+      "json": "5"
+    },
+    {
+      "name": "estimateMessageTokens.thinking-ms",
+      "fn": "estimateMessageTokens",
+      "json": "5"
+    },
+    {
+      "name": "estimateMessageTokens.no-role",
+      "fn": "estimateMessageTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateMessageTokens.content-number",
+      "fn": "estimateMessageTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateMessagesTokens.empty",
+      "fn": "estimateMessagesTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateMessagesTokens.single",
+      "fn": "estimateMessagesTokens",
+      "json": "5"
+    },
+    {
+      "name": "estimateMessagesTokens.triple",
+      "fn": "estimateMessagesTokens",
+      "json": "15"
+    },
+    {
+      "name": "estimateMessagesTokens.with-tools",
+      "fn": "estimateMessagesTokens",
+      "json": "27"
+    },
+    {
+      "name": "estimateMessagesTokens.many",
+      "fn": "estimateMessagesTokens",
+      "json": "360"
+    },
+    {
+      "name": "breakdownMessages.empty",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":0}"
+    },
+    {
+      "name": "breakdownMessages.roles",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":8,\"toolResults\":[],\"userText\":6,\"assistantText\":6,\"injected\":0,\"media\":0,\"other\":0,\"total\":20}"
+    },
+    {
+      "name": "breakdownMessages.media-split",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[],\"userText\":6,\"assistantText\":0,\"injected\":0,\"media\":9000,\"other\":0,\"total\":9006}"
+    },
+    {
+      "name": "breakdownMessages.tools-default-top",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[{\"name\":\"read_file\",\"tokens\":133},{\"name\":\"run_command\",\"tokens\":54}],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":187}"
+    },
+    {
+      "name": "breakdownMessages.top-1",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[{\"name\":\"read_file\",\"tokens\":104},{\"name\":\"other tools\",\"tokens\":54}],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":158}"
+    },
+    {
+      "name": "breakdownMessages.top-0",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[{\"name\":\"other tools\",\"tokens\":14}],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":14}"
+    },
+    {
+      "name": "breakdownMessages.top-20",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[{\"name\":\"read_file\",\"tokens\":14}],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":14}"
+    },
+    {
+      "name": "breakdownMessages.top-negative",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[{\"name\":\"read_file\",\"tokens\":104},{\"name\":\"other tools\",\"tokens\":54}],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":158}"
+    },
+    {
+      "name": "breakdownMessages.ties",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[{\"name\":\"zeta\",\"tokens\":14},{\"name\":\"alpha\",\"tokens\":14}],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":28}"
+    },
+    {
+      "name": "breakdownMessages.empty-tail",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[{\"name\":\"read_file\",\"tokens\":4},{\"name\":\"other tools\",\"tokens\":4}],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":8}"
+    },
+    {
+      "name": "breakdownMessages.assistant-calls",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[],\"userText\":0,\"assistantText\":7,\"injected\":0,\"media\":0,\"other\":7,\"total\":14}"
+    },
+    {
+      "name": "breakdownMessages.injected",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[],\"userText\":8,\"assistantText\":0,\"injected\":19,\"media\":0,\"other\":0,\"total\":27}"
+    },
+    {
+      "name": "breakdownMessages.tool-without-name",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[{\"name\":\"tool\",\"tokens\":6}],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":0,\"total\":6}"
+    },
+    {
+      "name": "breakdownMessages.native-compaction",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":0,\"toolResults\":[],\"userText\":0,\"assistantText\":0,\"injected\":0,\"media\":0,\"other\":24,\"total\":24}"
+    },
+    {
+      "name": "breakdownMessages.everything",
+      "fn": "breakdownMessages",
+      "json": "{\"system\":9,\"toolResults\":[{\"name\":\"run_command\",\"tokens\":104},{\"name\":\"read_file\",\"tokens\":8}],\"userText\":6,\"assistantText\":7,\"injected\":11,\"media\":7500,\"other\":31,\"total\":7676}"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.null",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.empty-array",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.one",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "58"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.many",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "2037"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.deep",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "800"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.object",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "4"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.zero",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.empty-string",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.false",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateToolDefinitionsTokens.string",
+      "fn": "estimateToolDefinitionsTokens",
+      "json": "1"
+    },
+    {
+      "name": "clampOutputTokens.no-window",
+      "fn": "clampOutputTokens",
+      "json": "8192"
+    },
+    {
+      "name": "clampOutputTokens.plenty",
+      "fn": "clampOutputTokens",
+      "json": "8192"
+    },
+    {
+      "name": "clampOutputTokens.clamped",
+      "fn": "clampOutputTokens",
+      "json": "3976"
+    },
+    {
+      "name": "clampOutputTokens.overflow",
+      "fn": "clampOutputTokens",
+      "json": "256"
+    },
+    {
+      "name": "clampOutputTokens.default-max",
+      "fn": "clampOutputTokens",
+      "json": "8192"
+    },
+    {
+      "name": "clampOutputTokens.max-below-min",
+      "fn": "clampOutputTokens",
+      "json": "256"
+    },
+    {
+      "name": "clampOutputTokens.max-zero",
+      "fn": "clampOutputTokens",
+      "json": "256"
+    },
+    {
+      "name": "clampOutputTokens.measured",
+      "fn": "clampOutputTokens",
+      "json": "3976"
+    },
+    {
+      "name": "clampOutputTokens.measured-zero",
+      "fn": "clampOutputTokens",
+      "json": "8192"
+    },
+    {
+      "name": "clampOutputTokens.measured-negative",
+      "fn": "clampOutputTokens",
+      "json": "8192"
+    },
+    {
+      "name": "clampOutputTokens.input-negative",
+      "fn": "clampOutputTokens",
+      "json": "8192"
+    },
+    {
+      "name": "clampOutputTokens.input-fraction",
+      "fn": "clampOutputTokens",
+      "json": "8192"
+    },
+    {
+      "name": "clampOutputTokens.boundary-256",
+      "fn": "clampOutputTokens",
+      "json": "256"
+    },
+    {
+      "name": "clampOutputTokens.boundary-255",
+      "fn": "clampOutputTokens",
+      "json": "256"
+    },
+    {
+      "name": "clampOutputTokens.window-zero",
+      "fn": "clampOutputTokens",
+      "json": "8192"
+    },
+    {
+      "name": "clampOutputTokens.huge-window",
+      "fn": "clampOutputTokens",
+      "json": "64000"
+    },
+    {
+      "name": "clampOutputTokens.measured-huge",
+      "fn": "clampOutputTokens",
+      "json": "256"
+    },
+    {
+      "name": "estimateRequestInputTokens.no-anchor",
+      "fn": "estimateRequestInputTokens",
+      "json": "510"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor",
+      "fn": "estimateRequestInputTokens",
+      "json": "1005"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor-with-system",
+      "fn": "estimateRequestInputTokens",
+      "json": "1005"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor-full",
+      "fn": "estimateRequestInputTokens",
+      "json": "1000"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor-zero-input",
+      "fn": "estimateRequestInputTokens",
+      "json": "505"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor-negative-input",
+      "fn": "estimateRequestInputTokens",
+      "json": "505"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor-too-many",
+      "fn": "estimateRequestInputTokens",
+      "json": "505"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor-negative-count",
+      "fn": "estimateRequestInputTokens",
+      "json": "505"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor-null-count",
+      "fn": "estimateRequestInputTokens",
+      "json": "505"
+    },
+    {
+      "name": "estimateRequestInputTokens.anchor-fraction-count",
+      "fn": "estimateRequestInputTokens",
+      "json": "1010"
+    },
+    {
+      "name": "estimateRequestInputTokens.empty",
+      "fn": "estimateRequestInputTokens",
+      "json": "0"
+    },
+    {
+      "name": "estimateContextTokens.no-anchor",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":10,\"source\":\"estimate\",\"usageTokens\":0,\"trailingTokens\":10}"
+    },
+    {
+      "name": "estimateContextTokens.null-anchor",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":10,\"source\":\"estimate\",\"usageTokens\":0,\"trailingTokens\":10}"
+    },
+    {
+      "name": "estimateContextTokens.anchor",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":1010,\"source\":\"usage\",\"usageTokens\":1000,\"trailingTokens\":10}"
+    },
+    {
+      "name": "estimateContextTokens.anchor-zero",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":1005,\"source\":\"usage\",\"usageTokens\":1000,\"trailingTokens\":5}"
+    },
+    {
+      "name": "estimateContextTokens.anchor-full",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":1000,\"source\":\"usage\",\"usageTokens\":1000,\"trailingTokens\":0}"
+    },
+    {
+      "name": "estimateContextTokens.anchor-zero-input",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":5,\"source\":\"estimate\",\"usageTokens\":0,\"trailingTokens\":5}"
+    },
+    {
+      "name": "estimateContextTokens.anchor-too-many",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":5,\"source\":\"estimate\",\"usageTokens\":0,\"trailingTokens\":5}"
+    },
+    {
+      "name": "estimateContextTokens.anchor-negative",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":5,\"source\":\"estimate\",\"usageTokens\":0,\"trailingTokens\":5}"
+    },
+    {
+      "name": "estimateContextTokens.anchor-with-system",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":1010,\"source\":\"usage\",\"usageTokens\":1000,\"trailingTokens\":10}"
+    },
+    {
+      "name": "estimateContextTokens.empty",
+      "fn": "estimateContextTokens",
+      "json": "{\"tokens\":0,\"source\":\"estimate\",\"usageTokens\":0,\"trailingTokens\":0}"
+    },
+    {
+      "name": "compactionTriggerTokens.null-window",
+      "fn": "compactionTriggerTokens",
+      "json": "0"
+    },
+    {
+      "name": "compactionTriggerTokens.zero-window",
+      "fn": "compactionTriggerTokens",
+      "json": "0"
+    },
+    {
+      "name": "compactionTriggerTokens.negative-window",
+      "fn": "compactionTriggerTokens",
+      "json": "0"
+    },
+    {
+      "name": "compactionTriggerTokens.200k",
+      "fn": "compactionTriggerTokens",
+      "json": "170000"
+    },
+    {
+      "name": "compactionTriggerTokens.200k-big-output",
+      "fn": "compactionTriggerTokens",
+      "json": "170000"
+    },
+    {
+      "name": "compactionTriggerTokens.32k",
+      "fn": "compactionTriggerTokens",
+      "json": "16000"
+    },
+    {
+      "name": "compactionTriggerTokens.32k-minus-1",
+      "fn": "compactionTriggerTokens",
+      "json": "23807"
+    },
+    {
+      "name": "compactionTriggerTokens.128k",
+      "fn": "compactionTriggerTokens",
+      "json": "108800"
+    },
+    {
+      "name": "compactionTriggerTokens.10k",
+      "fn": "compactionTriggerTokens",
+      "json": "1808"
+    },
+    {
+      "name": "compactionTriggerTokens.2k",
+      "fn": "compactionTriggerTokens",
+      "json": "1700"
+    },
+    {
+      "name": "compactionTriggerTokens.1k",
+      "fn": "compactionTriggerTokens",
+      "json": "850"
+    },
+    {
+      "name": "compactionTriggerTokens.no-max-output",
+      "fn": "compactionTriggerTokens",
+      "json": "170000"
+    },
+    {
+      "name": "compactionTriggerTokens.max-output-zero",
+      "fn": "compactionTriggerTokens",
+      "json": "170000"
+    },
+    {
+      "name": "compactionTriggerTokens.max-output-null",
+      "fn": "compactionTriggerTokens",
+      "json": "170000"
+    },
+    {
+      "name": "compactionTriggerTokens.fraction-window",
+      "fn": "compactionTriggerTokens",
+      "json": "850"
+    },
+    {
+      "name": "compactionTriggerTokens.ratio-0.5",
+      "fn": "compactionTriggerTokens",
+      "json": "100000"
+    },
+    {
+      "name": "compactionTriggerTokens.ratio-0.95",
+      "fn": "compactionTriggerTokens",
+      "json": "170000"
+    },
+    {
+      "name": "compactionTriggerTokens.ratio-1",
+      "fn": "compactionTriggerTokens",
+      "json": "170000"
+    },
+    {
+      "name": "compactionTriggerTokens.ratio-0",
+      "fn": "compactionTriggerTokens",
+      "json": "0"
+    },
+    {
+      "name": "compactionTriggerTokens.ratio-null",
+      "fn": "compactionTriggerTokens",
+      "json": "0"
+    },
+    {
+      "name": "compactionTriggerTokens.ratio-0.333",
+      "fn": "compactionTriggerTokens",
+      "json": "42624"
+    },
+    {
+      "name": "shouldRecommendCompaction.below",
+      "fn": "shouldRecommendCompaction",
+      "json": "false"
+    },
+    {
+      "name": "shouldRecommendCompaction.at",
+      "fn": "shouldRecommendCompaction",
+      "json": "true"
+    },
+    {
+      "name": "shouldRecommendCompaction.above",
+      "fn": "shouldRecommendCompaction",
+      "json": "true"
+    },
+    {
+      "name": "shouldRecommendCompaction.no-window",
+      "fn": "shouldRecommendCompaction",
+      "json": "false"
+    },
+    {
+      "name": "shouldRecommendCompaction.zero-window",
+      "fn": "shouldRecommendCompaction",
+      "json": "false"
+    },
+    {
+      "name": "shouldRecommendCompaction.tiny-window",
+      "fn": "shouldRecommendCompaction",
+      "json": "false"
+    },
+    {
+      "name": "shouldRecommendCompaction.tiny-window-below",
+      "fn": "shouldRecommendCompaction",
+      "json": "false"
+    },
+    {
+      "name": "shouldRecommendCompaction.default-max-output",
+      "fn": "shouldRecommendCompaction",
+      "json": "true"
+    },
+    {
+      "name": "shouldRecommendCompaction.zero-used",
+      "fn": "shouldRecommendCompaction",
+      "json": "false"
+    },
+    {
+      "name": "repairToolPairs.empty",
+      "fn": "repairToolPairs",
+      "json": "[]"
+    },
+    {
+      "name": "repairToolPairs.complete",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"user\",\"content\":\"读文件\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"内容\",\"tool_call_id\":\"c1\",\"name\":\"read_file\"}]"
+    },
+    {
+      "name": "repairToolPairs.no-messages",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"user\",\"content\":\"只有用户\"}]"
+    },
+    {
+      "name": "repairToolPairs.orphan-call-with-content",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":\"正文\"}]"
+    },
+    {
+      "name": "repairToolPairs.orphan-call-null-content",
+      "fn": "repairToolPairs",
+      "json": "[]"
+    },
+    {
+      "name": "repairToolPairs.orphan-call-reasoning-null-content",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":\"\",\"reasoning\":\"想了一下\"}]"
+    },
+    {
+      "name": "repairToolPairs.orphan-call-empty-content",
+      "fn": "repairToolPairs",
+      "json": "[]"
+    },
+    {
+      "name": "repairToolPairs.orphan-call-reasoning",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":\"\",\"reasoning\":\"想了一下\"}]"
+    },
+    {
+      "name": "repairToolPairs.orphan-call-blank-reasoning",
+      "fn": "repairToolPairs",
+      "json": "[]"
+    },
+    {
+      "name": "repairToolPairs.orphan-result",
+      "fn": "repairToolPairs",
+      "json": "[]"
+    },
+    {
+      "name": "repairToolPairs.result-before-call",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]}]"
+    },
+    {
+      "name": "repairToolPairs.duplicate-result",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"第一条\",\"tool_call_id\":\"c1\"}]"
+    },
+    {
+      "name": "repairToolPairs.partial-calls",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"结果\",\"tool_call_id\":\"c2\"}]"
+    },
+    {
+      "name": "repairToolPairs.partial-calls-with-content",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":\"正文\",\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"结果\",\"tool_call_id\":\"c1\"}]"
+    },
+    {
+      "name": "repairToolPairs.parallel-calls",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}},{\"id\":\"c2\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"结果一\",\"tool_call_id\":\"c1\"},{\"role\":\"tool\",\"content\":\"结果二\",\"tool_call_id\":\"c2\"}]"
+    },
+    {
+      "name": "repairToolPairs.empty-call-id",
+      "fn": "repairToolPairs",
+      "json": "[]"
+    },
+    {
+      "name": "repairToolPairs.missing-result-id",
+      "fn": "repairToolPairs",
+      "json": "[]"
+    },
+    {
+      "name": "repairToolPairs.empty-tool-calls",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":\"正文\",\"tool_calls\":[]}]"
+    },
+    {
+      "name": "repairToolPairs.shared-call-id",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"结果\",\"tool_call_id\":\"c1\"}]"
+    },
+    {
+      "name": "repairToolPairs.mixed",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"system\",\"content\":\"系统\"},{\"role\":\"user\",\"content\":\"读两个文件\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"内容一\",\"tool_call_id\":\"c1\"},{\"role\":\"user\",\"content\":\"继续\"}]"
+    },
+    {
+      "name": "repairToolPairs.native-compaction",
+      "fn": "repairToolPairs",
+      "json": "[{\"role\":\"native_compaction\",\"content\":\"已压缩\",\"native\":{\"providerId\":\"p1\",\"endpoint\":\"https://api.example.com\",\"model\":\"gpt-x\",\"protocol\":\"openai-responses\",\"items\":[{\"type\":\"compaction\",\"encrypted_content\":\"AAAA\"}]}}]"
+    },
+    {
+      "name": "isCompactionCarrier.native",
+      "fn": "isCompactionCarrier",
+      "json": "true"
+    },
+    {
+      "name": "isCompactionCarrier.summary",
+      "fn": "isCompactionCarrier",
+      "json": "true"
+    },
+    {
+      "name": "isCompactionCarrier.summary-exact",
+      "fn": "isCompactionCarrier",
+      "json": "true"
+    },
+    {
+      "name": "isCompactionCarrier.summary-near",
+      "fn": "isCompactionCarrier",
+      "json": "false"
+    },
+    {
+      "name": "isCompactionCarrier.user",
+      "fn": "isCompactionCarrier",
+      "json": "false"
+    },
+    {
+      "name": "isCompactionCarrier.assistant-summary",
+      "fn": "isCompactionCarrier",
+      "json": "false"
+    },
+    {
+      "name": "isCompactionCarrier.summary-non-string",
+      "fn": "isCompactionCarrier",
+      "json": "false"
+    },
+    {
+      "name": "isInjectedUserMessage.plain",
+      "fn": "isInjectedUserMessage",
+      "json": "false"
+    },
+    {
+      "name": "isInjectedUserMessage.runtime",
+      "fn": "isInjectedUserMessage",
+      "json": "true"
+    },
+    {
+      "name": "isInjectedUserMessage.plan",
+      "fn": "isInjectedUserMessage",
+      "json": "true"
+    },
+    {
+      "name": "isInjectedUserMessage.workflow",
+      "fn": "isInjectedUserMessage",
+      "json": "true"
+    },
+    {
+      "name": "isInjectedUserMessage.context",
+      "fn": "isInjectedUserMessage",
+      "json": "true"
+    },
+    {
+      "name": "isInjectedUserMessage.mentions",
+      "fn": "isInjectedUserMessage",
+      "json": "true"
+    },
+    {
+      "name": "isInjectedUserMessage.summary",
+      "fn": "isInjectedUserMessage",
+      "json": "true"
+    },
+    {
+      "name": "isInjectedUserMessage.assistant",
+      "fn": "isInjectedUserMessage",
+      "json": "false"
+    },
+    {
+      "name": "isInjectedUserMessage.non-string",
+      "fn": "isInjectedUserMessage",
+      "json": "false"
+    },
+    {
+      "name": "isInjectedUserMessage.near-miss",
+      "fn": "isInjectedUserMessage",
+      "json": "false"
+    },
+    {
+      "name": "isInjectedUserMessage.tool",
+      "fn": "isInjectedUserMessage",
+      "json": "false"
+    },
+    {
+      "name": "buildMessageUnits.empty",
+      "fn": "buildMessageUnits",
+      "json": "[]"
+    },
+    {
+      "name": "buildMessageUnits.single",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"user\",\"content\":\"hi\"}]]"
+    },
+    {
+      "name": "buildMessageUnits.call-with-results",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"user\",\"content\":\"读文件\"}],[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"内容\",\"tool_call_id\":\"c1\"}]]"
+    },
+    {
+      "name": "buildMessageUnits.parallel-results",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}},{\"id\":\"c2\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"内容一\",\"tool_call_id\":\"c1\"},{\"role\":\"tool\",\"content\":\"内容二\",\"tool_call_id\":\"c2\"}]]"
+    },
+    {
+      "name": "buildMessageUnits.orphan-result",
+      "fn": "buildMessageUnits",
+      "json": "[]"
+    },
+    {
+      "name": "buildMessageUnits.result-after-plain-assistant",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"assistant\",\"content\":\"正文\"}]]"
+    },
+    {
+      "name": "buildMessageUnits.call-without-results",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]}]]"
+    },
+    {
+      "name": "buildMessageUnits.empty-tool-calls",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"assistant\",\"content\":\"正文\",\"tool_calls\":[]}]]"
+    },
+    {
+      "name": "buildMessageUnits.multi-turn",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"system\",\"content\":\"系统\"}],[{\"role\":\"user\",\"content\":\"第一轮\"}],[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"内容\",\"tool_call_id\":\"c1\"}],[{\"role\":\"assistant\",\"content\":\"回答\"}],[{\"role\":\"user\",\"content\":\"第二轮\"}],[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"日志\",\"tool_call_id\":\"c2\"},{\"role\":\"tool\",\"content\":\"日志二\",\"tool_call_id\":\"c3\"}]]"
+    },
+    {
+      "name": "buildMessageUnits.trailing-results",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"user\",\"content\":\"读文件\"}],[{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"content\":\"内容\",\"tool_call_id\":\"c1\"},{\"role\":\"tool\",\"content\":\"多余\",\"tool_call_id\":\"c2\"}]]"
+    },
+    {
+      "name": "buildMessageUnits.native-compaction",
+      "fn": "buildMessageUnits",
+      "json": "[[{\"role\":\"native_compaction\",\"content\":\"已压缩\",\"native\":{\"providerId\":\"p1\",\"endpoint\":\"https://api.example.com\",\"model\":\"gpt-x\",\"protocol\":\"openai-responses\",\"items\":[]}}],[{\"role\":\"user\",\"content\":\"继续\"}]]"
+    },
+    {
+      "name": "constant.COMPACTION_WARNING_RATIO",
+      "fn": "constant",
+      "json": "0.85"
+    },
+    {
+      "name": "constant.COMPACTION_OUTPUT_RESERVE_CAP",
+      "fn": "constant",
+      "json": "21000"
+    },
+    {
+      "name": "constant.COMPACTION_RESERVE_SHARE",
+      "fn": "constant",
+      "json": "0.15"
+    },
+    {
+      "name": "constant.COMPACTION_RESERVE_MIN_TOKENS",
+      "fn": "constant",
+      "json": "16000"
+    },
+    {
+      "name": "constant.SHRINK_KEEP_RECENT_UNITS",
+      "fn": "constant",
+      "json": "2"
+    },
+    {
+      "name": "constant.SHRINK_MAX_CHARS",
+      "fn": "constant",
+      "json": "1200"
+    }
+  ]
+}

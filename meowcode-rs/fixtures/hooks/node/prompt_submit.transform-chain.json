@@ -1,0 +1,27 @@
+{
+  "resultText": "{\"text\":\"two\"}",
+  "eventText": "{\"text\":\"two\"}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "text": "hello"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    },
+    {
+      "pluginId": "p2",
+      "event": {
+        "text": "one"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

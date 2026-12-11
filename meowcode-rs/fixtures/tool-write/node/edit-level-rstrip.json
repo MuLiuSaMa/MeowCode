@@ -1,0 +1,14 @@
+{
+  "name": "edit-level-rstrip",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.ts\nNote: trailing whitespace ignored.\n--- a/a.ts\n+++ b/a.ts\n  function a() {\n-   return 1;\n+   return 11;\n  }\n  \n  function b() {\n  ... 2 unchanged lines ...\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTE7Cn0KCmZ1bmN0aW9uIGIoKSB7CiAgcmV0dXJuIDI7Cn0K"
+    }
+  }
+}

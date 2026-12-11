@@ -1,0 +1,16 @@
+{
+  "name": "move-dest-directory-no-overwrite",
+  "tool": "move_file",
+  "result": {
+    "output": "d already exists; pass overwrite=true to replace it.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [
+      "d"
+    ],
+    "files": {
+      "a.txt": "QQo="
+    }
+  }
+}

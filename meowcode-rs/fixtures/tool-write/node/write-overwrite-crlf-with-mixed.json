@@ -1,0 +1,14 @@
+{
+  "name": "write-overwrite-crlf-with-mixed",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote a.txt (9 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YQ0KYg0KYw0K"
+    }
+  }
+}

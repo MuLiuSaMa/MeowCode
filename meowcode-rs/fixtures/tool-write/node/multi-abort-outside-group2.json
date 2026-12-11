@@ -1,0 +1,14 @@
+{
+  "name": "multi-abort-outside-group2",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit aborted; nothing was written. Path is outside the workspace: ../x.txt",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

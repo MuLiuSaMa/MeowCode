@@ -1,0 +1,29 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\",\"installed\":false}],\"icons\":{}}",
+      "body": {
+        "items": [
+          {
+            "id": "demo-mcp",
+            "type": "mcp",
+            "name": "Demo MCP",
+            "description": "A demo mcp",
+            "category": "开发工具",
+            "source": "trae",
+            "tags": [],
+            "version": "1.0.0",
+            "entry": "mcp/demo-mcp.json",
+            "entryKind": "file",
+            "installed": false
+          }
+        ],
+        "icons": {}
+      },
+      "requests": []
+    }
+  ]
+}

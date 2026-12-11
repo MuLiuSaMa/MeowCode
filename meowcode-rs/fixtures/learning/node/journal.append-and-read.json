@@ -1,0 +1,67 @@
+{
+  "name": "journal.append-and-read",
+  "steps": [
+    {
+      "op": "appendJournal",
+      "uuids": [
+        "00000044-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:55.000Z"
+      ],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "appendJournal",
+      "uuids": [
+        "00000045-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:56.000Z"
+      ],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000045\",\"ts\":\"2026-01-01T00:00:56.000Z\",\"action\":\"retire\",\"scope\":\"user\",\"kind\":\"skill\",\"name\":\"b\",\"revision\":2,\"prevRevision\":1,\"snapshotId\":\"1\",\"actor\":\"evaluator\",\"reason\":\"测试\"},{\"id\":\"00000044\",\"ts\":\"2026-01-01T00:00:55.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"a\",\"revision\":1,\"actor\":\"learner\"},{\"id\":\"old\",\"ts\":\"2025-12-01T00:00:00.000Z\",\"action\":\"retire\"}]",
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000045\",\"ts\":\"2026-01-01T00:00:56.000Z\",\"action\":\"retire\",\"scope\":\"user\",\"kind\":\"skill\",\"name\":\"b\",\"revision\":2,\"prevRevision\":1,\"snapshotId\":\"1\",\"actor\":\"evaluator\",\"reason\":\"测试\"},{\"id\":\"00000044\",\"ts\":\"2026-01-01T00:00:55.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"a\",\"revision\":1,\"actor\":\"learner\"}]",
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000045\",\"ts\":\"2026-01-01T00:00:56.000Z\",\"action\":\"retire\",\"scope\":\"user\",\"kind\":\"skill\",\"name\":\"b\",\"revision\":2,\"prevRevision\":1,\"snapshotId\":\"1\",\"actor\":\"evaluator\",\"reason\":\"测试\"},{\"id\":\"00000044\",\"ts\":\"2026-01-01T00:00:55.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"a\",\"revision\":1,\"actor\":\"learner\"},{\"id\":\"old\",\"ts\":\"2025-12-01T00:00:00.000Z\",\"action\":\"retire\"}]",
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000045\",\"ts\":\"2026-01-01T00:00:56.000Z\",\"action\":\"retire\",\"scope\":\"user\",\"kind\":\"skill\",\"name\":\"b\",\"revision\":2,\"prevRevision\":1,\"snapshotId\":\"1\",\"actor\":\"evaluator\",\"reason\":\"测试\"},{\"id\":\"00000044\",\"ts\":\"2026-01-01T00:00:55.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"a\",\"revision\":1,\"actor\":\"learner\"},{\"id\":\"old\",\"ts\":\"2025-12-01T00:00:00.000Z\",\"action\":\"retire\"}]",
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000045\",\"ts\":\"2026-01-01T00:00:56.000Z\",\"action\":\"retire\",\"scope\":\"user\",\"kind\":\"skill\",\"name\":\"b\",\"revision\":2,\"prevRevision\":1,\"snapshotId\":\"1\",\"actor\":\"evaluator\",\"reason\":\"测试\"},{\"id\":\"00000044\",\"ts\":\"2026-01-01T00:00:55.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"a\",\"revision\":1,\"actor\":\"learner\"},{\"id\":\"old\",\"ts\":\"2025-12-01T00:00:00.000Z\",\"action\":\"retire\"}]",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/journal.jsonl": {
+      "utf8": "not json\n\n{\"id\":\"old\",\"ts\":\"2025-12-01T00:00:00.000Z\",\"action\":\"retire\"}\n{\"id\":\"00000044\",\"ts\":\"2026-01-01T00:00:55.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"a\",\"revision\":1,\"actor\":\"learner\"}\n{\"id\":\"00000045\",\"ts\":\"2026-01-01T00:00:56.000Z\",\"action\":\"retire\",\"scope\":\"user\",\"kind\":\"skill\",\"name\":\"b\",\"revision\":2,\"prevRevision\":1,\"snapshotId\":\"1\",\"actor\":\"evaluator\",\"reason\":\"测试\"}\n"
+    }
+  }
+}

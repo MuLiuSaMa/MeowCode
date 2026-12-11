@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "invalid_harness",
+          "message": "Node at index 0 is missing a non-empty string 'id'.\nNode \"n2\" is missing an object 'data' payload.\nNode \"n3\" must have a non-empty string 'name' in data.\nNode \"n4\" has invalid type \"weird\". Expected \"agent\", \"tier\", \"gate\", or \"role\".\nNode at index 4 must be an object.\nRole node \"n5\" 'role' must be a string if defined.\nRole node \"n5\" must reference a builtin role (general, explore, planner, scoper, depth-prober, implementer, reviewer, verifier, fresh-verifier, juror, sweeper, goal-checker, custom).\nEdge at index 0 is missing a non-empty string 'id'.\nEdge at index 1 must be an object."
+        }
+      },
+      "tree": {}
+    }
+  ]
+}

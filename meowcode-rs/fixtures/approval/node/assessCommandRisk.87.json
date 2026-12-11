@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"destructive_git\"],\"reasons\":[\"会执行破坏性 git 操作（强制推送 / 硬重置 / 强制清理）\"]}",
+  "throws": false
+}

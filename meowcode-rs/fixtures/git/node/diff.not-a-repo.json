@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_a_repo\",\"message\":\"fatal: not a git repository (or any of the parent directories): .git\"}}"
+    }
+  ],
+  "shas": {}
+}

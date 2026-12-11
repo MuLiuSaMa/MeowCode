@@ -1,0 +1,16 @@
+[package]
+name = "meow-approval"
+description = "MeowCode 的审批规则与命令风险判定（对齐 src/agent/approval-rules.ts / command-policy.ts / command-risk.ts）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-store = { path = "../meow-store" }
+# 三个模块里的正则全部走它；与 JS 的差异由 src/js_regex.rs 的翻译器抹平
+# （\s 字符集、\b 的 ASCII 语义、(?=…) 前瞻、大小写不敏感的 ASCII 折叠）。
+regex = "1"

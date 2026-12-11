@@ -1,0 +1,185 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "sources": [
+      {
+        "appId": "qoder",
+        "detected": false,
+        "groups": [
+          {
+            "id": "mcp",
+            "count": 0
+          },
+          {
+            "id": "memory",
+            "count": 0
+          },
+          {
+            "id": "skills",
+            "count": 0
+          },
+          {
+            "id": "tasks",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "appId": "qoderintl",
+        "detected": true,
+        "groups": [
+          {
+            "id": "mcp",
+            "count": 0
+          },
+          {
+            "id": "memory",
+            "count": 0
+          },
+          {
+            "id": "skills",
+            "count": 0
+          },
+          {
+            "id": "tasks",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "appId": "workbuddy",
+        "detected": false,
+        "groups": [
+          {
+            "id": "mcp",
+            "count": 0
+          },
+          {
+            "id": "memory",
+            "count": 0
+          },
+          {
+            "id": "skills",
+            "count": 0
+          },
+          {
+            "id": "tasks",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "appId": "workbuddyai",
+        "detected": false,
+        "groups": [
+          {
+            "id": "mcp",
+            "count": 0
+          },
+          {
+            "id": "memory",
+            "count": 0
+          },
+          {
+            "id": "skills",
+            "count": 0
+          },
+          {
+            "id": "tasks",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "appId": "zcode",
+        "detected": false,
+        "groups": [
+          {
+            "id": "mcp",
+            "count": 0
+          },
+          {
+            "id": "memory",
+            "count": 0
+          },
+          {
+            "id": "skills",
+            "count": 0
+          },
+          {
+            "id": "tasks",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "appId": "opencode",
+        "detected": false,
+        "groups": [
+          {
+            "id": "mcp",
+            "count": 0
+          },
+          {
+            "id": "memory",
+            "count": 0
+          },
+          {
+            "id": "skills",
+            "count": 0
+          },
+          {
+            "id": "tasks",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "appId": "dsh",
+        "detected": false,
+        "groups": [
+          {
+            "id": "mcp",
+            "count": 0
+          },
+          {
+            "id": "memory",
+            "count": 0
+          },
+          {
+            "id": "skills",
+            "count": 0
+          },
+          {
+            "id": "tasks",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "appId": "codex",
+        "detected": false,
+        "groups": [
+          {
+            "id": "mcp",
+            "count": 0
+          },
+          {
+            "id": "memory",
+            "count": 0
+          },
+          {
+            "id": "skills",
+            "count": 0
+          },
+          {
+            "id": "tasks",
+            "count": 0
+          }
+        ]
+      }
+    ]
+  }
+}

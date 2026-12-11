@@ -1,0 +1,1430 @@
+{
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "create.header-minimal",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "create.header-every-option",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session",
+            "parentSessionId": "parent-1",
+            "rootSessionId": "root-1",
+            "agentKind": "subagent",
+            "agentType": "explorer",
+            "forkedFrom": "fork-1",
+            "parentCallId": "call-1",
+            "description": "带全部可选字段的头部",
+            "worktree": {
+              "path": "D:/wt",
+              "branch": "meow/x",
+              "baseRef": "main"
+            },
+            "traceId": "trace-1",
+            "createdAt": "2026-03-04T05:06:07.008Z"
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "create.root-session-id-falls-back-to-parent",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session",
+            "parentSessionId": "parent-1"
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "create.default-id-and-created-at",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {}
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "create.rejects-an-existing-file",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "close"
+        },
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "second"
+          }
+        }
+      ]
+    },
+    {
+      "name": "load.continues-the-parent-chain",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendTitle",
+          "title": "第一版标题"
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "你好"
+          }
+        },
+        {
+          "op": "close"
+        },
+        {
+          "op": "load",
+          "file": "sessions/s.jsonl"
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "assistant",
+            "content": "在的"
+          }
+        },
+        {
+          "op": "appendTurnEnd",
+          "input": {
+            "turnId": "t1",
+            "status": "completed"
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "load.rejects-a-file-without-a-session-header",
+      "seed": {
+        "sessions/s.jsonl": "{\"type\":\"title\",\"id\":\"a\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"title\":\"x\"}\n"
+      },
+      "ops": [
+        {
+          "op": "load",
+          "file": "sessions/s.jsonl"
+        }
+      ]
+    },
+    {
+      "name": "load.skips-blank-lines-and-crlf",
+      "seed": {
+        "sessions/s.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"D:\\\\w\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\r\n\r\n{\"type\":\"title\",\"id\":\"a\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"title\":\"旧\"}\r\n   \n"
+      },
+      "ops": [
+        {
+          "op": "load",
+          "file": "sessions/s.jsonl"
+        },
+        {
+          "op": "appendTitle",
+          "title": "新"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "repair.torn-tail-is-backed-up-and-truncated",
+      "seed": {
+        "sessions/s.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"D:\\\\w\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"title\",\"id\":\"a\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"title\":\"半截"
+      },
+      "ops": [
+        {
+          "op": "load",
+          "file": "sessions/s.jsonl"
+        },
+        {
+          "op": "appendTitle",
+          "title": "接上"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "repair.valid-tail-without-newline-gets-one",
+      "seed": {
+        "sessions/s.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"D:\\\\w\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"title\",\"id\":\"a\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"title\":\"完整\"}"
+      },
+      "ops": [
+        {
+          "op": "load",
+          "file": "sessions/s.jsonl"
+        },
+        {
+          "op": "appendTitle",
+          "title": "接上"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.message-plain",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "普通消息"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "assistant",
+            "content": "带 tool_calls",
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "content": "结果"
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.message-with-inline-assets",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "看图",
+            "images": [
+              {
+                "data": "YWJj",
+                "mimeType": "image/png",
+                "name": "shot.png"
+              },
+              {
+                "data": "QUJD",
+                "mimeType": "image/jpeg"
+              }
+            ],
+            "documents": [
+              {
+                "data": "REVG",
+                "mimeType": "application/pdf",
+                "name": "doc.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.message-with-unknown-mime-and-null-assets",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "未知类型",
+            "images": [
+              {
+                "data": "YWJj",
+                "mimeType": "image/tiff"
+              }
+            ]
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "空的",
+            "images": null,
+            "documents": []
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.turn-tool-and-approval-events",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendTurnStart",
+          "input": {
+            "turnId": "t1",
+            "queueId": "q1",
+            "text": "改一下",
+            "providerId": "p1",
+            "model": "m1",
+            "approvalMode": "ask"
+          }
+        },
+        {
+          "op": "appendToolCallStarted",
+          "input": {
+            "turnId": "t1",
+            "callId": "c1",
+            "tool": "write_file",
+            "input": {
+              "path": "a.ts",
+              "content": "x"
+            }
+          }
+        },
+        {
+          "op": "appendApprovalRequested",
+          "input": {
+            "turnId": "t1",
+            "callId": "c1",
+            "tool": "write_file",
+            "input": {
+              "path": "a.ts"
+            },
+            "diff": "--- a.ts\n+++ a.ts\n",
+            "risk": "high",
+            "sandboxEscape": {
+              "command": "rm -rf /",
+              "detail": "越界"
+            }
+          }
+        },
+        {
+          "op": "appendApproval",
+          "callId": "c1",
+          "tool": "write_file",
+          "input": {
+            "path": "a.ts"
+          },
+          "approved": false,
+          "options": {
+            "turnId": "t1",
+            "reason": "denied"
+          }
+        },
+        {
+          "op": "appendApproval",
+          "callId": "c2",
+          "tool": "read_file",
+          "approved": true,
+          "options": {}
+        },
+        {
+          "op": "appendTurnEnd",
+          "input": {
+            "turnId": "t1",
+            "status": "completed"
+          }
+        },
+        {
+          "op": "appendTurnEnd",
+          "input": {
+            "turnId": "t2",
+            "status": "error",
+            "error": "炸了"
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.queue-and-session-settings",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendQueuedPrompt",
+          "queueId": "q1",
+          "text": "第一条排队"
+        },
+        {
+          "op": "appendQueuedPrompt",
+          "queueId": "q2",
+          "text": "第二条排队"
+        },
+        {
+          "op": "appendQueuedPromptRemoved",
+          "queueId": "q2",
+          "reason": "steered"
+        },
+        {
+          "op": "appendSessionSettings",
+          "settings": {
+            "approvalMode": "auto",
+            "mode": "code",
+            "agentProfile": "default",
+            "harnessArchitecture": "v2",
+            "providerId": "p1",
+            "model": "m1",
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "op": "appendSessionSettings",
+          "settings": {
+            "model": "m2"
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.compaction-lifecycle-pins-message-index",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "一"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "assistant",
+            "content": "二"
+          }
+        },
+        {
+          "op": "appendCompactionStarted",
+          "input": {
+            "compactionId": "k1",
+            "turnId": "t1",
+            "reason": "manual"
+          }
+        },
+        {
+          "op": "appendCompactionEnd",
+          "input": {
+            "compactionId": "k1",
+            "status": "completed"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "三"
+          }
+        },
+        {
+          "op": "appendCompactionStarted",
+          "input": {
+            "compactionId": "k2",
+            "reason": "overflow"
+          }
+        },
+        {
+          "op": "appendCompactionEnd",
+          "input": {
+            "compactionId": "k2",
+            "status": "failed",
+            "error": "超时"
+          }
+        },
+        {
+          "op": "appendCompactionQuality",
+          "input": {
+            "compactionId": "k1",
+            "baselineCount": 4,
+            "rereadPaths": [
+              "a.ts",
+              "b.ts"
+            ],
+            "windowTurns": 3
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.compaction-summary-freezes-the-thinking-boundary",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "第一句"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "assistant",
+            "content": "回答",
+            "anthropic_thinking": [
+              {
+                "type": "thinking",
+                "thinking": "…"
+              }
+            ]
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "[plan] 宿主注入的"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "assistant",
+            "content": "再回答"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "第二句"
+          }
+        },
+        {
+          "op": "appendCompactionSummary",
+          "summary": "摘要正文",
+          "keepRecentMessages": 3
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "压缩之后"
+          }
+        },
+        {
+          "op": "appendCompactionSummary",
+          "summary": "第二次摘要"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.native-compaction",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "一"
+          }
+        },
+        {
+          "op": "appendNativeCompaction",
+          "summary": "服务端压过了",
+          "native": {
+            "itemId": "item-1",
+            "encrypted": "BASE64==",
+            "provider": "openai"
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.observability-entries",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendUsage",
+          "usage": {
+            "inputTokens": 100,
+            "uncachedInputTokens": 20,
+            "outputTokens": 30,
+            "cacheReadTokens": 40,
+            "cacheWriteTokens": 5,
+            "tokensPerSecond": 12.5,
+            "source": "chat",
+            "roundId": "r1",
+            "turnId": "t1",
+            "providerId": "p1",
+            "model": "m1"
+          }
+        },
+        {
+          "op": "appendUsage",
+          "usage": {
+            "inputTokens": 1,
+            "source": "title"
+          }
+        },
+        {
+          "op": "appendMetrics",
+          "metrics": {
+            "tokensPerSecond": 12.5,
+            "responseMs": 1234,
+            "firstTokenMs": 210,
+            "turnId": "t1",
+            "status": "completed"
+          }
+        },
+        {
+          "op": "appendToolDigests",
+          "digests": [
+            {
+              "callId": "c1",
+              "digest": "纪要一"
+            }
+          ]
+        },
+        {
+          "op": "appendSubagent",
+          "input": {
+            "agentId": "a1",
+            "callId": "c2",
+            "description": "子任务",
+            "agentType": "explorer",
+            "background": true,
+            "status": "running",
+            "startedAt": "2026-01-01T00:00:00.000Z"
+          }
+        },
+        {
+          "op": "appendSubagent",
+          "input": {
+            "agentId": "a1",
+            "callId": "c2",
+            "description": "子任务",
+            "status": "completed",
+            "startedAt": "2026-01-01T00:00:00.000Z",
+            "endedAt": "2026-01-01T00:00:10.000Z",
+            "durationMs": 10000,
+            "usage": {
+              "inputTokens": 1,
+              "outputTokens": 2
+            }
+          }
+        },
+        {
+          "op": "appendContextNote",
+          "content": "运行时上下文",
+          "source": "plan"
+        },
+        {
+          "op": "appendContextNote",
+          "content": "默认来源"
+        },
+        {
+          "op": "appendAdmission",
+          "input": {
+            "tier": "T1",
+            "taskShape": "重构",
+            "lanes": [
+              {
+                "id": "l1",
+                "objective": "搬 crate",
+                "ownedPaths": [
+                  "meow-session"
+                ],
+                "verificationCommands": [
+                  "cargo test"
+                ],
+                "dependsOn": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "appendGateReport",
+          "input": {
+            "laneId": "l1",
+            "gate": "G4",
+            "verdict": "pass",
+            "agentId": "a1",
+            "message": "通过"
+          }
+        },
+        {
+          "op": "appendChildResult",
+          "input": {
+            "agentId": "a1",
+            "callId": "c3",
+            "role": "implementer",
+            "payload": {
+              "status": "ok",
+              "valid": true,
+              "summary": "做完了",
+              "filesChanged": [
+                "a.ts"
+              ],
+              "commands": [
+                {
+                  "argv": "cargo test",
+                  "exitCode": 0
+                }
+              ],
+              "findingsCount": 0
+            }
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.session-metadata-entries",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendTitle",
+          "title": "标题"
+        },
+        {
+          "op": "appendTitle",
+          "title": "改过的标题"
+        },
+        {
+          "op": "appendPlan",
+          "steps": [
+            {
+              "id": "s1",
+              "title": "第一步",
+              "status": "pending"
+            }
+          ],
+          "explanation": "先做这个"
+        },
+        {
+          "op": "appendPlan",
+          "steps": [],
+          "explanation": ""
+        },
+        {
+          "op": "appendPlan",
+          "steps": [
+            {
+              "id": "s2",
+              "title": "第二步",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "op": "appendFileChange",
+          "path": "src/a.ts",
+          "operation": "edit_file",
+          "diff": "--- a\n+++ b\n@@ -1 +1 @@\n-x\n+y\n"
+        },
+        {
+          "op": "appendRecovery",
+          "actions": [
+            "补写 turn_end",
+            "恢复队列"
+          ]
+        },
+        {
+          "op": "appendRewind",
+          "input": {
+            "checkpointId": "cp1",
+            "mode": "both",
+            "journal": "journal.json",
+            "derivedSessionId": "d1",
+            "sourceSessionId": "s1",
+            "fileCount": 2
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.checkpoint-with-and-without-snapshot",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "一"
+          }
+        },
+        {
+          "op": "appendCheckpoint",
+          "input": {
+            "auto": true,
+            "turnId": "t1",
+            "fileChanges": [
+              "a.ts"
+            ]
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "assistant",
+            "content": "二"
+          }
+        },
+        {
+          "op": "appendCheckpoint",
+          "input": {
+            "label": "手动检查点",
+            "auto": false,
+            "fileChanges": [
+              "b.ts",
+              "c.ts"
+            ]
+          },
+          "snapshot": {
+            "id": "snap-1",
+            "count": 2,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        },
+        {
+          "op": "appendCheckpoint",
+          "input": {
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          "snapshot": null
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.tool-digests-filter-falsy-pairs",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendToolDigests",
+          "digests": [
+            {
+              "callId": "c1",
+              "digest": "纪要"
+            },
+            {
+              "callId": "",
+              "digest": "没有 callId"
+            },
+            {
+              "callId": "c2",
+              "digest": ""
+            },
+            {
+              "callId": "c3",
+              "digest": "第二条"
+            }
+          ]
+        },
+        {
+          "op": "appendToolDigests",
+          "digests": [
+            null
+          ]
+        },
+        {
+          "op": "appendToolDigests",
+          "digests": "不是数组"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "append.numbers-and-escapes-are-byte-exact",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendUsage",
+          "usage": {
+            "inputTokens": 1,
+            "outputTokens": 1e+21,
+            "cacheReadTokens": 1e-7,
+            "cacheWriteTokens": 0.30000000000000004,
+            "tokensPerSecond": 0.000001,
+            "uncachedInputTokens": 100000000000000000000,
+            "source": "chat"
+          }
+        },
+        {
+          "op": "appendMetrics",
+          "metrics": {
+            "responseMs": 1,
+            "firstTokenMs": 100,
+            "tokensPerSecond": 5e-324
+          }
+        },
+        {
+          "op": "appendTitle",
+          "title": "引号\" 反斜杠\\ \u0000\u0001\b\f\n\r\t\u001f   \ud83d 尾巴"
+        },
+        {
+          "op": "appendTitle",
+          "title": "表情 😀 与中文"
+        },
+        {
+          "op": "appendUsage",
+          "usage": {}
+        },
+        {
+          "op": "appendMetrics",
+          "metrics": {
+            "type": "覆盖 type",
+            "timestamp": "2026-02-02T00:00:00.000Z",
+            "responseMs": 1
+          }
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "partial.write-read-clear-round-trip",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "clearPartial"
+        },
+        {
+          "op": "writePartial",
+          "input": {
+            "turnId": "t1",
+            "round": 1,
+            "content": "半截文本"
+          }
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "writePartial",
+          "input": {
+            "turnId": "t1",
+            "round": 2,
+            "content": "第二段",
+            "reasoning": "思考中"
+          }
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "writePartial",
+          "input": {
+            "turnId": "t1",
+            "round": 3,
+            "content": "第三段",
+            "reasoning": ""
+          }
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "clearPartial"
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "partial.truncates-content-and-reasoning-by-utf16-units",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "writePartial",
+          "input": {
+            "turnId": "t1",
+            "round": 1,
+            "content": {
+              "$concat": [
+                "a",
+                {
+                  "$repeat": [
+                    "😀",
+                    32000
+                  ]
+                }
+              ]
+            },
+            "reasoning": {
+              "$repeat": [
+                "r",
+                64001
+              ]
+            }
+          }
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "partial.rejects-non-string-content-and-survives-corruption",
+      "seed": {
+        "sessions/.partial/contract-session.json": "{ 坏掉的 JSON"
+      },
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "writePartial",
+          "input": {
+            "turnId": "t1",
+            "round": 1,
+            "content": 42
+          }
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "readstate.round-trip-and-no-op-writes",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "loadReadCoverage"
+        },
+        {
+          "op": "saveReadCoverage",
+          "snapshot": []
+        },
+        {
+          "op": "saveReadCoverage",
+          "snapshot": {
+            "not": "an array"
+          }
+        },
+        {
+          "op": "loadReadCoverage"
+        },
+        {
+          "op": "saveReadCoverage",
+          "snapshot": [
+            {
+              "path": "a.ts",
+              "ranges": [
+                [
+                  1,
+                  20
+                ],
+                [
+                  30,
+                  40
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "op": "loadReadCoverage"
+        },
+        {
+          "op": "saveReadCoverage",
+          "snapshot": [
+            {
+              "path": "b.ts",
+              "ranges": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "path": "c.ts",
+              "ranges": []
+            }
+          ]
+        },
+        {
+          "op": "loadReadCoverage"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "readstate.corrupt-file-reads-as-null",
+      "seed": {
+        "sessions/.readstate/contract-session.json": "{\"not\":\"an array\""
+      },
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "loadReadCoverage"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "lifecycle.flush-close-and-appends-after-close",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "一"
+          }
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "assistant",
+            "content": "二"
+          }
+        },
+        {
+          "op": "close"
+        },
+        {
+          "op": "close"
+        },
+        {
+          "op": "appendTitle",
+          "title": "不该写进去"
+        },
+        {
+          "op": "appendMessage",
+          "message": {
+            "role": "user",
+            "content": "也不该"
+          }
+        },
+        {
+          "op": "writePartial",
+          "input": {
+            "turnId": "t9",
+            "round": 1,
+            "content": "关闭后的半截"
+          }
+        },
+        {
+          "op": "readPartial"
+        },
+        {
+          "op": "close"
+        }
+      ]
+    },
+    {
+      "name": "new-entry-id-shape",
+      "ops": [
+        {
+          "op": "newEntryId"
+        },
+        {
+          "op": "newEntryId"
+        }
+      ]
+    },
+    {
+      "name": "concurrency.appends-are-written-in-call-order",
+      "ops": [
+        {
+          "op": "create",
+          "file": "sessions/s.jsonl",
+          "cwd": "<root>/workspace",
+          "options": {
+            "id": "contract-session"
+          }
+        },
+        {
+          "op": "batch",
+          "ops": [
+            {
+              "op": "appendTitle",
+              "title": "一"
+            },
+            {
+              "op": "appendMessage",
+              "message": {
+                "role": "user",
+                "content": "二"
+              }
+            },
+            {
+              "op": "appendTurnStart",
+              "input": {
+                "turnId": "t1"
+              }
+            },
+            {
+              "op": "appendTitle",
+              "title": "三"
+            },
+            {
+              "op": "appendTurnEnd",
+              "input": {
+                "turnId": "t1",
+                "status": "completed"
+              }
+            },
+            {
+              "op": "appendMessage",
+              "message": {
+                "role": "assistant",
+                "content": "四"
+              }
+            }
+          ]
+        },
+        {
+          "op": "close"
+        }
+      ]
+    }
+  ]
+}

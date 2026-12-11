@@ -1,0 +1,33 @@
+{
+  "resultText": "{\"output\":\"two\",\"ok\":false}",
+  "eventText": "{\"name\":\"read_file\",\"callId\":\"c1\",\"output\":\"two\",\"ok\":false}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    },
+    {
+      "pluginId": "p2",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "one",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

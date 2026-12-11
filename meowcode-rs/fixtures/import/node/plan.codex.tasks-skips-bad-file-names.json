@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "tasks",
+        "name": "Codex session 01a10f2d",
+        "key": "codex:01a10f2d-f382-73e3-8743-14fe151203fa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "invalid_harness",
+          "message": "Duplicate node id \"general\".\nDuplicate edge id \"e1\"."
+        }
+      },
+      "tree": {}
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"fields\",\"type\":\"skill\",\"name\":\"名字\",\"description\":\"多行 描述 带制表\",\"category\":\"效率提升\",\"source\":\"community\",\"tags\":[\"a\",\"b\",\"c\",\"d\"],\"version\":\"0.0.0\",\"entry\":\"skills/fields\",\"entryKind\":\"dir\",\"icon\":\"icon.svg\",\"homepage\":\"https://example.com\",\"channel\":\"community\",\"installed\":false},{\"id\":\"bare\",\"type\":\"skill\",\"name\":\"bare\",\"description\":\"bare（社区条目）\",\"category\":\"效率提升\",\"source\":\"community\",\"tags\":[],\"version\":\"0.0.0\",\"entry\":\"skills/bare\",\"entryKind\":\"dir\",\"channel\":\"community\",\"installed\":false}],\"icons\":{\"skill:fields\":\"data:image/svg+xml;base64,PHN2Zy8+\"}}",
+      "body": {
+        "items": [
+          {
+            "id": "fields",
+            "type": "skill",
+            "name": "名字",
+            "description": "多行 描述 带制表",
+            "category": "效率提升",
+            "source": "community",
+            "tags": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "version": "0.0.0",
+            "entry": "skills/fields",
+            "entryKind": "dir",
+            "icon": "icon.svg",
+            "homepage": "https://example.com",
+            "channel": "community",
+            "installed": false
+          },
+          {
+            "id": "bare",
+            "type": "skill",
+            "name": "bare",
+            "description": "bare（社区条目）",
+            "category": "效率提升",
+            "source": "community",
+            "tags": [],
+            "version": "0.0.0",
+            "entry": "skills/bare",
+            "entryKind": "dir",
+            "channel": "community",
+            "installed": false
+          }
+        ],
+        "icons": {
+          "skill:fields": "data:image/svg+xml;base64,PHN2Zy8+"
+        }
+      },
+      "requests": [
+        "https://api.gitcode.com/api/v5/repos/MuLiuSaMa/MeowCode-Plugins/git/trees/main?recursive=1",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-0/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/icon.svg",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-4/item.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "mcp",
+        "name": "1"
+      },
+      {
+        "group": "mcp",
+        "name": "2"
+      },
+      {
+        "group": "mcp",
+        "name": "zeta"
+      },
+      {
+        "group": "mcp",
+        "name": "alpha"
+      }
+    ]
+  }
+}

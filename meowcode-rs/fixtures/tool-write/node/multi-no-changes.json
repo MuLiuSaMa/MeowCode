@@ -1,0 +1,14 @@
+{
+  "name": "multi-no-changes",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit: the edits produced no changes.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

@@ -1,0 +1,2493 @@
+{
+  "generatedBy": "scripts/rust-cache-contract.mjs",
+  "source": "dist/agent/cache-diagnostics.js",
+  "node": "v24.21.0",
+  "count": 300,
+  "cases": [
+    {
+      "name": "classifyCache.warm.anthropic.read-1.stable.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.anthropic.read-1.stable.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.anthropic.read-1.prefix-changed.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.anthropic.read-1.prefix-changed.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:tools+system[1]\"}"
+    },
+    {
+      "name": "classifyCache.warm.anthropic.read-8000.stable.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.anthropic.read-8000.stable.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.anthropic.read-8000.prefix-changed.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.anthropic.read-8000.prefix-changed.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:tools+system[1]\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-chat.read-1.stable.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-chat.read-1.stable.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-chat.read-1.prefix-changed.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-chat.read-1.prefix-changed.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:tools+system[1]\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-chat.read-8000.stable.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-chat.read-8000.stable.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-chat.read-8000.prefix-changed.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-chat.read-8000.prefix-changed.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:tools+system[1]\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-responses.read-1.stable.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-responses.read-1.stable.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-responses.read-1.prefix-changed.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-responses.read-1.prefix-changed.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":1,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:tools+system[1]\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-responses.read-8000.stable.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-responses.read-8000.stable.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-responses.read-8000.prefix-changed.no-segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.warm.openai-responses.read-8000.prefix-changed.segments",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:tools+system[1]\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold.absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.segments.warm.absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold-prefix-unchanged.absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold.empty",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.segments.warm.empty",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold-prefix-unchanged.empty",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold.blank",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed:\"}"
+    },
+    {
+      "name": "classifyCache.segments.warm.blank",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold-prefix-unchanged.blank",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold.tools",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed:tools\"}"
+    },
+    {
+      "name": "classifyCache.segments.warm.tools",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:tools\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold-prefix-unchanged.tools",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"tools\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold.system-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed:system[1]\"}"
+    },
+    {
+      "name": "classifyCache.segments.warm.system-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:system[1]\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold-prefix-unchanged.system-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold.tools+system-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed:tools+system[1]\"}"
+    },
+    {
+      "name": "classifyCache.segments.warm.tools+system-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:tools+system[1]\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold-prefix-unchanged.tools+system-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"tools\",\"system[1]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold.chinese",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"工具\",\"system[2]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed:工具+system[2]\"}"
+    },
+    {
+      "name": "classifyCache.segments.warm.chinese",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"工具\",\"system[2]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:工具+system[2]\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold-prefix-unchanged.chinese",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"工具\",\"system[2]\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold.plus",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"a+b\",\"c\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed:a+b+c\"}"
+    },
+    {
+      "name": "classifyCache.segments.warm.plus",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":8000,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":[\"a+b\",\"c\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\",\"reason\":\"prefix_changed:a+b+c\"}"
+    },
+    {
+      "name": "classifyCache.segments.cold-prefix-unchanged.plus",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"changedSegments\":[\"a+b\",\"c\"],\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.anthropic.plain",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.anthropic.all-conditions",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheWriteTokens\":5000,\"inputTokens\":100,\"prefixChanged\":true,\"changedSegments\":[\"tools\"],\"hadSamePrefixBefore\":false,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.anthropic.null-read",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":null,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.openai-chat.plain",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.openai-chat.all-conditions",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheWriteTokens\":5000,\"inputTokens\":100,\"prefixChanged\":true,\"changedSegments\":[\"tools\"],\"hadSamePrefixBefore\":false,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.openai-chat.null-read",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":null,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.openai-responses.plain",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.openai-responses.all-conditions",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheWriteTokens\":5000,\"inputTokens\":100,\"prefixChanged\":true,\"changedSegments\":[\"tools\"],\"hadSamePrefixBefore\":false,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.not-reported.openai-responses.null-read",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":null,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"not_reported\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-stable.first.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-stable.first.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-stable.first.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-stable.seen.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-stable.seen.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-stable.seen.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-changed.first.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-changed.first.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-changed.first.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-changed.seen.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-changed.seen.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.anthropic.prefix-changed.seen.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-stable.first.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-stable.first.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-stable.first.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-stable.seen.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-stable.seen.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-stable.seen.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-changed.first.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-changed.first.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-changed.first.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-changed.seen.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-changed.seen.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-chat.prefix-changed.seen.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-stable.first.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-stable.first.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-stable.first.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-stable.seen.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-stable.seen.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-stable.seen.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-changed.first.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-changed.first.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-changed.first.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":false,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-changed.seen.tokens-500",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-changed.seen.tokens-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.miss.openai-responses.prefix-changed.seen.tokens-10000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-absent.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-absent.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-absent.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-absent.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-absent.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens--5.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":-5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens--5.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":-5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens--5.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":-5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens--5.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":-5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens--5.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":-5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0_5.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0_5.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0_5.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0_5.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-0_5.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":0.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-500.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-500.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-500.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-500.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-500.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1023_9.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1023.9,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1023_9.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1023.9,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1023_9.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1023.9,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1023_9.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1023.9,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1023_9.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1023.9,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1024.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1024,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1024.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1024,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1024.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1024,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1024.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1024,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-1024.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":1024,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2047_999.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2047.999,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2047_999.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2047.999,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2047_999.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2047.999,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2047_999.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2047.999,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2047_999.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2047.999,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048_5.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048_5.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048_5.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048_5.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-2048_5.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":2048.5,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-10000.min-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-10000.min-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-10000.min-1024",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":1024}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-10000.min-2048",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":2048}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.tokens-10000.min-4096",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.granularity.options-null",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":null}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.options-empty",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.granularity.options-zero",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.granularity.before-write",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"cacheWriteTokens\":2000,\"inputTokens\":3000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}",
+        "{\"minCacheableTokens\":4096}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.none.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.none.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.none.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.none.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.none.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.none.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.5m.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.5m.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.5m.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.5m.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.5m.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.5m.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.1h.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.1h.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.1h.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.1h.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.1h.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.ttl.anthropic.1h.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.none.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.none.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.none.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.none.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.none.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.none.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.5m.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.5m.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.5m.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.5m.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.5m.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.5m.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.1h.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.1h.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.1h.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.1h.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.1h.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-chat.1h.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.none.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.none.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.none.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.none.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.none.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.none.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.5m.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.5m.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.5m.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.5m.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.5m.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.5m.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.1h.idle-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":0}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.1h.idle-299999",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":299999}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.1h.idle-300000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.1h.idle-300001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.1h.idle-3600000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.openai-responses.1h.idle-3600001",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.granularity-over-ttl.anthropic",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.precedence.first-request-over-ttl.anthropic",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.precedence.prefix-over-ttl.anthropic",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.precedence.granularity-over-ttl.openai-chat",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.precedence.first-request-over-ttl.openai-chat",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.precedence.prefix-over-ttl.openai-chat",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.precedence.granularity-over-ttl.openai-responses",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":500,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.precedence.first-request-over-ttl.openai-responses",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":false,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"first_request\"}"
+    },
+    {
+      "name": "classifyCache.precedence.prefix-over-ttl.openai-responses",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "classifyCache.write.anthropic.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.write.anthropic.write-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.write.anthropic.write-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"cacheWriteTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.write.anthropic.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.write.anthropic.write--7",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"cacheWriteTokens\":-7,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-chat.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-chat.write-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-chat.write-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"cacheWriteTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-chat.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-chat.write--7",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"cacheWriteTokens\":-7,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-responses.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-responses.write-0",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-responses.write-1",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"cacheWriteTokens\":1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-responses.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.write.openai-responses.write--7",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"cacheWriteTokens\":-7,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.anthropic.5m.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.anthropic.5m.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.anthropic.1h.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.anthropic.1h.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.openai-chat.5m.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.openai-chat.5m.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.openai-chat.1h.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.openai-chat.1h.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.openai-responses.5m.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.openai-responses.5m.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.openai-responses.1h.write-absent",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.precedence.ttl-over-write.openai-responses.1h.write-5000",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"idle_exceeded_ttl\"}"
+    },
+    {
+      "name": "classifyCache.protocol.write-no-readback.anthropic",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.protocol.negative-read.anthropic",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":-1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.protocol.write-no-readback.openai-chat",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.protocol.negative-read.openai-chat",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":-1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.protocol.write-no-readback.openai-responses",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.protocol.negative-read.openai-responses",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":-1,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.ttl.exact-boundary-with-write.anthropic.5m",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.ttl.exact-boundary-with-write.anthropic.1h",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.ttl.exact-boundary-with-write.openai-chat.5m",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.ttl.exact-boundary-with-write.openai-chat.1h",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.ttl.exact-boundary-with-write.openai-responses.5m",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"5m\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":300000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.ttl.exact-boundary-with-write.openai-responses.1h",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":\"1h\",\"cacheReadTokens\":0,\"cacheWriteTokens\":5000,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600000}"
+      ],
+      "output": "{\"state\":\"evicted\",\"reason\":\"write_no_readback\"}"
+    },
+    {
+      "name": "classifyCache.warm.fractional-read",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0.000001,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"warm\"}"
+    },
+    {
+      "name": "classifyCache.nullish.write-null.anthropic",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"cacheWriteTokens\":null,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.nullish.ttl-null.anthropic",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheTtl\":null,\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"no_cache_write\"}"
+    },
+    {
+      "name": "classifyCache.nullish.write-null.openai-chat",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"cacheWriteTokens\":null,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.nullish.ttl-null.openai-chat",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheTtl\":null,\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.nullish.write-null.openai-responses",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheReadTokens\":0,\"cacheWriteTokens\":null,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.nullish.ttl-null.openai-responses",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-responses\",\"cacheTtl\":null,\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":3600001}"
+      ],
+      "output": "{\"state\":\"unsupported\",\"reason\":\"stable_prefix_no_cached_tokens\"}"
+    },
+    {
+      "name": "classifyCache.nullish.input-tokens-null",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"openai-chat-completions\",\"cacheReadTokens\":0,\"inputTokens\":null,\"prefixChanged\":false,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"unknown\",\"reason\":\"below_cache_granularity\"}"
+    },
+    {
+      "name": "classifyCache.nullish.segments-null",
+      "fn": "classifyCache",
+      "args": [
+        "{\"protocol\":\"anthropic-messages\",\"cacheReadTokens\":0,\"inputTokens\":10000,\"prefixChanged\":true,\"changedSegments\":null,\"hadSamePrefixBefore\":true,\"idleMs\":1000}"
+      ],
+      "output": "{\"state\":\"cold\",\"reason\":\"prefix_changed\"}"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-sonnet-4-5",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-sonnet-4-5\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-opus-4-1",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-opus-4-1\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-haiku-4",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-haiku-4\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-4",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-4\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.CLAUDE-SONNET-4-5",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"CLAUDE-SONNET-4-5\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-5-haiku",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-5-haiku\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-7-sonnet",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-7-sonnet\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-5-sonnet-20241022",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-5-sonnet-20241022\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-7",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-7\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-opus",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-opus\""
+      ],
+      "output": "4096"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-sonnet-20240229",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-sonnet-20240229\""
+      ],
+      "output": "4096"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-haiku",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-haiku\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-haiku-20240307",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-haiku-20240307\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.my-gateway-model",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"my-gateway-model\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.empty",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-2",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-2\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-instant-4",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-instant-4\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.xclaude-3-opus",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"xclaude-3-opus\""
+      ],
+      "output": "4096"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-opus-4",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-opus-4\""
+      ],
+      "output": "4096"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-sonnet-4.5",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-sonnet-4.5\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-5",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-5\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-7-haiku",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-7-haiku\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-opuss",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-opuss\""
+      ],
+      "output": "4096"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-sonnetx",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-sonnetx\""
+      ],
+      "output": "4096"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-4o",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-4o\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-opus-4",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-opus-4\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-haiku-45",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-haiku-45\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.Claude-3-Opus",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"Claude-3-Opus\""
+      ],
+      "output": "4096"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-5-sonnet",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-5-sonnet\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3-7-opus",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3-7-opus\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.anthropic.claude-3.5-sonnet",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"anthropic-messages\"",
+        "\"claude-3.5-sonnet\""
+      ],
+      "output": "2048"
+    },
+    {
+      "name": "resolveMinCacheableTokens.openai-chat.deepseek-chat",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"openai-chat-completions\"",
+        "\"deepseek-chat\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.openai-chat.gpt-5.6",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"openai-chat-completions\"",
+        "\"gpt-5.6\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.openai-chat.claude-sonnet-4-5",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"openai-chat-completions\"",
+        "\"claude-sonnet-4-5\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.openai-responses.deepseek-chat",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"openai-responses\"",
+        "\"deepseek-chat\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.openai-responses.gpt-5.6",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"openai-responses\"",
+        "\"gpt-5.6\""
+      ],
+      "output": "1024"
+    },
+    {
+      "name": "resolveMinCacheableTokens.openai-responses.claude-sonnet-4-5",
+      "fn": "resolveMinCacheableTokens",
+      "args": [
+        "\"openai-responses\"",
+        "\"claude-sonnet-4-5\""
+      ],
+      "output": "1024"
+    }
+  ]
+}

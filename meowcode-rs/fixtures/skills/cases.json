@@ -1,0 +1,382 @@
+{
+  "token": "skills-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "skills.list.empty",
+      "tree": {}
+    },
+    {
+      "name": "skills.list.empty-dirs",
+      "dirs": [
+        "workspace/.meowcode/skills",
+        ".meowcode/skills",
+        "marketplace/builtin-skills"
+      ],
+      "tree": {}
+    },
+    {
+      "name": "skills.list.missing-skill-dir-is-skipped",
+      "dirs": [
+        ".meowcode/skills"
+      ],
+      "tree": {
+        ".meowcode/skills/only-user/SKILL.md": "---\nname: only-user\ndescription: 只有用户层\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.frontmatter-fields",
+      "tree": {
+        "workspace/.meowcode/skills/alpha/SKILL.md": "---\nname: alpha\ndescription: Alpha skill\n---\nalpha body",
+        "workspace/.meowcode/skills/nodesc/SKILL.md": "---\nname: nodesc\n---\nbody",
+        ".meowcode/skills/beta/SKILL.md": "---\ndescription: Beta skill\nalways: true\n---\nbeta body",
+        "marketplace/builtin-skills/maker/SKILL.md": "---\nname: maker\ndescription: builtin maker\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.name-falls-back-to-the-directory-name",
+      "tree": {
+        "workspace/.meowcode/skills/dirname/SKILL.md": "---\ndescription: desc only\n---\nbody",
+        "workspace/.meowcode/skills/withname/SKILL.md": "---\nname: real-name\ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.empty-name-falls-back-to-the-directory-name",
+      "tree": {
+        "workspace/.meowcode/skills/emptyname/SKILL.md": "---\nname:\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/blankname/SKILL.md": "---\nname:   \ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.missing-and-empty-descriptions-are-listed",
+      "tree": {
+        "workspace/.meowcode/skills/nodesc/SKILL.md": "---\nname: nodesc\n---\nbody",
+        "workspace/.meowcode/skills/emptydesc/SKILL.md": "---\nname: emptydesc\ndescription:\n---\nbody",
+        "workspace/.meowcode/skills/spacedesc/SKILL.md": "---\nname: spacedesc\ndescription:    \n---\nbody",
+        "workspace/.meowcode/skills/ok/SKILL.md": "---\nname: ok\ndescription: 有描述\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.id-is-the-directory-name-not-the-frontmatter-name",
+      "tree": {
+        "workspace/.meowcode/skills/dir-id/SKILL.md": "---\nname: frontmatter-name\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/中文目录/SKILL.md": "---\nname: cjk-name\ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.project-shadows-user",
+      "tree": {
+        "workspace/.meowcode/skills/alpha/SKILL.md": "---\nname: alpha\ndescription: project alpha\n---\nbody",
+        ".meowcode/skills/alpha/SKILL.md": "---\nname: alpha\ndescription: user alpha\n---\nbody",
+        ".meowcode/skills/beta/SKILL.md": "---\nname: beta\ndescription: user beta\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.user-shadows-builtin",
+      "tree": {
+        ".meowcode/skills/maker/SKILL.md": "---\nname: maker\ndescription: user maker\n---\nbody",
+        "marketplace/builtin-skills/maker/SKILL.md": "---\nname: maker\ndescription: builtin maker\n---\nbody",
+        "marketplace/builtin-skills/only-builtin/SKILL.md": "---\nname: only-builtin\ndescription: builtin only\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.project-shadows-builtin",
+      "tree": {
+        "workspace/.meowcode/skills/maker/SKILL.md": "---\nname: maker\ndescription: project maker\n---\nbody",
+        "marketplace/builtin-skills/maker/SKILL.md": "---\nname: maker\ndescription: builtin maker\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.same-name-in-one-root-is-first-come-first-served",
+      "tree": {
+        "workspace/.meowcode/skills/aaa-dir/SKILL.md": "---\nname: shared\ndescription: from aaa-dir\n---\nbody",
+        "workspace/.meowcode/skills/bbb-dir/SKILL.md": "---\nname: shared\ndescription: from bbb-dir\n---\nbody",
+        "workspace/.meowcode/skills/ccc-dir/SKILL.md": "---\nname: shared\ndescription: from ccc-dir\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.list.skips-files-and-directories-without-skill-md",
+      "tree": {
+        "workspace/.meowcode/skills/ok/SKILL.md": "---\nname: ok\ndescription: 有效\n---\nbody",
+        "workspace/.meowcode/skills/loose.md": "---\nname: loose\ndescription: 是个文件不是目录\n---\nbody",
+        "workspace/.meowcode/skills/readme.txt": "不是技能",
+        "workspace/.meowcode/skills/inner/SKILL.md/keep.md": "SKILL.md 是个目录"
+      },
+      "dirs": [
+        "workspace/.meowcode/skills/empty-dir"
+      ]
+    },
+    {
+      "name": "skills.sort.case-is-the-third-level",
+      "tree": {
+        "workspace/.meowcode/skills/d-lower/SKILL.md": "---\nname: alpha\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/d-upper/SKILL.md": "---\nname: Alpha\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/d-caps/SKILL.md": "---\nname: ALPHA\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/d-beta/SKILL.md": "---\nname: beta\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/d-mixed/SKILL.md": "---\nname: aLpHa\ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.sort.diacritics-are-the-second-level",
+      "tree": {
+        "workspace/.meowcode/skills/s1/SKILL.md": "---\nname: resume\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/s2/SKILL.md": "---\nname: résumé\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/s3/SKILL.md": "---\nname: reśume\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/s4/SKILL.md": "---\nname: Resumé\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/s5/SKILL.md": "---\nname: RESUME\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/s6/SKILL.md": "---\nname: über\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/s7/SKILL.md": "---\nname: uber\ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.sort.punctuation-and-digits",
+      "tree": {
+        "workspace/.meowcode/skills/p1/SKILL.md": "---\nname: a_b\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p2/SKILL.md": "---\nname: a-b\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p3/SKILL.md": "---\nname: a b\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p4/SKILL.md": "---\nname: a.b\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p5/SKILL.md": "---\nname: a1\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p6/SKILL.md": "---\nname: a10\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p7/SKILL.md": "---\nname: a2\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p8/SKILL.md": "---\nname: ab\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p9/SKILL.md": "---\nname: _leading\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p10/SKILL.md": "---\nname: -leading\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p11/SKILL.md": "---\nname: ~tilde\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/p12/SKILL.md": "---\nname: 0\ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.sort.cjk-sorts-after-latin",
+      "tree": {
+        "workspace/.meowcode/skills/c1/SKILL.md": "---\nname: zebra\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/c2/SKILL.md": "---\nname: Ünicode\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/c3/SKILL.md": "---\nname: 中文\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/c4/SKILL.md": "---\nname: 日本語\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/c5/SKILL.md": "---\nname: 한글\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/c6/SKILL.md": "---\nname: 中文技能\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/c7/SKILL.md": "---\nname: mixed 中文\ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.sort.canonically-equivalent-names-tie-and-stay-stable",
+      "tree": {
+        "workspace/.meowcode/skills/tie-project/SKILL.md": "---\nname: café\ndescription: 预组合\n---\nbody",
+        ".meowcode/skills/tie-user/SKILL.md": "---\nname: café\ndescription: 分解\n---\nbody",
+        "workspace/.meowcode/skills/plain/SKILL.md": "---\nname: cafe\ndescription: 无重音\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.sort.mixed-script-and-symbols",
+      "tree": {
+        "workspace/.meowcode/skills/m1/SKILL.md": "---\nname: a\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/m2/SKILL.md": "---\nname: A\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/m3/SKILL.md": "---\nname: z\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/m4/SKILL.md": "---\nname: Z\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/m5/SKILL.md": "---\nname: ß\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/m6/SKILL.md": "---\nname: ss\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/m7/SKILL.md": "---\nname: skill-中文-01\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/m8/SKILL.md": "---\nname: skill_中文_02\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/m9/SKILL.md": "---\nname: skill 中文 03\ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.frontmatter.no-fence-is-all-body",
+      "tree": {
+        "workspace/.meowcode/skills/plain/SKILL.md": "没有 frontmatter 的手工文件\nname: ignored\ndescription: ignored"
+      }
+    },
+    {
+      "name": "skills.frontmatter.unterminated-fence-is-all-body",
+      "tree": {
+        "workspace/.meowcode/skills/unterminated/SKILL.md": "---\n---\nname: ignored\ndescription: ignored",
+        "workspace/.meowcode/skills/open/SKILL.md": "---\nname: ignored\ndescription: ignored"
+      }
+    },
+    {
+      "name": "skills.frontmatter.crlf-line-endings",
+      "tree": {
+        "workspace/.meowcode/skills/crlf/SKILL.md": "---\r\nname: crlf\r\ndescription: CRLF 换行\r\n---\r\n\r\n正文\r\n"
+      }
+    },
+    {
+      "name": "skills.frontmatter.quotes-and-inner-whitespace",
+      "tree": {
+        "workspace/.meowcode/skills/q1/SKILL.md": "---\nname: \"quoted\"\ndescription: \"  spaced  \"\n---\nbody",
+        "workspace/.meowcode/skills/q2/SKILL.md": "---\nname: 'single'\ndescription: 'a'\n---\nbody",
+        "workspace/.meowcode/skills/q3/SKILL.md": "---\nname: \"a\"b\"\ndescription: a\"\n---\nbody",
+        "workspace/.meowcode/skills/q4/SKILL.md": "---\nname: \"\"\ndescription: \"\"\n---\nbody",
+        "workspace/.meowcode/skills/q5/SKILL.md": "---\nname: \"\ndescription: \"\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.frontmatter.key-case-and-duplicate-keys",
+      "tree": {
+        "workspace/.meowcode/skills/k1/SKILL.md": "---\nName: upper\nDESCRIPTION: 描述\n---\nbody",
+        "workspace/.meowcode/skills/k2/SKILL.md": "---\nname: first\ndescription: 第一次\nname: second\ndescription: 第二次\n---\nbody",
+        "workspace/.meowcode/skills/k3/SKILL.md": "---\nna me-x: 带空格的键不匹配\nname: ok\ndescription: d\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.frontmatter.non-matching-lines-are-ignored",
+      "tree": {
+        "workspace/.meowcode/skills/n1/SKILL.md": "---\n- 列表项\n没有冒号\n1digit: 值\n spaced: 值\n\nname: ok\ndescription: d\n# 注释\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.frontmatter.lone-carriage-return-in-a-value-drops-the-line",
+      "tree": {
+        "workspace/.meowcode/skills/cr/SKILL.md": "---\nname: kept\ndescription: a\rb\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.frontmatter.blank-header-and-extra-fences",
+      "tree": {
+        "workspace/.meowcode/skills/b1/SKILL.md": "---\n\n\n---\n\n正文",
+        "workspace/.meowcode/skills/b2/SKILL.md": "---\nname: b2\ndescription: d\n---\n---\n正文里的分隔线",
+        "workspace/.meowcode/skills/b3/SKILL.md": "---   \nname: b3\ndescription: d\n---\n"
+      }
+    },
+    {
+      "name": "skills.frontmatter.invalid-utf8-becomes-replacement-characters",
+      "tree": {},
+      "binaries": {
+        "workspace/.meowcode/skills/broken/SKILL.md": "2d2d2d0a6e616d653a2062726f6b656e0a6465736372697074696f6e3a2061ff620a2d2d2d0a"
+      }
+    },
+    {
+      "name": "skills.icon.svg",
+      "tree": {
+        "workspace/.meowcode/skills/svg/SKILL.md": "---\nname: svg\ndescription: d\n---\nbody"
+      },
+      "binaries": {
+        "workspace/.meowcode/skills/svg/icon.svg": "3c73766720786d6c6e733d27687474703a2f2f7777772e77332e6f72672f323030302f737667272f3e"
+      }
+    },
+    {
+      "name": "skills.icon.svg-wins-over-png",
+      "tree": {
+        "workspace/.meowcode/skills/both/SKILL.md": "---\nname: both\ndescription: d\n---\nbody"
+      },
+      "binaries": {
+        "workspace/.meowcode/skills/both/icon.svg": "737667",
+        "workspace/.meowcode/skills/both/icon.png": "89504e470d0a1a0a"
+      }
+    },
+    {
+      "name": "skills.icon.empty-svg-falls-through-to-png",
+      "tree": {
+        "workspace/.meowcode/skills/emptysvg/SKILL.md": "---\nname: emptysvg\ndescription: d\n---\nbody"
+      },
+      "binaries": {
+        "workspace/.meowcode/skills/emptysvg/icon.svg": "",
+        "workspace/.meowcode/skills/emptysvg/icon.png": "89504e470d0a1a0a"
+      }
+    },
+    {
+      "name": "skills.icon.oversized-svg-falls-through-to-png",
+      "tree": {
+        "workspace/.meowcode/skills/bigsvg/SKILL.md": "---\nname: bigsvg\ndescription: d\n---\nbody"
+      },
+      "binaries": {
+        "workspace/.meowcode/skills/bigsvg/icon.svg": [
+          120,
+          65537
+        ],
+        "workspace/.meowcode/skills/bigsvg/icon.png": "89504e470d0a1a0a"
+      }
+    },
+    {
+      "name": "skills.icon.oversized-only-has-no-icon-url",
+      "tree": {
+        "workspace/.meowcode/skills/toobig/SKILL.md": "---\nname: toobig\ndescription: d\n---\nbody"
+      },
+      "binaries": {
+        "workspace/.meowcode/skills/toobig/icon.svg": [
+          120,
+          65537
+        ],
+        "workspace/.meowcode/skills/toobig/icon.png": [
+          121,
+          65537
+        ]
+      }
+    },
+    {
+      "name": "skills.icon.exactly-64-kib-is-accepted",
+      "tree": {
+        "workspace/.meowcode/skills/exact/SKILL.md": "---\nname: exact\ndescription: d\n---\nbody"
+      },
+      "binaries": {
+        "workspace/.meowcode/skills/exact/icon.png": [
+          122,
+          65536
+        ]
+      }
+    },
+    {
+      "name": "skills.icon.missing",
+      "tree": {
+        "workspace/.meowcode/skills/noicon/SKILL.md": "---\nname: noicon\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/other/SKILL.md": "---\nname: other\ndescription: d\n---\nbody"
+      },
+      "binaries": {
+        "workspace/.meowcode/skills/noicon/icon.gif": "676966",
+        "workspace/.meowcode/skills/other/ICON.SVG": "7570706572"
+      }
+    },
+    {
+      "name": "skills.icon.base64-padding-for-one-two-and-three-byte-files",
+      "tree": {
+        "workspace/.meowcode/skills/one/SKILL.md": "---\nname: one\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/two/SKILL.md": "---\nname: two\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/three/SKILL.md": "---\nname: three\ndescription: d\n---\nbody",
+        "workspace/.meowcode/skills/binary/SKILL.md": "---\nname: binary\ndescription: d\n---\nbody"
+      },
+      "binaries": {
+        "workspace/.meowcode/skills/one/icon.png": "ff",
+        "workspace/.meowcode/skills/two/icon.png": "fffe",
+        "workspace/.meowcode/skills/three/icon.png": "fffefd",
+        "workspace/.meowcode/skills/binary/icon.svg": "00017f80ff"
+      }
+    },
+    {
+      "name": "skills.cwd.query-selects-the-project-layer",
+      "query": {
+        "cwd": "<root>/other-workspace"
+      },
+      "tree": {
+        "workspace/.meowcode/skills/default/SKILL.md": "---\nname: default\ndescription: 默认工作区\n---\nbody",
+        "other-workspace/.meowcode/skills/other/SKILL.md": "---\nname: other\ndescription: 另一个工作区\n---\nbody",
+        ".meowcode/skills/shared/SKILL.md": "---\nname: shared\ndescription: user 层\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.cwd.empty-falls-back-to-the-workspace",
+      "query": {
+        "cwd": ""
+      },
+      "tree": {
+        "workspace/.meowcode/skills/default/SKILL.md": "---\nname: default\ndescription: 默认工作区\n---\nbody",
+        "other-workspace/.meowcode/skills/other/SKILL.md": "---\nname: other\ndescription: 另一个工作区\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.cwd.whitespace-falls-back-to-the-workspace",
+      "query": {
+        "cwd": "   "
+      },
+      "tree": {
+        "workspace/.meowcode/skills/default/SKILL.md": "---\nname: default\ndescription: 默认工作区\n---\nbody"
+      }
+    },
+    {
+      "name": "skills.cwd.missing-directory-is-an-empty-list",
+      "query": {
+        "cwd": "<root>/nowhere"
+      },
+      "tree": {
+        ".meowcode/skills/shared/SKILL.md": "---\nname: shared\ndescription: user 层\n---\nbody"
+      }
+    }
+  ]
+}

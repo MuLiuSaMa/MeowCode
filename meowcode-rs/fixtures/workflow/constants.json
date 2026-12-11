@@ -1,0 +1,17 @@
+{
+  "mainLaneId": "main",
+  "defaultMaxRepairs": 3,
+  "gatedTools": [
+    "write_file",
+    "edit_file",
+    "multi_edit",
+    "apply_patch",
+    "delete_file",
+    "move_file",
+    "run_command",
+    "task",
+    "browser_navigate",
+    "browser_click",
+    "browser_type"
+  ]
+}

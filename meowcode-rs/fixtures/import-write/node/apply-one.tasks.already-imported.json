@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "skipped"
+  },
+  "tree": {
+    "sessions/2026-10-17T13-51-46-521Z_D-ws.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<id-0>\",\"cwd\":\"D:\\\\ws\",\"createdAt\":\"2026-10-17T13:51:46.521Z\",\"description\":\"qoder-chat:q-sess-1\"}\n",
+    "sessions/index.json": "{\"version\":1,\"files\":{\"2026-10-17T13-51-46-521Z_D-ws.jsonl\":{\"id\":\"<id-0>\",\"cwd\":\"D:\\\\ws\",\"createdAt\":\"2026-10-17T13:51:46.521Z\",\"updatedAt\":\"<updatedAt>\",\"title\":null,\"messageCount\":0,\"size\":165,\"mtimeMs\":<mtimeMs>}}}"
+  }
+}

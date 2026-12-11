@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"disk_system\"],\"reasons\":[\"diskutil 擦除或重分区会破坏磁盘数据\"]}",
+  "throws": false
+}

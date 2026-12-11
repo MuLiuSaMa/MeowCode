@@ -1,0 +1,38 @@
+{
+  "name": "dangling-user",
+  "sessionId": "00000000-0000-4000-8000-000000000000",
+  "before": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"default\"}\n{\"type\":\"message\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"sent before crash\"}}\n",
+  "after": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"default\"}\n{\"type\":\"message\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"sent before crash\"}}\n{\"type\":\"turn_end\",\"id\":\"0000000500004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"recovered-00000004\",\"status\":\"interrupted\",\"error\":\"The app was restarted before this turn started.\"}\n{\"type\":\"recovery\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"actions\":[\"closed dangling user message\"]}\n",
+  "partialBefore": null,
+  "partialAfter": null,
+  "recovery": {
+    "recovered": true,
+    "interrupted": true,
+    "actions": [
+      "closed dangling user message"
+    ],
+    "approvalMode": "ask",
+    "mode": "default",
+    "agentProfile": "standard",
+    "harnessArchitecture": null,
+    "lastUsageInputTokens": null,
+    "lastUsageAnchor": null,
+    "lastError": null
+  },
+  "recoveryJson": "{\"recovered\":true,\"interrupted\":true,\"actions\":[\"closed dangling user message\"],\"approvalMode\":\"ask\",\"mode\":\"default\",\"agentProfile\":\"standard\",\"harnessArchitecture\":null,\"lastUsageInputTokens\":null,\"lastUsageAnchor\":null,\"lastError\":null}",
+  "recoveryIds": [
+    "00000004-0000-4000-8000-000000000000",
+    "00000005-0000-4000-8000-000000000000",
+    "00000006-0000-4000-8000-000000000000"
+  ],
+  "recoveryDates": [
+    "2026-01-01T00:00:03.000Z",
+    "2026-01-01T00:00:04.000Z"
+  ],
+  "tree": {
+    "dirs": [],
+    "files": [
+      "<sessionFile>"
+    ]
+  }
+}

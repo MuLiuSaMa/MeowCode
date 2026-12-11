@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"patch\":\"diff --git a/fresh.txt b/fresh.txt\\nnew file mode 100644\\n--- /dev/null\\n+++ b/fresh.txt\\n@@ -0,0 +1,2 @@\\n+first line\\n+second line\",\"binary\":false,\"truncated\":false,\"added\":2,\"removed\":0}"
+    }
+  ],
+  "shas": {}
+}

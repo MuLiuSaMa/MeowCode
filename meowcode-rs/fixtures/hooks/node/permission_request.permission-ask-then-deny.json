@@ -1,0 +1,33 @@
+{
+  "resultText": "{\"permission\":\"deny\",\"reason\":\"final\"}",
+  "eventText": "{\"toolName\":\"run_command\",\"input\":{\"command\":\"ls\"}}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    },
+    {
+      "pluginId": "p2",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

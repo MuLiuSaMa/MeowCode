@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_found\",\"message\":\"marketplace item not found: plugin/my-skill\"}}",
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "marketplace item not found: plugin/my-skill"
+        }
+      },
+      "requests": []
+    }
+  ]
+}

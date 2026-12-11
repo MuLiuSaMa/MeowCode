@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {
+      "error": {
+        "code": "invalid_path",
+        "message": "Workspace is not a directory: <root>\\plain.txt"
+      }
+    }
+  ],
+  "probes": [],
+  "tree": null
+}

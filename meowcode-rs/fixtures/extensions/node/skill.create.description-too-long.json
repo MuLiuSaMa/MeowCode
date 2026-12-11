@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"description 过长（最多 200 字符）\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

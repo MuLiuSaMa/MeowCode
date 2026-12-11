@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"dirname\",\"name\":\"dirname\",\"description\":\"desc only\",\"source\":\"project\"},{\"id\":\"withname\",\"name\":\"real-name\",\"description\":\"d\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "dirname",
+        "name": "dirname",
+        "description": "desc only",
+        "source": "project"
+      },
+      {
+        "id": "withname",
+        "name": "real-name",
+        "description": "d",
+        "source": "project"
+      }
+    ]
+  }
+}

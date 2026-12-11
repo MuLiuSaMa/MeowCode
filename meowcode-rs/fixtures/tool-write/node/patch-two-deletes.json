@@ -1,0 +1,12 @@
+{
+  "name": "patch-two-deletes",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\ndeleted a.txt\ndeleted b.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

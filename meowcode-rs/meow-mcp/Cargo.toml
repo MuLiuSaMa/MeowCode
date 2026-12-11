@@ -1,0 +1,23 @@
+[package]
+name = "meow-mcp"
+description = "MeowCode 的 MCP 客户端与配置解析（对齐 src/plugins/mcp.ts）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+# stdio 传输要 spawn 子进程：workspace 的 tokio 没开 `process`，这里补上（其余特性沿用）。
+tokio = { workspace = true, features = ["process"] }
+# HTTP 复用 `meow-providers::net`（`Transport` / `ReqwestTransport` / `ByteStream` / `LineSplitter`），
+# 刻意不再引第二套 reqwest：代理、超时与 SSE 分帧口径必须和模型请求那条路一致。
+meow-providers = { path = "../meow-providers" }
+# 保留动态工具名要用内置工具名清单（`RESERVED_DYNAMIC_TOOL_NAMES`），不复制一份。
+meow-tools = { path = "../meow-tools" }
+# `net::ByteStream` 是 `futures_core::Stream`，消费它需要 StreamExt。
+futures-util = "0.3"
+# 落盘文件名与 OAuth 状态文件的临时名都带 8 位随机后缀（Node 用 `randomUUID().slice(0, 8)`）。
+uuid = { version = "1", features = ["v4"] }

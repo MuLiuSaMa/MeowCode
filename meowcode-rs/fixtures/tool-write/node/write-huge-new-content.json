@@ -1,0 +1,19 @@
+{
+  "name": "write-huge-new-content",
+  "tool": "write_file",
+  "result": {
+    "output": "Created huge.txt (5000000 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "huge.txt": {
+        "$fill": {
+          "byte": 97,
+          "size": 5000000
+        }
+      }
+    }
+  }
+}

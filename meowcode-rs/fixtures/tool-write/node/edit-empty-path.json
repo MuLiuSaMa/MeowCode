@@ -1,0 +1,12 @@
+{
+  "name": "edit-empty-path",
+  "tool": "edit_file",
+  "result": {
+    "output": "ws is a directory, not a file.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

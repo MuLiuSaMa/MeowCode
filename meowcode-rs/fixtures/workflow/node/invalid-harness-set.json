@@ -1,0 +1,1007 @@
+{
+  "name": "invalid-harness-set",
+  "harness": {
+    "kind": "document",
+    "document": {
+      "version": 1,
+      "nodes": [
+        {
+          "id": "T1",
+          "type": "tier",
+          "data": {
+            "id": "T1",
+            "name": "层级-T1"
+          }
+        },
+        {
+          "id": "G4",
+          "type": "gate",
+          "data": {
+            "id": "G4",
+            "name": "实现"
+          }
+        },
+        {
+          "id": "implementer",
+          "type": "role",
+          "data": {
+            "id": "implementer",
+            "name": "角色-implementer",
+            "role": "implementer"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "t1-g4",
+          "source": "T1",
+          "target": "G4",
+          "type": "tier-gate",
+          "order": 1
+        },
+        {
+          "id": "g4-implementer",
+          "source": "G4",
+          "target": "implementer",
+          "type": "gate-role"
+        }
+      ]
+    }
+  },
+  "maxRepairs": null,
+  "steps": [
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 2,
+          "nodes": [
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现"
+              }
+            },
+            {
+              "id": "implementer",
+              "type": "role",
+              "data": {
+                "id": "implementer",
+                "name": "角色-implementer",
+                "role": "implementer"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": "nope",
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现"
+              }
+            },
+            {
+              "id": "implementer",
+              "type": "role",
+              "data": {
+                "id": "implementer",
+                "name": "角色-implementer",
+                "role": "implementer"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现"
+              }
+            },
+            {
+              "id": "implementer",
+              "type": "role",
+              "data": {
+                "id": "implementer",
+                "name": "角色-implementer",
+                "role": "implementer"
+              }
+            },
+            {
+              "id": "wizard",
+              "type": "role",
+              "data": {
+                "id": "wizard",
+                "name": "角色-wizard",
+                "role": "wizard"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现",
+                "onFail": "loop-to:ghost"
+              }
+            },
+            {
+              "id": "implementer",
+              "type": "role",
+              "data": {
+                "id": "implementer",
+                "name": "角色-implementer",
+                "role": "implementer"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现"
+              }
+            },
+            {
+              "id": "implementer",
+              "type": "role",
+              "data": {
+                "id": "implementer",
+                "name": "角色-implementer",
+                "role": "implementer"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            },
+            {
+              "id": "ghost",
+              "source": "ghost",
+              "target": "G4",
+              "type": "tier-gate"
+            }
+          ]
+        }
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现"
+              }
+            },
+            {
+              "id": "implementer",
+              "type": "role",
+              "data": {
+                "id": "implementer",
+                "name": "角色-implementer",
+                "role": "implementer"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": "one"
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": null
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "old graph"
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T1, single lane \"main\"): old graph\nRoute from the architecture graph: G4(实现, by implementer).\nDispatch gates with task(agent_type=<role>, lane_id=\"main\"). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T1, single lane \\\"main\\\"): old graph\\nRoute from the architecture graph: G4(实现, by implementer).\\nDispatch gates with task(agent_type=<role>, lane_id=\\\"main\\\"). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: old graph\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "old graph",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "old graph",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "old graph",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "old graph",
+              "status": "active",
+              "gates": {
+                "G4": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: old graph\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"old graph\",\"lanes\":[{\"id\":\"main\",\"objective\":\"old graph\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"old graph\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"old graph\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现"
+              }
+            },
+            {
+              "id": "G5",
+              "type": "gate",
+              "data": {
+                "id": "G5",
+                "name": "评审"
+              }
+            },
+            {
+              "id": "implementer",
+              "type": "role",
+              "data": {
+                "id": "implementer",
+                "name": "角色-implementer",
+                "role": "implementer"
+              }
+            },
+            {
+              "id": "reviewer",
+              "type": "role",
+              "data": {
+                "id": "reviewer",
+                "name": "角色-reviewer",
+                "role": "reviewer"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "t1-g5",
+              "source": "T1",
+              "target": "G5",
+              "type": "tier-gate",
+              "order": 2
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            },
+            {
+              "id": "g5-reviewer",
+              "source": "G5",
+              "target": "reviewer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": false,
+      "expectJson": "false",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: old graph\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "old graph",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "old graph",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "old graph",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "old graph",
+              "status": "active",
+              "gates": {
+                "G4": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: old graph\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"old graph\",\"lanes\":[{\"id\":\"main\",\"objective\":\"old graph\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"old graph\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"old graph\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "implementer",
+        "agentId": "i1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "main",
+        "gateId": "G4",
+        "message": "Gate G4 passed for lane \"main\" — lane done."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"main\",\"gateId\":\"G4\",\"message\":\"Gate G4 passed for lane \\\"main\\\" — lane done.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T1",
+          "taskShape": "old graph",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "old graph",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "done",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "passed"
+              },
+              "closers": {
+                "G4": "i1"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "old graph",
+          "completed": true,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "old graph",
+              "status": "done",
+              "gates": {
+                "G4": "passed"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T1\",\"taskShape\":\"old graph\",\"lanes\":[{\"id\":\"main\",\"objective\":\"old graph\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"done\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"passed\"},\"closers\":{\"G4\":\"i1\"},\"repairCount\":0}],\"completed\":true},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"old graph\",\"completed\":true,\"lanes\":[{\"id\":\"main\",\"objective\":\"old graph\",\"status\":\"done\",\"gates\":{\"G4\":\"passed\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "G4",
+              "type": "gate",
+              "data": {
+                "id": "G4",
+                "name": "实现"
+              }
+            },
+            {
+              "id": "G5",
+              "type": "gate",
+              "data": {
+                "id": "G5",
+                "name": "评审"
+              }
+            },
+            {
+              "id": "implementer",
+              "type": "role",
+              "data": {
+                "id": "implementer",
+                "name": "角色-implementer",
+                "role": "implementer"
+              }
+            },
+            {
+              "id": "reviewer",
+              "type": "role",
+              "data": {
+                "id": "reviewer",
+                "name": "角色-reviewer",
+                "role": "reviewer"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g4",
+              "source": "T1",
+              "target": "G4",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "t1-g5",
+              "source": "T1",
+              "target": "G5",
+              "type": "tier-gate",
+              "order": 2
+            },
+            {
+              "id": "g4-implementer",
+              "source": "G4",
+              "target": "implementer",
+              "type": "gate-role"
+            },
+            {
+              "id": "g5-reviewer",
+              "source": "G5",
+              "target": "reviewer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": true,
+      "expectJson": "true",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T1",
+          "taskShape": "old graph",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "old graph",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "done",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "passed"
+              },
+              "closers": {
+                "G4": "i1"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "old graph",
+          "completed": true,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "old graph",
+              "status": "done",
+              "gates": {
+                "G4": "passed"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T1\",\"taskShape\":\"old graph\",\"lanes\":[{\"id\":\"main\",\"objective\":\"old graph\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"done\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"passed\"},\"closers\":{\"G4\":\"i1\"},\"repairCount\":0}],\"completed\":true},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"old graph\",\"completed\":true,\"lanes\":[{\"id\":\"main\",\"objective\":\"old graph\",\"status\":\"done\",\"gates\":{\"G4\":\"passed\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "new graph"
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T1, single lane \"main\"): new graph\nRoute from the architecture graph: G4(实现, by implementer) → G5(评审, by reviewer).\nDispatch gates with task(agent_type=<role>, lane_id=\"main\"). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T1, single lane \\\"main\\\"): new graph\\nRoute from the architecture graph: G4(实现, by implementer) → G5(评审, by reviewer).\\nDispatch gates with task(agent_type=<role>, lane_id=\\\"main\\\"). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: new graph\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "new graph",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "new graph",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "new graph",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "new graph",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: new graph\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"new graph\",\"lanes\":[{\"id\":\"main\",\"objective\":\"new graph\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"new graph\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"new graph\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "reset",
+      "input": {},
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    }
+  ]
+}

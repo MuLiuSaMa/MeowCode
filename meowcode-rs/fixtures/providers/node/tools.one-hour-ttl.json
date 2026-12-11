@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "name": "a",
+      "description": "a 的说明",
+      "input_schema": {
+        "type": "object"
+      },
+      "cache_control": {
+        "type": "ephemeral",
+        "ttl": "1h"
+      }
+    }
+  ]
+}

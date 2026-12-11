@@ -1,0 +1,4 @@
+{
+  "resultText": "--- /dev/null\n+++ b/n.txt\n@@\n+ 123\n\\ No newline at end of file",
+  "throws": false
+}

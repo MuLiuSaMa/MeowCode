@@ -1,0 +1,67 @@
+{
+  "name": "append.tool-digests-filter-falsy-pairs",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:01:25.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendToolDigests",
+      "uuids": [
+        "00000089-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:26.000Z"
+      ],
+      "ret": "\"0000008900004000\"",
+      "error": null
+    },
+    {
+      "op": "appendToolDigests",
+      "uuids": [
+        "00000090-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:27.000Z"
+      ],
+      "ret": null,
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'callId')"
+      }
+    },
+    {
+      "op": "appendToolDigests",
+      "uuids": [
+        "00000091-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:28.000Z"
+      ],
+      "ret": null,
+      "error": {
+        "name": "TypeError",
+        "message": "digests.filter is not a function"
+      }
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000092-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:01:25.000Z\"}\n{\"type\":\"tool_digest\",\"id\":\"0000008900004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:01:26.000Z\",\"digests\":[{\"callId\":\"c1\",\"digest\":\"纪要\"},{\"callId\":\"c3\",\"digest\":\"第二条\"}]}\n"
+    }
+  }
+}

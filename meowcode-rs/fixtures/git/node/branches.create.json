@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"branch\":\"feature/x\"}"
+    },
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"current\":\"feature/x\",\"detached\":false,\"branches\":[{\"name\":\"feature/x\",\"sha\":\"6120bb8\",\"current\":true},{\"name\":\"main\",\"sha\":\"6120bb8\",\"current\":false}]}"
+    }
+  ],
+  "shas": {}
+}

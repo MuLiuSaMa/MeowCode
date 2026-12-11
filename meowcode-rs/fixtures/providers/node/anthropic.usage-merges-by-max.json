@@ -1,0 +1,15 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "usage": {
+      "inputTokens": 160,
+      "uncachedInputTokens": 100,
+      "outputTokens": 7,
+      "cacheReadTokens": 50,
+      "cacheWriteTokens": 10
+    }
+  }
+}

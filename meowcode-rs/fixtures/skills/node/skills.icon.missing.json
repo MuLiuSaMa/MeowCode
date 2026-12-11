@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"noicon\",\"name\":\"noicon\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"other\",\"name\":\"other\",\"description\":\"d\",\"source\":\"project\",\"iconUrl\":\"data:image/svg+xml;base64,dXBwZXI=\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "noicon",
+        "name": "noicon",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "other",
+        "name": "other",
+        "description": "d",
+        "source": "project",
+        "iconUrl": "data:image/svg+xml;base64,dXBwZXI="
+      }
+    ]
+  }
+}

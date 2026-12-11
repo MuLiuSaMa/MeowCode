@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"conflict\",\"message\":\"mcp/demo-manual is already installed from the marketplace\"}}",
+      "body": {
+        "error": {
+          "code": "conflict",
+          "message": "mcp/demo-manual is already installed from the marketplace"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"source\":\"trae\",\"installedAt\":\"<now>\"}"
+  }
+}

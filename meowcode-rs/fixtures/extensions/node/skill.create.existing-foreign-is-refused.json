@@ -1,0 +1,8 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"技能 taken 已存在且不是 AI 创建的，拒绝覆盖\"}",
+  "tree": {
+    ".meowcode/skills/taken/SKILL.md": "---\nname: taken\ndescription: hand\n---\n"
+  },
+  "skillCalls": 0,
+  "reloadIds": []
+}

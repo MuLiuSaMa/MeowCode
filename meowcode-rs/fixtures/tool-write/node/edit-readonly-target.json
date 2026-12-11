@@ -1,0 +1,14 @@
+{
+  "name": "edit-readonly-target",
+  "tool": "edit_file",
+  "result": {
+    "output": "EPERM: operation not permitted, open '<root>\\ro.txt'",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "ro.txt": "b2xkCg=="
+    }
+  }
+}

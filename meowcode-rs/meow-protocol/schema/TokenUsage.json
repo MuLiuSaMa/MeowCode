@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TokenUsage",
+  "description": "一段 token 用量，与 `src/agent/types.ts` 的 `TokenUsage` 同形。\n\n五个字段都可缺省：Node 端用条件展开，`undefined` 的字段不出现在 JSON 里（与 `null` 不同）。\n\n数值按 JS 的 number 语义参与运算（`Math.max` / `Math.min` / 相等比较），所以推导过程用 f64； 落盘时用 `u32`——线上整数一律 u32（ts-rs 把 64 位整数映射成 `bigint`，Node 端是 `number`）。 token 数按定义是非负整数，负数只会是服务商报错：那时 Rust 夹到 0，Node 原样输出。",
+  "type": "object",
+  "properties": {
+    "cacheReadTokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "cacheWriteTokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "inputTokens": {
+      "description": "总输入（含缓存读写）",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "outputTokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "uncachedInputTokens": {
+      "description": "既没命中也没写入缓存的输入；命中率的分母靠它跨协议对齐",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0.0
+    }
+  }
+}

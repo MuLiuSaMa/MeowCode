@@ -1,0 +1,56 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "usage": {}
+  },
+  "request": {
+    "model": "glm-4.6",
+    "max_tokens": 8192,
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "hi"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "reasoning_effort": "high"
+  },
+  "requests": [
+    {
+      "model": "glm-4.6",
+      "max_tokens": 8192,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "hi"
+            }
+          ]
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    }
+  ],
+  "urls": [
+    "https://gw.example.com/v1/messages"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "anthropic-version": "2023-06-01",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

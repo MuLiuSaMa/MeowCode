@@ -1,0 +1,61 @@
+{
+  "name": "apply.updates-and-rejections",
+  "steps": [
+    {
+      "op": "applyLearningOps",
+      "uuids": [
+        "00000061-0000-4000-8000-000000000000",
+        "00000064-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:07.000Z",
+        "2026-01-01T00:01:08.000Z",
+        "2026-01-01T00:01:09.000Z",
+        "2026-01-01T00:01:10.000Z",
+        "2026-01-01T00:01:11.000Z",
+        "2026-01-01T00:01:12.000Z",
+        "2026-01-01T00:01:13.000Z"
+      ],
+      "ret": "{\"applied\":[\"project:skill:deploy\",\"project:skill:deploy\",\"project:profile:先跑测试\",\"user:guideline:z8ssa6\"],\"rejected\":[{\"id\":\"project:skill:unsafe\",\"reason\":\"suggests bypassing verification (跳过(?:验证|核验|检查|测试))\"},{\"id\":\"project:proposal:Bad Name\",\"reason\":\"invalid name or empty content\"}]}",
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000064\",\"ts\":\"2026-01-01T00:01:09.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"deploy\",\"revision\":2,\"snapshotId\":\"1\",\"actor\":\"model\",\"reason\":\"补充参数\"},{\"id\":\"00000061\",\"ts\":\"2026-01-01T00:01:08.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"deploy\",\"revision\":1,\"actor\":\"model\",\"reason\":\"模型主动\"}]",
+      "error": null
+    },
+    {
+      "op": "readProfile",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"traits\":[{\"dimension\":\"rigor\",\"statement\":\"先跑测试\",\"confidence\":0.95,\"evidence\":[\"s11:turn1\"],\"lastConfirmed\":\"2026-01-01\",\"status\":\"active\",\"userStated\":true}],\"updatedAt\":\"2026-01-01T00:01:11.000Z\"}",
+      "error": null
+    },
+    {
+      "op": "readGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"items\":[{\"id\":\"stable-id\",\"text\":\"用户层的经验\",\"trigger\":{\"keyword\":\"部署\"},\"status\":\"tentative\",\"confidence\":0.4,\"created\":\"2026-01-01\"}],\"updatedAt\":\"2026-01-01T00:01:13.000Z\"}",
+      "error": null
+    }
+  ],
+  "files": {
+    "home/.meowcode/learning/guidelines.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"items\": [\n    {\n      \"id\": \"stable-id\",\n      \"text\": \"用户层的经验\",\n      \"trigger\": {\n        \"keyword\": \"部署\"\n      },\n      \"status\": \"tentative\",\n      \"confidence\": 0.4,\n      \"created\": \"2026-01-01\"\n    }\n  ],\n  \"updatedAt\": \"2026-01-01T00:01:13.000Z\"\n}"
+    },
+    "workspace/.meowcode/learning/history/skill/deploy/1.md": {
+      "utf8": "---\nname: deploy\ndescription: 部署\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm deploy --host prod\n"
+    },
+    "workspace/.meowcode/learning/journal.jsonl": {
+      "utf8": "{\"id\":\"00000061\",\"ts\":\"2026-01-01T00:01:08.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"deploy\",\"revision\":1,\"actor\":\"model\",\"reason\":\"模型主动\"}\n{\"id\":\"00000064\",\"ts\":\"2026-01-01T00:01:09.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"deploy\",\"revision\":2,\"snapshotId\":\"1\",\"actor\":\"model\",\"reason\":\"补充参数\"}\n"
+    },
+    "workspace/.meowcode/learning/profile.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"traits\": [\n    {\n      \"dimension\": \"rigor\",\n      \"statement\": \"先跑测试\",\n      \"confidence\": 0.95,\n      \"evidence\": [\n        \"s11:turn1\"\n      ],\n      \"lastConfirmed\": \"2026-01-01\",\n      \"status\": \"active\",\n      \"userStated\": true\n    }\n  ],\n  \"updatedAt\": \"2026-01-01T00:01:11.000Z\"\n}"
+    },
+    "workspace/.meowcode/learning/skills/deploy/SKILL.md": {
+      "utf8": "---\nname: deploy\ndescription: 部署\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 2\nevidence: 2\n---\n\npnpm deploy --host prod --dry-run\n"
+    }
+  }
+}

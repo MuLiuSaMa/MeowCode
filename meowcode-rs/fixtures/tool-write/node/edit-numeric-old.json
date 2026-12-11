@@ -1,0 +1,14 @@
+{
+  "name": "edit-numeric-old",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.txt\n--- a/a.txt\n+++ b/a.txt\n- 5\n+ y\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "eQo="
+    }
+  }
+}

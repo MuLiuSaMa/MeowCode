@@ -1,0 +1,19 @@
+{
+  "name": "write-huge-crlf-target",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote a.txt (5000000 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": {
+        "$fill": {
+          "byte": 97,
+          "size": 5000000
+        }
+      }
+    }
+  }
+}

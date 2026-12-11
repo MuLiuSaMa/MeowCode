@@ -1,0 +1,4 @@
+{
+  "resultText": "move src/app.ts → lib/app.ts\n--- a/src/app.ts\n+++ b/src/app.ts\n@@\n- const a = 1;\n\\ No newline at end of file\n--- /dev/null\n+++ b/lib/app.ts\n@@\n+ const a = 1;",
+  "throws": false
+}

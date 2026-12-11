@@ -1,0 +1,14 @@
+{
+  "name": "edit-not-found-large-file",
+  "tool": "edit_file",
+  "result": {
+    "output": "oldString was not found in a.txt.\nThe file has 100 lines and no line contains \"zzz\". Re-read the region you meant to change.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "cm93IDAKcm93IDEKcm93IDIKcm93IDMKcm93IDQKcm93IDUKcm93IDYKcm93IDcKcm93IDgKcm93IDkKcm93IDEwCnJvdyAxMQpyb3cgMTIKcm93IDEzCnJvdyAxNApyb3cgMTUKcm93IDE2CnJvdyAxNwpyb3cgMTgKcm93IDE5CnJvdyAyMApyb3cgMjEKcm93IDIyCnJvdyAyMwpyb3cgMjQKcm93IDI1CnJvdyAyNgpyb3cgMjcKcm93IDI4CnJvdyAyOQpyb3cgMzAKcm93IDMxCnJvdyAzMgpyb3cgMzMKcm93IDM0CnJvdyAzNQpyb3cgMzYKcm93IDM3CnJvdyAzOApyb3cgMzkKcm93IDQwCnJvdyA0MQpyb3cgNDIKcm93IDQzCnJvdyA0NApyb3cgNDUKcm93IDQ2CnJvdyA0Nwpyb3cgNDgKcm93IDQ5CnJvdyA1MApyb3cgNTEKcm93IDUyCnJvdyA1Mwpyb3cgNTQKcm93IDU1CnJvdyA1Ngpyb3cgNTcKcm93IDU4CnJvdyA1OQpyb3cgNjAKcm93IDYxCnJvdyA2Mgpyb3cgNjMKcm93IDY0CnJvdyA2NQpyb3cgNjYKcm93IDY3CnJvdyA2OApyb3cgNjkKcm93IDcwCnJvdyA3MQpyb3cgNzIKcm93IDczCnJvdyA3NApyb3cgNzUKcm93IDc2CnJvdyA3Nwpyb3cgNzgKcm93IDc5CnJvdyA4MApyb3cgODEKcm93IDgyCnJvdyA4Mwpyb3cgODQKcm93IDg1CnJvdyA4Ngpyb3cgODcKcm93IDg4CnJvdyA4OQpyb3cgOTAKcm93IDkxCnJvdyA5Mgpyb3cgOTMKcm93IDk0CnJvdyA5NQpyb3cgOTYKcm93IDk3CnJvdyA5OApyb3cgOTk="
+    }
+  }
+}

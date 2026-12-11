@@ -1,0 +1,14 @@
+{
+  "name": "multi-level-all-exact",
+  "tool": "multi_edit",
+  "result": {
+    "output": "Edited a.txt (2 replacements)\n--- a/a.txt\n+++ b/a.txt\n  alpha\n-   beta  \n- gam—ma\n+ BETA\n+ GAMMA\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKQkVUQQpHQU1NQQo="
+    }
+  }
+}

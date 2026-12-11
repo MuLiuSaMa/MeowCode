@@ -1,0 +1,14 @@
+{
+  "name": "edit-replace-all-truthy-string",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.txt (2 replacements)\n--- a/a.txt\n+++ b/a.txt\n- x\n- x\n+ y\n+ y\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "eQp5Cg=="
+    }
+  }
+}

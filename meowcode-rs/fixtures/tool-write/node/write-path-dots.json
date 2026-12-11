@@ -1,0 +1,16 @@
+{
+  "name": "write-path-dots",
+  "tool": "write_file",
+  "result": {
+    "output": "Created a.txt (2 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [
+      "sub"
+    ],
+    "files": {
+      "sub/a.txt": "eAo="
+    }
+  }
+}

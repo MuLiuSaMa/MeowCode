@@ -1,0 +1,5747 @@
+{
+  "group": "run-code",
+  "recordedAt": "2026-12-05T00:00:00.000Z",
+  "platform": "win32",
+  "ripgrepPath": "D:\\MeowCode\\node_modules\\.pnpm\\@vscode+ripgrep-win32-x64@1.18.0\\node_modules\\@vscode\\ripgrep-win32-x64\\bin\\rg.exe",
+  "legacyOutputLabel": "gb18030",
+  "outsidePath": "C:/Users/MuLiu/AppData/Local/Temp/meow-exec-contract-outside.txt",
+  "outsideDir": "C:/Users/MuLiu/AppData/Local/Temp/meow-exec-contract-outside-dir",
+  "cases": [
+    {
+      "group": "run-code",
+      "id": "return-string",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return \"hello\";"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\nhello"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-number",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return 42;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\n42"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-bool",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return true;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\ntrue"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-null",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return null;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\nnull"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-undefined",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "const x = 1;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\n(no return value)"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-object",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return { a: 1, b: \"two\", c: [3] };"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\n{\"a\":1,\"b\":\"two\",\"c\":[3]}"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-array",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return [1, 2, 3];"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\n[1,2,3]"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-nested",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return { list: [{ k: \"v\" }], n: null };"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\n{\"list\":[{\"k\":\"v\"}],\"n\":null}"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-long",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return \"z\".repeat(20000);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\nzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n... [returned value truncated at 12000 chars]"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "return-cjk-long",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return \"中\".repeat(15000);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\n中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中\n... [returned value truncated at 12000 chars]"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "console-log",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "console.log(\"hi\", 1, { a: 2 }); return \"ok\";"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\nok"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "console: hi 1 {\"a\":2}"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "console-warn",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "console.warn(\"warned\"); return \"ok\";"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\nok"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "console.warn: warned"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "console-error",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "console.error(\"bad\"); return \"ok\";"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\nok"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "console.error: bad"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "console-info",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "console.info(\"info\"); return \"ok\";"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\nok"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "console: info"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "console-long-arg",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "console.log(\"x\".repeat(800)); return 1;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n1"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "console: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "console-undefined",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "console.log(undefined); return 1;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n1"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "console: undefined"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "console-circular",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "const o = {}; o.self = o; console.log(o); return 1;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n1"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "console: [unprintable]"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "throw-error",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "throw new Error(\"boom\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 0 internal call(s) in <SECS>s: Error: boom"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "throw-string",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "throw \"plain string\";"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 0 internal call(s) in <SECS>s: plain string"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "throw-object",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "throw { code: 7 };"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 0 internal call(s) in <SECS>s: [object Object]"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "async-await",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "const v = await Promise.resolve(7); return v;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\n7"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-read",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(\"a.txt\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\nalpha\nbeta\n"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "read(a.txt) -> 11 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-read-cjk",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(\"b.txt\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\ngamma\n"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "read(b.txt) -> 6 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-read-missing",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(\"nope.txt\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow.read: file not found: nope.txt"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-read-directory",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(\"sub\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow.read: sub is a directory, not a file."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-read-binary",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(\"bin.dat\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow.read: bin.dat looks like a binary file; only UTF-8 text is supported."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-read-empty-arg",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(\"\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow: read(path) expects a non-empty string."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-read-non-string",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(42);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow: read(path) expects a non-empty string."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-read-outside",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(\"../escape.txt\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: Path is outside the workspace: ../escape.txt"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-readMany",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.readMany([\"a.txt\"]);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"path\":\"a.txt\",\"content\":\"alpha\\nbeta\\n\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "readMany -> a.txt: 11 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-readMany-two",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.readMany([\"a.txt\", \"b.txt\"]);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": true,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"path\":\"a.txt\",\"content\":\"alpha\\nbeta\\n\"},{\"path\":\"b.txt\",\"content\":\"gamma\\n\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "readMany -> a.txt: 11 chars\nreadMany -> b.txt: 6 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-readMany-missing",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.readMany([\"a.txt\", \"nope.txt\"]);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": true,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"path\":\"a.txt\",\"content\":\"alpha\\nbeta\\n\"},{\"path\":\"nope.txt\",\"error\":\"meow.read: file not found: nope.txt\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "readMany -> a.txt: 11 chars\nreadMany -> nope.txt: ERROR meow.read: file not found: nope.txt"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-readMany-not-array",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.readMany(\"a.txt\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow.readMany expects an array of path strings."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-readMany-empty",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.readMany([]);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context\n[]"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-readMany-numbers",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.readMany([1, 2]);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": true,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"path\":\"1\",\"error\":\"meow.read: file not found: 1\"},{\"path\":\"2\",\"error\":\"meow.read: file not found: 2\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "readMany -> 1: ERROR meow.read: file not found: 1\nreadMany -> 2: ERROR meow.read: file not found: 2"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-listDir",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.listDir();"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"name\":\"a.txt\",\"type\":\"file\"},{\"name\":\"b.txt\",\"type\":\"file\"},{\"name\":\"bin.dat\",\"type\":\"file\"},{\"name\":\"sub\",\"type\":\"dir\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "listDir(.) -> 4 entries"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-listDir-sub",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.listDir(\"sub\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"name\":\"c.txt\",\"type\":\"file\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "listDir(sub) -> 1 entries"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-listDir-missing",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.listDir(\"nope\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: ENOENT: no such file or directory, scandir '<WS>\\nope'"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-listDir-non-string",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.listDir(7);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"name\":\"a.txt\",\"type\":\"file\"},{\"name\":\"b.txt\",\"type\":\"file\"},{\"name\":\"bin.dat\",\"type\":\"file\"},{\"name\":\"sub\",\"type\":\"dir\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "listDir(7) -> 4 entries"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-grep",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.grep(\"alpha\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"path\":\"a.txt\",\"line\":1,\"text\":\"alpha\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "grep(\"alpha\") -> 1 matches"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-grep-none",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.grep(\"zzz\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "grep(\"zzz\") -> 0 matches"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-grep-case-insensitive",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.grep(\"ALPHA\", { caseSensitive: false });"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"path\":\"a.txt\",\"line\":1,\"text\":\"alpha\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "grep(\"ALPHA\") -> 1 matches"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-grep-fixed",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.grep(\"alpha\", { fixed: true });"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"path\":\"a.txt\",\"line\":1,\"text\":\"alpha\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "grep(\"alpha\") -> 1 matches"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-grep-path",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.grep(\"delta\", { path: \"sub\" });"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[{\"path\":\"sub\\\\c.txt\",\"line\":1,\"text\":\"delta\"}]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "grep(\"delta\") -> 1 matches"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-grep-empty",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.grep(\"\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow: grep(pattern) expects a non-empty string."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-glob",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.glob(\"*.txt\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[\"a.txt\",\"b.txt\",\"sub\\\\c.txt\"]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "glob(\"*.txt\") -> 3 paths"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-glob-none",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.glob(\"*.md\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "glob(\"*.md\") -> 0 paths"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-glob-path",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.glob(\"*.txt\", { path: \"sub\" });"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[\"sub\\\\c.txt\"]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "glob(\"*.txt\") -> 1 paths"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-glob-max",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.glob(\"*.txt\", { maxResults: 1 });"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[\"a.txt\"]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "glob(\"*.txt\") -> 1 paths"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-glob-empty",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.glob(\"  \");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow: glob(pattern) expects a non-empty string."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-write",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.write(\"out.txt\", \"written\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":true,\"output\":\"fake:write_file:{\\\"path\\\":\\\"out.txt\\\",\\\"content\\\":\\\"written\\\"}\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "write(out.txt) -> ok"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-write-force",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.write(\"out.txt\", \"x\", { force: true });"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":true,\"output\":\"fake:write_file:{\\\"path\\\":\\\"out.txt\\\",\\\"content\\\":\\\"x\\\",\\\"force\\\":true}\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "write(out.txt) -> ok"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-write-non-string-content",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.write(\"out.txt\", 5);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":true,\"output\":\"fake:write_file:{\\\"path\\\":\\\"out.txt\\\",\\\"content\\\":\\\"5\\\"}\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "write(out.txt) -> ok"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-edit",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.edit(\"a.txt\", \"alpha\", \"ALPHA\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":true,\"output\":\"fake:edit_file:{\\\"path\\\":\\\"a.txt\\\",\\\"oldString\\\":\\\"alpha\\\",\\\"newString\\\":\\\"ALPHA\\\"}\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "edit(a.txt) -> ok"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-edit-replace-all",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.edit(\"a.txt\", \"a\", \"A\", { replaceAll: true });"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":true,\"output\":\"fake:edit_file:{\\\"path\\\":\\\"a.txt\\\",\\\"oldString\\\":\\\"a\\\",\\\"newString\\\":\\\"A\\\",\\\"replaceAll\\\":true}\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "edit(a.txt) -> ok"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-edit-missing-old",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.edit(\"a.txt\", \"\", \"x\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 0 internal call(s) in <SECS>s: Error: meow: edit(oldString) expects a non-empty string."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-multiEdit",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.multiEdit([{ path: \"a.txt\", oldString: \"alpha\", newString: \"A\" }]);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":true,\"output\":\"fake:multi_edit:{\\\"edits\\\":[{\\\"path\\\":\\\"a.txt\\\",\\\"oldString\\\":\\\"alpha\\\",\\\"newString\\\":\\\"A\\\"}]}\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "multiEdit() -> ok"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-multiEdit-empty",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.multiEdit([]);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 0 internal call(s) in <SECS>s: Error: meow.multiEdit expects a non-empty array of { path, oldString, newString }."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-multiEdit-not-array",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.multiEdit(\"x\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 0 internal call(s) in <SECS>s: Error: meow.multiEdit expects a non-empty array of { path, oldString, newString }."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-run",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.run(\"echo hi\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":true,\"output\":\"fake:run_command:{\\\"command\\\":\\\"echo hi\\\"}\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "run(echo hi) -> ok"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-run-empty",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.run(\"\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 0 internal call(s) in <SECS>s: Error: meow: run(command) expects a non-empty string."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-no-require",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return typeof require;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\nundefined"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-no-process",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return typeof process;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\nundefined"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-no-fetch",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return typeof fetch;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 0 internal call(s) in <SECS>s; internal outputs stayed out of context\nundefined"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-call-cap",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "for (let i = 0; i < 250; i++) await meow.read(\"a.txt\"); return 1;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 201 internal call(s) in <SECS>s: Error: run_code internal call cap (200) reached.\nRecent sandbox output:\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nFull log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "read(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars\nread(a.txt) -> 11 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-multiple-calls",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "const a = await meow.read(\"a.txt\"); const b = await meow.read(\"b.txt\"); return a.length + b.length;"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 2 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n17"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "read(a.txt) -> 11 chars\nread(b.txt) -> 6 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-then-chain",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return meow.read(\"a.txt\").then((t) => t.length);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n11"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "read(a.txt) -> 11 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "meow-promise-all",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "const rs = await Promise.all([meow.read(\"a.txt\"), meow.read(\"b.txt\")]); return rs.map((r) => r.length);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:ok>"
+      },
+      "sortLog": true,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 2 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n[11,6]"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "read(a.txt) -> 11 chars\nread(b.txt) -> 6 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "bridge-fail-write",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.write(\"out.txt\", \"x\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:fail>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":false,\"output\":\"denied write_file\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "write(out.txt) -> failed"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "bridge-fail-run",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.run(\"echo hi\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:fail>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":false,\"output\":\"denied run_command\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "run(echo hi) -> failed"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "bridge-fail-edit",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.edit(\"a.txt\", \"a\", \"b\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:fail>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\n{\"ok\":false,\"output\":\"denied edit_file\"}"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "edit(a.txt) -> failed"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "bridge-throw-write",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.write(\"out.txt\", \"x\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:throw>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: bridge refused write_file"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "bridge-throw-run",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.run(\"echo hi\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {
+        "hostToolBridge": "<fake:throw>"
+      },
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: bridge refused run_command"
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "no-bridge-write",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.write(\"out.txt\", \"x\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow.write: host write/command tools are unavailable in this context (read-only run_code)."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "no-bridge-edit",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.edit(\"a.txt\", \"a\", \"b\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow.edit: host write/command tools are unavailable in this context (read-only run_code)."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "no-bridge-multiEdit",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.multiEdit([{ path: \"a.txt\", oldString: \"a\", newString: \"b\" }]);"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow.multiEdit: host write/command tools are unavailable in this context (read-only run_code)."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "no-bridge-run",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.run(\"echo hi\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "[run_code] failed after 1 internal call(s) in <SECS>s: Error: meow.run: host write/command tools are unavailable in this context (read-only run_code)."
+      },
+      "tree": [
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    },
+    {
+      "group": "run-code",
+      "id": "no-bridge-read-still-works",
+      "kind": "tool",
+      "tool": "run_code",
+      "input": {
+        "code": "return await meow.read(\"a.txt\");"
+      },
+      "setup": [
+        {
+          "path": "a.txt",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "content": "gamma\n"
+        },
+        {
+          "path": "sub/c.txt",
+          "content": "delta\n"
+        },
+        {
+          "path": "bin.dat",
+          "binary": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "ok": true,
+        "output": "[run_code] 1 internal call(s) in <SECS>s; internal outputs stayed out of context; log: .meowcode/tool-output/run_code-<STAMP>-<RAND>.log\nalpha\nbeta\n"
+      },
+      "tree": [
+        {
+          "path": ".meowcode",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output",
+          "kind": "dir"
+        },
+        {
+          "path": ".meowcode/tool-output/run_code-<STAMP>-<RAND>.log",
+          "kind": "file",
+          "content": "read(a.txt) -> 11 chars"
+        },
+        {
+          "path": "a.txt",
+          "kind": "file",
+          "content": "alpha\nbeta\n"
+        },
+        {
+          "path": "b.txt",
+          "kind": "file",
+          "content": "gamma\n"
+        },
+        {
+          "path": "bin.dat",
+          "kind": "file",
+          "content": "<BINARY>"
+        },
+        {
+          "path": "sub",
+          "kind": "dir"
+        },
+        {
+          "path": "sub/c.txt",
+          "kind": "file",
+          "content": "delta\n"
+        }
+      ]
+    }
+  ]
+}

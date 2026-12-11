@@ -1,0 +1,13 @@
+{
+  "result": "{\"ok\":true,\"id\":\"empty-tools\",\"path\":\"<root>/.meowcode/plugins/empty-tools\"}",
+  "tree": {
+    ".meowcode/.marketplace/ai-plugin-empty-tools.json": "{\"id\":\"empty-tools\",\"createdAt\":\"<ts>\"}\n",
+    ".meowcode/.marketplace/manual-plugin-empty-tools.json": "{\"id\":\"empty-tools\",\"type\":\"plugin\",\"target\":\"plugins/empty-tools\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/plugins/empty-tools/index.ts": "// @meowcode name: 示例插件\n// @meowcode description: 演示用插件\nexport default (api) => {\n  api.registerTool({\n    name: \"word_count\",\n    description: \"统计字数\",\n    parameters: { type: \"object\", properties: {} },\n    execute: async () => ({ ok: true, output: \"1\" }),\n  });\n};\n",
+    ".meowcode/plugins/empty-tools/plugin.json": "{\n  \"id\": \"empty-tools\",\n  \"name\": \"示例插件\",\n  \"version\": \"0.0.1\",\n  \"apiVersion\": 2,\n  \"main\": \"index.ts\",\n  \"permissions\": [\n    \"tools\",\n    \"hooks\",\n    \"commands\",\n    \"storage\"\n  ]\n}\n"
+  },
+  "skillCalls": 0,
+  "reloadIds": [
+    "empty-tools"
+  ]
+}

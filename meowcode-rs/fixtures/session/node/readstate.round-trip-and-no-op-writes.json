@@ -1,0 +1,91 @@
+{
+  "name": "readstate.round-trip-and-no-op-writes",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:01:43.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "loadReadCoverage",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "saveReadCoverage",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "saveReadCoverage",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "loadReadCoverage",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "saveReadCoverage",
+      "uuids": [
+        "00000107-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "loadReadCoverage",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"path\":\"a.ts\",\"ranges\":[[1,20],[30,40]]}]",
+      "error": null
+    },
+    {
+      "op": "saveReadCoverage",
+      "uuids": [
+        "00000108-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "loadReadCoverage",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"path\":\"b.ts\",\"ranges\":[[1,2]]},{\"path\":\"c.ts\",\"ranges\":[]}]",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000109-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/.readstate/contract-session.json": {
+      "utf8": "[{\"path\":\"b.ts\",\"ranges\":[[1,2]]},{\"path\":\"c.ts\",\"ranges\":[]}]"
+    },
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:01:43.000Z\"}\n"
+    }
+  }
+}

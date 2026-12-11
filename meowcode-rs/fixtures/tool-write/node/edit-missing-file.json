@@ -1,0 +1,12 @@
+{
+  "name": "edit-missing-file",
+  "tool": "edit_file",
+  "result": {
+    "output": "nope.txt not found.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

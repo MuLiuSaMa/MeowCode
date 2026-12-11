@@ -1,0 +1,64 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"m1\",\"name\":\"a\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"m2\",\"name\":\"A\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"m9\",\"name\":\"skill 中文 03\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"m8\",\"name\":\"skill_中文_02\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"m7\",\"name\":\"skill-中文-01\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"m6\",\"name\":\"ss\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"m5\",\"name\":\"ß\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"m3\",\"name\":\"z\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"m4\",\"name\":\"Z\",\"description\":\"d\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "m1",
+        "name": "a",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "m2",
+        "name": "A",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "m9",
+        "name": "skill 中文 03",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "m8",
+        "name": "skill_中文_02",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "m7",
+        "name": "skill-中文-01",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "m6",
+        "name": "ss",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "m5",
+        "name": "ß",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "m3",
+        "name": "z",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "m4",
+        "name": "Z",
+        "description": "d",
+        "source": "project"
+      }
+    ]
+  }
+}

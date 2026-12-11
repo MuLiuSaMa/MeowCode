@@ -1,0 +1,22 @@
+{
+  "responses": [
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_found\",\"message\":\"community item not found: skill/ghost\"}}",
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "community item not found: skill/ghost"
+        }
+      },
+      "requests": [
+        "https://api.gitcode.com/api/v5/repos/MuLiuSaMa/MeowCode-Plugins/git/trees/main?recursive=1",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-0/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-4/item.json"
+      ]
+    }
+  ]
+}

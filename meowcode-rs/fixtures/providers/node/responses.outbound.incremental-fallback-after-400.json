@@ -1,0 +1,89 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "responseId": "resp_2"
+  },
+  "request": {
+    "model": "contract-model",
+    "input": [
+      {
+        "role": "user",
+        "content": "一"
+      },
+      {
+        "role": "assistant",
+        "content": "二"
+      },
+      {
+        "role": "user",
+        "content": "三"
+      }
+    ],
+    "stream": true,
+    "store": true
+  },
+  "firstRequest": {
+    "model": "contract-model",
+    "input": [
+      {
+        "role": "user",
+        "content": "三"
+      }
+    ],
+    "stream": true,
+    "store": true,
+    "previous_response_id": "resp_1"
+  },
+  "requests": [
+    {
+      "model": "contract-model",
+      "input": [
+        {
+          "role": "user",
+          "content": "三"
+        }
+      ],
+      "stream": true,
+      "store": true,
+      "previous_response_id": "resp_1"
+    },
+    {
+      "model": "contract-model",
+      "input": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "assistant",
+          "content": "二"
+        },
+        {
+          "role": "user",
+          "content": "三"
+        }
+      ],
+      "stream": true,
+      "store": true
+    }
+  ],
+  "urls": [
+    "https://api.example.com/v1/responses",
+    "https://api.example.com/v1/responses"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    },
+    {
+      "content-type": "application/json",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

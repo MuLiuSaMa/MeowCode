@@ -1,0 +1,14 @@
+{
+  "name": "edit-newstring-same-as-old",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.ts\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+    }
+  }
+}

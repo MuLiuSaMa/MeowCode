@@ -1,0 +1,82 @@
+{
+  "steps": [
+    {
+      "status": 201,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "workspace": "<root>/workspace",
+        "id": "custom-1",
+        "name": "我的架构",
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "main",
+              "type": "agent",
+              "data": {
+                "id": "main",
+                "name": "我的架构",
+                "description": "根 AgentRuntime（极简档）：只有 read_file / run_command；子 Agent 仅通用 / Explore，无门禁"
+              },
+              "position": {
+                "x": 40,
+                "y": 180
+              }
+            },
+            {
+              "id": "general",
+              "type": "role",
+              "data": {
+                "id": "general",
+                "name": "通用",
+                "description": "自包含任务：用命令行读写文件，也承载 MCP / 浏览器工具",
+                "role": "general"
+              },
+              "position": {
+                "x": 400,
+                "y": 100
+              }
+            },
+            {
+              "id": "explore",
+              "type": "role",
+              "data": {
+                "id": "explore",
+                "name": "探索",
+                "description": "只读检索与探索，成本最低；批量搜索、读文件后只回传结论与路径",
+                "role": "explore"
+              },
+              "position": {
+                "x": 400,
+                "y": 230
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "main-general",
+              "source": "main",
+              "target": "general",
+              "type": "agent-role"
+            },
+            {
+              "id": "main-explore",
+              "source": "main",
+              "target": "explore",
+              "type": "agent-role"
+            }
+          ],
+          "metadata": {
+            "description": "MeowCode 内置极简 Agent 架构：两个工具（read_file / run_command），无门禁，只有通用 / Explore 两个子 Agent",
+            "name": "我的架构",
+            "createdAt": "<ts>"
+          }
+        }
+      },
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"我的架构\",\n        \"description\": \"根 AgentRuntime（极简档）：只有 read_file / run_command；子 Agent 仅通用 / Explore，无门禁\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 180\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"通用\",\n        \"description\": \"自包含任务：用命令行读写文件，也承载 MCP / 浏览器工具\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"explore\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"explore\",\n        \"name\": \"探索\",\n        \"description\": \"只读检索与探索，成本最低；批量搜索、读文件后只回传结论与路径\",\n        \"role\": \"explore\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 230\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    },\n    {\n      \"id\": \"main-explore\",\n      \"source\": \"main\",\n      \"target\": \"explore\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"description\": \"MeowCode 内置极简 Agent 架构：两个工具（read_file / run_command），无门禁，只有通用 / Explore 两个子 Agent\",\n    \"name\": \"我的架构\",\n    \"createdAt\": \"<ts>\"\n  }\n}\n"
+      }
+    }
+  ]
+}

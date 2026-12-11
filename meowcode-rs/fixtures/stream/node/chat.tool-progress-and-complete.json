@@ -1,0 +1,34 @@
+{
+  "chunks": [
+    "{\"type\":\"tool_progress\",\"count\":1,\"tool\":\"second\",\"names\":[\"second\"],\"chars\":5}",
+    "{\"type\":\"tool_progress\",\"count\":2,\"tool\":\"first\",\"names\":[\"second\",\"first\"],\"path\":\"src/a.rs\",\"chars\":23}",
+    "{\"type\":\"tool_call_complete\",\"call\":{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"first\",\"arguments\":\"{\\\"path\\\":\\\"src/a.rs\\\"}\"}}}",
+    "{\"type\":\"tool_progress\",\"count\":2,\"tool\":\"first\",\"names\":[\"second\",\"first\"],\"path\":\"src/a.rs\",\"chars\":24}",
+    "{\"type\":\"finished\",\"reason\":\"tool_calls\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "a",
+          "type": "function",
+          "function": {
+            "name": "first",
+            "arguments": "{\"path\":\"src/a.rs\"}"
+          }
+        },
+        {
+          "id": "b",
+          "type": "function",
+          "function": {
+            "name": "second",
+            "arguments": "{\"y\":"
+          }
+        }
+      ]
+    },
+    "finishReason": "tool_calls"
+  }
+}

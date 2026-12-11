@@ -1,0 +1,14 @@
+{
+  "name": "patch-unicode-path",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nadded 文件.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "文件.txt": "aGVsbG8K"
+    }
+  }
+}

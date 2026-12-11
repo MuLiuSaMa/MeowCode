@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "query": "增量解析",
+    "hits": [
+      {
+        "sessionId": "sess-beta",
+        "filePath": "<sessions>\\2026-11-02T09-30-00-000Z_D-beta.jsonl",
+        "title": "增量索引",
+        "cwd": "D:\\beta",
+        "createdAt": "2026-11-02T09:30:00.000Z",
+        "titleMatch": false,
+        "totalMatches": 1,
+        "snippets": [
+          {
+            "text": "把会话索引改成增量解析，避免每 2 秒重解析整个文件",
+            "ranges": [
+              {
+                "start": 7,
+                "end": 11
+              }
+            ],
+            "prefix": false,
+            "suffix": false,
+            "messageIndex": 0,
+            "role": "user"
+          }
+        ]
+      }
+    ],
+    "scanned": 8,
+    "skipped": 1,
+    "reindexed": 8,
+    "truncated": true
+  }
+}

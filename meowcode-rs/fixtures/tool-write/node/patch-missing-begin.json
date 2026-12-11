@@ -1,0 +1,14 @@
+{
+  "name": "patch-missing-begin",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: missing *** Begin Patch",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

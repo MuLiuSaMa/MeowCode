@@ -1,0 +1,17 @@
+{
+  "descriptors": [
+    {
+      "id": "only-user",
+      "path": "<root>/home/.meowcode/plugins/only-user.ts",
+      "source": "user",
+      "enabled": true
+    },
+    {
+      "id": "dup",
+      "path": "<root>/builtin/dup.ts",
+      "source": "builtin",
+      "enabled": true
+    }
+  ],
+  "errors": []
+}

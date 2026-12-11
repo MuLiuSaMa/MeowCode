@@ -1,0 +1,14 @@
+{
+  "name": "move-same-path",
+  "tool": "move_file",
+  "result": {
+    "output": "move_file source and destination are the same path.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QQo="
+    }
+  }
+}

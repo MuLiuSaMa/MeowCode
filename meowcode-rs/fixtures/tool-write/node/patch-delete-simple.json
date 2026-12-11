@@ -1,0 +1,12 @@
+{
+  "name": "patch-delete-simple",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\ndeleted a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

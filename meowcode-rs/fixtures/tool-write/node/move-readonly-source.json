@@ -1,0 +1,14 @@
+{
+  "name": "move-readonly-source",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved ro.txt → b.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "b.txt": "eAo="
+    }
+  }
+}

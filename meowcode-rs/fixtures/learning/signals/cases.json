@@ -1,0 +1,500 @@
+{
+  "rootPlaceholder": "<root>",
+  "workspace": "<root>/workspace",
+  "home": "<root>/home",
+  "cases": [
+    {
+      "name": "signals.corrections",
+      "ops": [
+        {
+          "op": "isUserCorrection",
+          "text": "不对，我要的是另一个文件"
+        },
+        {
+          "op": "isUserCorrection",
+          "text": "我是说先跑测试"
+        },
+        {
+          "op": "isUserCorrection",
+          "text": "That's not what I asked for"
+        },
+        {
+          "op": "isUserCorrection",
+          "text": "i meant the other module"
+        },
+        {
+          "op": "isUserCorrection",
+          "text": "不是这个意思吗？顺便加个日志"
+        },
+        {
+          "op": "isUserCorrection",
+          "text": "帮我把这个函数重构成 async"
+        },
+        {
+          "op": "isUserCorrection",
+          "text": "add a test for the parser"
+        }
+      ]
+    },
+    {
+      "name": "signals.error-signatures",
+      "ops": [
+        {
+          "op": "extractErrorSignature",
+          "text": "Error: Cannot find module 'chalk'"
+        },
+        {
+          "op": "extractErrorSignature",
+          "text": "src/a.ts(3,5): error TS2345: bad arg"
+        },
+        {
+          "op": "extractErrorSignature",
+          "text": "ENOENT: no such file or directory"
+        },
+        {
+          "op": "extractErrorSignature",
+          "text": "all good"
+        },
+        {
+          "op": "extractErrorSignature",
+          "text": "FAILED tests/foo.test.ts"
+        },
+        {
+          "op": "extractErrorSignature",
+          "text": "first line\nerror at line 2"
+        },
+        {
+          "op": "extractErrorSignature",
+          "text": "command not found: pnpm"
+        }
+      ]
+    },
+    {
+      "name": "signals.tool-trace",
+      "ops": [
+        {
+          "op": "recordToolCalls",
+          "userTexts": [
+            "不对，你改错文件了"
+          ],
+          "calls": [
+            {
+              "name": "run_command",
+              "args": {
+                "command": "  pnpm build  "
+              },
+              "ok": false,
+              "output": "Error: Cannot find module 'x'"
+            },
+            {
+              "name": "run_command",
+              "args": {
+                "command": "pnpm install"
+              },
+              "ok": true
+            },
+            {
+              "name": "read_file",
+              "args": {
+                "path": "D:/p/.meowcode/learning/skills/release/SKILL.md"
+              },
+              "ok": true
+            },
+            {
+              "name": "read_file",
+              "args": {
+                "path": "D:\\p\\.meowcode\\learning\\skills\\other\\SKILL.md"
+              },
+              "ok": false
+            },
+            {
+              "name": "grep",
+              "args": {
+                "pattern": "x"
+              },
+              "ok": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "signals.detect-empty",
+      "ops": [
+        {
+          "op": "detectSignals",
+          "userTexts": [
+            "给 parser 加一个空行处理"
+          ],
+          "calls": [
+            {
+              "name": "read_file",
+              "args": {
+                "path": "src/parser.ts"
+              },
+              "ok": true
+            },
+            {
+              "name": "run_command",
+              "args": {
+                "command": "pnpm test"
+              },
+              "ok": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "signals.detect-all",
+      "ops": [
+        {
+          "op": "detectSignals",
+          "userTexts": [
+            "不对，记住：以后发版都走 pnpm release"
+          ],
+          "calls": [
+            {
+              "name": "run_command",
+              "args": {
+                "command": "pnpm build"
+              },
+              "ok": false
+            },
+            {
+              "name": "run_command",
+              "args": {
+                "command": "pnpm build"
+              },
+              "ok": false
+            },
+            {
+              "name": "run_command",
+              "args": {
+                "command": "pnpm install"
+              },
+              "ok": true
+            },
+            {
+              "name": "grep",
+              "args": {
+                "pattern": "a"
+              },
+              "ok": true
+            },
+            {
+              "name": "grep",
+              "args": {
+                "pattern": "b"
+              },
+              "ok": true
+            },
+            {
+              "name": "grep",
+              "args": {
+                "pattern": "c"
+              },
+              "ok": true
+            },
+            {
+              "name": "grep",
+              "args": {
+                "pattern": "d"
+              },
+              "ok": true
+            },
+            {
+              "name": "read_file",
+              "args": {
+                "path": "D:/p/.meowcode/learning/skills/release/SKILL.md"
+              },
+              "ok": true
+            }
+          ]
+        },
+        {
+          "op": "detectSignals",
+          "trace": {
+            "toolCalls": 8,
+            "toolErrors": 1,
+            "commandFingerprints": [
+              {
+                "command": "pnpm build",
+                "exitCode": 1
+              },
+              {
+                "command": "pnpm build",
+                "exitCode": 1
+              },
+              {
+                "command": "pnpm install",
+                "exitCode": 0
+              }
+            ],
+            "errorSignatures": [
+              "Cannot find module 'chalk'"
+            ],
+            "skillReads": [
+              "release"
+            ],
+            "userTexts": [
+              "不对，记住：以后发版都走 pnpm release"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "signals.recovery-pairs",
+      "ops": [
+        {
+          "op": "deriveRecoveryPairs",
+          "fingerprints": [
+            {
+              "command": "pnpm build",
+              "exitCode": 1
+            },
+            {
+              "command": "pnpm install",
+              "exitCode": 0
+            },
+            {
+              "command": "pnpm build",
+              "exitCode": 0
+            }
+          ]
+        },
+        {
+          "op": "deriveRecoveryPairs",
+          "fingerprints": [
+            {
+              "command": "pnpm build",
+              "exitCode": 1
+            },
+            {
+              "command": "git status",
+              "exitCode": 0
+            }
+          ]
+        },
+        {
+          "op": "deriveRecoveryPairs",
+          "fingerprints": [
+            {
+              "command": "pnpm test",
+              "exitCode": 0
+            }
+          ]
+        },
+        {
+          "op": "deriveRecoveryPairs",
+          "fingerprints": [
+            {
+              "command": "cmd0 build",
+              "exitCode": 1
+            },
+            {
+              "command": "cmd0 fix",
+              "exitCode": 0
+            },
+            {
+              "command": "cmd1 build",
+              "exitCode": 1
+            },
+            {
+              "command": "cmd1 fix",
+              "exitCode": 0
+            },
+            {
+              "command": "cmd2 build",
+              "exitCode": 1
+            },
+            {
+              "command": "cmd2 fix",
+              "exitCode": 0
+            },
+            {
+              "command": "cmd3 build",
+              "exitCode": 1
+            },
+            {
+              "command": "cmd3 fix",
+              "exitCode": 0
+            },
+            {
+              "command": "cmd4 build",
+              "exitCode": 1
+            },
+            {
+              "command": "cmd4 fix",
+              "exitCode": 0
+            },
+            {
+              "command": "cmd5 build",
+              "exitCode": 1
+            },
+            {
+              "command": "cmd5 fix",
+              "exitCode": 0
+            },
+            {
+              "command": "cmd6 build",
+              "exitCode": 1
+            },
+            {
+              "command": "cmd6 fix",
+              "exitCode": 0
+            }
+          ]
+        },
+        {
+          "op": "repeatedFailures",
+          "fingerprints": [
+            {
+              "command": "pnpm build",
+              "exitCode": 1
+            },
+            {
+              "command": "pnpm test",
+              "exitCode": 1
+            },
+            {
+              "command": "pnpm build",
+              "exitCode": 1
+            },
+            {
+              "command": "pnpm test",
+              "exitCode": 0
+            },
+            {
+              "command": "pnpm lint",
+              "exitCode": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "signals.implicit-score",
+      "ops": [
+        {
+          "op": "computeImplicitScore",
+          "status": "completed",
+          "toolErrors": 0,
+          "userCorrected": false
+        },
+        {
+          "op": "computeImplicitScore",
+          "status": "completed",
+          "toolErrors": 2,
+          "userCorrected": false
+        },
+        {
+          "op": "computeImplicitScore",
+          "status": "error",
+          "toolErrors": 0,
+          "userCorrected": false
+        },
+        {
+          "op": "computeImplicitScore",
+          "status": "aborted",
+          "toolErrors": 0,
+          "userCorrected": false
+        },
+        {
+          "op": "computeImplicitScore",
+          "status": "completed",
+          "toolErrors": 0,
+          "userCorrected": true
+        }
+      ]
+    },
+    {
+      "name": "signals.holdout-outcome",
+      "ops": [
+        {
+          "op": "hashSessionTurn",
+          "sessionId": "s1",
+          "turnIndex": 3
+        },
+        {
+          "op": "isControlGroupHoldout",
+          "sessionId": "s1",
+          "turnIndex": 3
+        },
+        {
+          "op": "isControlGroupHoldout",
+          "sessionId": "session-x",
+          "turnIndex": 0
+        },
+        {
+          "op": "buildOutcomeRecord",
+          "nowMs": 1767225600000,
+          "input": {
+            "sessionId": "s1",
+            "turnIndex": 2,
+            "status": "completed",
+            "trace": {
+              "toolCalls": 2,
+              "toolErrors": 1,
+              "commandFingerprints": [
+                {
+                  "command": "pnpm build",
+                  "exitCode": 1
+                },
+                {
+                  "command": "pnpm build",
+                  "exitCode": 0
+                }
+              ],
+              "errorSignatures": [
+                "TS2345"
+              ],
+              "skillReads": [
+                "release"
+              ],
+              "userTexts": [
+                "把 build 修好"
+              ]
+            },
+            "recalledIds": [
+              "project:skill:release"
+            ],
+            "userCorrected": false,
+            "holdout": false
+          }
+        },
+        {
+          "op": "skillNameFromPath",
+          "path": "D:/p/.meowcode/learning/skills/release/SKILL.md"
+        },
+        {
+          "op": "skillNameFromPath",
+          "path": "D:\\p\\.meowcode\\learning\\skills\\release\\SKILL.md"
+        },
+        {
+          "op": "skillNameFromPath",
+          "path": "D:/p/.meowcode/skills/handwritten/SKILL.md"
+        },
+        {
+          "op": "looksLikeLearnedSkillPath",
+          "path": "D:/p/.meowcode/learning/skills/release/SKILL.md"
+        },
+        {
+          "op": "looksLikeLearnedSkillPath",
+          "path": "D:/p/.meowcode/skills/handwritten/SKILL.md"
+        },
+        {
+          "op": "shortPath",
+          "root": "<root>",
+          "target": "<root>/workspace/skills/a/SKILL.md"
+        },
+        {
+          "op": "shortPath",
+          "root": "<root>",
+          "target": "<root>"
+        }
+      ]
+    }
+  ]
+}

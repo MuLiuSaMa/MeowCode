@@ -1,0 +1,15 @@
+{
+  "name": "move-under-file-dest",
+  "tool": "move_file",
+  "result": {
+    "output": "EEXIST: file already exists, mkdir '<root>\\f.txt'",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QQo=",
+      "f.txt": "Rgo="
+    }
+  }
+}

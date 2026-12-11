@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"version\":1,\"rules\":[{\"id\":\"中文\",\"action\":\"ask\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"构建 😀\"}}]}",
+  "throws": false
+}

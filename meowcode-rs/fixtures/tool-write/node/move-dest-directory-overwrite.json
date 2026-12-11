@@ -1,0 +1,16 @@
+{
+  "name": "move-dest-directory-overwrite",
+  "tool": "move_file",
+  "result": {
+    "output": "EPERM: operation not permitted, unlink '<root>\\d'",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [
+      "d"
+    ],
+    "files": {
+      "a.txt": "QQo="
+    }
+  }
+}

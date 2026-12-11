@@ -1,0 +1,12 @@
+{
+  "name": "unknown-tool",
+  "tool": "nope",
+  "result": {
+    "output": "Unknown tool: nope",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

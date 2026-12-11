@@ -1,0 +1,17 @@
+{
+  "platform": "win32",
+  "roleCount": 13,
+  "profileCount": 3,
+  "toolCount": 29,
+  "caseCounts": {
+    "definitionFor": 38,
+    "isAgentRole": 48,
+    "roleDeniesTool": 323,
+    "isAgentProfile": 38,
+    "normalizeAgentProfile": 38,
+    "agentProfileFor": 28,
+    "profileAllowsTool": 119,
+    "normalizeSubagentLimits": 38,
+    "readSubagentLimitsFromEnv": 36
+  }
+}

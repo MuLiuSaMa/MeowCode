@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"alpha\",\"name\":\"alpha\",\"description\":\"project alpha\",\"source\":\"project\"},{\"id\":\"beta\",\"name\":\"beta\",\"description\":\"user beta\",\"source\":\"user\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "alpha",
+        "name": "alpha",
+        "description": "project alpha",
+        "source": "project"
+      },
+      {
+        "id": "beta",
+        "name": "beta",
+        "description": "user beta",
+        "source": "user"
+      }
+    ]
+  }
+}

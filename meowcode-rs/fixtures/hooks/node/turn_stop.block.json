@@ -1,0 +1,17 @@
+{
+  "resultText": "{\"block\":true,\"reason\":\"keep going\"}",
+  "eventText": "{\"reason\":\"end_turn\"}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "reason": "end_turn"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"中文目录\",\"name\":\"cjk-name\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"dir-id\",\"name\":\"frontmatter-name\",\"description\":\"d\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "中文目录",
+        "name": "cjk-name",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "dir-id",
+        "name": "frontmatter-name",
+        "description": "d",
+        "source": "project"
+      }
+    ]
+  }
+}

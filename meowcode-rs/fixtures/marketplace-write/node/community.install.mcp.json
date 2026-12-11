@@ -1,0 +1,20 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"overwritten\":false}",
+      "body": {
+        "id": "demo-mcp",
+        "type": "mcp",
+        "overwritten": false
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/community-cache.json": "{\"cachedAt\":\"<now>\",\"items\":[{\"item\":{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"source\":\"community\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\",\"author\":\"someone\",\"channel\":\"community\"},\"blobs\":[{\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"}]},{\"item\":{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"source\":\"community\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"plugins/demo-plugin/demo-plugin.ts\",\"entryKind\":\"file\",\"channel\":\"community\"},\"blobs\":[{\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"}]},{\"item\":{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"source\":\"community\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp/demo-mcp.ts\",\"entryKind\":\"file\",\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"],\"channel\":\"community\"},\"blobs\":[{\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}]}",
+    ".meowcode/.marketplace/mcp-demo-mcp.json": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"source\":\"community\",\"installedAt\":\"<now>\",\"version\":\"1.0.0\"}",
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-mcp\":{\"url\":\"https://mcp.example.com/community\"}}}"
+  }
+}

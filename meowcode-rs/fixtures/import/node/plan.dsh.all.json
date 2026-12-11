@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "tasks",
+        "name": "修复主页打开文件夹失效",
+        "key": "dsh-chat:session-d1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"dirty_worktree\",\"message\":\"error: Your local changes to the following files would be overwritten by checkout:\\n\\tREADME.md\\nPlease commit your changes or stash them before you switch branches.\\nAborting\"}}"
+    }
+  ],
+  "shas": {}
+}

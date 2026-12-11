@@ -1,0 +1,34 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"alpha\",\"name\":\"alpha\",\"description\":\"Alpha skill\",\"source\":\"project\"},{\"id\":\"beta\",\"name\":\"beta\",\"description\":\"Beta skill\",\"source\":\"user\"},{\"id\":\"maker\",\"name\":\"maker\",\"description\":\"builtin maker\",\"source\":\"builtin\"},{\"id\":\"nodesc\",\"name\":\"nodesc\",\"description\":\"\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "alpha",
+        "name": "alpha",
+        "description": "Alpha skill",
+        "source": "project"
+      },
+      {
+        "id": "beta",
+        "name": "beta",
+        "description": "Beta skill",
+        "source": "user"
+      },
+      {
+        "id": "maker",
+        "name": "maker",
+        "description": "builtin maker",
+        "source": "builtin"
+      },
+      {
+        "id": "nodesc",
+        "name": "nodesc",
+        "description": "",
+        "source": "project"
+      }
+    ]
+  }
+}

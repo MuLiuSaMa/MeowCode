@@ -1,0 +1,703 @@
+{
+  "name": "t2-blocked-mix",
+  "harness": {
+    "kind": "default"
+  },
+  "maxRepairs": 0,
+  "steps": [
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T2",
+        "task_shape": "stall mix",
+        "lanes": [
+          {
+            "id": "x",
+            "objective": "x"
+          },
+          {
+            "id": "y",
+            "objective": "y"
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T2, 2 lanes): stall mix\n- x [active]: x\n- y [active]: y\nGate sequence per lane from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier). Dispatch with task(..., lane_id=<id>). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T2, 2 lanes): stall mix\\n- x [active]: x\\n- y [active]: y\\nGate sequence per lane from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier). Dispatch with task(..., lane_id=<id>). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: stall mix\n- lane x [active] await G4 (实现, by implementer) (repairs 0/0)\n- lane y [active] await G4 (实现, by implementer) (repairs 0/0)\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: stall mix\\n- lane x [active] await G4 (实现, by implementer) (repairs 0/0)\\n- lane y [active] await G4 (实现, by implementer) (repairs 0/0)\\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0},{\"id\":\"y\",\"objective\":\"y\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"completed\":false,\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0},{\"id\":\"y\",\"objective\":\"y\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "x",
+        "role": "implementer",
+        "agentId": "ix",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "fail",
+        "laneId": "x",
+        "gateId": "G4",
+        "message": "Gate G4 failed for lane \"x\" (reason: did it). Repair limit (0) reached — lane blocked; report the blockage to the user."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"fail\",\"laneId\":\"x\",\"gateId\":\"G4\",\"message\":\"Gate G4 failed for lane \\\"x\\\" (reason: did it). Repair limit (0) reached — lane blocked; report the blockage to the user.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: stall mix\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\n- lane y [active] await G4 (实现, by implementer) (repairs 0/0)\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "blocked",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "status": "blocked",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: stall mix\\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\\n- lane y [active] await G4 (实现, by implementer) (repairs 0/0)\\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"blocked\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"completed\":false,\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"status\":\"blocked\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "x",
+        "role": "implementer",
+        "agentId": "ix2",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": false,
+        "verdict": "none",
+        "message": "Lane \"x\" is blocked (repair limit); report to the user."
+      },
+      "expectJson": "{\"ok\":false,\"verdict\":\"none\",\"message\":\"Lane \\\"x\\\" is blocked (repair limit); report to the user.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: stall mix\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\n- lane y [active] await G4 (实现, by implementer) (repairs 0/0)\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "blocked",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "status": "blocked",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: stall mix\\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\\n- lane y [active] await G4 (实现, by implementer) (repairs 0/0)\\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"blocked\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"completed\":false,\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"status\":\"blocked\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "y",
+        "role": "implementer",
+        "agentId": "iy",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "y",
+        "gateId": "G4",
+        "message": "Gate G4 passed for lane \"y\". Next: G5 (独立评审, by reviewer)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"y\",\"gateId\":\"G4\",\"message\":\"Gate G4 passed for lane \\\"y\\\". Next: G5 (独立评审, by reviewer).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: stall mix\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\n- lane y [active] await G5 (独立评审, by reviewer) (repairs 0/0)\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "blocked",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "iy"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "status": "blocked",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: stall mix\\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\\n- lane y [active] await G5 (独立评审, by reviewer) (repairs 0/0)\\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"blocked\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"iy\"},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"completed\":false,\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"status\":\"blocked\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "y",
+        "role": "reviewer",
+        "agentId": "rx",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "y",
+        "gateId": "G5",
+        "message": "Gate G5 passed for lane \"y\". Next: G6 (验证, by verifier)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"y\",\"gateId\":\"G5\",\"message\":\"Gate G5 passed for lane \\\"y\\\". Next: G6 (验证, by verifier).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: stall mix\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\n- lane y [active] await G6 (验证, by verifier) (repairs 0/0)\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "blocked",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "iy",
+                "G5": "rx"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "status": "blocked",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: stall mix\\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\\n- lane y [active] await G6 (验证, by verifier) (repairs 0/0)\\nProgress: 0/2 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"blocked\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"iy\",\"G5\":\"rx\"},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"completed\":false,\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"status\":\"blocked\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "y",
+        "role": "verifier",
+        "agentId": "vy",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [
+            {
+              "argv": "pnpm test",
+              "exitCode": 0
+            }
+          ],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "y",
+        "gateId": "G6",
+        "message": "Gate G6 passed for lane \"y\" — lane done."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"y\",\"gateId\":\"G6\",\"message\":\"Gate G6 passed for lane \\\"y\\\" — lane done.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": true,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: stall mix\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\n- lane y [done] done (repairs 0/0)\nProgress: 1/2 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "blocked",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "done",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "closers": {
+                "G4": "iy",
+                "G5": "rx",
+                "G6": "vy"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "stall mix",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x",
+              "status": "blocked",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 1
+            },
+            {
+              "id": "y",
+              "objective": "y",
+              "status": "done",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":true,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: stall mix\\n- lane x [blocked] BLOCKED — tell the user (repairs 1/0)\\n- lane y [done] done (repairs 0/0)\\nProgress: 1/2 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"blocked\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"done\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"closers\":{\"G4\":\"iy\",\"G5\":\"rx\",\"G6\":\"vy\"},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"stall mix\",\"completed\":false,\"lanes\":[{\"id\":\"x\",\"objective\":\"x\",\"status\":\"blocked\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":1},{\"id\":\"y\",\"objective\":\"y\",\"status\":\"done\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"repairCount\":0}]}}"
+    }
+  ]
+}

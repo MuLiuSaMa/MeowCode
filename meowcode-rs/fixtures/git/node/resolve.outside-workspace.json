@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_path\",\"message\":\"Destructive operations are limited to files inside the workspace.\"}}"
+    }
+  ],
+  "shas": {}
+}

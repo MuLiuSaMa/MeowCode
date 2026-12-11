@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"SKILL.md not found in the selected directory\"}}",
+      "body": {
+        "error": {
+          "code": "invalid_input",
+          "message": "SKILL.md not found in the selected directory"
+        }
+      }
+    }
+  ],
+  "tree": {
+    "sources/bare/readme.md": "没有 SKILL.md\n"
+  }
+}

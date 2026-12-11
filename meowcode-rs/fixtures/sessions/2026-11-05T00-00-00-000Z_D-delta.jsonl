@@ -1,0 +1,2 @@
+{"type":"session","version":1,"id":"sess-delta","cwd":"D:\\delta","createdAt":"2026-11-05T00:00:00.000Z"}
+{"type":"message","id":"d1","parentId":null,"timestamp":"2026-11-05T00:00:01.000Z","message":{"role":"user","content":"a single needle in a newer session"}}

@@ -1,0 +1,52 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"c7\",\"name\":\"mixed 中文\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"c2\",\"name\":\"Ünicode\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"c1\",\"name\":\"zebra\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"c5\",\"name\":\"한글\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"c3\",\"name\":\"中文\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"c6\",\"name\":\"中文技能\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"c4\",\"name\":\"日本語\",\"description\":\"d\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "c7",
+        "name": "mixed 中文",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "c2",
+        "name": "Ünicode",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "c1",
+        "name": "zebra",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "c5",
+        "name": "한글",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "c3",
+        "name": "中文",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "c6",
+        "name": "中文技能",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "c4",
+        "name": "日本語",
+        "description": "d",
+        "source": "project"
+      }
+    ]
+  }
+}

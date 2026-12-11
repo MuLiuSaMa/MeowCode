@@ -1,0 +1,12 @@
+{
+  "name": "delete-binary",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted a.bin.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

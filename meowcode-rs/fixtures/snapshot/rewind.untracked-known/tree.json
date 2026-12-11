@@ -1,0 +1,32 @@
+[
+  {
+    "path": "sessions/snapshots/owner-1/base.json",
+    "bytes": 76,
+    "sha256": "62ba670608c924f265a0e5fb4c981e242b28279279821cb376c15551b1037e59"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/3b/3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+    "bytes": 2,
+    "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/index/cp1.json",
+    "bytes": 76,
+    "sha256": "62ba670608c924f265a0e5fb4c981e242b28279279821cb376c15551b1037e59"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/state.json",
+    "bytes": 76,
+    "sha256": "62ba670608c924f265a0e5fb4c981e242b28279279821cb376c15551b1037e59"
+  },
+  {
+    "path": "ws/a.txt",
+    "bytes": 2,
+    "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe"
+  },
+  {
+    "path": "ws/g.txt",
+    "bytes": 5,
+    "sha256": "ead6ef03d61ee60c533d6d450c50a1e559a8a37f6b796a4094cd0dac6b744428"
+  }
+]

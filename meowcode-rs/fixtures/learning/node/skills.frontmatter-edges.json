@@ -1,0 +1,99 @@
+{
+  "name": "skills.frontmatter-edges",
+  "steps": [
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"name\":\"a-1\",\"description\":\"带连字符\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"正文\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\a-1\\\\SKILL.md\"},{\"name\":\"a10\",\"description\":\"带数字\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"正文\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\a10\\\\SKILL.md\"},{\"name\":\"a2\",\"description\":\"带数字\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"正文\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\a2\\\\SKILL.md\"},{\"name\":\"crlf\",\"description\":\"CRLF 描述\",\"status\":\"tentative\",\"created\":\"\",\"revision\":3,\"evidence\":1.5,\"body\":\"body\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\crlf\\\\SKILL.md\"},{\"name\":\"invalid-utf8\",\"description\":\"坏字节\",\"status\":\"tentative\",\"created\":\"\",\"revision\":1,\"evidence\":1,\"body\":\"正文 �� 尾巴\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\invalid-utf8\\\\SKILL.md\"},{\"name\":\"latin\",\"description\":\"z 开头的描述\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"正文\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\latin\\\\SKILL.md\"},{\"name\":\"quoted-name\",\"description\":\"带引号的描述\",\"status\":\"active\",\"created\":\"2026-01-02\",\"revision\":16,\"evidence\":1,\"body\":\"正文\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\quoted\\\\SKILL.md\"},{\"name\":\"second\",\"description\":\"第二\",\"status\":\"tentative\",\"created\":\"\",\"revision\":1,\"evidence\":1,\"body\":\"重复键后者覆盖\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\dup-keys\\\\SKILL.md\"}]",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"quoted-name\",\"description\":\"带引号的描述\",\"status\":\"active\",\"created\":\"2026-01-02\",\"revision\":16,\"evidence\":1,\"body\":\"正文\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\quoted\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"crlf\",\"description\":\"CRLF 描述\",\"status\":\"tentative\",\"created\":\"\",\"revision\":3,\"evidence\":1.5,\"body\":\"body\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\crlf\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"no-dash\",\"description\":\"\",\"status\":\"tentative\",\"created\":\"\",\"revision\":1,\"evidence\":1,\"body\":\"no frontmatter here\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\no-dash\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"no-desc\",\"description\":\"\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"正文\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\no-desc\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"second\",\"description\":\"第二\",\"status\":\"tentative\",\"created\":\"\",\"revision\":1,\"evidence\":1,\"body\":\"重复键后者覆盖\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\dup-keys\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"invalid-utf8\",\"description\":\"坏字节\",\"status\":\"tentative\",\"created\":\"\",\"revision\":1,\"evidence\":1,\"body\":\"正文 �� 尾巴\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\invalid-utf8\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/skills/Bad Name/SKILL.md": {
+      "utf8": "---\nname: bad-name\ndescription: 大写目录\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "workspace/.meowcode/learning/skills/a-1/SKILL.md": {
+      "utf8": "---\nname: a-1\ndescription: 带连字符\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "workspace/.meowcode/learning/skills/a10/SKILL.md": {
+      "utf8": "---\nname: a10\ndescription: 带数字\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "workspace/.meowcode/learning/skills/a2/SKILL.md": {
+      "utf8": "---\nname: a2\ndescription: 带数字\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "workspace/.meowcode/learning/skills/crlf/SKILL.md": {
+      "utf8": "---\r\ndescription: CRLF 描述\r\nrevision: \"3\"\r\nevidence: 1.5\r\n---\r\n\r\nbody\r\n"
+    },
+    "workspace/.meowcode/learning/skills/dup-keys/SKILL.md": {
+      "utf8": "---\nname: first\ndescription: 第一\nname: second\ndescription: 第二\n---\n\n重复键后者覆盖\n"
+    },
+    "workspace/.meowcode/learning/skills/invalid-utf8/SKILL.md": {
+      "base64": "LS0tCmRlc2NyaXB0aW9uOiDlnY/lrZfoioIKbmFtZTogaW52YWxpZC11dGY4Ci0tLQoK5q2j5paHIP/+IOWwvuW3tAo="
+    },
+    "workspace/.meowcode/learning/skills/latin/SKILL.md": {
+      "utf8": "---\nname: latin\ndescription: z 开头的描述\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "workspace/.meowcode/learning/skills/missing-file/README.md": {
+      "utf8": "没有 SKILL.md"
+    },
+    "workspace/.meowcode/learning/skills/no-dash/SKILL.md": {
+      "utf8": "  no frontmatter here  \n"
+    },
+    "workspace/.meowcode/learning/skills/no-desc/SKILL.md": {
+      "utf8": "---\nname: no-desc\ndescription: \norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "workspace/.meowcode/learning/skills/quoted/SKILL.md": {
+      "utf8": "---\nname: \"quoted-name\"\ndescription: '带引号的描述'\nstatus: active\ncreated: 2026-01-02\nrevision: 0x10\nevidence: abc\n---\n\n正文  \n"
+    }
+  }
+}

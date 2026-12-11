@@ -1,0 +1,79 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "enabled": true,
+    "runMode": "auto",
+    "scope": {
+      "user": true,
+      "workspace": false
+    },
+    "files": [
+      {
+        "layer": "user",
+        "path": "<home>/.claude/settings.json",
+        "exists": true,
+        "excluded": false,
+        "commands": 1
+      },
+      {
+        "layer": "project",
+        "path": "<workspace>/.claude/settings.json",
+        "exists": true,
+        "excluded": true,
+        "commands": 1
+      },
+      {
+        "layer": "local",
+        "path": "<workspace>/.claude/settings.local.json",
+        "exists": true,
+        "excluded": true,
+        "commands": 1
+      }
+    ],
+    "events": [
+      {
+        "event": "PreToolUse",
+        "commands": [
+          {
+            "event": "PreToolUse",
+            "layer": "project",
+            "source": "<workspace>/.claude/settings.json",
+            "matcher": "Edit",
+            "command": "project-pre",
+            "timeout": 60,
+            "excluded": true
+          }
+        ]
+      },
+      {
+        "event": "Stop",
+        "commands": [
+          {
+            "event": "Stop",
+            "layer": "local",
+            "source": "<workspace>/.claude/settings.local.json",
+            "command": "local-stop",
+            "timeout": 60,
+            "excluded": true
+          }
+        ]
+      },
+      {
+        "event": "SessionEnd",
+        "commands": [
+          {
+            "event": "SessionEnd",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "user-end",
+            "timeout": 60,
+            "excluded": false
+          }
+        ]
+      }
+    ],
+    "totalCommands": 1,
+    "unsupportedEvents": []
+  }
+}

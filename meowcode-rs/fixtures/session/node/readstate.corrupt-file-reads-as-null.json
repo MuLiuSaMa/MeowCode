@@ -1,0 +1,38 @@
+{
+  "name": "readstate.corrupt-file-reads-as-null",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:01:44.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "loadReadCoverage",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000110-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/.readstate/contract-session.json": {
+      "utf8": "{\"not\":\"an array\""
+    },
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:01:44.000Z\"}\n"
+    }
+  }
+}

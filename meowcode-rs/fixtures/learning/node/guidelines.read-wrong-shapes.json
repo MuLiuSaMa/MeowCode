@@ -1,0 +1,27 @@
+{
+  "name": "guidelines.read-wrong-shapes",
+  "steps": [
+    {
+      "op": "readGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"items\":[],\"updatedAt\":\"\"}",
+      "error": null
+    },
+    {
+      "op": "readGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"items\":[],\"updatedAt\":\"\"}",
+      "error": null
+    }
+  ],
+  "files": {
+    "home/.meowcode/learning/guidelines.json": {
+      "utf8": "{"
+    },
+    "workspace/.meowcode/learning/guidelines.json": {
+      "utf8": "{\"version\":1,\"items\":{},\"updatedAt\":\"x\"}"
+    }
+  }
+}

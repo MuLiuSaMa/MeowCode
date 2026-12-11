@@ -1,0 +1,20 @@
+{
+  "responses": [
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_found\",\"message\":\"mcp/demo-manual not found in mcp.json\"}}",
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "mcp/demo-manual not found in mcp.json"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/manual-mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"target\":\"mcp.json\",\"addedAt\":\"<now>\"}",
+    ".meowcode/mcp.json": "{\"mcpServers\":{}}"
+  }
+}

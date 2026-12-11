@@ -1,0 +1,86 @@
+[package]
+name = "meow-server"
+description = "MeowCode agent server 的 Rust 旁路：只读路由、SSE 语义与进程控制协议"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "meow-agent-server"
+path = "src/main.rs"
+
+[lib]
+name = "meow_server"
+path = "src/lib.rs"
+
+[dependencies]
+axum = { workspace = true, features = ["query"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+tokio-util = { workspace = true }
+meow-protocol = { path = "../meow-protocol" }
+meow-store = { path = "../meow-store" }
+meow-patch = { path = "../meow-patch" }
+meow-approval = { path = "../meow-approval" }
+meow-hooks = { path = "../meow-hooks" }
+meow-lsp = { path = "../meow-lsp" }
+meow-marketplace = { path = "../meow-marketplace" }
+meow-import = { path = "../meow-import" }
+meow-git = { path = "../meow-git" }
+# `/agent-definitions` 的载荷：直接复用角色 / 档位注册表，避免在路由层再抄一份
+meow-agents = { path = "../meow-agents" }
+# `/learning/*` 三个路由：学习产物的磁盘存储（profile / guidelines / ledger / journal / skills）
+meow-learning = { path = "../meow-learning" }
+# 会话只读投影（plan / checkpoints / changes）直接读会话文件的原始条目
+meow-session = { path = "../meow-session" }
+# `/session/rewind*`：计划 / 应用 / 撤销与快照存储都复用 meow-snapshot
+meow-snapshot = { path = "../meow-snapshot" }
+# 回合宿主：实现 meow-core 的 TurnHost，事件 / 工具 / 会话落盘都复用 core 的契约
+meow-core = { path = "../meow-core" }
+meow-events = { path = "../meow-events" }
+# `/git/commit-message` 的素材裁剪复用上下文估算与按 token 截断
+meow-context = { path = "../meow-context" }
+# `/session/tools` 的工具目录与 `/session/context` 的 tools 桶：静态注册表（29 条）
+meow-tools = { path = "../meow-tools" }
+# `/diagnostics/summary` 的 logFile 要复刻 logging.ts 的 `agent-<本地日期>.jsonl`
+meow-prompt = { path = "../meow-prompt" }
+meow-providers = { path = "../meow-providers" }
+# run_command 的宿主装配：工具语义（截断 / 落盘 / 退出码 / 超时文案）与沙箱策略都在这里
+meow-tool-exec = { path = "../meow-tool-exec" }
+# 「其余内置工具」的语义层：git / memory_* / session_search / update_plan / context_status
+meow-tool-misc = { path = "../meow-tool-misc" }
+# 媒体工具的语义层：read_video / show_video / read_file 的 PDF 与图片分支
+meow-tool-media = { path = "../meow-tool-media" }
+# 沙箱逃逸：`ToolResult.sandbox_denial` 的类型来自这里（meow-tool-exec 没有 re-export）
+meow-sandbox = { path = "../meow-sandbox" }
+# 插件面板：`/plugin-ui/*` 要重建 Node 的 descriptors()（发现 + manifest 校验 + 启用状态）
+meow-plugin = { path = "../meow-plugin" }
+# MCP 工具装配：连接 / 注册 / 可见清单 / 按名路由（宿主只做装配，客户端在 meow-mcp）
+meow-mcp = { path = "../meow-mcp" }
+# 动态工具注册表（deferred / tool_search / retired / 契约）与宿主级超时
+meow-tool-shared = { path = "../meow-tool-shared" }
+# 薄 Node 插件宿主的本机回环客户端（blocking：工具执行面是同步 trait，不能 block_on）
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json"] }
+# 目录列举排序要复刻 `localeCompare(..., { sensitivity: "base" })`：ICU4X（见 routes_workspace.rs）
+icu_collator = "2.4"
+# `locale!("en")`：`icu_collator` 自己不导出 locale 宏
+icu_locale_core = "2.4"
+pdf-extract = "0.12"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_System_Threading",
+  "Win32_System_ProcessStatus",
+] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+# 端到端宿主测试：桩 provider 流用 futures_util::stream，工具目录取 meow-tools
+futures-util = "0.3"
+meow-tools = { path = "../meow-tools" }

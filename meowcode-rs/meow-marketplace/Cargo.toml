@@ -1,0 +1,25 @@
+[package]
+name = "meow-marketplace"
+description = "插件市场与技能来源：官方 bundles、社区、第三方（clawhub / skillhub）的列表与详情"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-protocol = { path = "../meow-protocol" }
+# JS 语义小工具（`trim` / `\s` / UTF-16 长度）：与 Node 逐字节对齐必须用同一套实现
+meow-store = { path = "../meow-store" }
+# HTTP 复用 `meow-providers::net`（reqwest + rustls、鉴权/重试/代理/SSE 分帧）
+meow-providers = { path = "../meow-providers" }
+# `net::ByteStream` 是 `Pin<Box<dyn Stream>>`：读响应体要 `StreamExt::next`，并发上限用 `buffered`
+futures-util = "0.3"
+tokio = { workspace = true }
+# 第三方列表的次级排序键 `a.name.localeCompare(b.name)`：字节序 ≠ ICU 序（见 thirdparty.rs）
+icu_collator = "2.4"
+# `locale!("en")`：`icu_collator` 自己不导出 locale 宏
+icu_locale_core = "2.4"

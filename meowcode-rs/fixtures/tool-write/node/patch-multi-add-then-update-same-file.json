@@ -1,0 +1,12 @@
+{
+  "name": "patch-multi-add-then-update-same-file",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: new.txt does not exist.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

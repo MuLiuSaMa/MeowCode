@@ -1,0 +1,4 @@
+{
+  "resultText": "--- /dev/null\n+++ b/app.ts\n@@\n+ x",
+  "throws": false
+}

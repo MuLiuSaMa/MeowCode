@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HarnessDeleteResponse",
+  "description": "`DELETE /harness/architecture`：`{ workspace, id, deleted: true }`。",
+  "type": "object",
+  "required": [
+    "deleted",
+    "id",
+    "workspace"
+  ],
+  "properties": {
+    "deleted": {
+      "type": "boolean"
+    },
+    "id": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    }
+  }
+}

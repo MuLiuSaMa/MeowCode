@@ -1,0 +1,1328 @@
+{
+  "rootPlaceholder": "<root>",
+  "workspace": "<root>/workspace",
+  "home": "<root>/home",
+  "cases": [
+    {
+      "name": "recall.empty",
+      "ops": [
+        {
+          "op": "matchGuidelines",
+          "items": [],
+          "context": {
+            "text": "发布",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "recallNote",
+          "guidelines": []
+        },
+        {
+          "op": "learnedPreferences",
+          "profile": {
+            "version": 1,
+            "traits": [],
+            "updatedAt": ""
+          }
+        },
+        {
+          "op": "recallKey",
+          "guidelines": []
+        },
+        {
+          "op": "summarizeTraits",
+          "traits": []
+        }
+      ]
+    },
+    {
+      "name": "recall.triggers",
+      "ops": [
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "cmd",
+              "text": "提交前先跑测试",
+              "trigger": {
+                "command": "git commit"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "err",
+              "text": "锁文件冲突先删 node_modules",
+              "trigger": {
+                "error": "ETIMEDOUT"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "kw",
+              "text": "重构前先看类型",
+              "trigger": {
+                "keyword": "重构"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "re",
+              "text": "别动生成目录",
+              "trigger": {
+                "regex": "^generated/"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "fp",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役经验",
+              "trigger": {
+                "keyword": "发布"
+              },
+              "status": "retired",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "nomatch",
+              "text": "无关经验",
+              "trigger": {
+                "keyword": "zzz"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "帮我重构这段",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "cmd",
+              "text": "提交前先跑测试",
+              "trigger": {
+                "command": "git commit"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "err",
+              "text": "锁文件冲突先删 node_modules",
+              "trigger": {
+                "error": "ETIMEDOUT"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "kw",
+              "text": "重构前先看类型",
+              "trigger": {
+                "keyword": "重构"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "re",
+              "text": "别动生成目录",
+              "trigger": {
+                "regex": "^generated/"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "fp",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役经验",
+              "trigger": {
+                "keyword": "发布"
+              },
+              "status": "retired",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "nomatch",
+              "text": "无关经验",
+              "trigger": {
+                "keyword": "zzz"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "报错了",
+            "commands": [],
+            "errors": [
+              "ETIMEDOUT: timeout"
+            ]
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "cmd",
+              "text": "提交前先跑测试",
+              "trigger": {
+                "command": "git commit"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "err",
+              "text": "锁文件冲突先删 node_modules",
+              "trigger": {
+                "error": "ETIMEDOUT"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "kw",
+              "text": "重构前先看类型",
+              "trigger": {
+                "keyword": "重构"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "re",
+              "text": "别动生成目录",
+              "trigger": {
+                "regex": "^generated/"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "fp",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役经验",
+              "trigger": {
+                "keyword": "发布"
+              },
+              "status": "retired",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "nomatch",
+              "text": "无关经验",
+              "trigger": {
+                "keyword": "zzz"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "git commit -m x",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "cmd",
+              "text": "提交前先跑测试",
+              "trigger": {
+                "command": "git commit"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "err",
+              "text": "锁文件冲突先删 node_modules",
+              "trigger": {
+                "error": "ETIMEDOUT"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "kw",
+              "text": "重构前先看类型",
+              "trigger": {
+                "keyword": "重构"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "re",
+              "text": "别动生成目录",
+              "trigger": {
+                "regex": "^generated/"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "fp",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役经验",
+              "trigger": {
+                "keyword": "发布"
+              },
+              "status": "retired",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "nomatch",
+              "text": "无关经验",
+              "trigger": {
+                "keyword": "zzz"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "generated/x.ts 有问题",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "cmd",
+              "text": "提交前先跑测试",
+              "trigger": {
+                "command": "git commit"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "err",
+              "text": "锁文件冲突先删 node_modules",
+              "trigger": {
+                "error": "ETIMEDOUT"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "kw",
+              "text": "重构前先看类型",
+              "trigger": {
+                "keyword": "重构"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "re",
+              "text": "别动生成目录",
+              "trigger": {
+                "regex": "^generated/"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "fp",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役经验",
+              "trigger": {
+                "keyword": "发布"
+              },
+              "status": "retired",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "nomatch",
+              "text": "无关经验",
+              "trigger": {
+                "keyword": "zzz"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "改一下 src/a.test.ts",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "cmd",
+              "text": "提交前先跑测试",
+              "trigger": {
+                "command": "git commit"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "err",
+              "text": "锁文件冲突先删 node_modules",
+              "trigger": {
+                "error": "ETIMEDOUT"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "kw",
+              "text": "重构前先看类型",
+              "trigger": {
+                "keyword": "重构"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "re",
+              "text": "别动生成目录",
+              "trigger": {
+                "regex": "^generated/"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "fp",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役经验",
+              "trigger": {
+                "keyword": "发布"
+              },
+              "status": "retired",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "nomatch",
+              "text": "无关经验",
+              "trigger": {
+                "keyword": "zzz"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "提交",
+            "commands": [
+              "pnpm test",
+              "git commit --amend"
+            ],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "cmd",
+              "text": "提交前先跑测试",
+              "trigger": {
+                "command": "git commit"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "err",
+              "text": "锁文件冲突先删 node_modules",
+              "trigger": {
+                "error": "ETIMEDOUT"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "kw",
+              "text": "重构前先看类型",
+              "trigger": {
+                "keyword": "重构"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "re",
+              "text": "别动生成目录",
+              "trigger": {
+                "regex": "^generated/"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "fp",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役经验",
+              "trigger": {
+                "keyword": "发布"
+              },
+              "status": "retired",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "nomatch",
+              "text": "无关经验",
+              "trigger": {
+                "keyword": "zzz"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "发布一下",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "cmd",
+              "text": "提交前先跑测试",
+              "trigger": {
+                "command": "git commit"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "err",
+              "text": "锁文件冲突先删 node_modules",
+              "trigger": {
+                "error": "ETIMEDOUT"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "kw",
+              "text": "重构前先看类型",
+              "trigger": {
+                "keyword": "重构"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "re",
+              "text": "别动生成目录",
+              "trigger": {
+                "regex": "^generated/"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "fp",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役经验",
+              "trigger": {
+                "keyword": "发布"
+              },
+              "status": "retired",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "nomatch",
+              "text": "无关经验",
+              "trigger": {
+                "keyword": "zzz"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "看 test.ts 就行",
+            "commands": [],
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "recall.ordering-ties",
+      "ops": [
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "a",
+              "text": "低 A",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.5,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "b",
+              "text": "高 B",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.9,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "c",
+              "text": "低 C",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.5,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "d",
+              "text": "高 D",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.9,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "e",
+              "text": "字符串置信度",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": "0.7",
+              "created": "2026-01-01"
+            },
+            {
+              "id": "f",
+              "text": "最低",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.1,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "g",
+              "text": "退役",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "retired",
+              "confidence": 0.99,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "改一下",
+            "commands": [],
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "recall.budget-utf16",
+      "ops": [
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "long",
+              "text": {
+                "$repeat": [
+                  "a",
+                  598
+                ]
+              },
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.9,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "one",
+              "text": "b",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "empty-1",
+              "text": "",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.7,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "empty-2",
+              "text": "",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.6,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "never",
+              "text": "",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.5,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "改",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "emoji",
+              "text": {
+                "$repeat": [
+                  "😀",
+                  300
+                ]
+              },
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.9,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "overflow",
+              "text": "x",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "empty-1",
+              "text": "",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.7,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "empty-2",
+              "text": "",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.6,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "改",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "long",
+              "text": {
+                "$repeat": [
+                  "a",
+                  599
+                ]
+              },
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.9,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "empty",
+              "text": "",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "改",
+            "commands": [],
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "recall.glob",
+      "ops": [
+        {
+          "op": "globTest",
+          "pattern": "**/*.test.ts",
+          "candidates": [
+            "src/a.test.ts",
+            "a.test.ts",
+            "src/a.ts"
+          ]
+        },
+        {
+          "op": "globTest",
+          "pattern": "*.md",
+          "candidates": [
+            "README.md",
+            "docs/README.md"
+          ]
+        },
+        {
+          "op": "globTest",
+          "pattern": "src/**",
+          "candidates": [
+            "src/a/b.ts",
+            "lib/a.ts"
+          ]
+        },
+        {
+          "op": "globTest",
+          "pattern": "?",
+          "candidates": [
+            "a"
+          ]
+        },
+        {
+          "op": "globTest",
+          "pattern": "",
+          "candidates": [
+            "a"
+          ]
+        },
+        {
+          "op": "globTest",
+          "pattern": "   ",
+          "candidates": [
+            "a"
+          ]
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "stem",
+              "text": "测试文件要加用例",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "candidate",
+              "text": "路径命中",
+              "trigger": {
+                "filePattern": "*.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "看 test.ts 就行",
+            "commands": [],
+            "errors": []
+          }
+        },
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "no-stem",
+              "text": "不该命中",
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "看 src/a.ts 就行",
+            "commands": [],
+            "errors": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "recall.preferences",
+      "ops": [
+        {
+          "op": "learnedPreferences",
+          "profile": {
+            "version": 1,
+            "updatedAt": "",
+            "traits": [
+              {
+                "dimension": "rigor",
+                "statement": "偏好 0 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "retired"
+              },
+              {
+                "dimension": "communication",
+                "statement": "偏好 1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "rigor",
+                "statement": "偏好 2 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "communication",
+                "statement": "偏好 3 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "rigor",
+                "statement": "偏好 4 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "communication",
+                "statement": "偏好 5 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "rigor",
+                "statement": "偏好 6 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "communication",
+                "statement": "偏好 7 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "rigor",
+                "statement": "偏好 8 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "communication",
+                "statement": "偏好 9 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "rigor",
+                "statement": "偏好 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "communication",
+                "statement": "偏好 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "rigor",
+                "statement": "偏好 12 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "active"
+              },
+              {
+                "dimension": "communication",
+                "statement": "偏好 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "tentative"
+              },
+              {
+                "dimension": "rigor",
+                "statement": "偏好 14 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "confidence": 0.5,
+                "evidence": [],
+                "lastConfirmed": "2026-01-01",
+                "status": "tentative"
+              }
+            ]
+          }
+        },
+        {
+          "op": "summarizeTraits",
+          "traits": [
+            {
+              "dimension": "communication",
+              "statement": "a",
+              "status": "active"
+            },
+            {
+              "dimension": "rigor",
+              "statement": "b",
+              "status": "active"
+            },
+            {
+              "dimension": "rigor",
+              "statement": "c",
+              "status": "retired"
+            },
+            {
+              "statement": "无维度",
+              "status": "tentative"
+            },
+            {
+              "dimension": "rigor",
+              "statement": "d",
+              "status": "tentative"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recall.notice-and-key",
+      "ops": [
+        {
+          "op": "learningNotice",
+          "applied": [
+            "project:guideline:abc",
+            "project:skill:release"
+          ],
+          "rejected": [
+            {
+              "id": "project:guideline:bad",
+              "reason": "unsafe"
+            }
+          ]
+        },
+        {
+          "op": "learningNotice",
+          "applied": [],
+          "rejected": []
+        },
+        {
+          "op": "recallNote",
+          "guidelines": [
+            {
+              "id": "b",
+              "text": "第二条",
+              "trigger": {
+                "keyword": "x"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ]
+        },
+        {
+          "op": "recallKey",
+          "guidelines": [
+            {
+              "id": "b",
+              "text": "b",
+              "trigger": {},
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "a",
+              "text": "a",
+              "trigger": {},
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            },
+            {
+              "id": "c",
+              "text": "c",
+              "trigger": {},
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-01-01"
+            }
+          ]
+        },
+        {
+          "op": "recallKey",
+          "guidelines": [
+            {
+              "id": "b",
+              "text": "b"
+            },
+            {
+              "text": "no id"
+            },
+            {
+              "id": null,
+              "text": "null id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recall.no-decay",
+      "ops": [
+        {
+          "op": "matchGuidelines",
+          "items": [
+            {
+              "id": "old",
+              "text": "旧经验",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.9,
+              "created": "2020-01-01"
+            },
+            {
+              "id": "new",
+              "text": "新经验",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "active",
+              "confidence": 0.8,
+              "created": "2026-12-01"
+            },
+            {
+              "id": "retired",
+              "text": "退役高置信",
+              "trigger": {
+                "keyword": "改"
+              },
+              "status": "retired",
+              "confidence": 0.99,
+              "created": "2026-01-01"
+            }
+          ],
+          "context": {
+            "text": "改",
+            "commands": [],
+            "errors": []
+          }
+        }
+      ]
+    }
+  ]
+}

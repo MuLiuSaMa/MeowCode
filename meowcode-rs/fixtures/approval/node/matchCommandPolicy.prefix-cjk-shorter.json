@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"action\":\"ask\",\"rule\":{\"id\":\"cjk-long\",\"action\":\"ask\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"构建 项目\"}}}",
+  "throws": false
+}

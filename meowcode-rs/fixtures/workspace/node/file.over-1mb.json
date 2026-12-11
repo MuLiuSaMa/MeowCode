@@ -1,0 +1,9 @@
+{
+  "status": 413,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 73,
+  "bodyText": "{\"error\":{\"code\":\"file_too_large\",\"message\":\"File is larger than 1 MB.\"}}"
+}

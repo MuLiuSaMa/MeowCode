@@ -1,0 +1,2010 @@
+{
+  "token": "harness-contract-token",
+  "rootPlaceholder": "<root>",
+  "tsPlaceholder": "<ts>",
+  "cases": [
+    {
+      "name": "harness.seed.standard",
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "seed": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.seed.minimal",
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "minimal",
+            "seed": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.seed.complex",
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "complex",
+            "seed": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.seed.custom-profile-falls-back-to-standard",
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-1",
+            "seed": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.seed.ignores-the-file-on-disk",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "seed": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.missing-file-falls-back-to-the-seed",
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.reads-the-file-on-disk",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"name\": \"磁盘上的图\"\n  }\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.completes-missing-roles",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.completion-avoids-id-collisions",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 20\n      }\n    },\n    {\n      \"id\": \"planner-2\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"planner-2\",\n        \"name\": \"名字-planner-2\",\n        \"role\": \"planner\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 140\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    },\n    {\n      \"id\": \"main-planner-2\",\n      \"source\": \"main\",\n      \"target\": \"planner-2\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.completion-y-uses-only-the-left-column",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 500\n      }\n    },\n    {\n      \"id\": \"explore\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"explore\",\n        \"name\": \"名字-explore\",\n        \"role\": \"explore\"\n      },\n      \"position\": {\n        \"x\": 900,\n        \"y\": 9999\n      }\n    },\n    {\n      \"id\": \"planner\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"planner\",\n        \"name\": \"规划\",\n        \"role\": \"planner\"\n      }\n    }\n  ],\n  \"edges\": []\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.custom-architecture-completes-with-standard-roles",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.minimal-completes-only-its-own-roles",
+      "tree": {
+        "workspace/.meowcode/harness/minimal.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "minimal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.invalid-file-falls-back-to-the-seed",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\"version\":1,\"nodes\":\"nope\",\"edges\":[]}"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.corrupt-file-falls-back-to-the-seed",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "not json at all"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.legacy-single-file",
+      "tree": {
+        "workspace/.meowcode/harness.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.custom-id-does-not-use-the-legacy-file",
+      "tree": {
+        "workspace/.meowcode/harness.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.agent-prompt-override",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\",\n        \"systemPrompt\": \"  自定义提示词  \"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.blank-agent-prompt-falls-back-to-the-profile",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\",\n        \"systemPrompt\": \"   \"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.no-agent-node-at-all",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": []\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.invalid-profile",
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "Bad Name"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.without-a-session-or-workspace",
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness"
+        }
+      ]
+    },
+    {
+      "name": "harness.get.uses-the-current-session",
+      "session": {
+        "file": "s1.jsonl",
+        "cwd": "<root>/session-workspace"
+      },
+      "tree": {
+        "session-workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.default-profile-comes-from-session-settings",
+      "session": {
+        "file": "s1.jsonl",
+        "cwd": "<root>/session-workspace",
+        "entries": [
+          {
+            "type": "session_settings",
+            "agentProfile": "complex"
+          }
+        ]
+      },
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.custom-profile-uses-the-session-tier-for-the-prompt",
+      "session": {
+        "file": "s1.jsonl",
+        "cwd": "<root>/session-workspace",
+        "entries": [
+          {
+            "type": "session_settings",
+            "agentProfile": "minimal"
+          }
+        ]
+      },
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.get.unknown-session-tier-normalizes-to-standard",
+      "session": {
+        "file": "s1.jsonl",
+        "cwd": "<root>/session-workspace",
+        "entries": [
+          {
+            "type": "session_settings",
+            "agentProfile": "complex"
+          },
+          {
+            "type": "session_settings",
+            "agentProfile": "nonsense"
+          }
+        ]
+      },
+      "tree": {},
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.creates-the-file",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.overwrites-an-existing-file",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"name\": \"旧名字\",\n    \"createdAt\": \"2020-01-02T03:04:05.006Z\"\n  }\n}\n"
+      },
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ],
+              "metadata": {
+                "name": "新名字"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.metadata-name-syncs-the-root-agent-name",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-1",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ],
+              "metadata": {
+                "name": "  带空格的名字  "
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.blank-metadata-name-is-ignored",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-1",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ],
+              "metadata": {
+                "name": "   "
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.adds-metadata-when-absent",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-1",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.key-order-and-number-forms",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-1",
+            "document": {
+              "metadata": {
+                "description": "metadata 在最前"
+              },
+              "edges": [
+                {
+                  "id": "t-g",
+                  "source": "T1",
+                  "target": "G4",
+                  "type": "tier-gate",
+                  "order": 1
+                },
+                {
+                  "id": "g-r",
+                  "type": "gate-role",
+                  "target": "implementer",
+                  "source": "G4"
+                }
+              ],
+              "nodes": [
+                {
+                  "position": {
+                    "y": 1e+21,
+                    "x": -0.5
+                  },
+                  "data": {
+                    "name": "门禁",
+                    "id": "G4",
+                    "onFail": "loop-to:T1"
+                  },
+                  "type": "gate",
+                  "id": "G4"
+                },
+                {
+                  "id": "T1",
+                  "type": "tier",
+                  "data": {
+                    "id": "T1",
+                    "name": "层级",
+                    "instructions": ""
+                  },
+                  "position": {
+                    "x": 0,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "implementer",
+                  "type": "role",
+                  "data": {
+                    "role": "implementer",
+                    "name": "实现",
+                    "tools": [
+                      "read_file",
+                      "run_command"
+                    ]
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 1.5
+                  }
+                },
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "引号\" 反斜杠\\ 换行\n 制表\t 控制\u0001 中文 😀"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                }
+              ],
+              "version": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.then-get-reads-it-back",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-2",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/harness",
+          "query": {
+            "workspace": "<root>/workspace",
+            "profile": "custom-2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.creates-the-harness-directory",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/fresh",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-missing-fields",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 2,
+              "nodes": [
+                {
+                  "type": "agent",
+                  "data": {
+                    "name": "没有 id"
+                  }
+                },
+                {
+                  "id": "n2",
+                  "type": "tier"
+                },
+                {
+                  "id": "n3",
+                  "type": "gate",
+                  "data": {
+                    "name": "   "
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "source": "n2",
+                  "target": "n3"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-node-shape",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "type": "agent",
+                  "data": {
+                    "name": "没有 id"
+                  }
+                },
+                {
+                  "id": "n2",
+                  "type": "tier"
+                },
+                {
+                  "id": "n3",
+                  "type": "gate",
+                  "data": {
+                    "name": "   "
+                  }
+                },
+                {
+                  "id": "n4",
+                  "type": "weird",
+                  "data": {
+                    "name": "类型不对"
+                  }
+                },
+                "not-an-object",
+                {
+                  "id": "n5",
+                  "type": "role",
+                  "data": {
+                    "name": "角色",
+                    "role": 5
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "source": "n2",
+                  "target": "n3"
+                },
+                "not-an-object"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-references",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "G4",
+                  "type": "gate",
+                  "data": {
+                    "id": "G4",
+                    "name": "门禁-G4",
+                    "onFail": "loop-to:nope"
+                  },
+                  "position": {
+                    "x": 760,
+                    "y": 300
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "e1",
+                  "source": "main",
+                  "target": "ghost",
+                  "type": "agent-role"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-duplicate-ids",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "e1",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                },
+                {
+                  "id": "e1",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-role-reference",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "not-a-role",
+                  "type": "role",
+                  "data": {
+                    "id": "not-a-role",
+                    "name": "名字-not-a-role",
+                    "role": "not-a-role"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "r2",
+                  "type": "role",
+                  "data": {
+                    "id": "r2",
+                    "name": "别名",
+                    "role": "nope"
+                  }
+                }
+              ],
+              "edges": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-field-types",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general",
+                    "tools": [
+                      "ok",
+                      "  ",
+                      3
+                    ],
+                    "systemPrompt": 5
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "T1",
+                  "type": "tier",
+                  "data": {
+                    "id": "T1",
+                    "name": "层级-T1",
+                    "instructions": 7
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 300
+                  }
+                },
+                {
+                  "id": "G4",
+                  "type": "gate",
+                  "data": {
+                    "id": "G4",
+                    "name": "门禁-G4",
+                    "onFail": "loop-to"
+                  },
+                  "position": {
+                    "x": 760,
+                    "y": 300
+                  }
+                },
+                {
+                  "id": "G5",
+                  "type": "gate",
+                  "data": {
+                    "id": "G5",
+                    "name": "门禁-G5",
+                    "onFail": 42
+                  },
+                  "position": {
+                    "x": 760,
+                    "y": 300
+                  }
+                },
+                {
+                  "id": "pos",
+                  "type": "tier",
+                  "data": {
+                    "id": "pos",
+                    "name": "坐标"
+                  },
+                  "position": {
+                    "x": "1",
+                    "y": 2
+                  }
+                },
+                {
+                  "id": "pos2",
+                  "type": "tier",
+                  "data": {
+                    "id": "pos2",
+                    "name": "坐标"
+                  },
+                  "position": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "pos3",
+                  "type": "tier",
+                  "data": {
+                    "id": "pos3",
+                    "name": "坐标"
+                  },
+                  "position": null
+                }
+              ],
+              "edges": [
+                {
+                  "id": "e1",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role",
+                  "order": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-not-an-object",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-nodes-not-an-array",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": {},
+              "edges": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.document-missing",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.document-not-an-object",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": "x"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.document-null",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-profile",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "Bad Name",
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.null-profile",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": null,
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.without-a-session-or-workspace",
+      "tree": {},
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "document": {
+              "version": 1,
+              "nodes": [
+                {
+                  "id": "main",
+                  "type": "agent",
+                  "data": {
+                    "id": "main",
+                    "name": "主 Agent"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 100
+                  }
+                },
+                {
+                  "id": "general",
+                  "type": "role",
+                  "data": {
+                    "id": "general",
+                    "name": "名字-general",
+                    "role": "general"
+                  },
+                  "position": {
+                    "x": 400,
+                    "y": 100
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "main-general",
+                  "source": "main",
+                  "target": "general",
+                  "type": "agent-role"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.put.invalid-keeps-the-existing-file",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "PUT",
+          "path": "/harness",
+          "body": {
+            "workspace": "<root>/workspace",
+            "profile": "standard",
+            "document": {
+              "version": 1,
+              "nodes": [],
+              "edges": "x"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.default",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.named-and-cloned-from-minimal",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "name": "我的架构",
+            "cloneFrom": "minimal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.cloned-from-complex",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "name": "复杂副本",
+            "cloneFrom": "complex"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.cloned-from-a-file-on-disk",
+      "tree": {
+        "workspace/.meowcode/harness/custom-9.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "name": "副本",
+            "cloneFrom": "custom-9"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.cloned-from-a-missing-custom-architecture",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "cloneFrom": "custom-9"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.picks-the-next-free-id",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n",
+        "workspace/.meowcode/harness/custom-2.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n",
+        "workspace/.meowcode/harness/custom-10.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.blank-name-falls-back",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "name": "   "
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.invalid-clone-from",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "cloneFrom": "Bad Name"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.null-clone-from",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "cloneFrom": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.non-string-name",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "name": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.without-a-session-or-workspace",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {}
+        }
+      ]
+    },
+    {
+      "name": "harness.create.creates-the-harness-directory",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/fresh"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.after-delete-reuses-the-id",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"name\": \"旧的\"\n  }\n}\n"
+      },
+      "steps": [
+        {
+          "method": "DELETE",
+          "path": "/harness/architecture",
+          "query": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "name": "重建"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.create.then-list",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/create",
+          "body": {
+            "workspace": "<root>/workspace",
+            "name": "列表可见"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/harness/list",
+          "query": {
+            "workspace": "<root>/workspace"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.ok",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"name\": \"旧名字\"\n  }\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1",
+            "name": "新名字"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.blank-name-falls-back",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1",
+            "name": "   "
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.missing-name-falls-back",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.builtin-is-refused",
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "standard",
+            "name": "改名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.missing-architecture",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-9",
+            "name": "改名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.invalid-id",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "Bad Name",
+            "name": "改名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.missing-id",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "name": "改名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.non-string-id",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": 5,
+            "name": "改名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.non-string-name",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1",
+            "name": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.same-name-as-another-architecture",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"name\": \"同名\"\n  }\n}\n",
+        "workspace/.meowcode/harness/custom-2.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"name\": \"别的\"\n  }\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-2",
+            "name": "同名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.invalid-document-is-not-found",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\"version\":1,\"nodes\":\"nope\",\"edges\":[]}"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1",
+            "name": "改名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.corrupt-file-is-not-found",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "not json"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1",
+            "name": "改名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.without-a-session-or-workspace",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "id": "custom-1",
+            "name": "改名"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.then-list",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"name\": \"旧名字\"\n  }\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1",
+            "name": "新名字"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/harness/list",
+          "query": {
+            "workspace": "<root>/workspace"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harness.rename.keeps-the-document-as-is",
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/harness/rename",
+          "body": {
+            "workspace": "<root>/workspace",
+            "id": "custom-1",
+            "name": "改名"
+          }
+        }
+      ]
+    }
+  ]
+}

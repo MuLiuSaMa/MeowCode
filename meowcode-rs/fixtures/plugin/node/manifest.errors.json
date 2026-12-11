@@ -1,0 +1,291 @@
+{
+  "results": [
+    {
+      "entry": "<root>/plugins/bad-json-property/index.ts",
+      "id": "bad-json-property",
+      "result": {
+        "error": "plugin.json is not valid JSON: Expected property name or '}' in JSON at position 2 (line 1 column 3)"
+      }
+    },
+    {
+      "entry": "<root>/plugins/bad-json-empty/index.ts",
+      "id": "bad-json-empty",
+      "result": {
+        "error": "plugin.json is not valid JSON: Unexpected end of JSON input"
+      }
+    },
+    {
+      "entry": "<root>/plugins/bad-json-comma/index.ts",
+      "id": "bad-json-comma",
+      "result": {
+        "error": "plugin.json is not valid JSON: Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+      }
+    },
+    {
+      "entry": "<root>/plugins/bad-json-token/index.ts",
+      "id": "bad-json-token",
+      "result": {
+        "error": "plugin.json is not valid JSON: Unexpected token ']', \"[1,]\" is not valid JSON"
+      }
+    },
+    {
+      "entry": "<root>/plugins/bad-json-after/index.ts",
+      "id": "bad-json-after",
+      "result": {
+        "error": "plugin.json is not valid JSON: Unexpected non-whitespace character after JSON at position 8 (line 1 column 9)"
+      }
+    },
+    {
+      "entry": "<root>/plugins/bad-json-number/index.ts",
+      "id": "bad-json-number",
+      "result": {
+        "error": "plugin.json is not valid JSON: Unexpected number in JSON at position 1 (line 1 column 2)"
+      }
+    },
+    {
+      "entry": "<root>/plugins/bad-json-string/index.ts",
+      "id": "bad-json-string",
+      "result": {
+        "error": "plugin.json is not valid JSON: Unterminated string in JSON at position 7 (line 1 column 8)"
+      }
+    },
+    {
+      "entry": "<root>/plugins/bad-json-control/index.ts",
+      "id": "bad-json-control",
+      "result": {
+        "error": "plugin.json is not valid JSON: Bad control character in string literal in JSON at position 7 (line 1 column 8)"
+      }
+    },
+    {
+      "entry": "<root>/plugins/non-object-null/index.ts",
+      "id": "non-object-null",
+      "result": {
+        "error": "plugin.json must be a JSON object"
+      }
+    },
+    {
+      "entry": "<root>/plugins/non-object-number/index.ts",
+      "id": "non-object-number",
+      "result": {
+        "error": "plugin.json must be a JSON object"
+      }
+    },
+    {
+      "entry": "<root>/plugins/non-object-string/index.ts",
+      "id": "non-object-string",
+      "result": {
+        "error": "plugin.json must be a JSON object"
+      }
+    },
+    {
+      "entry": "<root>/plugins/non-object-array/index.ts",
+      "id": "non-object-array",
+      "result": {
+        "error": "plugin.json apiVersion must be 2"
+      }
+    },
+    {
+      "entry": "<root>/plugins/api-missing/index.ts",
+      "id": "api-missing",
+      "result": {
+        "error": "plugin.json apiVersion must be 2"
+      }
+    },
+    {
+      "entry": "<root>/plugins/api-string/index.ts",
+      "id": "api-string",
+      "result": {
+        "error": "plugin.json apiVersion must be 2"
+      }
+    },
+    {
+      "entry": "<root>/plugins/api-float/index.ts",
+      "id": "api-float",
+      "result": {
+        "error": "plugin.json apiVersion must be 2"
+      }
+    },
+    {
+      "entry": "<root>/plugins/id-missing/index.ts",
+      "id": "id-missing",
+      "result": {
+        "error": "plugin.json id must match the plugin directory name \"id-missing\""
+      }
+    },
+    {
+      "entry": "<root>/plugins/id-mismatch/index.ts",
+      "id": "id-mismatch",
+      "result": {
+        "error": "plugin.json id must match the plugin directory name \"id-mismatch\""
+      }
+    },
+    {
+      "entry": "<root>/plugins/id-number/index.ts",
+      "id": "id-number",
+      "result": {
+        "error": "plugin.json id must match the plugin directory name \"id-number\""
+      }
+    },
+    {
+      "entry": "<root>/plugins/version-missing/index.ts",
+      "id": "version-missing",
+      "result": {
+        "error": "plugin.json version must be a non-empty string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/version-empty/index.ts",
+      "id": "version-empty",
+      "result": {
+        "error": "plugin.json version must be a non-empty string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/version-space/index.ts",
+      "id": "version-space",
+      "result": {
+        "error": "plugin.json version must be a non-empty string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/version-number/index.ts",
+      "id": "version-number",
+      "result": {
+        "error": "plugin.json version must be a non-empty string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/name-number/index.ts",
+      "id": "name-number",
+      "result": {
+        "error": "plugin.json name must be a string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/name-null/index.ts",
+      "id": "name-null",
+      "result": {
+        "error": "plugin.json name must be a string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/permissions-missing/index.ts",
+      "id": "permissions-missing",
+      "result": {
+        "error": "plugin.json permissions must be an array"
+      }
+    },
+    {
+      "entry": "<root>/plugins/permissions-object/index.ts",
+      "id": "permissions-object",
+      "result": {
+        "error": "plugin.json permissions must be an array"
+      }
+    },
+    {
+      "entry": "<root>/plugins/permission-unknown/index.ts",
+      "id": "permission-unknown",
+      "result": {
+        "error": "plugin.json has an unknown permission: root"
+      }
+    },
+    {
+      "entry": "<root>/plugins/permission-number/index.ts",
+      "id": "permission-number",
+      "result": {
+        "error": "plugin.json has an unknown permission: 5"
+      }
+    },
+    {
+      "entry": "<root>/plugins/permission-null/index.ts",
+      "id": "permission-null",
+      "result": {
+        "error": "plugin.json has an unknown permission: null"
+      }
+    },
+    {
+      "entry": "<root>/plugins/permission-array/index.ts",
+      "id": "permission-array",
+      "result": {
+        "error": "plugin.json has an unknown permission: tools"
+      }
+    },
+    {
+      "entry": "<root>/plugins/main-empty/index.ts",
+      "id": "main-empty",
+      "result": {
+        "error": "plugin.json main must be a non-empty string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/main-space/index.ts",
+      "id": "main-space",
+      "result": {
+        "error": "plugin.json main must be a non-empty string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/main-number/index.ts",
+      "id": "main-number",
+      "result": {
+        "error": "plugin.json main must be a non-empty string"
+      }
+    },
+    {
+      "entry": "<root>/plugins/main-outside/index.ts",
+      "id": "main-outside",
+      "result": {
+        "error": "plugin.json main must stay inside the plugin directory"
+      }
+    },
+    {
+      "entry": "<root>/plugins/client-not-ui/index.ts",
+      "id": "client-not-ui",
+      "result": {
+        "error": "plugin.json client must be a .js/.mjs file under ui/"
+      }
+    },
+    {
+      "entry": "<root>/plugins/client-wrong-ext/index.ts",
+      "id": "client-wrong-ext",
+      "result": {
+        "error": "plugin.json client must be a .js/.mjs file under ui/"
+      }
+    },
+    {
+      "entry": "<root>/plugins/client-dotdot/index.ts",
+      "id": "client-dotdot",
+      "result": {
+        "error": "plugin.json client must be a .js/.mjs file under ui/"
+      }
+    },
+    {
+      "entry": "<root>/plugins/client-missing/index.ts",
+      "id": "client-missing",
+      "result": {
+        "error": "plugin.json client file not found: ui/client.js"
+      }
+    },
+    {
+      "entry": "<root>/plugins/client-no-ui-perm/index.ts",
+      "id": "client-no-ui-perm",
+      "result": {
+        "error": "plugin.json declares a client entry but does not request the \"ui\" permission"
+      }
+    },
+    {
+      "entry": "<root>/plugins/client-fallback-no-ui/index.ts",
+      "id": "client-fallback-no-ui",
+      "result": {
+        "error": "plugin.json declares a client entry but does not request the \"ui\" permission"
+      }
+    },
+    {
+      "entry": "<root>/plugins/engines-meowcode-number/index.ts",
+      "id": "engines-meowcode-number",
+      "result": {
+        "error": "plugin.json engines.meowcode must be a string"
+      }
+    }
+  ]
+}

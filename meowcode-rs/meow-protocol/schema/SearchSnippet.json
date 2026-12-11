@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SearchSnippet",
+  "description": "命中片段。`start` / `end` 是相对片段文本的 UTF-16 码元偏移，前端据此切 `<mark>`。",
+  "type": "object",
+  "required": [
+    "messageIndex",
+    "prefix",
+    "ranges",
+    "role",
+    "suffix",
+    "text"
+  ],
+  "properties": {
+    "messageIndex": {
+      "description": "JSONL 里 type:\"message\" 条目的序号，与 /session/messages 的下标严格一致",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "prefix": {
+      "type": "boolean"
+    },
+    "ranges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/OffsetRange"
+      }
+    },
+    "role": {
+      "$ref": "#/definitions/SearchRole"
+    },
+    "suffix": {
+      "type": "boolean"
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "OffsetRange": {
+      "type": "object",
+      "required": [
+        "end",
+        "start"
+      ],
+      "properties": {
+        "end": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "start": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "SearchRole": {
+      "description": "可检索的消息角色：只有 user / assistant 的字符串正文进索引。",
+      "type": "string",
+      "enum": [
+        "user",
+        "assistant"
+      ]
+    }
+  }
+}

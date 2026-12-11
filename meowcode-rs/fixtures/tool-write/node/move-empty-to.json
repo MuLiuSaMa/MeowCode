@@ -1,0 +1,12 @@
+{
+  "name": "move-empty-to",
+  "tool": "move_file",
+  "result": {
+    "output": "move_file requires from and to.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

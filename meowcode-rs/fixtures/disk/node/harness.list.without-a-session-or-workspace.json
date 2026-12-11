@@ -1,0 +1,12 @@
+{
+  "status": 404,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "error": {
+      "code": "no_session",
+      "message": "No active session; pass ?workspace=."
+    }
+  },
+  "tree": {}
+}

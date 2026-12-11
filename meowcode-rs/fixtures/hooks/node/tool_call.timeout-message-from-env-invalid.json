@@ -1,0 +1,27 @@
+{
+  "resultText": null,
+  "eventText": "{\"name\":\"read_file\",\"callId\":\"c1\",\"input\":{\"path\":\"a.ts\"}}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "pluginId": "p1",
+      "hook": "tool_call",
+      "message": "hook timed out after 5000ms; treated as no result"
+    }
+  ]
+}

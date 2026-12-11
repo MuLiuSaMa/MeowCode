@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "invalid_harness",
+          "message": "Role node \"not-a-role\" must reference a builtin role (general, explore, planner, scoper, depth-prober, implementer, reviewer, verifier, fresh-verifier, juror, sweeper, goal-checker, custom).\nRole node \"r2\" must reference a builtin role (general, explore, planner, scoper, depth-prober, implementer, reviewer, verifier, fresh-verifier, juror, sweeper, goal-checker, custom)."
+        }
+      },
+      "tree": {}
+    }
+  ]
+}

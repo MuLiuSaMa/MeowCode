@@ -1,0 +1,32 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"clawhub-alpha\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"Alpha\",\"description\":\"\",\"category\":\"第三方\",\"source\":\"clawhub\",\"upstream\":\"clawhub\",\"slug\":\"alpha\",\"tags\":[],\"version\":\"0.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"installed\":false}}",
+      "body": {
+        "item": {
+          "id": "clawhub-alpha",
+          "type": "skill",
+          "channel": "thirdparty",
+          "name": "Alpha",
+          "description": "",
+          "category": "第三方",
+          "source": "clawhub",
+          "upstream": "clawhub",
+          "slug": "alpha",
+          "tags": [],
+          "version": "0.0.0",
+          "entry": "",
+          "entryKind": "dir",
+          "installed": false
+        }
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://clawhub.ai/api/v1/skills/alpha",
+    "https://clawhub.ai/api/v1/skills/alpha/versions/1.0.0"
+  ]
+}

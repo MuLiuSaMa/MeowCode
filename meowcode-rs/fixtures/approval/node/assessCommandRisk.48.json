@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"medium\",\"categories\":[\"privilege_escalation\"],\"reasons\":[\"会尝试提权\"]}",
+  "throws": false
+}

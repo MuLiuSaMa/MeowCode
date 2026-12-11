@@ -1,0 +1,9 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "你好世界"
+    },
+    "finishReason": "stop"
+  }
+}

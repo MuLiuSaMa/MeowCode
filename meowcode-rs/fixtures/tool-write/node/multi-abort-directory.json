@@ -1,0 +1,14 @@
+{
+  "name": "multi-abort-directory",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit aborted; nothing was written. d is a directory, not a file.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [
+      "d"
+    ],
+    "files": {}
+  }
+}

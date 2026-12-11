@@ -1,0 +1,1317 @@
+{
+  "token": "import-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "sources.none-detected",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {}
+    },
+    {
+      "name": "sources.home-missing",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {},
+      "homeDir": "missing-home"
+    },
+    {
+      "name": "sources.qoder",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        ".qoder/memory/MEMORY.md": "- [User profile](user-profile.md) — 用户画像\n- [Precision](feedback-precision.md) — 要精确\n",
+        ".qoder/memory/user-profile.md": "用户喜欢简洁回复。\n",
+        ".qoder/memory/feedback-precision.md": "---\ndescription: 要精确\n---\n正文。\n",
+        ".qoder/plugins/cache/mkt/present/1.0/skills/present-skill/SKILL.md": "---\nname: present\n---\nbody\n",
+        ".qoder/plugins/cache/mkt/plain/1.0/README.md": "no skills here\n",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-main.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.qoderintl",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        "AppData/Roaming/com.qoder.app.stable/main.sqlite": {
+          "file": "qoderintl-main.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.workbuddy",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".workbuddy/connectors/default/mcp.json": "{\"mcpServers\":{\"connector:qq-mail\":{\"url\":\"https://api.mail.qq.com/mcp\",\"disabled\":true},\"connector:ima\":{\"url\":\"https://ima.qq.com/mcp\",\"type\":\"streamableHttp\"}}}",
+        ".workbuddy/user-u1-personal/MEMORY.md": "# WorkBuddy memory\n\n- likes tea\n",
+        ".workbuddy/memory/u1_memory.md": "daily log\n",
+        ".workbuddy/plugins/cache/mkt/doc/1.0.0/skills/wb-skill/SKILL.md": "body\n",
+        ".workbuddy/projects/d-Test/01a10f33-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245106000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245106001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>现在修复主页的 音乐卡片</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245106002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245106003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/projects/d-Test/01a10f34-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245200000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245200001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>第二条会话</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245200002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位二。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245200003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/workbuddy.db": {
+          "file": "workbuddy.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.workbuddyai",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".workbuddy-ai/connectors/default/mcp.json": "{\"mcpServers\":{\"connector:qq-mail\":{\"url\":\"https://api.mail.qq.com/mcp\",\"disabled\":true},\"connector:ima\":{\"url\":\"https://ima.qq.com/mcp\",\"type\":\"streamableHttp\"}}}",
+        ".workbuddy-ai/user-u1-personal/MEMORY.md": "# WorkBuddy memory\n\n- likes tea\n",
+        ".workbuddy-ai/memory/u1_memory.md": "daily log\n",
+        ".workbuddy-ai/plugins/cache/mkt/doc/1.0.0/skills/wb-skill/SKILL.md": "body\n",
+        ".workbuddy-ai/projects/d-Test/01a10f33-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245106000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245106001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>现在修复主页的 音乐卡片</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245106002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245106003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy-ai/projects/d-Test/01a10f34-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245200000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245200001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>第二条会话</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245200002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位二。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245200003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy-ai/workbuddy.db": {
+          "file": "workbuddy.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.zcode",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".zcode/cli/db/db.sqlite": {
+          "file": "zcode-db.sqlite"
+        },
+        ".zcode/cli/memories/projects/nexbox-1c9a2ca44994b74f/memory/MEMORY.md": "- [Z 记忆](z-note.md) — z\n",
+        ".zcode/cli/memories/projects/nexbox-1c9a2ca44994b74f/memory/z-note.md": "z memory body\n",
+        ".zcode/cli/plugins/cache/zcode-plugins-official/github/0.1.4/skills/z-skill/SKILL.md": "z skill body\n"
+      }
+    },
+    {
+      "name": "sources.opencode",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".config/opencode/opencode.jsonc": "{\n  // 注释要能剥掉\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"servers\": {\n      \"local-tool\": { \"type\": \"local\", \"command\": [\"node\", \"server.js\"], \"environment\": { \"FOO\": \"bar\" } },\n      \"remote-tool\": { \"type\": \"remote\", \"url\": \"https://example.com/mcp\" },\n      \"off\": { \"type\": \"remote\", \"url\": \"https://off.example/mcp\", \"disabled\": true },\n    },\n  },\n}",
+        ".local/share/opencode/opencode.db": {
+          "file": "opencode.db"
+        }
+      }
+    },
+    {
+      "name": "sources.dsh",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".dsh/sessions/--D-Test--/session-d1/session.v4.jsonl.zstd": {
+          "file": "dsh-session-d1.zstd"
+        },
+        ".dsh/sessions/--D-Test--/d2-subagent/session.v4.jsonl.zstd": {
+          "file": "dsh-subagent.zstd"
+        }
+      }
+    },
+    {
+      "name": "sources.codex",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".codex/config.toml": "[mcp_servers]\n\n[mcp_servers.node_repl]\ntype = \"stdio\"\ncommand = 'C:\\Program Files\\node.exe'\n\n[mcp_servers.node_repl.env]\nFOO = \"bar\"\n\n[mcp_servers.remote]\nurl = \"https://example.com/mcp\"\n\n[mcp_servers.off]\ncommand = 'x.exe'\nenabled = false\n",
+        ".codex/memories/MEMORY.md": "- [Raw memories](raw_memories.md) — 原始记忆\n",
+        ".codex/memories/raw_memories.md": "raw memory body\n",
+        ".codex/skills/.system/builtin/SKILL.md": "system\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl.zst": {
+          "file": "codex-rollout-a.zst"
+        },
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"隐藏PawnIO驱动微软商店安装入口\",\"updated_at\":\"2026-10-06T03:08:22.591Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"updated_at\":\"2026-10-06T03:13:39.000Z\"}\n"
+      }
+    },
+    {
+      "name": "sources.opencode.config-only",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".config/opencode/opencode.jsonc": "{\n  // 注释要能剥掉\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"servers\": {\n      \"local-tool\": { \"type\": \"local\", \"command\": [\"node\", \"server.js\"], \"environment\": { \"FOO\": \"bar\" } },\n      \"remote-tool\": { \"type\": \"remote\", \"url\": \"https://example.com/mcp\" },\n      \"off\": { \"type\": \"remote\", \"url\": \"https://off.example/mcp\", \"disabled\": true },\n    },\n  },\n}"
+      }
+    },
+    {
+      "name": "sources.opencode.db-only",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".local/share/opencode/opencode.db": {
+          "file": "opencode.db"
+        }
+      }
+    },
+    {
+      "name": "sources.opencode.legacy-db",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".config/opencode/opencode.db": {
+          "file": "opencode-legacy.db"
+        }
+      }
+    },
+    {
+      "name": "sources.qoder.sqlite-missing",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}"
+      }
+    },
+    {
+      "name": "sources.qoder.sqlite-corrupt",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": "this is definitely not a sqlite database file"
+      }
+    },
+    {
+      "name": "sources.qoder.sqlite-wrong-schema",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-wrong-schema.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.qoderintl.sqlite-corrupt",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        "AppData/Roaming/com.qoder.app.stable/main.sqlite": "not a database"
+      }
+    },
+    {
+      "name": "sources.zcode.sqlite-corrupt",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".zcode/cli/db/db.sqlite": "not a database"
+      }
+    },
+    {
+      "name": "sources.opencode.db-corrupt",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".local/share/opencode/opencode.db": "not a database"
+      }
+    },
+    {
+      "name": "sources.workbuddy.db-corrupt",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".workbuddy/connectors/default/mcp.json": "{\"mcpServers\":{\"connector:qq-mail\":{\"url\":\"https://api.mail.qq.com/mcp\",\"disabled\":true},\"connector:ima\":{\"url\":\"https://ima.qq.com/mcp\",\"type\":\"streamableHttp\"}}}",
+        ".workbuddy/user-u1-personal/MEMORY.md": "# WorkBuddy memory\n\n- likes tea\n",
+        ".workbuddy/memory/u1_memory.md": "daily log\n",
+        ".workbuddy/plugins/cache/mkt/doc/1.0.0/skills/wb-skill/SKILL.md": "body\n",
+        ".workbuddy/projects/d-Test/01a10f33-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245106000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245106001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>现在修复主页的 音乐卡片</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245106002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245106003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/projects/d-Test/01a10f34-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245200000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245200001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>第二条会话</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245200002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位二。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245200003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/workbuddy.db": "not a database"
+      }
+    },
+    {
+      "name": "sources.workbuddy.db-missing",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".workbuddy/connectors/default/mcp.json": "{\"mcpServers\":{\"connector:qq-mail\":{\"url\":\"https://api.mail.qq.com/mcp\",\"disabled\":true},\"connector:ima\":{\"url\":\"https://ima.qq.com/mcp\",\"type\":\"streamableHttp\"}}}",
+        ".workbuddy/user-u1-personal/MEMORY.md": "# WorkBuddy memory\n\n- likes tea\n",
+        ".workbuddy/memory/u1_memory.md": "daily log\n",
+        ".workbuddy/plugins/cache/mkt/doc/1.0.0/skills/wb-skill/SKILL.md": "body\n",
+        ".workbuddy/projects/d-Test/01a10f33-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245106000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245106001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>现在修复主页的 音乐卡片</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245106002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245106003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/projects/d-Test/01a10f34-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245200000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245200001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>第二条会话</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245200002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位二。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245200003,\"type\":\"function_call\",\"payload\":{}}\n"
+      }
+    },
+    {
+      "name": "sources.qoder.null-title-and-created-at",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-null-title.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.qoder.non-string-title-drops-the-whole-table",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-nonstring-title.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.qoder.unsafe-integer-drops-the-whole-table",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-unsafe-integer.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.workbuddy.integer-id-never-matches-a-file",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".workbuddy/projects/d-Test/123.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245106000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245106001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>数字 id</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245106002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"回复。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245106003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/workbuddy.db": {
+          "file": "workbuddy-integer-id.sqlite"
+        }
+      }
+    },
+    {
+      "name": "sources.dsh.zstd-corrupt",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".dsh/sessions/--D-Test--/session-bad/session.v4.jsonl.zstd": "this is not a zstd frame at all"
+      }
+    },
+    {
+      "name": "sources.dsh.zstd-truncated",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".dsh/sessions/--D-Test--/session-trunc/session.v4.jsonl.zstd": {
+          "file": "dsh-session-d1-truncated.zstd"
+        }
+      }
+    },
+    {
+      "name": "sources.dsh.mixed-good-and-bad",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".dsh/sessions/--D-Test--/session-d1/session.v4.jsonl.zstd": {
+          "file": "dsh-session-d1.zstd"
+        },
+        ".dsh/sessions/--D-Test--/d2-subagent/session.v4.jsonl.zstd": {
+          "file": "dsh-subagent.zstd"
+        },
+        ".dsh/sessions/--D-Test--/session-bad/session.v4.jsonl.zstd": "garbage",
+        ".dsh/sessions/--D-Test--/session-d3/session.v4.jsonl.zstd": {
+          "file": "dsh-no-title.zstd"
+        }
+      }
+    },
+    {
+      "name": "sources.codex.toml-broken",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".codex/config.toml": "[mcp_servers\nbroken = ",
+        ".codex/memories/MEMORY.md": "- [Raw memories](raw_memories.md) — 原始记忆\n",
+        ".codex/memories/raw_memories.md": "raw memory body\n",
+        ".codex/skills/.system/builtin/SKILL.md": "system\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl.zst": {
+          "file": "codex-rollout-a.zst"
+        },
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"隐藏PawnIO驱动微软商店安装入口\",\"updated_at\":\"2026-10-06T03:08:22.591Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"updated_at\":\"2026-10-06T03:13:39.000Z\"}\n"
+      }
+    },
+    {
+      "name": "sources.codex.toml-missing",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".codex/memories/MEMORY.md": "- [Raw memories](raw_memories.md) — 原始记忆\n",
+        ".codex/memories/raw_memories.md": "raw memory body\n",
+        ".codex/skills/.system/builtin/SKILL.md": "system\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl.zst": {
+          "file": "codex-rollout-a.zst"
+        },
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"隐藏PawnIO驱动微软商店安装入口\",\"updated_at\":\"2026-10-06T03:08:22.591Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"updated_at\":\"2026-10-06T03:13:39.000Z\"}\n"
+      }
+    },
+    {
+      "name": "sources.qoder.settings-broken",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".qoder/settings.json": "{ not json"
+      }
+    },
+    {
+      "name": "sources.opencode.jsonc-broken",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".config/opencode/opencode.jsonc": "{ /* unterminated"
+      }
+    },
+    {
+      "name": "sources.opencode.json-fallback",
+      "method": "GET",
+      "path": "/import/sources",
+      "tree": {
+        ".config/opencode/opencode.json": "{\"mcp\":{\"servers\":{\"json-only\":{\"type\":\"remote\",\"url\":\"https://example.com/mcp\"}}}}"
+      }
+    },
+    {
+      "name": "plan.appid-invalid",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "nope",
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {}
+    },
+    {
+      "name": "plan.appid-missing",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {}
+    },
+    {
+      "name": "plan.appid-wrong-case",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "Qoder",
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {}
+    },
+    {
+      "name": "plan.appid-number",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": 1,
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {}
+    },
+    {
+      "name": "plan.body-empty",
+      "method": "POST",
+      "path": "/import/plan",
+      "tree": {}
+    },
+    {
+      "name": "plan.body-null",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": "null",
+      "tree": {}
+    },
+    {
+      "name": "plan.body-array",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": "[]",
+      "tree": {}
+    },
+    {
+      "name": "plan.groups-empty",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": []
+      },
+      "tree": {}
+    },
+    {
+      "name": "plan.groups-missing",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder"
+      },
+      "tree": {}
+    },
+    {
+      "name": "plan.groups-not-array",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": "mcp"
+      },
+      "tree": {}
+    },
+    {
+      "name": "plan.groups-all-unknown",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "nope",
+          1,
+          null
+        ]
+      },
+      "tree": {}
+    },
+    {
+      "name": "plan.groups-mixed-unknown",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "nope",
+          "mcp",
+          1,
+          "memory"
+        ]
+      },
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        ".qoder/memory/MEMORY.md": "- [User profile](user-profile.md) — 用户画像\n- [Precision](feedback-precision.md) — 要精确\n",
+        ".qoder/memory/user-profile.md": "用户喜欢简洁回复。\n",
+        ".qoder/memory/feedback-precision.md": "---\ndescription: 要精确\n---\n正文。\n",
+        ".qoder/plugins/cache/mkt/present/1.0/skills/present-skill/SKILL.md": "---\nname: present\n---\nbody\n",
+        ".qoder/plugins/cache/mkt/plain/1.0/README.md": "no skills here\n",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-main.sqlite"
+        },
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://existing.example/mcp\"}}}",
+        ".meowcode/memory/MEMORY.md": "- [Existing](existing.md) — 已有条目\n",
+        ".meowcode/memory/existing.md": "existing\n",
+        ".meowcode/memory/user-profile.md": "已存在的同名记忆\n"
+      }
+    },
+    {
+      "name": "plan.groups-duplicates",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "mcp",
+          "mcp",
+          "memory",
+          "memory"
+        ]
+      },
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        ".qoder/memory/MEMORY.md": "- [User profile](user-profile.md) — 用户画像\n- [Precision](feedback-precision.md) — 要精确\n",
+        ".qoder/memory/user-profile.md": "用户喜欢简洁回复。\n",
+        ".qoder/memory/feedback-precision.md": "---\ndescription: 要精确\n---\n正文。\n",
+        ".qoder/plugins/cache/mkt/present/1.0/skills/present-skill/SKILL.md": "---\nname: present\n---\nbody\n",
+        ".qoder/plugins/cache/mkt/plain/1.0/README.md": "no skills here\n",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-main.sqlite"
+        },
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://existing.example/mcp\"}}}",
+        ".meowcode/memory/MEMORY.md": "- [Existing](existing.md) — 已有条目\n",
+        ".meowcode/memory/existing.md": "existing\n",
+        ".meowcode/memory/user-profile.md": "已存在的同名记忆\n"
+      }
+    },
+    {
+      "name": "plan.qoder.all",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        ".qoder/memory/MEMORY.md": "- [User profile](user-profile.md) — 用户画像\n- [Precision](feedback-precision.md) — 要精确\n",
+        ".qoder/memory/user-profile.md": "用户喜欢简洁回复。\n",
+        ".qoder/memory/feedback-precision.md": "---\ndescription: 要精确\n---\n正文。\n",
+        ".qoder/plugins/cache/mkt/present/1.0/skills/present-skill/SKILL.md": "---\nname: present\n---\nbody\n",
+        ".qoder/plugins/cache/mkt/plain/1.0/README.md": "no skills here\n",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-main.sqlite"
+        },
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://existing.example/mcp\"}}}",
+        ".meowcode/memory/MEMORY.md": "- [Existing](existing.md) — 已有条目\n",
+        ".meowcode/memory/existing.md": "existing\n",
+        ".meowcode/memory/user-profile.md": "已存在的同名记忆\n"
+      }
+    },
+    {
+      "name": "plan.qoder.mcp-only-has-no-key",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        ".qoder/memory/MEMORY.md": "- [User profile](user-profile.md) — 用户画像\n- [Precision](feedback-precision.md) — 要精确\n",
+        ".qoder/memory/user-profile.md": "用户喜欢简洁回复。\n",
+        ".qoder/memory/feedback-precision.md": "---\ndescription: 要精确\n---\n正文。\n",
+        ".qoder/plugins/cache/mkt/present/1.0/skills/present-skill/SKILL.md": "---\nname: present\n---\nbody\n",
+        ".qoder/plugins/cache/mkt/plain/1.0/README.md": "no skills here\n",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-main.sqlite"
+        },
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://existing.example/mcp\"}}}",
+        ".meowcode/memory/MEMORY.md": "- [Existing](existing.md) — 已有条目\n",
+        ".meowcode/memory/existing.md": "existing\n",
+        ".meowcode/memory/user-profile.md": "已存在的同名记忆\n"
+      }
+    },
+    {
+      "name": "plan.qoder.no-meowcode-target",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\",\"type\":\"http\"},\"broken\":{},\"emptyUrl\":{\"url\":\"\"}}}",
+        ".qoder/memory/MEMORY.md": "- [User profile](user-profile.md) — 用户画像\n- [Precision](feedback-precision.md) — 要精确\n",
+        ".qoder/memory/user-profile.md": "用户喜欢简洁回复。\n",
+        ".qoder/memory/feedback-precision.md": "---\ndescription: 要精确\n---\n正文。\n",
+        ".qoder/plugins/cache/mkt/present/1.0/skills/present-skill/SKILL.md": "---\nname: present\n---\nbody\n",
+        ".qoder/plugins/cache/mkt/plain/1.0/README.md": "no skills here\n",
+        "AppData/Roaming/com.qodercn.app.stable/main.sqlite": {
+          "file": "qoder-main.sqlite"
+        }
+      }
+    },
+    {
+      "name": "plan.qoderintl.tasks",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoderintl",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        "AppData/Roaming/com.qoder.app.stable/main.sqlite": {
+          "file": "qoderintl-main.sqlite"
+        }
+      }
+    },
+    {
+      "name": "plan.workbuddy.all",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "workbuddy",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".workbuddy/connectors/default/mcp.json": "{\"mcpServers\":{\"connector:qq-mail\":{\"url\":\"https://api.mail.qq.com/mcp\",\"disabled\":true},\"connector:ima\":{\"url\":\"https://ima.qq.com/mcp\",\"type\":\"streamableHttp\"}}}",
+        ".workbuddy/user-u1-personal/MEMORY.md": "# WorkBuddy memory\n\n- likes tea\n",
+        ".workbuddy/memory/u1_memory.md": "daily log\n",
+        ".workbuddy/plugins/cache/mkt/doc/1.0.0/skills/wb-skill/SKILL.md": "body\n",
+        ".workbuddy/projects/d-Test/01a10f33-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245106000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245106001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>现在修复主页的 音乐卡片</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245106002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245106003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/projects/d-Test/01a10f34-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245200000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245200001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>第二条会话</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245200002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位二。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245200003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/workbuddy.db": {
+          "file": "workbuddy.sqlite"
+        }
+      }
+    },
+    {
+      "name": "plan.workbuddyai.all",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "workbuddyai",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".workbuddy-ai/connectors/default/mcp.json": "{\"mcpServers\":{\"connector:qq-mail\":{\"url\":\"https://api.mail.qq.com/mcp\",\"disabled\":true},\"connector:ima\":{\"url\":\"https://ima.qq.com/mcp\",\"type\":\"streamableHttp\"}}}",
+        ".workbuddy-ai/user-u1-personal/MEMORY.md": "# WorkBuddy memory\n\n- likes tea\n",
+        ".workbuddy-ai/memory/u1_memory.md": "daily log\n",
+        ".workbuddy-ai/plugins/cache/mkt/doc/1.0.0/skills/wb-skill/SKILL.md": "body\n",
+        ".workbuddy-ai/projects/d-Test/01a10f33-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245106000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245106001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>现在修复主页的 音乐卡片</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245106002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245106003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy-ai/projects/d-Test/01a10f34-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245200000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245200001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>第二条会话</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245200002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位二。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245200003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy-ai/workbuddy.db": {
+          "file": "workbuddy.sqlite"
+        }
+      }
+    },
+    {
+      "name": "plan.workbuddy.tasks-without-db",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "workbuddy",
+        "groups": [
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".workbuddy/connectors/default/mcp.json": "{\"mcpServers\":{\"connector:qq-mail\":{\"url\":\"https://api.mail.qq.com/mcp\",\"disabled\":true},\"connector:ima\":{\"url\":\"https://ima.qq.com/mcp\",\"type\":\"streamableHttp\"}}}",
+        ".workbuddy/user-u1-personal/MEMORY.md": "# WorkBuddy memory\n\n- likes tea\n",
+        ".workbuddy/memory/u1_memory.md": "daily log\n",
+        ".workbuddy/plugins/cache/mkt/doc/1.0.0/skills/wb-skill/SKILL.md": "body\n",
+        ".workbuddy/projects/d-Test/01a10f33-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245106000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245106001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>现在修复主页的 音乐卡片</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245106002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245106003,\"type\":\"function_call\",\"payload\":{}}\n",
+        ".workbuddy/projects/d-Test/01a10f34-b629-7053-8743-14fe151203fa.jsonl": "{\"id\":\"m0\",\"timestamp\":1792245200000,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\"}]}\n{\"id\":\"m1\",\"timestamp\":1792245200001,\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder data-role=\\\"user-context\\\">\\nOS Version: win32\\n</system-reminder>\\n<user_query>第二条会话</user_query>\"}]}\n{\"id\":\"m2\",\"timestamp\":1792245200002,\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"已定位二。\"}]}\n{\"id\":\"m3\",\"timestamp\":1792245200003,\"type\":\"function_call\",\"payload\":{}}\n"
+      }
+    },
+    {
+      "name": "plan.zcode.all",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "zcode",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".zcode/cli/db/db.sqlite": {
+          "file": "zcode-db.sqlite"
+        },
+        ".zcode/cli/memories/projects/nexbox-1c9a2ca44994b74f/memory/MEMORY.md": "- [Z 记忆](z-note.md) — z\n",
+        ".zcode/cli/memories/projects/nexbox-1c9a2ca44994b74f/memory/z-note.md": "z memory body\n",
+        ".zcode/cli/plugins/cache/zcode-plugins-official/github/0.1.4/skills/z-skill/SKILL.md": "z skill body\n"
+      }
+    },
+    {
+      "name": "plan.opencode.all",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "opencode",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".config/opencode/opencode.jsonc": "{\n  // 注释要能剥掉\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"servers\": {\n      \"local-tool\": { \"type\": \"local\", \"command\": [\"node\", \"server.js\"], \"environment\": { \"FOO\": \"bar\" } },\n      \"remote-tool\": { \"type\": \"remote\", \"url\": \"https://example.com/mcp\" },\n      \"off\": { \"type\": \"remote\", \"url\": \"https://off.example/mcp\", \"disabled\": true },\n    },\n  },\n}",
+        ".local/share/opencode/opencode.db": {
+          "file": "opencode.db"
+        }
+      }
+    },
+    {
+      "name": "plan.opencode.legacy-db",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "opencode",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".config/opencode/opencode.jsonc": "{\n  // 注释要能剥掉\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"servers\": {\n      \"local-tool\": { \"type\": \"local\", \"command\": [\"node\", \"server.js\"], \"environment\": { \"FOO\": \"bar\" } },\n      \"remote-tool\": { \"type\": \"remote\", \"url\": \"https://example.com/mcp\" },\n      \"off\": { \"type\": \"remote\", \"url\": \"https://off.example/mcp\", \"disabled\": true },\n    },\n  },\n}",
+        ".config/opencode/opencode.db": {
+          "file": "opencode-legacy.db"
+        }
+      }
+    },
+    {
+      "name": "plan.dsh.all",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "dsh",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".dsh/sessions/--D-Test--/session-d1/session.v4.jsonl.zstd": {
+          "file": "dsh-session-d1.zstd"
+        },
+        ".dsh/sessions/--D-Test--/d2-subagent/session.v4.jsonl.zstd": {
+          "file": "dsh-subagent.zstd"
+        }
+      }
+    },
+    {
+      "name": "plan.codex.all",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "mcp",
+          "memory",
+          "skills",
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".codex/config.toml": "[mcp_servers]\n\n[mcp_servers.node_repl]\ntype = \"stdio\"\ncommand = 'C:\\Program Files\\node.exe'\n\n[mcp_servers.node_repl.env]\nFOO = \"bar\"\n\n[mcp_servers.remote]\nurl = \"https://example.com/mcp\"\n\n[mcp_servers.off]\ncommand = 'x.exe'\nenabled = false\n",
+        ".codex/memories/MEMORY.md": "- [Raw memories](raw_memories.md) — 原始记忆\n",
+        ".codex/memories/raw_memories.md": "raw memory body\n",
+        ".codex/skills/.system/builtin/SKILL.md": "system\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl.zst": {
+          "file": "codex-rollout-a.zst"
+        },
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"隐藏PawnIO驱动微软商店安装入口\",\"updated_at\":\"2026-10-06T03:08:22.591Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"updated_at\":\"2026-10-06T03:13:39.000Z\"}\n"
+      }
+    },
+    {
+      "name": "plan.codex.tasks-only",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".codex/config.toml": "[mcp_servers]\n\n[mcp_servers.node_repl]\ntype = \"stdio\"\ncommand = 'C:\\Program Files\\node.exe'\n\n[mcp_servers.node_repl.env]\nFOO = \"bar\"\n\n[mcp_servers.remote]\nurl = \"https://example.com/mcp\"\n\n[mcp_servers.off]\ncommand = 'x.exe'\nenabled = false\n",
+        ".codex/memories/MEMORY.md": "- [Raw memories](raw_memories.md) — 原始记忆\n",
+        ".codex/memories/raw_memories.md": "raw memory body\n",
+        ".codex/skills/.system/builtin/SKILL.md": "system\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl.zst": {
+          "file": "codex-rollout-a.zst"
+        },
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"隐藏PawnIO驱动微软商店安装入口\",\"updated_at\":\"2026-10-06T03:08:22.591Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"updated_at\":\"2026-10-06T03:13:39.000Z\"}\n"
+      }
+    },
+    {
+      "name": "plan.codex.toml-broken",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {
+        ".codex/config.toml": "[mcp_servers\nbroken = ",
+        ".codex/memories/MEMORY.md": "- [Raw memories](raw_memories.md) — 原始记忆\n",
+        ".codex/memories/raw_memories.md": "raw memory body\n",
+        ".codex/skills/.system/builtin/SKILL.md": "system\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl.zst": {
+          "file": "codex-rollout-a.zst"
+        },
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"隐藏PawnIO驱动微软商店安装入口\",\"updated_at\":\"2026-10-06T03:08:22.591Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"updated_at\":\"2026-10-06T03:13:39.000Z\"}\n"
+      }
+    },
+    {
+      "name": "plan.codex.tasks-sorted-by-updated-at",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"最早的\",\"updated_at\":\"2026-10-06T01:00:00.000Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"thread_name\":\"最新的\",\"updated_at\":\"2026-10-06T05:00:00.000Z\"}\n{\"id\":\"01a10f40-1111-7053-8743-14fe151203fa\",\"thread_name\":\"中间的\",\"updated_at\":\"2026-10-06T03:00:00.000Z\"}\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-14-40-01a10f40-1111-7053-8743-14fe151203fa.jsonl": "fake jsonl"
+      }
+    },
+    {
+      "name": "plan.codex.tasks-invalid-updated-at-keeps-file-order",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"坏时间\",\"updated_at\":\"not-a-date\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"thread_name\":\"好时间\",\"updated_at\":\"2026-10-06T05:00:00.000Z\"}\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl"
+      }
+    },
+    {
+      "name": "plan.codex.tasks-skips-bad-file-names",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".codex/session_index.jsonl": "",
+        ".codex/sessions/2026/10/06/rollout-too-short.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-not-a-uuid.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl": "fake jsonl"
+      }
+    },
+    {
+      "name": "plan.codex.tasks-caps-at-300",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-00-01a10f2d-f382-73e3-8743-14fe15120000.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-01-01a10f2d-f382-73e3-8743-14fe15120001.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-02-01a10f2d-f382-73e3-8743-14fe15120002.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-03-01a10f2d-f382-73e3-8743-14fe15120003.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-04-01a10f2d-f382-73e3-8743-14fe15120004.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-05-01a10f2d-f382-73e3-8743-14fe15120005.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-06-01a10f2d-f382-73e3-8743-14fe15120006.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-07-01a10f2d-f382-73e3-8743-14fe15120007.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-08-01a10f2d-f382-73e3-8743-14fe15120008.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-09-01a10f2d-f382-73e3-8743-14fe15120009.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-10-01a10f2d-f382-73e3-8743-14fe1512000a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-11-01a10f2d-f382-73e3-8743-14fe1512000b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-12-01a10f2d-f382-73e3-8743-14fe1512000c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-13-01a10f2d-f382-73e3-8743-14fe1512000d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-14-01a10f2d-f382-73e3-8743-14fe1512000e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-15-01a10f2d-f382-73e3-8743-14fe1512000f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-16-01a10f2d-f382-73e3-8743-14fe15120010.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-17-01a10f2d-f382-73e3-8743-14fe15120011.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-18-01a10f2d-f382-73e3-8743-14fe15120012.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-19-01a10f2d-f382-73e3-8743-14fe15120013.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-20-01a10f2d-f382-73e3-8743-14fe15120014.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-21-01a10f2d-f382-73e3-8743-14fe15120015.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-22-01a10f2d-f382-73e3-8743-14fe15120016.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-23-01a10f2d-f382-73e3-8743-14fe15120017.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-24-01a10f2d-f382-73e3-8743-14fe15120018.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-25-01a10f2d-f382-73e3-8743-14fe15120019.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-26-01a10f2d-f382-73e3-8743-14fe1512001a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-27-01a10f2d-f382-73e3-8743-14fe1512001b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-28-01a10f2d-f382-73e3-8743-14fe1512001c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-29-01a10f2d-f382-73e3-8743-14fe1512001d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-30-01a10f2d-f382-73e3-8743-14fe1512001e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-31-01a10f2d-f382-73e3-8743-14fe1512001f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-32-01a10f2d-f382-73e3-8743-14fe15120020.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-33-01a10f2d-f382-73e3-8743-14fe15120021.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-34-01a10f2d-f382-73e3-8743-14fe15120022.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-35-01a10f2d-f382-73e3-8743-14fe15120023.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-36-01a10f2d-f382-73e3-8743-14fe15120024.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-37-01a10f2d-f382-73e3-8743-14fe15120025.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-38-01a10f2d-f382-73e3-8743-14fe15120026.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-39-01a10f2d-f382-73e3-8743-14fe15120027.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-40-01a10f2d-f382-73e3-8743-14fe15120028.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-41-01a10f2d-f382-73e3-8743-14fe15120029.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-42-01a10f2d-f382-73e3-8743-14fe1512002a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-43-01a10f2d-f382-73e3-8743-14fe1512002b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-44-01a10f2d-f382-73e3-8743-14fe1512002c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-45-01a10f2d-f382-73e3-8743-14fe1512002d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-46-01a10f2d-f382-73e3-8743-14fe1512002e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-47-01a10f2d-f382-73e3-8743-14fe1512002f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-48-01a10f2d-f382-73e3-8743-14fe15120030.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-49-01a10f2d-f382-73e3-8743-14fe15120031.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-50-01a10f2d-f382-73e3-8743-14fe15120032.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-51-01a10f2d-f382-73e3-8743-14fe15120033.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-52-01a10f2d-f382-73e3-8743-14fe15120034.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-53-01a10f2d-f382-73e3-8743-14fe15120035.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-54-01a10f2d-f382-73e3-8743-14fe15120036.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-55-01a10f2d-f382-73e3-8743-14fe15120037.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-56-01a10f2d-f382-73e3-8743-14fe15120038.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-57-01a10f2d-f382-73e3-8743-14fe15120039.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-58-01a10f2d-f382-73e3-8743-14fe1512003a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-00-59-01a10f2d-f382-73e3-8743-14fe1512003b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-00-01a10f2d-f382-73e3-8743-14fe1512003c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-01-01a10f2d-f382-73e3-8743-14fe1512003d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-02-01a10f2d-f382-73e3-8743-14fe1512003e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-03-01a10f2d-f382-73e3-8743-14fe1512003f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-04-01a10f2d-f382-73e3-8743-14fe15120040.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-05-01a10f2d-f382-73e3-8743-14fe15120041.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-06-01a10f2d-f382-73e3-8743-14fe15120042.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-07-01a10f2d-f382-73e3-8743-14fe15120043.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-08-01a10f2d-f382-73e3-8743-14fe15120044.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-09-01a10f2d-f382-73e3-8743-14fe15120045.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-10-01a10f2d-f382-73e3-8743-14fe15120046.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-11-01a10f2d-f382-73e3-8743-14fe15120047.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-12-01a10f2d-f382-73e3-8743-14fe15120048.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-13-01a10f2d-f382-73e3-8743-14fe15120049.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-14-01a10f2d-f382-73e3-8743-14fe1512004a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-15-01a10f2d-f382-73e3-8743-14fe1512004b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-16-01a10f2d-f382-73e3-8743-14fe1512004c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-17-01a10f2d-f382-73e3-8743-14fe1512004d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-18-01a10f2d-f382-73e3-8743-14fe1512004e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-19-01a10f2d-f382-73e3-8743-14fe1512004f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-20-01a10f2d-f382-73e3-8743-14fe15120050.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-21-01a10f2d-f382-73e3-8743-14fe15120051.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-22-01a10f2d-f382-73e3-8743-14fe15120052.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-23-01a10f2d-f382-73e3-8743-14fe15120053.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-24-01a10f2d-f382-73e3-8743-14fe15120054.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-25-01a10f2d-f382-73e3-8743-14fe15120055.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-26-01a10f2d-f382-73e3-8743-14fe15120056.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-27-01a10f2d-f382-73e3-8743-14fe15120057.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-28-01a10f2d-f382-73e3-8743-14fe15120058.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-29-01a10f2d-f382-73e3-8743-14fe15120059.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-30-01a10f2d-f382-73e3-8743-14fe1512005a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-31-01a10f2d-f382-73e3-8743-14fe1512005b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-32-01a10f2d-f382-73e3-8743-14fe1512005c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-33-01a10f2d-f382-73e3-8743-14fe1512005d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-34-01a10f2d-f382-73e3-8743-14fe1512005e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-35-01a10f2d-f382-73e3-8743-14fe1512005f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-36-01a10f2d-f382-73e3-8743-14fe15120060.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-37-01a10f2d-f382-73e3-8743-14fe15120061.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-38-01a10f2d-f382-73e3-8743-14fe15120062.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-39-01a10f2d-f382-73e3-8743-14fe15120063.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-40-01a10f2d-f382-73e3-8743-14fe15120064.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-41-01a10f2d-f382-73e3-8743-14fe15120065.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-42-01a10f2d-f382-73e3-8743-14fe15120066.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-43-01a10f2d-f382-73e3-8743-14fe15120067.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-44-01a10f2d-f382-73e3-8743-14fe15120068.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-45-01a10f2d-f382-73e3-8743-14fe15120069.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-46-01a10f2d-f382-73e3-8743-14fe1512006a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-47-01a10f2d-f382-73e3-8743-14fe1512006b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-48-01a10f2d-f382-73e3-8743-14fe1512006c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-49-01a10f2d-f382-73e3-8743-14fe1512006d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-50-01a10f2d-f382-73e3-8743-14fe1512006e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-51-01a10f2d-f382-73e3-8743-14fe1512006f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-52-01a10f2d-f382-73e3-8743-14fe15120070.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-53-01a10f2d-f382-73e3-8743-14fe15120071.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-54-01a10f2d-f382-73e3-8743-14fe15120072.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-55-01a10f2d-f382-73e3-8743-14fe15120073.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-56-01a10f2d-f382-73e3-8743-14fe15120074.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-57-01a10f2d-f382-73e3-8743-14fe15120075.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-58-01a10f2d-f382-73e3-8743-14fe15120076.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-01-59-01a10f2d-f382-73e3-8743-14fe15120077.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-00-01a10f2d-f382-73e3-8743-14fe15120078.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-01-01a10f2d-f382-73e3-8743-14fe15120079.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-02-01a10f2d-f382-73e3-8743-14fe1512007a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-03-01a10f2d-f382-73e3-8743-14fe1512007b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-04-01a10f2d-f382-73e3-8743-14fe1512007c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-05-01a10f2d-f382-73e3-8743-14fe1512007d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-06-01a10f2d-f382-73e3-8743-14fe1512007e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-07-01a10f2d-f382-73e3-8743-14fe1512007f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-08-01a10f2d-f382-73e3-8743-14fe15120080.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-09-01a10f2d-f382-73e3-8743-14fe15120081.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-10-01a10f2d-f382-73e3-8743-14fe15120082.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-11-01a10f2d-f382-73e3-8743-14fe15120083.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-12-01a10f2d-f382-73e3-8743-14fe15120084.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-13-01a10f2d-f382-73e3-8743-14fe15120085.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-14-01a10f2d-f382-73e3-8743-14fe15120086.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-15-01a10f2d-f382-73e3-8743-14fe15120087.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-16-01a10f2d-f382-73e3-8743-14fe15120088.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-17-01a10f2d-f382-73e3-8743-14fe15120089.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-18-01a10f2d-f382-73e3-8743-14fe1512008a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-19-01a10f2d-f382-73e3-8743-14fe1512008b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-20-01a10f2d-f382-73e3-8743-14fe1512008c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-21-01a10f2d-f382-73e3-8743-14fe1512008d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-22-01a10f2d-f382-73e3-8743-14fe1512008e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-23-01a10f2d-f382-73e3-8743-14fe1512008f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-24-01a10f2d-f382-73e3-8743-14fe15120090.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-25-01a10f2d-f382-73e3-8743-14fe15120091.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-26-01a10f2d-f382-73e3-8743-14fe15120092.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-27-01a10f2d-f382-73e3-8743-14fe15120093.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-28-01a10f2d-f382-73e3-8743-14fe15120094.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-29-01a10f2d-f382-73e3-8743-14fe15120095.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-30-01a10f2d-f382-73e3-8743-14fe15120096.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-31-01a10f2d-f382-73e3-8743-14fe15120097.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-32-01a10f2d-f382-73e3-8743-14fe15120098.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-33-01a10f2d-f382-73e3-8743-14fe15120099.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-34-01a10f2d-f382-73e3-8743-14fe1512009a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-35-01a10f2d-f382-73e3-8743-14fe1512009b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-36-01a10f2d-f382-73e3-8743-14fe1512009c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-37-01a10f2d-f382-73e3-8743-14fe1512009d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-38-01a10f2d-f382-73e3-8743-14fe1512009e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-39-01a10f2d-f382-73e3-8743-14fe1512009f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-40-01a10f2d-f382-73e3-8743-14fe151200a0.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-41-01a10f2d-f382-73e3-8743-14fe151200a1.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-42-01a10f2d-f382-73e3-8743-14fe151200a2.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-43-01a10f2d-f382-73e3-8743-14fe151200a3.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-44-01a10f2d-f382-73e3-8743-14fe151200a4.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-45-01a10f2d-f382-73e3-8743-14fe151200a5.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-46-01a10f2d-f382-73e3-8743-14fe151200a6.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-47-01a10f2d-f382-73e3-8743-14fe151200a7.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-48-01a10f2d-f382-73e3-8743-14fe151200a8.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-49-01a10f2d-f382-73e3-8743-14fe151200a9.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-50-01a10f2d-f382-73e3-8743-14fe151200aa.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-51-01a10f2d-f382-73e3-8743-14fe151200ab.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-52-01a10f2d-f382-73e3-8743-14fe151200ac.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-53-01a10f2d-f382-73e3-8743-14fe151200ad.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-54-01a10f2d-f382-73e3-8743-14fe151200ae.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-55-01a10f2d-f382-73e3-8743-14fe151200af.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-56-01a10f2d-f382-73e3-8743-14fe151200b0.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-57-01a10f2d-f382-73e3-8743-14fe151200b1.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-58-01a10f2d-f382-73e3-8743-14fe151200b2.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-02-59-01a10f2d-f382-73e3-8743-14fe151200b3.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-00-01a10f2d-f382-73e3-8743-14fe151200b4.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-01-01a10f2d-f382-73e3-8743-14fe151200b5.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-02-01a10f2d-f382-73e3-8743-14fe151200b6.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-03-01a10f2d-f382-73e3-8743-14fe151200b7.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-04-01a10f2d-f382-73e3-8743-14fe151200b8.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-05-01a10f2d-f382-73e3-8743-14fe151200b9.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-06-01a10f2d-f382-73e3-8743-14fe151200ba.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-07-01a10f2d-f382-73e3-8743-14fe151200bb.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-08-01a10f2d-f382-73e3-8743-14fe151200bc.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-09-01a10f2d-f382-73e3-8743-14fe151200bd.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-10-01a10f2d-f382-73e3-8743-14fe151200be.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-11-01a10f2d-f382-73e3-8743-14fe151200bf.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-12-01a10f2d-f382-73e3-8743-14fe151200c0.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-13-01a10f2d-f382-73e3-8743-14fe151200c1.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-14-01a10f2d-f382-73e3-8743-14fe151200c2.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-15-01a10f2d-f382-73e3-8743-14fe151200c3.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-16-01a10f2d-f382-73e3-8743-14fe151200c4.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-17-01a10f2d-f382-73e3-8743-14fe151200c5.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-18-01a10f2d-f382-73e3-8743-14fe151200c6.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-19-01a10f2d-f382-73e3-8743-14fe151200c7.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-20-01a10f2d-f382-73e3-8743-14fe151200c8.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-21-01a10f2d-f382-73e3-8743-14fe151200c9.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-22-01a10f2d-f382-73e3-8743-14fe151200ca.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-23-01a10f2d-f382-73e3-8743-14fe151200cb.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-24-01a10f2d-f382-73e3-8743-14fe151200cc.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-25-01a10f2d-f382-73e3-8743-14fe151200cd.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-26-01a10f2d-f382-73e3-8743-14fe151200ce.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-27-01a10f2d-f382-73e3-8743-14fe151200cf.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-28-01a10f2d-f382-73e3-8743-14fe151200d0.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-29-01a10f2d-f382-73e3-8743-14fe151200d1.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-30-01a10f2d-f382-73e3-8743-14fe151200d2.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-31-01a10f2d-f382-73e3-8743-14fe151200d3.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-32-01a10f2d-f382-73e3-8743-14fe151200d4.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-33-01a10f2d-f382-73e3-8743-14fe151200d5.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-34-01a10f2d-f382-73e3-8743-14fe151200d6.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-35-01a10f2d-f382-73e3-8743-14fe151200d7.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-36-01a10f2d-f382-73e3-8743-14fe151200d8.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-37-01a10f2d-f382-73e3-8743-14fe151200d9.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-38-01a10f2d-f382-73e3-8743-14fe151200da.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-39-01a10f2d-f382-73e3-8743-14fe151200db.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-40-01a10f2d-f382-73e3-8743-14fe151200dc.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-41-01a10f2d-f382-73e3-8743-14fe151200dd.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-42-01a10f2d-f382-73e3-8743-14fe151200de.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-43-01a10f2d-f382-73e3-8743-14fe151200df.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-44-01a10f2d-f382-73e3-8743-14fe151200e0.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-45-01a10f2d-f382-73e3-8743-14fe151200e1.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-46-01a10f2d-f382-73e3-8743-14fe151200e2.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-47-01a10f2d-f382-73e3-8743-14fe151200e3.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-48-01a10f2d-f382-73e3-8743-14fe151200e4.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-49-01a10f2d-f382-73e3-8743-14fe151200e5.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-50-01a10f2d-f382-73e3-8743-14fe151200e6.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-51-01a10f2d-f382-73e3-8743-14fe151200e7.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-52-01a10f2d-f382-73e3-8743-14fe151200e8.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-53-01a10f2d-f382-73e3-8743-14fe151200e9.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-54-01a10f2d-f382-73e3-8743-14fe151200ea.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-55-01a10f2d-f382-73e3-8743-14fe151200eb.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-56-01a10f2d-f382-73e3-8743-14fe151200ec.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-57-01a10f2d-f382-73e3-8743-14fe151200ed.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-58-01a10f2d-f382-73e3-8743-14fe151200ee.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-03-59-01a10f2d-f382-73e3-8743-14fe151200ef.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-00-01a10f2d-f382-73e3-8743-14fe151200f0.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-01-01a10f2d-f382-73e3-8743-14fe151200f1.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-02-01a10f2d-f382-73e3-8743-14fe151200f2.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-03-01a10f2d-f382-73e3-8743-14fe151200f3.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-04-01a10f2d-f382-73e3-8743-14fe151200f4.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-05-01a10f2d-f382-73e3-8743-14fe151200f5.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-06-01a10f2d-f382-73e3-8743-14fe151200f6.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-07-01a10f2d-f382-73e3-8743-14fe151200f7.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-08-01a10f2d-f382-73e3-8743-14fe151200f8.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-09-01a10f2d-f382-73e3-8743-14fe151200f9.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-10-01a10f2d-f382-73e3-8743-14fe151200fa.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-11-01a10f2d-f382-73e3-8743-14fe151200fb.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-12-01a10f2d-f382-73e3-8743-14fe151200fc.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-13-01a10f2d-f382-73e3-8743-14fe151200fd.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-14-01a10f2d-f382-73e3-8743-14fe151200fe.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-15-01a10f2d-f382-73e3-8743-14fe151200ff.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-16-01a10f2d-f382-73e3-8743-14fe15120100.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-17-01a10f2d-f382-73e3-8743-14fe15120101.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-18-01a10f2d-f382-73e3-8743-14fe15120102.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-19-01a10f2d-f382-73e3-8743-14fe15120103.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-20-01a10f2d-f382-73e3-8743-14fe15120104.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-21-01a10f2d-f382-73e3-8743-14fe15120105.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-22-01a10f2d-f382-73e3-8743-14fe15120106.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-23-01a10f2d-f382-73e3-8743-14fe15120107.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-24-01a10f2d-f382-73e3-8743-14fe15120108.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-25-01a10f2d-f382-73e3-8743-14fe15120109.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-26-01a10f2d-f382-73e3-8743-14fe1512010a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-27-01a10f2d-f382-73e3-8743-14fe1512010b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-28-01a10f2d-f382-73e3-8743-14fe1512010c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-29-01a10f2d-f382-73e3-8743-14fe1512010d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-30-01a10f2d-f382-73e3-8743-14fe1512010e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-31-01a10f2d-f382-73e3-8743-14fe1512010f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-32-01a10f2d-f382-73e3-8743-14fe15120110.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-33-01a10f2d-f382-73e3-8743-14fe15120111.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-34-01a10f2d-f382-73e3-8743-14fe15120112.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-35-01a10f2d-f382-73e3-8743-14fe15120113.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-36-01a10f2d-f382-73e3-8743-14fe15120114.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-37-01a10f2d-f382-73e3-8743-14fe15120115.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-38-01a10f2d-f382-73e3-8743-14fe15120116.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-39-01a10f2d-f382-73e3-8743-14fe15120117.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-40-01a10f2d-f382-73e3-8743-14fe15120118.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-41-01a10f2d-f382-73e3-8743-14fe15120119.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-42-01a10f2d-f382-73e3-8743-14fe1512011a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-43-01a10f2d-f382-73e3-8743-14fe1512011b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-44-01a10f2d-f382-73e3-8743-14fe1512011c.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-45-01a10f2d-f382-73e3-8743-14fe1512011d.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-46-01a10f2d-f382-73e3-8743-14fe1512011e.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-47-01a10f2d-f382-73e3-8743-14fe1512011f.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-48-01a10f2d-f382-73e3-8743-14fe15120120.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-49-01a10f2d-f382-73e3-8743-14fe15120121.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-50-01a10f2d-f382-73e3-8743-14fe15120122.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-51-01a10f2d-f382-73e3-8743-14fe15120123.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-52-01a10f2d-f382-73e3-8743-14fe15120124.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-53-01a10f2d-f382-73e3-8743-14fe15120125.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-54-01a10f2d-f382-73e3-8743-14fe15120126.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-55-01a10f2d-f382-73e3-8743-14fe15120127.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-56-01a10f2d-f382-73e3-8743-14fe15120128.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-57-01a10f2d-f382-73e3-8743-14fe15120129.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-58-01a10f2d-f382-73e3-8743-14fe1512012a.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-04-59-01a10f2d-f382-73e3-8743-14fe1512012b.jsonl": "fake jsonl",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-05-00-01a10f2d-f382-73e3-8743-14fe1512012c.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120000\",\"thread_name\":\"会话 000\",\"updated_at\":\"2026-10-06T03:00:00.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120001\",\"thread_name\":\"会话 001\",\"updated_at\":\"2026-10-06T03:00:01.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120002\",\"thread_name\":\"会话 002\",\"updated_at\":\"2026-10-06T03:00:02.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120003\",\"thread_name\":\"会话 003\",\"updated_at\":\"2026-10-06T03:00:03.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120004\",\"thread_name\":\"会话 004\",\"updated_at\":\"2026-10-06T03:00:04.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120005\",\"thread_name\":\"会话 005\",\"updated_at\":\"2026-10-06T03:00:05.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120006\",\"thread_name\":\"会话 006\",\"updated_at\":\"2026-10-06T03:00:06.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120007\",\"thread_name\":\"会话 007\",\"updated_at\":\"2026-10-06T03:00:07.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120008\",\"thread_name\":\"会话 008\",\"updated_at\":\"2026-10-06T03:00:08.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120009\",\"thread_name\":\"会话 009\",\"updated_at\":\"2026-10-06T03:00:09.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512000a\",\"thread_name\":\"会话 010\",\"updated_at\":\"2026-10-06T03:00:10.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512000b\",\"thread_name\":\"会话 011\",\"updated_at\":\"2026-10-06T03:00:11.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512000c\",\"thread_name\":\"会话 012\",\"updated_at\":\"2026-10-06T03:00:12.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512000d\",\"thread_name\":\"会话 013\",\"updated_at\":\"2026-10-06T03:00:13.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512000e\",\"thread_name\":\"会话 014\",\"updated_at\":\"2026-10-06T03:00:14.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512000f\",\"thread_name\":\"会话 015\",\"updated_at\":\"2026-10-06T03:00:15.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120010\",\"thread_name\":\"会话 016\",\"updated_at\":\"2026-10-06T03:00:16.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120011\",\"thread_name\":\"会话 017\",\"updated_at\":\"2026-10-06T03:00:17.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120012\",\"thread_name\":\"会话 018\",\"updated_at\":\"2026-10-06T03:00:18.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120013\",\"thread_name\":\"会话 019\",\"updated_at\":\"2026-10-06T03:00:19.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120014\",\"thread_name\":\"会话 020\",\"updated_at\":\"2026-10-06T03:00:20.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120015\",\"thread_name\":\"会话 021\",\"updated_at\":\"2026-10-06T03:00:21.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120016\",\"thread_name\":\"会话 022\",\"updated_at\":\"2026-10-06T03:00:22.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120017\",\"thread_name\":\"会话 023\",\"updated_at\":\"2026-10-06T03:00:23.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120018\",\"thread_name\":\"会话 024\",\"updated_at\":\"2026-10-06T03:00:24.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120019\",\"thread_name\":\"会话 025\",\"updated_at\":\"2026-10-06T03:00:25.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512001a\",\"thread_name\":\"会话 026\",\"updated_at\":\"2026-10-06T03:00:26.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512001b\",\"thread_name\":\"会话 027\",\"updated_at\":\"2026-10-06T03:00:27.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512001c\",\"thread_name\":\"会话 028\",\"updated_at\":\"2026-10-06T03:00:28.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512001d\",\"thread_name\":\"会话 029\",\"updated_at\":\"2026-10-06T03:00:29.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512001e\",\"thread_name\":\"会话 030\",\"updated_at\":\"2026-10-06T03:00:30.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512001f\",\"thread_name\":\"会话 031\",\"updated_at\":\"2026-10-06T03:00:31.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120020\",\"thread_name\":\"会话 032\",\"updated_at\":\"2026-10-06T03:00:32.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120021\",\"thread_name\":\"会话 033\",\"updated_at\":\"2026-10-06T03:00:33.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120022\",\"thread_name\":\"会话 034\",\"updated_at\":\"2026-10-06T03:00:34.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120023\",\"thread_name\":\"会话 035\",\"updated_at\":\"2026-10-06T03:00:35.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120024\",\"thread_name\":\"会话 036\",\"updated_at\":\"2026-10-06T03:00:36.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120025\",\"thread_name\":\"会话 037\",\"updated_at\":\"2026-10-06T03:00:37.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120026\",\"thread_name\":\"会话 038\",\"updated_at\":\"2026-10-06T03:00:38.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120027\",\"thread_name\":\"会话 039\",\"updated_at\":\"2026-10-06T03:00:39.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120028\",\"thread_name\":\"会话 040\",\"updated_at\":\"2026-10-06T03:00:40.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120029\",\"thread_name\":\"会话 041\",\"updated_at\":\"2026-10-06T03:00:41.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512002a\",\"thread_name\":\"会话 042\",\"updated_at\":\"2026-10-06T03:00:42.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512002b\",\"thread_name\":\"会话 043\",\"updated_at\":\"2026-10-06T03:00:43.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512002c\",\"thread_name\":\"会话 044\",\"updated_at\":\"2026-10-06T03:00:44.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512002d\",\"thread_name\":\"会话 045\",\"updated_at\":\"2026-10-06T03:00:45.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512002e\",\"thread_name\":\"会话 046\",\"updated_at\":\"2026-10-06T03:00:46.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512002f\",\"thread_name\":\"会话 047\",\"updated_at\":\"2026-10-06T03:00:47.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120030\",\"thread_name\":\"会话 048\",\"updated_at\":\"2026-10-06T03:00:48.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120031\",\"thread_name\":\"会话 049\",\"updated_at\":\"2026-10-06T03:00:49.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120032\",\"thread_name\":\"会话 050\",\"updated_at\":\"2026-10-06T03:00:50.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120033\",\"thread_name\":\"会话 051\",\"updated_at\":\"2026-10-06T03:00:51.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120034\",\"thread_name\":\"会话 052\",\"updated_at\":\"2026-10-06T03:00:52.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120035\",\"thread_name\":\"会话 053\",\"updated_at\":\"2026-10-06T03:00:53.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120036\",\"thread_name\":\"会话 054\",\"updated_at\":\"2026-10-06T03:00:54.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120037\",\"thread_name\":\"会话 055\",\"updated_at\":\"2026-10-06T03:00:55.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120038\",\"thread_name\":\"会话 056\",\"updated_at\":\"2026-10-06T03:00:56.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120039\",\"thread_name\":\"会话 057\",\"updated_at\":\"2026-10-06T03:00:57.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512003a\",\"thread_name\":\"会话 058\",\"updated_at\":\"2026-10-06T03:00:58.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512003b\",\"thread_name\":\"会话 059\",\"updated_at\":\"2026-10-06T03:00:59.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512003c\",\"thread_name\":\"会话 060\",\"updated_at\":\"2026-10-06T03:01:00.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512003d\",\"thread_name\":\"会话 061\",\"updated_at\":\"2026-10-06T03:01:01.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512003e\",\"thread_name\":\"会话 062\",\"updated_at\":\"2026-10-06T03:01:02.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512003f\",\"thread_name\":\"会话 063\",\"updated_at\":\"2026-10-06T03:01:03.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120040\",\"thread_name\":\"会话 064\",\"updated_at\":\"2026-10-06T03:01:04.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120041\",\"thread_name\":\"会话 065\",\"updated_at\":\"2026-10-06T03:01:05.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120042\",\"thread_name\":\"会话 066\",\"updated_at\":\"2026-10-06T03:01:06.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120043\",\"thread_name\":\"会话 067\",\"updated_at\":\"2026-10-06T03:01:07.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120044\",\"thread_name\":\"会话 068\",\"updated_at\":\"2026-10-06T03:01:08.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120045\",\"thread_name\":\"会话 069\",\"updated_at\":\"2026-10-06T03:01:09.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120046\",\"thread_name\":\"会话 070\",\"updated_at\":\"2026-10-06T03:01:10.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120047\",\"thread_name\":\"会话 071\",\"updated_at\":\"2026-10-06T03:01:11.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120048\",\"thread_name\":\"会话 072\",\"updated_at\":\"2026-10-06T03:01:12.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120049\",\"thread_name\":\"会话 073\",\"updated_at\":\"2026-10-06T03:01:13.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512004a\",\"thread_name\":\"会话 074\",\"updated_at\":\"2026-10-06T03:01:14.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512004b\",\"thread_name\":\"会话 075\",\"updated_at\":\"2026-10-06T03:01:15.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512004c\",\"thread_name\":\"会话 076\",\"updated_at\":\"2026-10-06T03:01:16.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512004d\",\"thread_name\":\"会话 077\",\"updated_at\":\"2026-10-06T03:01:17.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512004e\",\"thread_name\":\"会话 078\",\"updated_at\":\"2026-10-06T03:01:18.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512004f\",\"thread_name\":\"会话 079\",\"updated_at\":\"2026-10-06T03:01:19.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120050\",\"thread_name\":\"会话 080\",\"updated_at\":\"2026-10-06T03:01:20.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120051\",\"thread_name\":\"会话 081\",\"updated_at\":\"2026-10-06T03:01:21.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120052\",\"thread_name\":\"会话 082\",\"updated_at\":\"2026-10-06T03:01:22.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120053\",\"thread_name\":\"会话 083\",\"updated_at\":\"2026-10-06T03:01:23.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120054\",\"thread_name\":\"会话 084\",\"updated_at\":\"2026-10-06T03:01:24.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120055\",\"thread_name\":\"会话 085\",\"updated_at\":\"2026-10-06T03:01:25.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120056\",\"thread_name\":\"会话 086\",\"updated_at\":\"2026-10-06T03:01:26.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120057\",\"thread_name\":\"会话 087\",\"updated_at\":\"2026-10-06T03:01:27.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120058\",\"thread_name\":\"会话 088\",\"updated_at\":\"2026-10-06T03:01:28.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120059\",\"thread_name\":\"会话 089\",\"updated_at\":\"2026-10-06T03:01:29.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512005a\",\"thread_name\":\"会话 090\",\"updated_at\":\"2026-10-06T03:01:30.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512005b\",\"thread_name\":\"会话 091\",\"updated_at\":\"2026-10-06T03:01:31.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512005c\",\"thread_name\":\"会话 092\",\"updated_at\":\"2026-10-06T03:01:32.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512005d\",\"thread_name\":\"会话 093\",\"updated_at\":\"2026-10-06T03:01:33.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512005e\",\"thread_name\":\"会话 094\",\"updated_at\":\"2026-10-06T03:01:34.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512005f\",\"thread_name\":\"会话 095\",\"updated_at\":\"2026-10-06T03:01:35.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120060\",\"thread_name\":\"会话 096\",\"updated_at\":\"2026-10-06T03:01:36.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120061\",\"thread_name\":\"会话 097\",\"updated_at\":\"2026-10-06T03:01:37.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120062\",\"thread_name\":\"会话 098\",\"updated_at\":\"2026-10-06T03:01:38.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120063\",\"thread_name\":\"会话 099\",\"updated_at\":\"2026-10-06T03:01:39.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120064\",\"thread_name\":\"会话 100\",\"updated_at\":\"2026-10-06T03:01:40.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120065\",\"thread_name\":\"会话 101\",\"updated_at\":\"2026-10-06T03:01:41.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120066\",\"thread_name\":\"会话 102\",\"updated_at\":\"2026-10-06T03:01:42.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120067\",\"thread_name\":\"会话 103\",\"updated_at\":\"2026-10-06T03:01:43.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120068\",\"thread_name\":\"会话 104\",\"updated_at\":\"2026-10-06T03:01:44.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120069\",\"thread_name\":\"会话 105\",\"updated_at\":\"2026-10-06T03:01:45.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512006a\",\"thread_name\":\"会话 106\",\"updated_at\":\"2026-10-06T03:01:46.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512006b\",\"thread_name\":\"会话 107\",\"updated_at\":\"2026-10-06T03:01:47.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512006c\",\"thread_name\":\"会话 108\",\"updated_at\":\"2026-10-06T03:01:48.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512006d\",\"thread_name\":\"会话 109\",\"updated_at\":\"2026-10-06T03:01:49.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512006e\",\"thread_name\":\"会话 110\",\"updated_at\":\"2026-10-06T03:01:50.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512006f\",\"thread_name\":\"会话 111\",\"updated_at\":\"2026-10-06T03:01:51.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120070\",\"thread_name\":\"会话 112\",\"updated_at\":\"2026-10-06T03:01:52.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120071\",\"thread_name\":\"会话 113\",\"updated_at\":\"2026-10-06T03:01:53.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120072\",\"thread_name\":\"会话 114\",\"updated_at\":\"2026-10-06T03:01:54.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120073\",\"thread_name\":\"会话 115\",\"updated_at\":\"2026-10-06T03:01:55.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120074\",\"thread_name\":\"会话 116\",\"updated_at\":\"2026-10-06T03:01:56.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120075\",\"thread_name\":\"会话 117\",\"updated_at\":\"2026-10-06T03:01:57.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120076\",\"thread_name\":\"会话 118\",\"updated_at\":\"2026-10-06T03:01:58.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120077\",\"thread_name\":\"会话 119\",\"updated_at\":\"2026-10-06T03:01:59.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120078\",\"thread_name\":\"会话 120\",\"updated_at\":\"2026-10-06T03:02:00.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120079\",\"thread_name\":\"会话 121\",\"updated_at\":\"2026-10-06T03:02:01.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512007a\",\"thread_name\":\"会话 122\",\"updated_at\":\"2026-10-06T03:02:02.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512007b\",\"thread_name\":\"会话 123\",\"updated_at\":\"2026-10-06T03:02:03.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512007c\",\"thread_name\":\"会话 124\",\"updated_at\":\"2026-10-06T03:02:04.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512007d\",\"thread_name\":\"会话 125\",\"updated_at\":\"2026-10-06T03:02:05.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512007e\",\"thread_name\":\"会话 126\",\"updated_at\":\"2026-10-06T03:02:06.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512007f\",\"thread_name\":\"会话 127\",\"updated_at\":\"2026-10-06T03:02:07.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120080\",\"thread_name\":\"会话 128\",\"updated_at\":\"2026-10-06T03:02:08.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120081\",\"thread_name\":\"会话 129\",\"updated_at\":\"2026-10-06T03:02:09.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120082\",\"thread_name\":\"会话 130\",\"updated_at\":\"2026-10-06T03:02:10.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120083\",\"thread_name\":\"会话 131\",\"updated_at\":\"2026-10-06T03:02:11.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120084\",\"thread_name\":\"会话 132\",\"updated_at\":\"2026-10-06T03:02:12.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120085\",\"thread_name\":\"会话 133\",\"updated_at\":\"2026-10-06T03:02:13.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120086\",\"thread_name\":\"会话 134\",\"updated_at\":\"2026-10-06T03:02:14.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120087\",\"thread_name\":\"会话 135\",\"updated_at\":\"2026-10-06T03:02:15.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120088\",\"thread_name\":\"会话 136\",\"updated_at\":\"2026-10-06T03:02:16.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120089\",\"thread_name\":\"会话 137\",\"updated_at\":\"2026-10-06T03:02:17.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512008a\",\"thread_name\":\"会话 138\",\"updated_at\":\"2026-10-06T03:02:18.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512008b\",\"thread_name\":\"会话 139\",\"updated_at\":\"2026-10-06T03:02:19.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512008c\",\"thread_name\":\"会话 140\",\"updated_at\":\"2026-10-06T03:02:20.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512008d\",\"thread_name\":\"会话 141\",\"updated_at\":\"2026-10-06T03:02:21.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512008e\",\"thread_name\":\"会话 142\",\"updated_at\":\"2026-10-06T03:02:22.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512008f\",\"thread_name\":\"会话 143\",\"updated_at\":\"2026-10-06T03:02:23.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120090\",\"thread_name\":\"会话 144\",\"updated_at\":\"2026-10-06T03:02:24.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120091\",\"thread_name\":\"会话 145\",\"updated_at\":\"2026-10-06T03:02:25.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120092\",\"thread_name\":\"会话 146\",\"updated_at\":\"2026-10-06T03:02:26.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120093\",\"thread_name\":\"会话 147\",\"updated_at\":\"2026-10-06T03:02:27.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120094\",\"thread_name\":\"会话 148\",\"updated_at\":\"2026-10-06T03:02:28.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120095\",\"thread_name\":\"会话 149\",\"updated_at\":\"2026-10-06T03:02:29.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120096\",\"thread_name\":\"会话 150\",\"updated_at\":\"2026-10-06T03:02:30.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120097\",\"thread_name\":\"会话 151\",\"updated_at\":\"2026-10-06T03:02:31.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120098\",\"thread_name\":\"会话 152\",\"updated_at\":\"2026-10-06T03:02:32.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120099\",\"thread_name\":\"会话 153\",\"updated_at\":\"2026-10-06T03:02:33.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512009a\",\"thread_name\":\"会话 154\",\"updated_at\":\"2026-10-06T03:02:34.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512009b\",\"thread_name\":\"会话 155\",\"updated_at\":\"2026-10-06T03:02:35.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512009c\",\"thread_name\":\"会话 156\",\"updated_at\":\"2026-10-06T03:02:36.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512009d\",\"thread_name\":\"会话 157\",\"updated_at\":\"2026-10-06T03:02:37.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512009e\",\"thread_name\":\"会话 158\",\"updated_at\":\"2026-10-06T03:02:38.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512009f\",\"thread_name\":\"会话 159\",\"updated_at\":\"2026-10-06T03:02:39.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a0\",\"thread_name\":\"会话 160\",\"updated_at\":\"2026-10-06T03:02:40.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a1\",\"thread_name\":\"会话 161\",\"updated_at\":\"2026-10-06T03:02:41.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a2\",\"thread_name\":\"会话 162\",\"updated_at\":\"2026-10-06T03:02:42.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a3\",\"thread_name\":\"会话 163\",\"updated_at\":\"2026-10-06T03:02:43.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a4\",\"thread_name\":\"会话 164\",\"updated_at\":\"2026-10-06T03:02:44.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a5\",\"thread_name\":\"会话 165\",\"updated_at\":\"2026-10-06T03:02:45.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a6\",\"thread_name\":\"会话 166\",\"updated_at\":\"2026-10-06T03:02:46.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a7\",\"thread_name\":\"会话 167\",\"updated_at\":\"2026-10-06T03:02:47.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a8\",\"thread_name\":\"会话 168\",\"updated_at\":\"2026-10-06T03:02:48.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200a9\",\"thread_name\":\"会话 169\",\"updated_at\":\"2026-10-06T03:02:49.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200aa\",\"thread_name\":\"会话 170\",\"updated_at\":\"2026-10-06T03:02:50.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ab\",\"thread_name\":\"会话 171\",\"updated_at\":\"2026-10-06T03:02:51.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ac\",\"thread_name\":\"会话 172\",\"updated_at\":\"2026-10-06T03:02:52.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ad\",\"thread_name\":\"会话 173\",\"updated_at\":\"2026-10-06T03:02:53.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ae\",\"thread_name\":\"会话 174\",\"updated_at\":\"2026-10-06T03:02:54.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200af\",\"thread_name\":\"会话 175\",\"updated_at\":\"2026-10-06T03:02:55.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b0\",\"thread_name\":\"会话 176\",\"updated_at\":\"2026-10-06T03:02:56.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b1\",\"thread_name\":\"会话 177\",\"updated_at\":\"2026-10-06T03:02:57.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b2\",\"thread_name\":\"会话 178\",\"updated_at\":\"2026-10-06T03:02:58.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b3\",\"thread_name\":\"会话 179\",\"updated_at\":\"2026-10-06T03:02:59.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b4\",\"thread_name\":\"会话 180\",\"updated_at\":\"2026-10-06T03:03:00.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b5\",\"thread_name\":\"会话 181\",\"updated_at\":\"2026-10-06T03:03:01.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b6\",\"thread_name\":\"会话 182\",\"updated_at\":\"2026-10-06T03:03:02.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b7\",\"thread_name\":\"会话 183\",\"updated_at\":\"2026-10-06T03:03:03.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b8\",\"thread_name\":\"会话 184\",\"updated_at\":\"2026-10-06T03:03:04.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200b9\",\"thread_name\":\"会话 185\",\"updated_at\":\"2026-10-06T03:03:05.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ba\",\"thread_name\":\"会话 186\",\"updated_at\":\"2026-10-06T03:03:06.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200bb\",\"thread_name\":\"会话 187\",\"updated_at\":\"2026-10-06T03:03:07.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200bc\",\"thread_name\":\"会话 188\",\"updated_at\":\"2026-10-06T03:03:08.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200bd\",\"thread_name\":\"会话 189\",\"updated_at\":\"2026-10-06T03:03:09.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200be\",\"thread_name\":\"会话 190\",\"updated_at\":\"2026-10-06T03:03:10.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200bf\",\"thread_name\":\"会话 191\",\"updated_at\":\"2026-10-06T03:03:11.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c0\",\"thread_name\":\"会话 192\",\"updated_at\":\"2026-10-06T03:03:12.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c1\",\"thread_name\":\"会话 193\",\"updated_at\":\"2026-10-06T03:03:13.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c2\",\"thread_name\":\"会话 194\",\"updated_at\":\"2026-10-06T03:03:14.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c3\",\"thread_name\":\"会话 195\",\"updated_at\":\"2026-10-06T03:03:15.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c4\",\"thread_name\":\"会话 196\",\"updated_at\":\"2026-10-06T03:03:16.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c5\",\"thread_name\":\"会话 197\",\"updated_at\":\"2026-10-06T03:03:17.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c6\",\"thread_name\":\"会话 198\",\"updated_at\":\"2026-10-06T03:03:18.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c7\",\"thread_name\":\"会话 199\",\"updated_at\":\"2026-10-06T03:03:19.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c8\",\"thread_name\":\"会话 200\",\"updated_at\":\"2026-10-06T03:03:20.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200c9\",\"thread_name\":\"会话 201\",\"updated_at\":\"2026-10-06T03:03:21.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ca\",\"thread_name\":\"会话 202\",\"updated_at\":\"2026-10-06T03:03:22.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200cb\",\"thread_name\":\"会话 203\",\"updated_at\":\"2026-10-06T03:03:23.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200cc\",\"thread_name\":\"会话 204\",\"updated_at\":\"2026-10-06T03:03:24.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200cd\",\"thread_name\":\"会话 205\",\"updated_at\":\"2026-10-06T03:03:25.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ce\",\"thread_name\":\"会话 206\",\"updated_at\":\"2026-10-06T03:03:26.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200cf\",\"thread_name\":\"会话 207\",\"updated_at\":\"2026-10-06T03:03:27.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d0\",\"thread_name\":\"会话 208\",\"updated_at\":\"2026-10-06T03:03:28.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d1\",\"thread_name\":\"会话 209\",\"updated_at\":\"2026-10-06T03:03:29.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d2\",\"thread_name\":\"会话 210\",\"updated_at\":\"2026-10-06T03:03:30.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d3\",\"thread_name\":\"会话 211\",\"updated_at\":\"2026-10-06T03:03:31.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d4\",\"thread_name\":\"会话 212\",\"updated_at\":\"2026-10-06T03:03:32.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d5\",\"thread_name\":\"会话 213\",\"updated_at\":\"2026-10-06T03:03:33.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d6\",\"thread_name\":\"会话 214\",\"updated_at\":\"2026-10-06T03:03:34.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d7\",\"thread_name\":\"会话 215\",\"updated_at\":\"2026-10-06T03:03:35.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d8\",\"thread_name\":\"会话 216\",\"updated_at\":\"2026-10-06T03:03:36.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200d9\",\"thread_name\":\"会话 217\",\"updated_at\":\"2026-10-06T03:03:37.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200da\",\"thread_name\":\"会话 218\",\"updated_at\":\"2026-10-06T03:03:38.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200db\",\"thread_name\":\"会话 219\",\"updated_at\":\"2026-10-06T03:03:39.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200dc\",\"thread_name\":\"会话 220\",\"updated_at\":\"2026-10-06T03:03:40.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200dd\",\"thread_name\":\"会话 221\",\"updated_at\":\"2026-10-06T03:03:41.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200de\",\"thread_name\":\"会话 222\",\"updated_at\":\"2026-10-06T03:03:42.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200df\",\"thread_name\":\"会话 223\",\"updated_at\":\"2026-10-06T03:03:43.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e0\",\"thread_name\":\"会话 224\",\"updated_at\":\"2026-10-06T03:03:44.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e1\",\"thread_name\":\"会话 225\",\"updated_at\":\"2026-10-06T03:03:45.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e2\",\"thread_name\":\"会话 226\",\"updated_at\":\"2026-10-06T03:03:46.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e3\",\"thread_name\":\"会话 227\",\"updated_at\":\"2026-10-06T03:03:47.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e4\",\"thread_name\":\"会话 228\",\"updated_at\":\"2026-10-06T03:03:48.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e5\",\"thread_name\":\"会话 229\",\"updated_at\":\"2026-10-06T03:03:49.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e6\",\"thread_name\":\"会话 230\",\"updated_at\":\"2026-10-06T03:03:50.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e7\",\"thread_name\":\"会话 231\",\"updated_at\":\"2026-10-06T03:03:51.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e8\",\"thread_name\":\"会话 232\",\"updated_at\":\"2026-10-06T03:03:52.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200e9\",\"thread_name\":\"会话 233\",\"updated_at\":\"2026-10-06T03:03:53.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ea\",\"thread_name\":\"会话 234\",\"updated_at\":\"2026-10-06T03:03:54.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200eb\",\"thread_name\":\"会话 235\",\"updated_at\":\"2026-10-06T03:03:55.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ec\",\"thread_name\":\"会话 236\",\"updated_at\":\"2026-10-06T03:03:56.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ed\",\"thread_name\":\"会话 237\",\"updated_at\":\"2026-10-06T03:03:57.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ee\",\"thread_name\":\"会话 238\",\"updated_at\":\"2026-10-06T03:03:58.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ef\",\"thread_name\":\"会话 239\",\"updated_at\":\"2026-10-06T03:03:59.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f0\",\"thread_name\":\"会话 240\",\"updated_at\":\"2026-10-06T03:04:00.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f1\",\"thread_name\":\"会话 241\",\"updated_at\":\"2026-10-06T03:04:01.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f2\",\"thread_name\":\"会话 242\",\"updated_at\":\"2026-10-06T03:04:02.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f3\",\"thread_name\":\"会话 243\",\"updated_at\":\"2026-10-06T03:04:03.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f4\",\"thread_name\":\"会话 244\",\"updated_at\":\"2026-10-06T03:04:04.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f5\",\"thread_name\":\"会话 245\",\"updated_at\":\"2026-10-06T03:04:05.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f6\",\"thread_name\":\"会话 246\",\"updated_at\":\"2026-10-06T03:04:06.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f7\",\"thread_name\":\"会话 247\",\"updated_at\":\"2026-10-06T03:04:07.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f8\",\"thread_name\":\"会话 248\",\"updated_at\":\"2026-10-06T03:04:08.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200f9\",\"thread_name\":\"会话 249\",\"updated_at\":\"2026-10-06T03:04:09.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200fa\",\"thread_name\":\"会话 250\",\"updated_at\":\"2026-10-06T03:04:10.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200fb\",\"thread_name\":\"会话 251\",\"updated_at\":\"2026-10-06T03:04:11.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200fc\",\"thread_name\":\"会话 252\",\"updated_at\":\"2026-10-06T03:04:12.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200fd\",\"thread_name\":\"会话 253\",\"updated_at\":\"2026-10-06T03:04:13.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200fe\",\"thread_name\":\"会话 254\",\"updated_at\":\"2026-10-06T03:04:14.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe151200ff\",\"thread_name\":\"会话 255\",\"updated_at\":\"2026-10-06T03:04:15.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120100\",\"thread_name\":\"会话 256\",\"updated_at\":\"2026-10-06T03:04:16.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120101\",\"thread_name\":\"会话 257\",\"updated_at\":\"2026-10-06T03:04:17.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120102\",\"thread_name\":\"会话 258\",\"updated_at\":\"2026-10-06T03:04:18.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120103\",\"thread_name\":\"会话 259\",\"updated_at\":\"2026-10-06T03:04:19.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120104\",\"thread_name\":\"会话 260\",\"updated_at\":\"2026-10-06T03:04:20.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120105\",\"thread_name\":\"会话 261\",\"updated_at\":\"2026-10-06T03:04:21.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120106\",\"thread_name\":\"会话 262\",\"updated_at\":\"2026-10-06T03:04:22.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120107\",\"thread_name\":\"会话 263\",\"updated_at\":\"2026-10-06T03:04:23.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120108\",\"thread_name\":\"会话 264\",\"updated_at\":\"2026-10-06T03:04:24.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120109\",\"thread_name\":\"会话 265\",\"updated_at\":\"2026-10-06T03:04:25.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512010a\",\"thread_name\":\"会话 266\",\"updated_at\":\"2026-10-06T03:04:26.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512010b\",\"thread_name\":\"会话 267\",\"updated_at\":\"2026-10-06T03:04:27.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512010c\",\"thread_name\":\"会话 268\",\"updated_at\":\"2026-10-06T03:04:28.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512010d\",\"thread_name\":\"会话 269\",\"updated_at\":\"2026-10-06T03:04:29.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512010e\",\"thread_name\":\"会话 270\",\"updated_at\":\"2026-10-06T03:04:30.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512010f\",\"thread_name\":\"会话 271\",\"updated_at\":\"2026-10-06T03:04:31.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120110\",\"thread_name\":\"会话 272\",\"updated_at\":\"2026-10-06T03:04:32.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120111\",\"thread_name\":\"会话 273\",\"updated_at\":\"2026-10-06T03:04:33.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120112\",\"thread_name\":\"会话 274\",\"updated_at\":\"2026-10-06T03:04:34.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120113\",\"thread_name\":\"会话 275\",\"updated_at\":\"2026-10-06T03:04:35.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120114\",\"thread_name\":\"会话 276\",\"updated_at\":\"2026-10-06T03:04:36.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120115\",\"thread_name\":\"会话 277\",\"updated_at\":\"2026-10-06T03:04:37.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120116\",\"thread_name\":\"会话 278\",\"updated_at\":\"2026-10-06T03:04:38.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120117\",\"thread_name\":\"会话 279\",\"updated_at\":\"2026-10-06T03:04:39.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120118\",\"thread_name\":\"会话 280\",\"updated_at\":\"2026-10-06T03:04:40.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120119\",\"thread_name\":\"会话 281\",\"updated_at\":\"2026-10-06T03:04:41.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512011a\",\"thread_name\":\"会话 282\",\"updated_at\":\"2026-10-06T03:04:42.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512011b\",\"thread_name\":\"会话 283\",\"updated_at\":\"2026-10-06T03:04:43.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512011c\",\"thread_name\":\"会话 284\",\"updated_at\":\"2026-10-06T03:04:44.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512011d\",\"thread_name\":\"会话 285\",\"updated_at\":\"2026-10-06T03:04:45.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512011e\",\"thread_name\":\"会话 286\",\"updated_at\":\"2026-10-06T03:04:46.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512011f\",\"thread_name\":\"会话 287\",\"updated_at\":\"2026-10-06T03:04:47.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120120\",\"thread_name\":\"会话 288\",\"updated_at\":\"2026-10-06T03:04:48.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120121\",\"thread_name\":\"会话 289\",\"updated_at\":\"2026-10-06T03:04:49.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120122\",\"thread_name\":\"会话 290\",\"updated_at\":\"2026-10-06T03:04:50.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120123\",\"thread_name\":\"会话 291\",\"updated_at\":\"2026-10-06T03:04:51.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120124\",\"thread_name\":\"会话 292\",\"updated_at\":\"2026-10-06T03:04:52.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120125\",\"thread_name\":\"会话 293\",\"updated_at\":\"2026-10-06T03:04:53.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120126\",\"thread_name\":\"会话 294\",\"updated_at\":\"2026-10-06T03:04:54.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120127\",\"thread_name\":\"会话 295\",\"updated_at\":\"2026-10-06T03:04:55.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120128\",\"thread_name\":\"会话 296\",\"updated_at\":\"2026-10-06T03:04:56.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe15120129\",\"thread_name\":\"会话 297\",\"updated_at\":\"2026-10-06T03:04:57.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512012a\",\"thread_name\":\"会话 298\",\"updated_at\":\"2026-10-06T03:04:58.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512012b\",\"thread_name\":\"会话 299\",\"updated_at\":\"2026-10-06T03:04:59.000Z\"}\n{\"id\":\"01a10f2d-f382-73e3-8743-14fe1512012c\",\"thread_name\":\"会话 300\",\"updated_at\":\"2026-10-06T03:05:00.000Z\"}\n"
+      }
+    },
+    {
+      "name": "plan.tasks-already-imported-are-skipped",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".codex/config.toml": "[mcp_servers]\n\n[mcp_servers.node_repl]\ntype = \"stdio\"\ncommand = 'C:\\Program Files\\node.exe'\n\n[mcp_servers.node_repl.env]\nFOO = \"bar\"\n\n[mcp_servers.remote]\nurl = \"https://example.com/mcp\"\n\n[mcp_servers.off]\ncommand = 'x.exe'\nenabled = false\n",
+        ".codex/memories/MEMORY.md": "- [Raw memories](raw_memories.md) — 原始记忆\n",
+        ".codex/memories/raw_memories.md": "raw memory body\n",
+        ".codex/skills/.system/builtin/SKILL.md": "system\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl.zst": {
+          "file": "codex-rollout-a.zst"
+        },
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"隐藏PawnIO驱动微软商店安装入口\",\"updated_at\":\"2026-10-06T03:08:22.591Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"updated_at\":\"2026-10-06T03:13:39.000Z\"}\n",
+        "sessions/2026-01-01T00-00-00-000Z.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"s1\",\"cwd\":\"D:\\\\ws\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"description\":\"codex:01a10f2d-f382-73e3-8743-14fe151203fa\"}\n"
+      }
+    },
+    {
+      "name": "plan.tasks-session-header-without-description",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "codex",
+        "groups": [
+          "tasks"
+        ]
+      },
+      "tree": {
+        ".codex/config.toml": "[mcp_servers]\n\n[mcp_servers.node_repl]\ntype = \"stdio\"\ncommand = 'C:\\Program Files\\node.exe'\n\n[mcp_servers.node_repl.env]\nFOO = \"bar\"\n\n[mcp_servers.remote]\nurl = \"https://example.com/mcp\"\n\n[mcp_servers.off]\ncommand = 'x.exe'\nenabled = false\n",
+        ".codex/memories/MEMORY.md": "- [Raw memories](raw_memories.md) — 原始记忆\n",
+        ".codex/memories/raw_memories.md": "raw memory body\n",
+        ".codex/skills/.system/builtin/SKILL.md": "system\n",
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-12-20-01a10f2d-f382-73e3-8743-14fe151203fa.jsonl.zst": {
+          "file": "codex-rollout-a.zst"
+        },
+        ".codex/sessions/2026/10/06/rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl": "fake jsonl",
+        ".codex/session_index.jsonl": "{\"id\":\"01a10f2d-f382-73e3-8743-14fe151203fa\",\"thread_name\":\"隐藏PawnIO驱动微软商店安装入口\",\"updated_at\":\"2026-10-06T03:08:22.591Z\"}\n{\"id\":\"01a10f32-a629-7053-8743-14fe151203fa\",\"updated_at\":\"2026-10-06T03:13:39.000Z\"}\n",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"s1\",\"cwd\":\"D:\\\\ws\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/b.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"s2\",\"cwd\":\"D:\\\\ws\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"description\":\"codex:别的\"}\n",
+        "sessions/notes.txt": "ignored"
+      }
+    },
+    {
+      "name": "plan.mcp-key-order-follows-js-objects",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"1\":{\"url\":\"https://1.example/mcp\"},\"2\":{\"url\":\"https://2.example/mcp\"},\"zeta\":{\"url\":\"https://z.example/mcp\"},\"alpha\":{\"url\":\"https://a.example/mcp\"}}}"
+      }
+    },
+    {
+      "name": "plan.mcp-skips-falsy-existing-entries",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"present\":{\"url\":\"https://p.example/mcp\"},\"nulled\":{\"url\":\"https://n.example/mcp\"},\"empty\":{\"url\":\"https://e.example/mcp\"}}}",
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"present\":{\"url\":\"x\"},\"nulled\":null,\"empty\":\"\"}}"
+      }
+    },
+    {
+      "name": "plan.mcp-target-is-an-array",
+      "method": "POST",
+      "path": "/import/plan",
+      "body": {
+        "appId": "qoder",
+        "groups": [
+          "mcp"
+        ]
+      },
+      "tree": {
+        ".qoder/settings.json": "{\"mcpServers\":{\"0\":{\"url\":\"https://zero.example/mcp\"},\"named\":{\"url\":\"https://n.example/mcp\"}}}",
+        ".meowcode/mcp.json": "{\"mcpServers\":[{\"url\":\"https://already.example/mcp\"}]}"
+      }
+    }
+  ]
+}

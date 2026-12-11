@@ -1,0 +1,12 @@
+{
+  "name": "move-outside-allowed",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved a.txt → <root>/../outside.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

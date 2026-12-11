@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "# 标题\n\n- [a](a.md) — 甲\n\n结尾说明\n\n- [added](added.md) — 新增\n",
+    ".meowcode/memory/added.md": "---\ndescription: 新增\n---\n"
+  }
+}

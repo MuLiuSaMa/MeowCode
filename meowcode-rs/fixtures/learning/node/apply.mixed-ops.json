@@ -1,0 +1,68 @@
+{
+  "name": "apply.mixed-ops",
+  "steps": [
+    {
+      "op": "applyLearningOps",
+      "uuids": [
+        "00000053-0000-4000-8000-000000000000",
+        "00000055-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:57.000Z",
+        "2026-01-01T00:00:58.000Z",
+        "2026-01-01T00:00:59.000Z",
+        "2026-01-01T00:01:00.000Z",
+        "2026-01-01T00:01:01.000Z",
+        "2026-01-01T00:01:02.000Z",
+        "2026-01-01T00:01:03.000Z"
+      ],
+      "ret": "{\"applied\":[\"user:profile:用户偏好简短回答\",\"project:guideline:5l1dqy\",\"project:skill:release\",\"project:proposal:split-ci\"],\"rejected\":[{\"id\":\"project:skill:handwritten\",\"reason\":\"name collides with a handwritten skill\"}]}",
+      "error": null
+    },
+    {
+      "op": "readProfile",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"traits\":[{\"dimension\":\"communication\",\"statement\":\"用户偏好简短回答\",\"confidence\":0.4,\"evidence\":[\"s9:turn3\"],\"lastConfirmed\":\"2026-01-01\",\"status\":\"tentative\"}],\"updatedAt\":\"2026-01-01T00:00:58.000Z\"}",
+      "error": null
+    },
+    {
+      "op": "readGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"items\":[{\"id\":\"5l1dqy\",\"text\":\"改完先跑测试\",\"trigger\":{\"command\":\"git commit\"},\"status\":\"tentative\",\"confidence\":0.4,\"created\":\"2026-01-01\"}],\"updatedAt\":\"2026-01-01T00:01:00.000Z\"}",
+      "error": null
+    },
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"name\":\"release\",\"description\":\"发版流程\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm release --tag latest\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\release\\\\SKILL.md\"}]",
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000055\",\"ts\":\"2026-01-01T00:01:03.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"proposal\",\"name\":\"split-ci\",\"revision\":1,\"actor\":\"learner\"},{\"id\":\"00000053\",\"ts\":\"2026-01-01T00:01:02.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"release\",\"revision\":1,\"actor\":\"learner\"}]",
+      "error": null
+    }
+  ],
+  "files": {
+    "home/.meowcode/learning/profile.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"traits\": [\n    {\n      \"dimension\": \"communication\",\n      \"statement\": \"用户偏好简短回答\",\n      \"confidence\": 0.4,\n      \"evidence\": [\n        \"s9:turn3\"\n      ],\n      \"lastConfirmed\": \"2026-01-01\",\n      \"status\": \"tentative\"\n    }\n  ],\n  \"updatedAt\": \"2026-01-01T00:00:58.000Z\"\n}"
+    },
+    "workspace/.meowcode/learning/guidelines.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"items\": [\n    {\n      \"id\": \"5l1dqy\",\n      \"text\": \"改完先跑测试\",\n      \"trigger\": {\n        \"command\": \"git commit\"\n      },\n      \"status\": \"tentative\",\n      \"confidence\": 0.4,\n      \"created\": \"2026-01-01\"\n    }\n  ],\n  \"updatedAt\": \"2026-01-01T00:01:00.000Z\"\n}"
+    },
+    "workspace/.meowcode/learning/journal.jsonl": {
+      "utf8": "{\"id\":\"00000053\",\"ts\":\"2026-01-01T00:01:02.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"release\",\"revision\":1,\"actor\":\"learner\"}\n{\"id\":\"00000055\",\"ts\":\"2026-01-01T00:01:03.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"proposal\",\"name\":\"split-ci\",\"revision\":1,\"actor\":\"learner\"}\n"
+    },
+    "workspace/.meowcode/learning/proposals/split-ci.md": {
+      "utf8": "把 CI 拆成两个 job\n"
+    },
+    "workspace/.meowcode/learning/skills/release/SKILL.md": {
+      "utf8": "---\nname: release\ndescription: 发版流程\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm release --tag latest\n"
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "name": "approval",
+  "traceId": "trace-contract",
+  "events": [
+    "{\"type\":\"message_start\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"write b.txt\"}",
+    "{\"type\":\"checkpoint_created\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"checkpointId\":\"0000000500004000\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"hasSnapshot\":false,\"label\":\"write b.txt\"}",
+    "{\"type\":\"tool_call_progress\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"count\":1,\"tool\":\"write_file\",\"names\":[\"write_file\"],\"path\":\"b.txt\",\"chars\":38}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000008-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":80,\"uncachedInputTokens\":80,\"outputTokens\":12}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000008-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":80,\"outputTokens\":12,\"cacheState\":\"unknown\",\"cacheReason\":\"not_reported\"}",
+    "{\"type\":\"tool_started\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"tool\":\"write_file\",\"input\":{\"path\":\"b.txt\",\"content\":\"written\\n\"}}",
+    "{\"type\":\"approval_required\",\"callId\":\"call_1\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"workspace\":\"<root>\\\\workspace\",\"tool\":\"write_file\",\"input\":{\"path\":\"b.txt\",\"content\":\"written\\n\"},\"diff\":\"--- /dev/null\\n+++ b/b.txt\\n@@\\n+ written\"}",
+    "{\"type\":\"approval_resolved\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"approved\":true,\"by\":\"user\"}",
+    "{\"type\":\"file_changed\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"path\":\"b.txt\",\"operation\":\"write_file\",\"added\":1,\"removed\":0}",
+    "{\"type\":\"tool_output\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"output\":\"Created b.txt (8 bytes)\\nFile is up to date; no need to re-read.\",\"truncated\":false}",
+    "{\"type\":\"tool_finished\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"ok\":true}",
+    "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"Written.\"}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000021-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":160,\"uncachedInputTokens\":160,\"outputTokens\":3}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000021-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":160,\"outputTokens\":3,\"cacheState\":\"unknown\"}",
+    "{\"type\":\"message_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"Written.\"}",
+    "{\"type\":\"turn_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"status\":\"completed\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"durationMs\":15000,\"endedAt\":\"2026-01-01T00:00:19.000Z\",\"turnUsage\":{\"inputTokens\":240,\"outputTokens\":15,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalTokens\":255},\"files\":[{\"path\":\"b.txt\",\"added\":1,\"removed\":0}],\"checkpointId\":\"0000000500004000\",\"canRewind\":false}"
+  ],
+  "frames": [
+    {
+      "traceId": "trace-contract",
+      "seq": 1,
+      "json": "{\"type\":\"message_start\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"write b.txt\",\"traceId\":\"trace-contract\",\"seq\":1}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 2,
+      "json": "{\"type\":\"checkpoint_created\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"checkpointId\":\"0000000500004000\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"hasSnapshot\":false,\"label\":\"write b.txt\",\"traceId\":\"trace-contract\",\"seq\":2}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 3,
+      "json": "{\"type\":\"tool_call_progress\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"count\":1,\"tool\":\"write_file\",\"names\":[\"write_file\"],\"path\":\"b.txt\",\"chars\":38,\"traceId\":\"trace-contract\",\"seq\":3}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 4,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000008-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":80,\"uncachedInputTokens\":80,\"outputTokens\":12,\"traceId\":\"trace-contract\",\"seq\":4}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 5,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000008-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":80,\"outputTokens\":12,\"cacheState\":\"unknown\",\"cacheReason\":\"not_reported\",\"traceId\":\"trace-contract\",\"seq\":5}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 6,
+      "json": "{\"type\":\"tool_started\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"tool\":\"write_file\",\"input\":{\"path\":\"b.txt\",\"content\":\"written\\n\"},\"traceId\":\"trace-contract\",\"seq\":6}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 7,
+      "json": "{\"type\":\"approval_required\",\"callId\":\"call_1\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"workspace\":\"<root>\\\\workspace\",\"tool\":\"write_file\",\"input\":{\"path\":\"b.txt\",\"content\":\"written\\n\"},\"diff\":\"--- /dev/null\\n+++ b/b.txt\\n@@\\n+ written\",\"traceId\":\"trace-contract\",\"seq\":7}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 8,
+      "json": "{\"type\":\"approval_resolved\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"approved\":true,\"by\":\"user\",\"traceId\":\"trace-contract\",\"seq\":8}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 9,
+      "json": "{\"type\":\"file_changed\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"path\":\"b.txt\",\"operation\":\"write_file\",\"added\":1,\"removed\":0,\"traceId\":\"trace-contract\",\"seq\":9}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 10,
+      "json": "{\"type\":\"tool_output\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"output\":\"Created b.txt (8 bytes)\\nFile is up to date; no need to re-read.\",\"truncated\":false,\"traceId\":\"trace-contract\",\"seq\":10}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 11,
+      "json": "{\"type\":\"tool_finished\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"ok\":true,\"traceId\":\"trace-contract\",\"seq\":11}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 12,
+      "json": "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"Written.\",\"traceId\":\"trace-contract\",\"seq\":12}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 13,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000021-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":160,\"uncachedInputTokens\":160,\"outputTokens\":3,\"traceId\":\"trace-contract\",\"seq\":13}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 14,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000021-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":160,\"outputTokens\":3,\"cacheState\":\"unknown\",\"traceId\":\"trace-contract\",\"seq\":14}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 15,
+      "json": "{\"type\":\"message_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"Written.\",\"traceId\":\"trace-contract\",\"seq\":15}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 16,
+      "json": "{\"type\":\"turn_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"status\":\"completed\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"durationMs\":15000,\"endedAt\":\"2026-01-01T00:00:19.000Z\",\"turnUsage\":{\"inputTokens\":240,\"outputTokens\":15,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalTokens\":255},\"files\":[{\"path\":\"b.txt\",\"added\":1,\"removed\":0}],\"checkpointId\":\"0000000500004000\",\"canRewind\":false,\"traceId\":\"trace-contract\",\"seq\":16}"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://localhost/v1/chat/completions",
+      "body": "{\"model\":\"m\",\"messages\":[{\"role\":\"system\",\"content\":\"SYSTEM PROMPT\"},{\"role\":\"user\",\"content\":\"write b.txt\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"write_file\",\"description\":\"Create or fully rewrite a file. Prefer edit_file/multi_edit for existing files (much cheaper). Preserves line endings and BOM. Requires approval. Put \\\"path\\\" first.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\",\"description\":\"Workspace-relative path (full-access mode allows absolute).\"},\"content\":{\"type\":\"string\",\"description\":\"Complete file content.\"},\"force\":{\"type\":\"boolean\",\"description\":\"Overwrite even when the rewrite keeps most old lines (refused by default).\"}},\"required\":[\"path\",\"content\"],\"additionalProperties\":false}}}],\"stream\":true,\"parallel_tool_calls\":true,\"stream_options\":{\"include_usage\":true},\"max_tokens\":4096}"
+    },
+    {
+      "url": "http://localhost/v1/chat/completions",
+      "body": "{\"model\":\"m\",\"messages\":[{\"role\":\"system\",\"content\":\"SYSTEM PROMPT\"},{\"role\":\"user\",\"content\":\"write b.txt\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"write_file\",\"arguments\":\"{\\\"path\\\":\\\"b.txt\\\",\\\"content\\\":\\\"written\\\\n\\\"}\"}}]},{\"role\":\"tool\",\"content\":\"Created b.txt (8 bytes)\\nFile is up to date; no need to re-read.\",\"tool_call_id\":\"call_1\",\"name\":\"write_file\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"write_file\",\"description\":\"Create or fully rewrite a file. Prefer edit_file/multi_edit for existing files (much cheaper). Preserves line endings and BOM. Requires approval. Put \\\"path\\\" first.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\",\"description\":\"Workspace-relative path (full-access mode allows absolute).\"},\"content\":{\"type\":\"string\",\"description\":\"Complete file content.\"},\"force\":{\"type\":\"boolean\",\"description\":\"Overwrite even when the rewrite keeps most old lines (refused by default).\"}},\"required\":[\"path\",\"content\"],\"additionalProperties\":false}}}],\"stream\":true,\"parallel_tool_calls\":true,\"stream_options\":{\"include_usage\":true},\"max_tokens\":4096}"
+    }
+  ],
+  "sessionFile": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"approvalMode\":\"ask\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"title\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"title\":\"Contract turn\"}\n{\"type\":\"checkpoint\",\"id\":\"0000000500004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"label\":\"write b.txt\",\"fileChanges\":[]}\n{\"type\":\"turn_start\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"text\":\"write b.txt\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"ask\"}\n{\"type\":\"message\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"message\":{\"role\":\"user\",\"content\":\"write b.txt\"}}\n{\"type\":\"message\",\"id\":\"0000001200004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"write_file\",\"arguments\":\"{\\\"path\\\":\\\"b.txt\\\",\\\"content\\\":\\\"written\\\\n\\\"}\"}}]}}\n{\"type\":\"usage\",\"id\":\"0000001300004000\",\"parentId\":\"0000001200004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"inputTokens\":80,\"uncachedInputTokens\":80,\"outputTokens\":12,\"source\":\"chat\",\"roundId\":\"00000008-0000-4000-8000-000000000000\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"tool_call_started\",\"id\":\"0000001500004000\",\"parentId\":\"0000001300004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"tool\":\"write_file\",\"input\":{\"path\":\"b.txt\",\"content\":\"written\\n\"}}\n{\"type\":\"approval_requested\",\"id\":\"0000001600004000\",\"parentId\":\"0000001500004000\",\"timestamp\":\"2026-01-01T00:00:10.000Z\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"tool\":\"write_file\",\"input\":{\"path\":\"b.txt\",\"content\":\"written\\n\"},\"diff\":\"--- /dev/null\\n+++ b/b.txt\\n@@\\n+ written\"}\n{\"type\":\"approval\",\"id\":\"0000001700004000\",\"parentId\":\"0000001600004000\",\"timestamp\":\"2026-01-01T00:00:11.000Z\",\"callId\":\"call_1\",\"tool\":\"write_file\",\"input\":{\"path\":\"b.txt\",\"content\":\"written\\n\"},\"approved\":true,\"turnId\":\"00000003-0000-4000-8000-000000000000\"}\n{\"type\":\"file_change\",\"id\":\"0000001900004000\",\"parentId\":\"0000001700004000\",\"timestamp\":\"2026-01-01T00:00:12.000Z\",\"path\":\"b.txt\",\"operation\":\"write_file\",\"diff\":\"--- /dev/null\\n+++ b/b.txt\\n@@\\n+ written\"}\n{\"type\":\"message\",\"id\":\"0000002000004000\",\"parentId\":\"0000001900004000\",\"timestamp\":\"2026-01-01T00:00:13.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"Created b.txt (8 bytes)\\nFile is up to date; no need to re-read.\",\"tool_call_id\":\"call_1\",\"name\":\"write_file\"}}\n{\"type\":\"message\",\"id\":\"0000002500004000\",\"parentId\":\"0000002000004000\",\"timestamp\":\"2026-01-01T00:00:15.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"Written.\"}}\n{\"type\":\"usage\",\"id\":\"0000002700004000\",\"parentId\":\"0000002500004000\",\"timestamp\":\"2026-01-01T00:00:16.000Z\",\"inputTokens\":160,\"uncachedInputTokens\":160,\"outputTokens\":3,\"source\":\"chat\",\"tokensPerSecond\":1.5,\"roundId\":\"00000021-0000-4000-8000-000000000000\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"metrics\",\"id\":\"0000002800004000\",\"parentId\":\"0000002700004000\",\"timestamp\":\"2026-01-01T00:00:17.000Z\",\"responseMs\":10000,\"firstTokenMs\":7000,\"tokensPerSecond\":1.5,\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"status\":\"completed\"}\n{\"type\":\"turn_end\",\"id\":\"0000002900004000\",\"parentId\":\"0000002800004000\",\"timestamp\":\"2026-01-01T00:00:18.000Z\",\"turnId\":\"00000003-0000-4000-8000-000000000000\",\"status\":\"completed\"}\n",
+  "workspace": {
+    "a.txt": "hello\n",
+    "b.txt": "written\n"
+  },
+  "uuids": [
+    "00000000-0000-4000-8000-000000000000",
+    "00000001-0000-4000-8000-000000000000",
+    "00000002-0000-4000-8000-000000000000",
+    "00000003-0000-4000-8000-000000000000",
+    "00000004-0000-4000-8000-000000000000",
+    "00000005-0000-4000-8000-000000000000",
+    "00000006-0000-4000-8000-000000000000",
+    "00000007-0000-4000-8000-000000000000",
+    "00000008-0000-4000-8000-000000000000",
+    "00000009-0000-4000-8000-000000000000",
+    "00000010-0000-4000-8000-000000000000",
+    "00000011-0000-4000-8000-000000000000",
+    "00000012-0000-4000-8000-000000000000",
+    "00000013-0000-4000-8000-000000000000",
+    "00000014-0000-4000-8000-000000000000",
+    "00000015-0000-4000-8000-000000000000",
+    "00000016-0000-4000-8000-000000000000",
+    "00000017-0000-4000-8000-000000000000",
+    "00000018-0000-4000-8000-000000000000",
+    "00000019-0000-4000-8000-000000000000",
+    "00000020-0000-4000-8000-000000000000",
+    "00000021-0000-4000-8000-000000000000",
+    "00000022-0000-4000-8000-000000000000",
+    "00000023-0000-4000-8000-000000000000",
+    "00000024-0000-4000-8000-000000000000",
+    "00000025-0000-4000-8000-000000000000",
+    "00000026-0000-4000-8000-000000000000",
+    "00000027-0000-4000-8000-000000000000",
+    "00000028-0000-4000-8000-000000000000",
+    "00000029-0000-4000-8000-000000000000"
+  ],
+  "dates": [
+    "2026-01-01T00:00:00.000Z",
+    "2026-01-01T00:00:01.000Z",
+    "2026-01-01T00:00:02.000Z",
+    "2026-01-01T00:00:03.000Z",
+    "2026-01-01T00:00:04.000Z",
+    "2026-01-01T00:00:05.000Z",
+    "2026-01-01T00:00:06.000Z",
+    "2026-01-01T00:00:07.000Z",
+    "2026-01-01T00:00:08.000Z",
+    "2026-01-01T00:00:09.000Z",
+    "2026-01-01T00:00:10.000Z",
+    "2026-01-01T00:00:11.000Z",
+    "2026-01-01T00:00:12.000Z",
+    "2026-01-01T00:00:13.000Z",
+    "2026-01-01T00:00:14.000Z",
+    "2026-01-01T00:00:15.000Z",
+    "2026-01-01T00:00:16.000Z",
+    "2026-01-01T00:00:17.000Z",
+    "2026-01-01T00:00:18.000Z",
+    "2026-01-01T00:00:19.000Z"
+  ],
+  "consumed": {
+    "uuids": 30,
+    "dates": 20
+  }
+}

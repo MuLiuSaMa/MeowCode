@@ -1,0 +1,15 @@
+{
+  "name": "patch-multi-update-add-delete",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt\nadded new.txt\ndeleted b.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QUxQSEEKYmV0YQpnYW1tYQpkZWx0YQo=",
+      "new.txt": "Y3JlYXRlZAo="
+    }
+  }
+}

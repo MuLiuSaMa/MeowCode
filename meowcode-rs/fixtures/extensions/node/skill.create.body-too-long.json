@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"技能正文过长（最多 20000 字符）\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

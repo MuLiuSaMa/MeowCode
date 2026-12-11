@@ -1,0 +1,14 @@
+{
+  "name": "delete-dotdot-inside",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted sub/../a.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [
+      "sub"
+    ],
+    "files": {}
+  }
+}

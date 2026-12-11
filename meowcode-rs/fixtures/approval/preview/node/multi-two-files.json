@@ -1,0 +1,4 @@
+{
+  "resultText": "multi_edit: 2 files\n\n--- a/a.txt\n+++ b/a.txt\n@@\n- a\n+ A\n\n--- a/b.txt\n+++ b/b.txt\n@@\n- b\n+ B",
+  "throws": false
+}

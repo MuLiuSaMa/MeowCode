@@ -1,0 +1,14 @@
+{
+  "name": "multi-top-level-path-fallback",
+  "tool": "multi_edit",
+  "result": {
+    "output": "Edited a.txt\n--- a/a.txt\n+++ b/a.txt\n- alpha\n+ ALPHA\n  beta\n  gamma\n  delta\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QUxQSEEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

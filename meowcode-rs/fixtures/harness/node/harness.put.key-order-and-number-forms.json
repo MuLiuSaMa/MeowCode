@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "workspace": "<root>/workspace",
+        "profile": "custom-1",
+        "saved": true
+      },
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\n  \"metadata\": {\n    \"description\": \"metadata 在最前\",\n    \"updatedAt\": \"<ts>\"\n  },\n  \"edges\": [\n    {\n      \"id\": \"t-g\",\n      \"source\": \"T1\",\n      \"target\": \"G4\",\n      \"type\": \"tier-gate\",\n      \"order\": 1\n    },\n    {\n      \"id\": \"g-r\",\n      \"type\": \"gate-role\",\n      \"target\": \"implementer\",\n      \"source\": \"G4\"\n    }\n  ],\n  \"nodes\": [\n    {\n      \"position\": {\n        \"y\": 1e+21,\n        \"x\": -0.5\n      },\n      \"data\": {\n        \"name\": \"门禁\",\n        \"id\": \"G4\",\n        \"onFail\": \"loop-to:T1\"\n      },\n      \"type\": \"gate\",\n      \"id\": \"G4\"\n    },\n    {\n      \"id\": \"T1\",\n      \"type\": \"tier\",\n      \"data\": {\n        \"id\": \"T1\",\n        \"name\": \"层级\",\n        \"instructions\": \"\"\n      },\n      \"position\": {\n        \"x\": 0,\n        \"y\": 0\n      }\n    },\n    {\n      \"id\": \"implementer\",\n      \"type\": \"role\",\n      \"data\": {\n        \"role\": \"implementer\",\n        \"name\": \"实现\",\n        \"tools\": [\n          \"read_file\",\n          \"run_command\"\n        ]\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 1.5\n      }\n    },\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"引号\\\" 反斜杠\\\\ 换行\\n 制表\\t 控制\\u0001 中文 😀\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    }\n  ],\n  \"version\": 1\n}\n"
+      }
+    }
+  ]
+}

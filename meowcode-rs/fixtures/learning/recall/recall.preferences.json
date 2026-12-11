@@ -1,0 +1,19 @@
+{
+  "name": "recall.preferences",
+  "steps": [
+    {
+      "op": "learnedPreferences",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"## Learned preferences\\n\\nThese were learned from past sessions. AGENTS.md and project rules win on conflict.\\n- 偏好 1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 2 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 3 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 4 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 5 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 6 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 7 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 8 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 9 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- 偏好 10 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n- ... [more preferences omitted]\"",
+      "error": null
+    },
+    {
+      "op": "summarizeTraits",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"dimension\":\"communication\",\"items\":[{\"dimension\":\"communication\",\"statement\":\"a\",\"status\":\"active\"}]},{\"dimension\":\"rigor\",\"items\":[{\"dimension\":\"rigor\",\"statement\":\"b\",\"status\":\"active\"},{\"dimension\":\"rigor\",\"statement\":\"d\",\"status\":\"tentative\"}]},{\"items\":[{\"statement\":\"无维度\",\"status\":\"tentative\"}]}]",
+      "error": null
+    }
+  ]
+}

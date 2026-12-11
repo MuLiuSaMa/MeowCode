@@ -1,0 +1,118 @@
+{
+  "provider": {
+    "id": "p",
+    "name": "P",
+    "protocol": "openai-chat-completions",
+    "baseUrl": "http://localhost/v1",
+    "apiKey": "contract-key",
+    "model": "m",
+    "contextWindow": 128000,
+    "maxTokens": 4096
+  },
+  "cases": [
+    {
+      "name": "task-tool",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "read_file",
+        "task"
+      ],
+      "prompt": "delegate reading a.txt",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "task": {
+        "description": "Read a.txt",
+        "prompt": "Read a.txt and report exactly its content.",
+        "agent_type": "explore"
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_task",
+                      "type": "function",
+                      "function": {
+                        "name": "task",
+                        "arguments": "{\"description\":\"Read a.txt\",\"prompt\":\"Read a.txt and report exactly its content.\",\"agent_type\":\"explore\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 120,
+              "completion_tokens": 18,
+              "total_tokens": 138
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "a.txt says hello"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 140,
+              "completion_tokens": 4,
+              "total_tokens": 144
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Done."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 260,
+              "completion_tokens": 3,
+              "total_tokens": 263
+            }
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "read.first-launch-no-file",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "seedState": null,
+  "steps": [
+    {
+      "label": "startup",
+      "ops": [],
+      "state": {
+        "raw": null,
+        "json": null
+      }
+    },
+    {
+      "label": "GET /session",
+      "ops": [],
+      "state": {
+        "raw": null,
+        "json": null
+      },
+      "observation": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "no_session",
+            "message": "No active session."
+          }
+        }
+      }
+    },
+    {
+      "label": "GET /side/session",
+      "ops": [],
+      "state": {
+        "raw": null,
+        "json": null
+      },
+      "observation": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "no_session",
+            "message": "No side session."
+          }
+        }
+      }
+    }
+  ]
+}

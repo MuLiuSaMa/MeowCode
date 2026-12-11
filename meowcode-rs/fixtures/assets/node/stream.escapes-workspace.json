@@ -1,0 +1,12 @@
+{
+  "status": 400,
+  "headers": {
+    "cache-control": "no-store",
+    "connection": "keep-alive",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 05 Dec 2026 08:17:03 GMT",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  },
+  "bodyBase64": "eyJlcnJvciI6eyJjb2RlIjoib3V0c2lkZV93b3Jrc3BhY2UiLCJtZXNzYWdlIjoiUGF0aCBpcyBvdXRzaWRlIHRoZSB3b3Jrc3BhY2UuIn19"
+}

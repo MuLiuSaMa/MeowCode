@@ -1,0 +1,432 @@
+{
+  "provider": {
+    "id": "p",
+    "name": "P",
+    "protocol": "openai-chat-completions",
+    "baseUrl": "http://localhost/v1",
+    "apiKey": "contract-key",
+    "model": "m",
+    "contextWindow": 128000,
+    "maxTokens": 4096
+  },
+  "sessionId": "sess-contract",
+  "cases": [
+    {
+      "name": "text",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "read_file"
+      ],
+      "prompt": "say hi",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Hello"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "!"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 30,
+              "completion_tokens": 2,
+              "total_tokens": 32
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "read-tool",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "read_file"
+      ],
+      "prompt": "read a.txt and tell me",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "I will read it."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_1",
+                      "type": "function",
+                      "function": {
+                        "name": "read_file",
+                        "arguments": "{\"path\":\"a.txt\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 100,
+              "completion_tokens": 20,
+              "total_tokens": 120
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Done."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 200,
+              "completion_tokens": 5,
+              "total_tokens": 205
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "empty",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "read_file"
+      ],
+      "prompt": "say nothing",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 12,
+              "completion_tokens": 0,
+              "total_tokens": 12
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "reconnect",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "read_file"
+      ],
+      "prompt": "say hi again",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "rounds": [
+        {
+          "cut": true
+        },
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Recovered."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 20,
+              "completion_tokens": 1,
+              "total_tokens": 21
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "truncated",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "read_file"
+      ],
+      "prompt": "write a long story",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Once upon"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 40,
+              "completion_tokens": 3,
+              "total_tokens": 43
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": " a time."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 60,
+              "completion_tokens": 4,
+              "total_tokens": 64
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "truncated-tool",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "read_file"
+      ],
+      "prompt": "read a.txt quickly",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_1",
+                      "type": "function",
+                      "function": {
+                        "name": "read_file",
+                        "arguments": "{\"path\":\"a.t"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "length"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 70,
+              "completion_tokens": 9,
+              "total_tokens": 79
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Skipped."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 90,
+              "completion_tokens": 2,
+              "total_tokens": 92
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "approval",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "write_file"
+      ],
+      "approvalMode": "ask",
+      "prompt": "write b.txt",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "approval": {
+        "approved": true
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_1",
+                      "type": "function",
+                      "function": {
+                        "name": "write_file",
+                        "arguments": "{\"path\":\"b.txt\",\"content\":\"written\\n\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 80,
+              "completion_tokens": 12,
+              "total_tokens": 92
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Written."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 160,
+              "completion_tokens": 3,
+              "total_tokens": 163
+            }
+          }
+        ]
+      ]
+    }
+  ]
+}

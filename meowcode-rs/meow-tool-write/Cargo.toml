@@ -1,0 +1,20 @@
+[package]
+name = "meow-tool-write"
+description = "MeowCode 写类文件工具（write_file / edit_file / multi_edit / delete_file / move_file / apply_patch）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-context = { path = "../meow-context" }
+meow-store = { path = "../meow-store" }
+meow-edit = { path = "../meow-edit" }
+meow-patch = { path = "../meow-patch" }
+meow-tool-read = { path = "../meow-tool-read" }
+
+[dev-dependencies]
+base64 = { workspace = true }

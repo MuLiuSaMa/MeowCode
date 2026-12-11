@@ -1,0 +1,25 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "appId": "qoder",
+    "groups": [
+      {
+        "id": "memory",
+        "imported": [
+          "feedback-precision.md",
+          "user-profile.md"
+        ],
+        "skipped": [],
+        "failed": []
+      }
+    ],
+    "mcpChanged": false
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "- [Precision](feedback-precision.md) — 要精确\n- [User profile](user-profile.md) — 用户画像\n",
+    ".meowcode/memory/feedback-precision.md": "---\ndescription: 要精确\n---\n正文。\n",
+    ".meowcode/memory/user-profile.md": "用户喜欢简洁回复。\n"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"source\":\"community\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\",\"icon\":\"icon.svg\",\"author\":\"someone\",\"channel\":\"community\",\"installed\":false}],\"icons\":{}}",
+      "body": {
+        "items": [
+          {
+            "id": "demo-skill",
+            "type": "skill",
+            "name": "社区技能",
+            "description": "社区技能示例",
+            "category": "效率提升",
+            "source": "community",
+            "tags": [
+              "社区"
+            ],
+            "version": "1.0.0",
+            "entry": "skills/demo-skill",
+            "entryKind": "dir",
+            "icon": "icon.svg",
+            "author": "someone",
+            "channel": "community",
+            "installed": false
+          }
+        ],
+        "icons": {}
+      },
+      "requests": [
+        "https://api.gitcode.com/api/v5/repos/MuLiuSaMa/MeowCode-Plugins/git/trees/main?recursive=1",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-0/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/icon.svg",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/icon.svg",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/icon.svg",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/icon.svg"
+      ]
+    }
+  ]
+}

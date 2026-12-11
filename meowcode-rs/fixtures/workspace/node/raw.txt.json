@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 96,
+  "bodyText": "{\"path\":\"a.txt\",\"mime\":\"text/plain; charset=utf-8\",\"size\":12,\"contentBase64\":\"aGVsbG8Kd29ybGQK\"}"
+}

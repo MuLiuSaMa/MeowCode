@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "\n- [typed](typed.md) — d\n",
+    ".meowcode/memory/typed.md": "---\ndescription: d\ntype: nonsense\n---\n"
+  }
+}

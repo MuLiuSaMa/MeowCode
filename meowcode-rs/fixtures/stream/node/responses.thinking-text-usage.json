@@ -1,0 +1,22 @@
+{
+  "chunks": [
+    "{\"type\":\"thinking\",\"delta\":\"想\"}",
+    "{\"type\":\"text\",\"delta\":\"答\"}",
+    "{\"type\":\"usage\",\"usage\":{\"inputTokens\":100,\"uncachedInputTokens\":60,\"outputTokens\":5,\"cacheReadTokens\":30,\"cacheWriteTokens\":10}}",
+    "{\"type\":\"finished\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "答",
+      "reasoning": "想"
+    },
+    "usage": {
+      "inputTokens": 100,
+      "uncachedInputTokens": 60,
+      "outputTokens": 5,
+      "cacheReadTokens": 30,
+      "cacheWriteTokens": 10
+    }
+  }
+}

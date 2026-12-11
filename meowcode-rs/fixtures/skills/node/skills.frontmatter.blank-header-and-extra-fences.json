@@ -1,0 +1,28 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"b1\",\"name\":\"b1\",\"description\":\"\",\"source\":\"project\"},{\"id\":\"b2\",\"name\":\"b2\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"b3\",\"name\":\"b3\",\"description\":\"\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "b1",
+        "name": "b1",
+        "description": "",
+        "source": "project"
+      },
+      {
+        "id": "b2",
+        "name": "b2",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "b3",
+        "name": "b3",
+        "description": "",
+        "source": "project"
+      }
+    ]
+  }
+}

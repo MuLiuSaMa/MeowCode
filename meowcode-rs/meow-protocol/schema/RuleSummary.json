@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RuleSummary",
+  "description": "规则列表的一行，与 `src/agent/rules.ts` 的 `RuleSummary` 同形。",
+  "type": "object",
+  "required": [
+    "name",
+    "size",
+    "title"
+  ],
+  "properties": {
+    "mtime": {
+      "description": "文件 mtime（ISO）；文件丢失时为 null",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "size": {
+      "description": "文件字节数",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "title": {
+      "description": "第一个 Markdown 标题；没有标题时用文件名",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "stream-interrupted",
+  "sessionId": "00000000-0000-4000-8000-000000000000",
+  "before": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"auto\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"write a long answer\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"write a long answer\"}}\n",
+  "after": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"auto\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"write a long answer\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"write a long answer\"}}\n{\"type\":\"message\",\"id\":\"0000000600004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"half an answer\",\"reasoning\":\"thinking\"}}\n{\"type\":\"turn_end\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t1\",\"status\":\"interrupted\",\"error\":\"The app was restarted before this turn completed.\"}\n{\"type\":\"recovery\",\"id\":\"0000000800004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"actions\":[\"recovered partial assistant response\",\"closed interrupted turn\"]}\n",
+  "partialBefore": "{\"turnId\":\"t1\",\"round\":1,\"content\":\"half an answer\",\"reasoning\":\"thinking\",\"updatedAt\":\"2026-01-01T00:00:04.000Z\"}",
+  "expect": {
+    "actions": [
+      "recovered partial assistant response",
+      "closed interrupted turn"
+    ],
+    "recovered": true,
+    "interrupted": true
+  },
+  "recovery": {
+    "recovered": true,
+    "interrupted": true,
+    "actions": [
+      "recovered partial assistant response",
+      "closed interrupted turn"
+    ],
+    "approvalMode": "auto",
+    "mode": "default",
+    "agentProfile": "standard",
+    "harnessArchitecture": null,
+    "lastUsageInputTokens": null,
+    "lastUsageAnchor": null,
+    "lastError": null
+  },
+  "recoveryJson": "{\"recovered\":true,\"interrupted\":true,\"actions\":[\"recovered partial assistant response\",\"closed interrupted turn\"],\"approvalMode\":\"auto\",\"mode\":\"default\",\"agentProfile\":\"standard\",\"harnessArchitecture\":null,\"lastUsageInputTokens\":null,\"lastUsageAnchor\":null,\"lastError\":null}",
+  "recoveryIds": [
+    "00000006-0000-4000-8000-000000000000",
+    "00000007-0000-4000-8000-000000000000",
+    "00000008-0000-4000-8000-000000000000"
+  ],
+  "recoveryDates": [
+    "2026-01-01T00:00:05.000Z",
+    "2026-01-01T00:00:06.000Z",
+    "2026-01-01T00:00:07.000Z"
+  ],
+  "tree": {
+    "dirs": [
+      ".partial"
+    ],
+    "files": [
+      "<sessionFile>"
+    ]
+  }
+}

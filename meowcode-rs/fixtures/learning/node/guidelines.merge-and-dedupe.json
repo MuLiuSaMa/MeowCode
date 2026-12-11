@@ -1,0 +1,45 @@
+{
+  "name": "guidelines.merge-and-dedupe",
+  "steps": [
+    {
+      "op": "mergeGuidelines",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:14.000Z",
+        "2026-01-01T00:00:15.000Z",
+        "2026-01-01T00:00:16.000Z"
+      ],
+      "ret": "{\"added\":[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀tail\"],\"updated\":[\"提交前先跑   pnpm test！\",\"别在周五发版\"]}",
+      "error": null
+    },
+    {
+      "op": "readGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"items\":[{\"id\":\"keep-id\",\"text\":\"提交前先跑   pnpm test！\",\"trigger\":{\"command\":\"pnpm test\"},\"status\":\"tentative\",\"confidence\":0.5,\"created\":\"2025-12-01\"},{\"id\":\"retired-one\",\"text\":\"别在周五发版\",\"trigger\":{\"keyword\":\"上线\"},\"status\":\"tentative\",\"confidence\":0.9,\"created\":\"2025-12-01\"},{\"id\":\"4j3dlm\",\"text\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\",\"trigger\":{\"regex\":\"pnpm\\\\s+test\"},\"status\":\"tentative\",\"confidence\":0.4,\"created\":\"2026-01-01\"},{\"id\":\"49wqk4\",\"text\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀tail\",\"trigger\":{\"filePattern\":\"**/*.test.ts\"},\"status\":\"tentative\",\"confidence\":0.4,\"created\":\"2026-01-01\"}],\"updatedAt\":\"2026-01-01T00:00:16.000Z\"}",
+      "error": null
+    },
+    {
+      "op": "mergeGuidelines",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:17.000Z",
+        "2026-01-01T00:00:18.000Z"
+      ],
+      "ret": "{\"added\":[\"新的经验\"],\"updated\":[\"新的经验\"]}",
+      "error": null
+    },
+    {
+      "op": "readGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"items\":[{\"id\":\"keep-id\",\"text\":\"提交前先跑   pnpm test！\",\"trigger\":{\"command\":\"pnpm test\"},\"status\":\"tentative\",\"confidence\":0.5,\"created\":\"2025-12-01\"},{\"id\":\"retired-one\",\"text\":\"别在周五发版\",\"trigger\":{\"keyword\":\"上线\"},\"status\":\"tentative\",\"confidence\":0.9,\"created\":\"2025-12-01\"},{\"id\":\"4j3dlm\",\"text\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\",\"trigger\":{\"regex\":\"pnpm\\\\s+test\"},\"status\":\"tentative\",\"confidence\":0.4,\"created\":\"2026-01-01\"},{\"id\":\"49wqk4\",\"text\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀tail\",\"trigger\":{\"filePattern\":\"**/*.test.ts\"},\"status\":\"tentative\",\"confidence\":0.4,\"created\":\"2026-01-01\"},{\"id\":\"explicit-id\",\"text\":\"新的经验\",\"trigger\":{\"command\":\"git commit --amend\"},\"status\":\"tentative\",\"confidence\":0.5,\"created\":\"2026-01-01\"}],\"updatedAt\":\"2026-01-01T00:00:18.000Z\"}",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/guidelines.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"items\": [\n    {\n      \"id\": \"keep-id\",\n      \"text\": \"提交前先跑   pnpm test！\",\n      \"trigger\": {\n        \"command\": \"pnpm test\"\n      },\n      \"status\": \"tentative\",\n      \"confidence\": 0.5,\n      \"created\": \"2025-12-01\"\n    },\n    {\n      \"id\": \"retired-one\",\n      \"text\": \"别在周五发版\",\n      \"trigger\": {\n        \"keyword\": \"上线\"\n      },\n      \"status\": \"tentative\",\n      \"confidence\": 0.9,\n      \"created\": \"2025-12-01\"\n    },\n    {\n      \"id\": \"4j3dlm\",\n      \"text\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\",\n      \"trigger\": {\n        \"regex\": \"pnpm\\\\s+test\"\n      },\n      \"status\": \"tentative\",\n      \"confidence\": 0.4,\n      \"created\": \"2026-01-01\"\n    },\n    {\n      \"id\": \"49wqk4\",\n      \"text\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀tail\",\n      \"trigger\": {\n        \"filePattern\": \"**/*.test.ts\"\n      },\n      \"status\": \"tentative\",\n      \"confidence\": 0.4,\n      \"created\": \"2026-01-01\"\n    },\n    {\n      \"id\": \"explicit-id\",\n      \"text\": \"新的经验\",\n      \"trigger\": {\n        \"command\": \"git commit --amend\"\n      },\n      \"status\": \"tentative\",\n      \"confidence\": 0.5,\n      \"created\": \"2026-01-01\"\n    }\n  ],\n  \"updatedAt\": \"2026-01-01T00:00:18.000Z\"\n}"
+    }
+  }
+}

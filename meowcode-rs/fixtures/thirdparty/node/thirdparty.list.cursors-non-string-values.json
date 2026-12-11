@@ -1,0 +1,69 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"skillhub-beta-2\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"Beta\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"beta-2\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"iconUrl\":\"https://api.skillhub.cn/icons/beta.png\",\"installed\":false},{\"id\":\"clawhub-alpha\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"Alpha\",\"description\":\"Alpha skill summary\",\"category\":\"第三方\",\"source\":\"clawhub\",\"upstream\":\"clawhub\",\"slug\":\"alpha\",\"tags\":[\"dev\",\"tools\"],\"version\":\"1.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":100,\"updatedAt\":1700000000,\"installed\":false}],\"sources\":{\"clawhub\":\"ok\",\"skillhub\":\"ok\"},\"icons\":{\"skill:skillhub-beta-2\":\"data:image/png;base64,iVBORw0KGgo=\"},\"nextCursors\":{\"clawhub\":\"c2\"}}",
+      "body": {
+        "items": [
+          {
+            "id": "skillhub-beta-2",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "Beta",
+            "description": "Beta skill summary",
+            "category": "第三方",
+            "source": "skillhub",
+            "upstream": "skillhub",
+            "slug": "beta-2",
+            "tags": [],
+            "version": "2.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 200,
+            "updatedAt": 1700000100,
+            "iconUrl": "https://api.skillhub.cn/icons/beta.png",
+            "installed": false
+          },
+          {
+            "id": "clawhub-alpha",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "Alpha",
+            "description": "Alpha skill summary",
+            "category": "第三方",
+            "source": "clawhub",
+            "upstream": "clawhub",
+            "slug": "alpha",
+            "tags": [
+              "dev",
+              "tools"
+            ],
+            "version": "1.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 100,
+            "updatedAt": 1700000000,
+            "installed": false
+          }
+        ],
+        "sources": {
+          "clawhub": "ok",
+          "skillhub": "ok"
+        },
+        "icons": {
+          "skill:skillhub-beta-2": "data:image/png;base64,iVBORw0KGgo="
+        },
+        "nextCursors": {
+          "clawhub": "c2"
+        }
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://clawhub.ai/api/v1/skills?limit=50&sort=downloads",
+    "https://api.skillhub.cn/api/skills?page=2&pageSize=50",
+    "https://api.skillhub.cn/icons/beta.png"
+  ]
+}

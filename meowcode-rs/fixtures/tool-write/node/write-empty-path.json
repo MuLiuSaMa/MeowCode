@@ -1,0 +1,12 @@
+{
+  "name": "write-empty-path",
+  "tool": "write_file",
+  "result": {
+    "output": "ws is a directory, not a file.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

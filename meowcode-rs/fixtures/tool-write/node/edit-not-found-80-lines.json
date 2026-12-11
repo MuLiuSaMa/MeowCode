@@ -1,0 +1,14 @@
+{
+  "name": "edit-not-found-80-lines",
+  "tool": "edit_file",
+  "result": {
+    "output": "oldString was not found in a.txt.\nThe file has 80 lines. Current content:\n1: row 0\n2: row 1\n3: row 2\n4: row 3\n5: row 4\n6: row 5\n7: row 6\n8: row 7\n9: row 8\n10: row 9\n11: row 10\n12: row 11\n13: row 12\n14: row 13\n15: row 14\n16: row 15\n17: row 16\n18: row 17\n19: row 18\n20: row 19\n21: row 20\n22: row 21\n23: row 22\n24: row 23\n25: row 24\n26: row 25\n27: row 26\n28: row 27\n29: row 28\n30: row 29\n31: row 30\n32: row 31\n33: row 32\n34: row 33\n35: row 34\n36: row 35\n37: row 36\n38: row 37\n39: row 38\n40: row 39\n41: row 40\n42: row 41\n43: row 42\n44: row 43\n45: row 44\n46: row 45\n47: row 46\n48: row 47\n49: row 48\n50: row 49\n51: row 50\n52: row 51\n53: row 52\n54: row 53\n55: row 54\n56: row 55\n57: row 56\n58: row 57\n59: row 58\n60: row 59\n61: row 60\n62: row 61\n63: row 62\n64: row 63\n65: row 64\n66: row 65\n67: row 66\n68: row 67\n69: row 68\n70: row 69\n71: row 70\n72: row 71\n73: row 72\n74: row 73\n75: row 74\n76: row 75\n77: row 76\n78: row 77\n79: row 78\n80: row 79",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "cm93IDAKcm93IDEKcm93IDIKcm93IDMKcm93IDQKcm93IDUKcm93IDYKcm93IDcKcm93IDgKcm93IDkKcm93IDEwCnJvdyAxMQpyb3cgMTIKcm93IDEzCnJvdyAxNApyb3cgMTUKcm93IDE2CnJvdyAxNwpyb3cgMTgKcm93IDE5CnJvdyAyMApyb3cgMjEKcm93IDIyCnJvdyAyMwpyb3cgMjQKcm93IDI1CnJvdyAyNgpyb3cgMjcKcm93IDI4CnJvdyAyOQpyb3cgMzAKcm93IDMxCnJvdyAzMgpyb3cgMzMKcm93IDM0CnJvdyAzNQpyb3cgMzYKcm93IDM3CnJvdyAzOApyb3cgMzkKcm93IDQwCnJvdyA0MQpyb3cgNDIKcm93IDQzCnJvdyA0NApyb3cgNDUKcm93IDQ2CnJvdyA0Nwpyb3cgNDgKcm93IDQ5CnJvdyA1MApyb3cgNTEKcm93IDUyCnJvdyA1Mwpyb3cgNTQKcm93IDU1CnJvdyA1Ngpyb3cgNTcKcm93IDU4CnJvdyA1OQpyb3cgNjAKcm93IDYxCnJvdyA2Mgpyb3cgNjMKcm93IDY0CnJvdyA2NQpyb3cgNjYKcm93IDY3CnJvdyA2OApyb3cgNjkKcm93IDcwCnJvdyA3MQpyb3cgNzIKcm93IDczCnJvdyA3NApyb3cgNzUKcm93IDc2CnJvdyA3Nwpyb3cgNzgKcm93IDc5"
+    }
+  }
+}

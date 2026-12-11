@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"default\",\"name\":\"default\",\"description\":\"默认工作区\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "default",
+        "name": "default",
+        "description": "默认工作区",
+        "source": "project"
+      }
+    ]
+  }
+}

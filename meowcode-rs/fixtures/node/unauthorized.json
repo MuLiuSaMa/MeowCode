@@ -1,0 +1,11 @@
+{
+  "status": 401,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "error": {
+      "code": "unauthorized",
+      "message": "Missing or invalid server token."
+    }
+  }
+}

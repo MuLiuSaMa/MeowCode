@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "query": "😀",
+    "hits": [
+      {
+        "sessionId": "sess-gamma",
+        "filePath": "<sessions>\\2026-11-04T12-00-00-000Z_D-gamma.jsonl",
+        "title": null,
+        "cwd": "D:\\gamma",
+        "createdAt": "2026-11-04T12:00:00.000Z",
+        "titleMatch": false,
+        "totalMatches": 1,
+        "snippets": [
+          {
+            "text": "😀 needle one zzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            "ranges": [
+              {
+                "start": 0,
+                "end": 2
+              }
+            ],
+            "prefix": false,
+            "suffix": true,
+            "messageIndex": 1,
+            "role": "assistant"
+          }
+        ]
+      }
+    ],
+    "scanned": 8,
+    "skipped": 1,
+    "reindexed": 8,
+    "truncated": true
+  }
+}

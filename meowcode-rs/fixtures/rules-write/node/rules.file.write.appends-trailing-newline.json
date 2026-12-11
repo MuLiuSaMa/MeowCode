@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    "workspace/.meowcode/rules/nonewline.md": "没有结尾换行\n",
+    "workspace/.meowcode/rules/other.md": "# 别的\n"
+  }
+}

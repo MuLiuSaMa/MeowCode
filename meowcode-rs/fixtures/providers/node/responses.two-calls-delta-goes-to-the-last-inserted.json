@@ -1,0 +1,26 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "c1",
+          "type": "function",
+          "function": {
+            "name": "first",
+            "arguments": ""
+          }
+        },
+        {
+          "id": "c2",
+          "type": "function",
+          "function": {
+            "name": "second",
+            "arguments": "{}"
+          }
+        }
+      ]
+    }
+  }
+}

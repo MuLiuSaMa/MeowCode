@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "user": [
+      {
+        "name": "ok",
+        "description": "有效",
+        "created": null,
+        "mtime": "<mtime>"
+      }
+    ],
+    "project": []
+  },
+  "tree": {
+    ".meowcode/memory/Bad Name.md": "不该出现",
+    ".meowcode/memory/MEMORY.md": "不该出现",
+    ".meowcode/memory/notes.txt": "不该出现",
+    ".meowcode/memory/ok.md": "---\ndescription: 有效\n---\n"
+  }
+}

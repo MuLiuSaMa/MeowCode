@@ -1,0 +1,10 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "答",
+      "reasoning": "想法"
+    },
+    "finishReason": "stop"
+  }
+}

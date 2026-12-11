@@ -1,0 +1,4 @@
+{
+  "kind": "proxyResolve",
+  "url": "http://manual-proxy:7890"
+}

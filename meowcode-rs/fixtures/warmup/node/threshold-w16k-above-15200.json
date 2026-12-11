@@ -1,0 +1,18 @@
+{
+  "sessionId": "00001088-0000-4000-8000-000000000000",
+  "systemMessages": [
+    {
+      "role": "system",
+      "content": "SYSTEM PROMPT"
+    }
+  ],
+  "steps": [
+    {
+      "op": "usage",
+      "sessionId": "00001088-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 0
+    }
+  ]
+}

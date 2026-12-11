@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"version 只能是字母/数字/.+-，最长 32 字符\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

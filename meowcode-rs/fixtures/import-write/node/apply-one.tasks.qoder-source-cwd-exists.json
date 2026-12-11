@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    "sessions/2026-10-24T23-31-45-000Z_C.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<id-0>\",\"cwd\":\"C:\\\\\",\"createdAt\":\"2026-10-24T23:31:45.000Z\",\"description\":\"qoder-chat:q-root-1\"}\n{\"type\":\"title\",\"id\":\"<id-1>\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"根目录会话\"}\n{\"type\":\"message\",\"id\":\"<id-2>\",\"parentId\":\"<id-1>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"在根目录跑一次\"}}\n",
+    "sessions/index.json": "{\"version\":1,\"files\":{\"2026-10-24T23-31-45-000Z_C.jsonl\":{\"id\":\"<id-0>\",\"cwd\":\"C:\\\\\",\"createdAt\":\"2026-10-24T23:31:45.000Z\",\"updatedAt\":\"<updatedAt>\",\"title\":\"根目录会话\",\"messageCount\":1,\"size\":457,\"mtimeMs\":<mtimeMs>}}}"
+  }
+}

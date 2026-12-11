@@ -1,0 +1,14 @@
+{
+  "name": "write-parent-is-file",
+  "tool": "write_file",
+  "result": {
+    "output": "EEXIST: file already exists, mkdir '<root>\\f.txt'",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "f.txt": "eA=="
+    }
+  }
+}

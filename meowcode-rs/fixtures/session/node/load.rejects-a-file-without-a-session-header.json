@@ -1,0 +1,20 @@
+{
+  "name": "load.rejects-a-file-without-a-session-header",
+  "steps": [
+    {
+      "op": "load",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": {
+        "name": "Error",
+        "message": "Invalid session file: <root>\\sessions\\s.jsonl"
+      }
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"title\",\"id\":\"a\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"title\":\"x\"}\n"
+    }
+  }
+}

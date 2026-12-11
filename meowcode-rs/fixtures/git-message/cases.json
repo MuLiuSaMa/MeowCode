@@ -1,0 +1,122 @@
+{
+  "cases": [
+    {
+      "name": "summarize-patch.drops-noise-and-keeps-order",
+      "kind": "summarizePatch",
+      "input": "diff --git a/package-lock.json b/package-lock.json\n@@ -1 +1 @@\n-\"a\"\n+\"b\"\ndiff --git a/src/a.ts b/src/a.ts\n@@ -1,2 +1,3 @@\n const x = 1;\n+const y = 2;\ndiff --git a/docs/read me.md b/docs/read me.md\n@@ -1 +1 @@\n-old\n+new",
+      "output": "diff --git a/src/a.ts b/src/a.ts\n@@ -1,2 +1,3 @@\n const x = 1;\n+const y = 2;\ndiff --git a/docs/read me.md b/docs/read me.md\n@@ -1 +1 @@\n-old\n+new\n... [1 more file(s) not shown]"
+    },
+    {
+      "name": "summarize-patch.empty",
+      "kind": "summarizePatch",
+      "input": "",
+      "output": ""
+    },
+    {
+      "name": "summarize-patch.only-noise",
+      "kind": "summarizePatch",
+      "input": "diff --git a/yarn.lock b/yarn.lock\n@@ -1 +1 @@\n-a\n+b\n",
+      "output": ""
+    },
+    {
+      "name": "prompt.full",
+      "kind": "buildUserPrompt",
+      "input": {
+        "context": {
+          "recentSubjects": [
+            "feat: alpha",
+            "fix(beta): 修正",
+            "  ",
+            "chore: gamma"
+          ],
+          "statText": " src/a.ts | 3 ++-\n package-lock.json | 900 +++++\n dist/x.js | 2 ++\n",
+          "patchText": "diff --git a/package-lock.json b/package-lock.json\n@@ -1 +1 @@\n-\"a\"\n+\"b\"\ndiff --git a/src/a.ts b/src/a.ts\n@@ -1,2 +1,3 @@\n const x = 1;\n+const y = 2;\ndiff --git a/docs/read me.md b/docs/read me.md\n@@ -1 +1 @@\n-old\n+new"
+        }
+      },
+      "output": "Recent commit subjects (newest first):\n- feat: alpha\n- fix(beta): 修正\n- chore: gamma\n\nStaged files (git diff --cached --stat):\n src/a.ts | 3 ++-\n package-lock.json | 900 +++++\n dist/x.js | 2 ++\n\nStaged patch:\ndiff --git a/src/a.ts b/src/a.ts\n@@ -1,2 +1,3 @@\n const x = 1;\n+const y = 2;\ndiff --git a/docs/read me.md b/docs/read me.md\n@@ -1 +1 @@\n-old\n+new\n... [1 more file(s) not shown]"
+    },
+    {
+      "name": "prompt.no-staged-diff",
+      "kind": "buildUserPrompt",
+      "input": {
+        "context": {
+          "recentSubjects": [],
+          "statText": "",
+          "patchText": ""
+        }
+      },
+      "output": "(No staged diff was provided. Infer a sensible chore message.)"
+    },
+    {
+      "name": "prompt.noise-only-stat-and-patch",
+      "kind": "buildUserPrompt",
+      "input": {
+        "context": {
+          "recentSubjects": [
+            "feat: alpha",
+            "fix(beta): 修正",
+            "  ",
+            "chore: gamma"
+          ],
+          "statText": " src/a.ts | 3 ++-\n package-lock.json | 900 +++++\n dist/x.js | 2 ++\n",
+          "patchText": "diff --git a/pkg/yarn.lock b/pkg/yarn.lock\n@@ -1 +1 @@\n-a\n+b\n"
+        }
+      },
+      "output": "Recent commit subjects (newest first):\n- feat: alpha\n- fix(beta): 修正\n- chore: gamma\n\nStaged files (git diff --cached --stat):\n src/a.ts | 3 ++-\n package-lock.json | 900 +++++\n dist/x.js | 2 ++"
+    },
+    {
+      "name": "clean.plain",
+      "kind": "cleanCommitMessage",
+      "input": "feat: add widget",
+      "output": "feat: add widget"
+    },
+    {
+      "name": "clean.fenced-json",
+      "kind": "cleanCommitMessage",
+      "input": "```json\n{\"message\":\"fix(api): handle null\"}\n```",
+      "output": "fix(api): handle null"
+    },
+    {
+      "name": "clean.thinking-block",
+      "kind": "cleanCommitMessage",
+      "input": "<THINK>hmm</THINK>\n提交信息：refactor: split module",
+      "output": "refactor: split module"
+    },
+    {
+      "name": "clean.label-and-bullets",
+      "kind": "cleanCommitMessage",
+      "input": "Commit message: chore: bump deps\n\n- one  \n- two",
+      "output": "chore: bump deps\n\n- one\n- two"
+    },
+    {
+      "name": "clean.trailing-period-and-bullet-subject",
+      "kind": "cleanCommitMessage",
+      "input": "- feat: ship it.\n\ndetails here",
+      "output": "feat: ship it\n\ndetails here"
+    },
+    {
+      "name": "clean.empty-after-strip",
+      "kind": "cleanCommitMessage",
+      "input": "<THINK>only thinking</THINK>",
+      "output": null
+    },
+    {
+      "name": "clean.long-subject-clipped",
+      "kind": "cleanCommitMessage",
+      "input": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲\n\nbody",
+      "output": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲\n\nbody"
+    },
+    {
+      "name": "clean.crlf",
+      "kind": "cleanCommitMessage",
+      "input": "fix: crlf\r\n\r\nline one\r\nline two\r\n",
+      "output": "fix: crlf\n\nline one\nline two"
+    },
+    {
+      "name": "clean.not-json-brace",
+      "kind": "cleanCommitMessage",
+      "input": "{not json",
+      "output": "{not json"
+    }
+  ]
+}

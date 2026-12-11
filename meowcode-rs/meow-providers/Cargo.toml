@@ -1,0 +1,27 @@
+[package]
+name = "meow-providers"
+description = "模型协议的入站解析：SSE 分块 → 结果（先做 replay，不含网络层）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-protocol = { path = "../meow-protocol" }
+meow-store = { path = "../meow-store" }
+# 网络层（`src/net.rs`）。刻意关掉 reqwest 的默认特性：
+#  - `default-tls`（native-tls）不要，TLS 走 rustls；
+#  - `system-proxy` 不要，代理由 `net::resolve_proxy_url` 按 Node 的 proxy.ts 决定后显式挂
+#    `reqwest::Proxy`，direct 模式必须真的直连。
+reqwest = { version = "0.12", default-features = false, features = [
+  "rustls-tls",
+  "http2",
+  "stream",
+] }
+futures-util = "0.3"
+tokio = { workspace = true }
+uuid = { version = "1", features = ["v4"] }

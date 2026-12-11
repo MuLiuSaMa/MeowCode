@@ -1,0 +1,14 @@
+{
+  "name": "edit-unicode-ellipsis-not-matched",
+  "tool": "edit_file",
+  "result": {
+    "output": "oldString was not found in a.txt.\nThe file has 2 lines. Current content:\n1: wait…\n2: ",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "d2FpdOKApgo="
+    }
+  }
+}

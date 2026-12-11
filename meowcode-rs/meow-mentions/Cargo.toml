@@ -1,0 +1,13 @@
+[package]
+name = "meow-mentions"
+description = "MeowCode 的 @文件提及与附件引用解析（对齐 src/agent/file-mentions.ts 的纯解析部分）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+regex = "1"

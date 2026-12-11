@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"action\":\"deny\",\"rule\":{\"id\":\"prefix\",\"action\":\"deny\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"npm test\"}}}",
+  "throws": false
+}

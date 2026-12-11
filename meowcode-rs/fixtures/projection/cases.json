@@ -1,0 +1,5352 @@
+{
+  "cases": [
+    {
+      "name": "constants",
+      "kind": "constants",
+      "input": {},
+      "output": {
+        "MAX_USER_IMAGE_MESSAGES_IN_CONTEXT": 3,
+        "MAX_USER_DOCUMENT_MESSAGES_IN_CONTEXT": 3,
+        "KEEP_THINKING_USER_TURNS": 1,
+        "ATTACHMENT_HYSTERESIS_TRIGGER_BYTES": 8388608,
+        "ATTACHMENT_HYSTERESIS_TARGET_BYTES": 4194304
+      }
+    },
+    {
+      "name": "images.keep-default",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[2 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "images.keep-one",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "keep": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[2 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "[1 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again\n[1 image(s) omitted from an earlier message to save context; re-attach if needed]"
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "images.keep-zero",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "keep": 0
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "documents.keep-default",
+      "kind": "documents",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "documents.keep-two",
+      "kind": "documents",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "keep": 2
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[1 document(s) omitted from an earlier message to save context; read the file again if needed]",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thinking.keep-default",
+      "kind": "thinking",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok"
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second"
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thinking.keep-two",
+      "kind": "thinking",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "keepTurns": 2
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok"
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second"
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.images-trigger-20-target-10",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "field": "images",
+        "trigger": 20,
+        "target": 10
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[2 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.documents-trigger-20-target-10",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "field": "documents",
+        "trigger": 20,
+        "target": 10
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[1 document(s) omitted from an earlier message; read the file again if needed]",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "[2 document(s) omitted from an earlier message; read the file again if needed]",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.images-below-trigger",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "field": "images",
+        "trigger": 10000,
+        "target": 5000
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.images-target-ge-trigger",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "field": "images",
+        "trigger": 20,
+        "target": 20
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "main-path.default",
+      "kind": "mainPath",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "request.openai",
+      "kind": "request",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "provider": {
+          "protocol": "openai-chat-completions"
+        }
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[2 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "request.anthropic",
+      "kind": "request",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "provider": {
+          "protocol": "anthropic-messages"
+        }
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[2 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok"
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second"
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "request.anthropic-explicit",
+      "kind": "request",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "provider": {
+          "protocol": "anthropic-messages"
+        },
+        "options": {
+          "keepUserImageMessages": 1,
+          "keepThinkingUserTurns": 2
+        }
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[2 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok"
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "[1 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second"
+        },
+        {
+          "role": "user",
+          "content": "again\n[1 image(s) omitted from an earlier message to save context; re-attach if needed]"
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "request.no-provider",
+      "kind": "request",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this\n[2 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "strip.from-third",
+      "kind": "strip",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "keepFrom": 3
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok"
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "strip.from-zero",
+      "kind": "strip",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "keepFrom": 0
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "look at this",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            },
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "ok",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "1: hello",
+          "tool_call_id": "call_1",
+          "name": "read_file"
+        },
+        {
+          "role": "user",
+          "content": "k: N/A\n[plan] step 1"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            },
+            {
+              "data": "bbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "second",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "again",
+          "images": [
+            {
+              "data": "aaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "third",
+          "anthropic_thinking": [
+            {
+              "text": "t3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "",
+          "images": [
+            {
+              "data": "aaaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "boundary.corpus",
+      "kind": "boundary",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "look at this",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "1: hello",
+            "tool_call_id": "call_1",
+            "name": "read_file"
+          },
+          {
+            "role": "user",
+            "content": "k: N/A\n[plan] step 1"
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "second",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "again",
+            "images": [
+              {
+                "data": "aaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "third",
+            "anthropic_thinking": [
+              {
+                "text": "t3"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "output": 8
+    },
+    {
+      "name": "boundary.no-real-user",
+      "kind": "boundary",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Runtime context: injected"
+          },
+          {
+            "role": "assistant",
+            "content": "ok",
+            "anthropic_thinking": [
+              {
+                "text": "t"
+              }
+            ]
+          }
+        ]
+      },
+      "output": 0
+    },
+    {
+      "name": "images.single-attachment-message",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "only shot",
+            "images": [
+              {
+                "data": "aaaaaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "only shot",
+          "images": [
+            {
+              "data": "aaaaaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "images.whitespace-content",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "  \n\t ",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "next",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "keep": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "[2 image(s) omitted from an earlier message to save context; re-attach if needed]"
+        },
+        {
+          "role": "user",
+          "content": "next",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "images.content-surrounding-whitespace",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hello   \n",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "next",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "keep": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "hello   \n\n[2 image(s) omitted from an earlier message to save context; re-attach if needed]"
+        },
+        {
+          "role": "user",
+          "content": "next",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "images.empty-array-ignored",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "no shot yet",
+            "images": []
+          },
+          {
+            "role": "user",
+            "content": "shot",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "keep": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "no shot yet",
+          "images": []
+        },
+        {
+          "role": "user",
+          "content": "shot",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "images.mixed-attachments-keep-documents",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "spec",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "shot",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "keep": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "spec\n[1 image(s) omitted from an earlier message to save context; re-attach if needed]",
+          "documents": [
+            {
+              "data": "bbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "shot",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "images.injected-message-with-attachment",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "[plan] look",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "real",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "keep": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "[plan] look\n[1 image(s) omitted from an earlier message to save context; re-attach if needed]"
+        },
+        {
+          "role": "user",
+          "content": "real",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "images.keep-negative",
+      "kind": "images",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "one",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "two",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "three",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "four",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "keep": -1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "one",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "two",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "three",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "four",
+          "images": [
+            {
+              "data": "aaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.missing-attachment-data",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "a",
+            "images": [
+              {
+                "mimeType": "image/png"
+              },
+              {
+                "data": "",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "b",
+            "images": [
+              {
+                "data": null
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "c",
+            "images": [
+              {
+                "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "field": "images",
+        "trigger": 40,
+        "target": 20
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "a",
+          "images": [
+            {
+              "mimeType": "image/png"
+            },
+            {
+              "data": "",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "b",
+          "images": [
+            {
+              "data": null
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "c",
+          "images": [
+            {
+              "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.partial-data-note-counts-array",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mimeType": "image/png"
+              },
+              {
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "new",
+            "images": [
+              {
+                "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "field": "images",
+        "trigger": 40,
+        "target": 20
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "[2 image(s) omitted from an earlier message to save context; re-attach if needed]"
+        },
+        {
+          "role": "user",
+          "content": "new",
+          "images": [
+            {
+              "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.exactly-at-trigger",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "a",
+            "images": [
+              {
+                "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "b",
+            "images": [
+              {
+                "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "field": "images",
+        "trigger": 60,
+        "target": 40
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "a",
+          "images": [
+            {
+              "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "b",
+          "images": [
+            {
+              "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.single-message-above-target",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "a",
+            "images": [
+              {
+                "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "field": "images",
+        "trigger": 40,
+        "target": 10
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "a",
+          "images": [
+            {
+              "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.documents-whitespace-content",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "  \n ",
+            "documents": [
+              {
+                "data": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "name": "spec.pdf"
+              },
+              {
+                "data": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "next",
+            "documents": [
+              {
+                "data": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "field": "documents",
+        "trigger": 50,
+        "target": 20
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "[2 document(s) omitted from an earlier message; read the file again if needed]"
+        },
+        {
+          "role": "user",
+          "content": "next",
+          "documents": [
+            {
+              "data": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hysteresis.content-surrounding-whitespace",
+      "kind": "hysteresis",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi  \n",
+            "images": [
+              {
+                "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "next",
+            "images": [
+              {
+                "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "field": "images",
+        "trigger": 40,
+        "target": 20
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "hi  \n\n[1 image(s) omitted from an earlier message to save context; re-attach if needed]"
+        },
+        {
+          "role": "user",
+          "content": "next",
+          "images": [
+            {
+              "data": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "request.notes-stack-on-same-message",
+      "kind": "request",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "first spec",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "ok"
+          },
+          {
+            "role": "user",
+            "content": "second spec",
+            "images": [
+              {
+                "data": "aaaaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "provider": {
+          "protocol": "openai-chat-completions"
+        },
+        "options": {
+          "keepUserImageMessages": 1,
+          "keepUserDocumentMessages": 1
+        }
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "first spec\n[1 image(s) omitted from an earlier message to save context; re-attach if needed]\n[1 document(s) omitted from an earlier message to save context; read the file again if needed]"
+        },
+        {
+          "role": "assistant",
+          "content": "ok"
+        },
+        {
+          "role": "user",
+          "content": "second spec",
+          "images": [
+            {
+              "data": "aaaaaa",
+              "mimeType": "image/png"
+            }
+          ],
+          "documents": [
+            {
+              "data": "bbbbb",
+              "name": "spec.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thinking.empty-array-untouched",
+      "kind": "thinking",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "one"
+          },
+          {
+            "role": "assistant",
+            "content": "a1",
+            "anthropic_thinking": []
+          },
+          {
+            "role": "user",
+            "content": "two"
+          },
+          {
+            "role": "assistant",
+            "content": "a2",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          }
+        ],
+        "keepTurns": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "one"
+        },
+        {
+          "role": "assistant",
+          "content": "a1",
+          "anthropic_thinking": []
+        },
+        {
+          "role": "user",
+          "content": "two"
+        },
+        {
+          "role": "assistant",
+          "content": "a2",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thinking.boundary-skips-injected",
+      "kind": "thinking",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "earlier",
+            "images": []
+          },
+          {
+            "role": "assistant",
+            "content": "a1",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "now"
+          },
+          {
+            "role": "user",
+            "content": "[plan] injected step"
+          },
+          {
+            "role": "assistant",
+            "content": "a2",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          }
+        ],
+        "keepTurns": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "earlier",
+          "images": []
+        },
+        {
+          "role": "assistant",
+          "content": "a1"
+        },
+        {
+          "role": "user",
+          "content": "now"
+        },
+        {
+          "role": "user",
+          "content": "[plan] injected step"
+        },
+        {
+          "role": "assistant",
+          "content": "a2",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thinking.all-users-injected",
+      "kind": "thinking",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "[plan] only"
+          },
+          {
+            "role": "assistant",
+            "content": "a1",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          }
+        ],
+        "keepTurns": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "[plan] only"
+        },
+        {
+          "role": "assistant",
+          "content": "a1",
+          "anthropic_thinking": [
+            {
+              "text": "t1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thinking.keep-zero-clamps-to-one",
+      "kind": "thinking",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "one"
+          },
+          {
+            "role": "assistant",
+            "content": "a1",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "two"
+          },
+          {
+            "role": "assistant",
+            "content": "a2",
+            "anthropic_thinking": [
+              {
+                "text": "t2"
+              }
+            ]
+          }
+        ],
+        "keepTurns": 0
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": "one"
+        },
+        {
+          "role": "assistant",
+          "content": "a1"
+        },
+        {
+          "role": "user",
+          "content": "two"
+        },
+        {
+          "role": "assistant",
+          "content": "a2",
+          "anthropic_thinking": [
+            {
+              "text": "t2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thinking.leading-space-plan-is-real-user",
+      "kind": "thinking",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": " [plan] not injected"
+          },
+          {
+            "role": "assistant",
+            "content": "a1",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "two"
+          }
+        ],
+        "keepTurns": 1
+      },
+      "output": [
+        {
+          "role": "user",
+          "content": " [plan] not injected"
+        },
+        {
+          "role": "assistant",
+          "content": "a1"
+        },
+        {
+          "role": "user",
+          "content": "two"
+        }
+      ]
+    },
+    {
+      "name": "boundary.at-zero",
+      "kind": "boundary",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "one"
+          },
+          {
+            "role": "assistant",
+            "content": "a1",
+            "anthropic_thinking": [
+              {
+                "text": "t1"
+              }
+            ]
+          }
+        ]
+      },
+      "output": 0
+    },
+    {
+      "name": "shrink.images-and-documents-dropped",
+      "kind": "shrink",
+      "input": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "options": {
+          "keepRecentUnits": 0
+        }
+      },
+      "output": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n... [2961 chars trimmed] ...\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [1 image(s) dropped; 1 document(s) dropped]"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "shrink.empty-content-with-images",
+      "kind": "shrink",
+      "input": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "view_image",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "view_image",
+            "content": "",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ]
+          }
+        ],
+        "options": {
+          "keepRecentUnits": 0
+        }
+      },
+      "output": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "view_image",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "view_image",
+            "content": " [1 image(s) dropped]"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "shrink.spilled-with-media",
+      "kind": "shrink",
+      "input": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          }
+        ],
+        "options": {
+          "keepRecentUnits": 0,
+          "spilled": {
+            "c1": ".meow/spill/c1.txt"
+          }
+        }
+      },
+      "output": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n... [3017 chars trimmed] ...\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [full text saved to .meow/spill/c1.txt; read it with read_file; 1 image(s) dropped; 1 document(s) dropped]"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "shrink.marker-pushes-past-cap",
+      "kind": "shrink",
+      "input": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+          }
+        ],
+        "options": {
+          "keepRecentUnits": 0,
+          "maxChars": 200
+        }
+      },
+      "output": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n... [220 chars trimmed] ...\nyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "shrink.excerpt-lands-exactly-on-cap",
+      "kind": "shrink",
+      "input": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+          }
+        ],
+        "options": {
+          "keepRecentUnits": 0,
+          "maxChars": 300
+        }
+      },
+      "output": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n... [1000 chars trimmed] ...\nzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+          }
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "shrink.only-kept-units",
+      "kind": "shrink",
+      "input": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        ],
+        "options": {}
+      },
+      "output": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "c1",
+            "name": "read_file",
+            "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        ],
+        "changed": false
+      }
+    },
+    {
+      "name": "collect.media-only-default-tool-name",
+      "kind": "collect",
+      "input": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "c1",
+                "type": "function",
+                "function": {
+                  "name": "view_image",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "",
+            "tool_call_id": "c1",
+            "images": [
+              {
+                "data": "aaaa",
+                "mimeType": "image/png"
+              }
+            ],
+            "documents": [
+              {
+                "data": "bbbb",
+                "name": "spec.pdf"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "x"
+          },
+          {
+            "role": "assistant",
+            "content": "y"
+          }
+        ],
+        "options": {}
+      },
+      "output": [
+        {
+          "callId": "c1",
+          "tool": "tool",
+          "content": ""
+        }
+      ]
+    }
+  ]
+}

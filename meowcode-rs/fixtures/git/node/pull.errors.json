@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"no_upstream\",\"message\":\"The current branch has no upstream branch.\"}}"
+    }
+  ],
+  "shas": {}
+}

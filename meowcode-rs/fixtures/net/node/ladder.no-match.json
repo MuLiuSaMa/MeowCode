@@ -1,0 +1,14 @@
+{
+  "kind": "ladder",
+  "calls": 1,
+  "requests": [
+    {
+      "cacheControl": 3,
+      "thinking": false,
+      "contextManagement": false,
+      "previousResponseId": false,
+      "store": null
+    }
+  ],
+  "error": "Provider request failed (400): model not found"
+}

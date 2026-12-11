@@ -1,0 +1,15 @@
+{
+  "name": "multi-rollback-second-fails",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit failed while writing b.txt; nothing was left half-applied. Already-written files were restored (a.txt). EPERM: operation not permitted, open '<root>\\b.txt'",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+      "b.txt": "b25lCnR3bwp0aHJlZQo="
+    }
+  }
+}

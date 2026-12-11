@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "- [Raw memories](codex-raw_memories.md) — 原始记忆\n",
+    ".meowcode/memory/codex-raw_memories.md": "raw memory body\n"
+  }
+}

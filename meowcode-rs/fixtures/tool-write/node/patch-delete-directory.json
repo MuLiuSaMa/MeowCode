@@ -1,0 +1,14 @@
+{
+  "name": "patch-delete-directory",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: d is a directory; patches only apply to files.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [
+      "d"
+    ],
+    "files": {}
+  }
+}

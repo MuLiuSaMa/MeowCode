@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "workspace": "<root>/workspace",
+    "architectures": [
+      {
+        "id": "standard",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "minimal",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "complex",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "blank-name",
+        "name": null,
+        "builtin": false
+      },
+      {
+        "id": "broken",
+        "name": null,
+        "builtin": false
+      },
+      {
+        "id": "no-meta",
+        "name": null,
+        "builtin": false
+      }
+    ]
+  },
+  "tree": {
+    "workspace/.meowcode/harness/blank-name.json": "{\"metadata\":{\"name\":\"   \"}}",
+    "workspace/.meowcode/harness/broken.json": "not json",
+    "workspace/.meowcode/harness/no-meta.json": "{}"
+  }
+}

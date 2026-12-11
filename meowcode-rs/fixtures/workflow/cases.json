@@ -1,0 +1,3347 @@
+[
+  {
+    "name": "t1-happy-path",
+    "harness": {
+      "kind": "default"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "add feature X"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "src/a.ts"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "verifier",
+          "agentId": "v1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm test",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "role-override",
+        "input": {
+          "name": "implementer"
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "second task"
+        }
+      },
+      {
+        "op": "reset",
+        "input": {}
+      }
+    ]
+  },
+  {
+    "name": "t1-verdicts-and-independence",
+    "harness": {
+      "kind": "default"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "gate semantics"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [
+              {
+                "severity": "critical",
+                "message": "breaks everything",
+                "location": "a.ts:1"
+              }
+            ],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "src/a.ts"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [
+              {
+                "severity": "major",
+                "message": "smell"
+              }
+            ],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "verifier",
+          "agentId": "v1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "verifier",
+          "agentId": "v1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm test",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "t1-fail-closed-repair-limit",
+    "harness": {
+      "kind": "default"
+    },
+    "maxRepairs": 1,
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "repair budget"
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "src/a.ts"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": false,
+            "invalidReason": "EMPTY_SUMMARY"
+          }
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "src/a.ts"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": false,
+            "invalidReason": ""
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r3",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "next"
+        }
+      },
+      {
+        "op": "reset",
+        "input": {}
+      }
+    ]
+  },
+  {
+    "name": "t1-block-onfail",
+    "harness": {
+      "kind": "document",
+      "document": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "T1",
+            "type": "tier",
+            "data": {
+              "id": "T1",
+              "name": "层级-T1"
+            }
+          },
+          {
+            "id": "G4",
+            "type": "gate",
+            "data": {
+              "id": "G4",
+              "name": "实现",
+              "onFail": "block"
+            }
+          },
+          {
+            "id": "implementer",
+            "type": "role",
+            "data": {
+              "id": "implementer",
+              "name": "角色-implementer",
+              "role": "implementer"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "t1-g4",
+            "source": "T1",
+            "target": "G4",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "g4-implementer",
+            "source": "G4",
+            "target": "implementer",
+            "type": "gate-role"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "blocked gate"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "t1-note-root-mutation-edges",
+    "harness": {
+      "kind": "default"
+    },
+    "steps": [
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "root evidence"
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "verifier",
+          "agentId": "v1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm test",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "verifier",
+          "agentId": "v2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "t0-no-gates",
+    "harness": {
+      "kind": "default"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T0",
+          "task_shape": "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  "
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T0",
+          "task_shape": "second"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "reset",
+        "input": {}
+      }
+    ]
+  },
+  {
+    "name": "t2-parallel-lanes",
+    "harness": {
+      "kind": "default"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "parallel work",
+          "lanes": [
+            {
+              "id": "core",
+              "objective": "core changes",
+              "owned_paths": [
+                "src/core"
+              ],
+              "verification_commands": [
+                "pnpm test"
+              ]
+            },
+            {
+              "id": "docs",
+              "objective": "docs",
+              "depends_on": [
+                "core"
+              ]
+            },
+            {
+              "id": "ui",
+              "objective": "ui"
+            }
+          ]
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "docs",
+          "role": "implementer",
+          "agentId": "d0",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i0",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "ghost",
+          "role": "implementer",
+          "agentId": "i0",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "core",
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "core",
+          "role": "reviewer",
+          "agentId": "r1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "core",
+          "role": "verifier",
+          "agentId": "v1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm test",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "core",
+          "role": "implementer",
+          "agentId": "i2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "ui",
+          "role": "implementer",
+          "agentId": "i3",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "ui",
+          "role": "reviewer",
+          "agentId": "r3",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "ui",
+          "role": "verifier",
+          "agentId": "v3",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm build",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "docs",
+          "role": "implementer",
+          "agentId": "i4",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "docs",
+          "role": "reviewer",
+          "agentId": "r4",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "docs",
+          "role": "verifier",
+          "agentId": "v4",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm test",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "root-mutation",
+        "input": {
+          "path": "docs/readme.md"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "docs",
+          "role": "implementer",
+          "agentId": "i5",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "t2-lane-validation",
+    "harness": {
+      "kind": "default"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x"
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": []
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": {}
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            null
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "-bad",
+              "objective": "x"
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "has space",
+              "objective": "x"
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "objective": "x"
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "   "
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x"
+            },
+            {
+              "id": "a",
+              "objective": "y"
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x",
+              "depends_on": [
+                "ghost"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x",
+              "depends_on": [
+                "a"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x",
+              "depends_on": [
+                "b"
+              ]
+            },
+            {
+              "id": "b",
+              "objective": "y",
+              "depends_on": [
+                "a"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "overlap",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x",
+              "owned_paths": [
+                "src/Shared.ts"
+              ]
+            },
+            {
+              "id": "b",
+              "objective": "y",
+              "owned_paths": [
+                "src\\shared.ts\\"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "x",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x"
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "ok",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "t2-six-lane-cap",
+    "harness": {
+      "kind": "default"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "six lanes",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "owned_paths": [
+                1,
+                null,
+                " src/a.ts ",
+                "   ",
+                "",
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              "verification_commands": [
+                "cmd-0",
+                "cmd-1",
+                "cmd-2",
+                "cmd-3",
+                "cmd-4",
+                "cmd-5",
+                "cmd-6",
+                "cmd-7",
+                "cmd-8",
+                "cmd-9",
+                "cmd-10",
+                "cmd-11",
+                "cmd-12",
+                "cmd-13"
+              ]
+            },
+            {
+              "id": "b",
+              "objective": "b",
+              "depends_on": [
+                "a"
+              ]
+            },
+            {
+              "id": "c",
+              "objective": "c"
+            },
+            {
+              "id": "d",
+              "objective": "d",
+              "depends_on": [
+                "c"
+              ]
+            },
+            {
+              "id": "e",
+              "objective": "e"
+            },
+            {
+              "id": "f",
+              "objective": "f"
+            },
+            {
+              "id": "!",
+              "objective": "ignored past the cap"
+            }
+          ]
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "d",
+          "role": "implementer",
+          "agentId": "d0",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "implementer",
+          "agentId": "ia",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "reviewer",
+          "agentId": "ra",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "verifier",
+          "agentId": "va",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "cmd-0",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "t2-blocked-mix",
+    "harness": {
+      "kind": "default"
+    },
+    "maxRepairs": 0,
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "stall mix",
+          "lanes": [
+            {
+              "id": "x",
+              "objective": "x"
+            },
+            {
+              "id": "y",
+              "objective": "y"
+            }
+          ]
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "x",
+          "role": "implementer",
+          "agentId": "ix",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "x",
+          "role": "implementer",
+          "agentId": "ix2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "y",
+          "role": "implementer",
+          "agentId": "iy",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "y",
+          "role": "reviewer",
+          "agentId": "rx",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "y",
+          "role": "verifier",
+          "agentId": "vy",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm test",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "minimal-seed-no-gates",
+    "harness": {
+      "kind": "builtin",
+      "profile": "minimal"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "lanes ignored",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x"
+            },
+            {
+              "id": "a",
+              "objective": "y"
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "lane check skipped",
+          "lanes": [
+            {
+              "id": "!"
+            }
+          ]
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T0",
+          "task_shape": "trivial"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "reset",
+        "input": {}
+      }
+    ]
+  },
+  {
+    "name": "complex-seed-order",
+    "harness": {
+      "kind": "builtin",
+      "profile": "complex"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates"
+            }
+          ]
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "verifier",
+          "agentId": "g0a",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "verifier",
+          "agentId": "g0b",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm test",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "planner",
+          "agentId": "p1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "scoper",
+          "agentId": "s1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [
+              {
+                "severity": "minor",
+                "message": "narrow the surface"
+              }
+            ],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "depth-prober",
+          "agentId": "d1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "reviewer",
+          "agentId": "r1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [
+              {
+                "severity": "critical",
+                "message": "implementation is wrong"
+              }
+            ],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "laneId": "a",
+          "role": "implementer",
+          "agentId": "i2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "custom-collation-order",
+    "harness": {
+      "kind": "document",
+      "document": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "T1",
+            "type": "tier",
+            "data": {
+              "id": "T1",
+              "name": "层级-T1"
+            }
+          },
+          {
+            "id": "G10",
+            "type": "gate",
+            "data": {
+              "id": "G10",
+              "name": "门禁-G10"
+            }
+          },
+          {
+            "id": "G2",
+            "type": "gate",
+            "data": {
+              "id": "G2",
+              "name": "门禁-G2"
+            }
+          },
+          {
+            "id": "g2",
+            "type": "gate",
+            "data": {
+              "id": "g2",
+              "name": "门禁-g2"
+            }
+          },
+          {
+            "id": "G-2",
+            "type": "gate",
+            "data": {
+              "id": "G-2",
+              "name": "门禁-G-2"
+            }
+          },
+          {
+            "id": "G_2",
+            "type": "gate",
+            "data": {
+              "id": "G_2",
+              "name": "门禁-G_2"
+            }
+          },
+          {
+            "id": "G 2",
+            "type": "gate",
+            "data": {
+              "id": "G 2",
+              "name": "门禁-G 2"
+            }
+          },
+          {
+            "id": "z-no-order",
+            "type": "gate",
+            "data": {
+              "id": "z-no-order",
+              "name": "门禁-z-no-order"
+            }
+          },
+          {
+            "id": "a-zero",
+            "type": "gate",
+            "data": {
+              "id": "a-zero",
+              "name": "门禁-a-zero"
+            }
+          },
+          {
+            "id": "reviewer",
+            "type": "role",
+            "data": {
+              "id": "reviewer",
+              "name": "角色-reviewer",
+              "role": "reviewer"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "t1-G10",
+            "source": "T1",
+            "target": "G10",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "t1-G2",
+            "source": "T1",
+            "target": "G2",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "t1-g2",
+            "source": "T1",
+            "target": "g2",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "t1-G-2",
+            "source": "T1",
+            "target": "G-2",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "t1-G_2",
+            "source": "T1",
+            "target": "G_2",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "t1-G 2",
+            "source": "T1",
+            "target": "G 2",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "t1-z-no-order",
+            "source": "T1",
+            "target": "z-no-order",
+            "type": "tier-gate"
+          },
+          {
+            "id": "t1-a-zero",
+            "source": "T1",
+            "target": "a-zero",
+            "type": "tier-gate",
+            "order": 0
+          },
+          {
+            "id": "binding-G10",
+            "source": "G10",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "binding-G2",
+            "source": "G2",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "binding-g2",
+            "source": "g2",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "binding-G-2",
+            "source": "G-2",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "binding-G_2",
+            "source": "G_2",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "binding-G 2",
+            "source": "G 2",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "binding-z-no-order",
+            "source": "z-no-order",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "binding-a-zero",
+            "source": "a-zero",
+            "target": "reviewer",
+            "type": "gate-role"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "collation"
+        }
+      }
+    ]
+  },
+  {
+    "name": "custom-tier-and-overrides",
+    "harness": {
+      "kind": "document",
+      "document": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "main",
+            "type": "agent",
+            "data": {
+              "id": "main",
+              "name": "主 Agent main",
+              "tools": [
+                "read_file",
+                "run_command"
+              ],
+              "systemPrompt": "  你是自定义主 Agent  "
+            }
+          },
+          {
+            "id": "T1",
+            "type": "tier",
+            "data": {
+              "id": "T1",
+              "name": "层级-T1",
+              "instructions": "所有改动先跑 pnpm test"
+            }
+          },
+          {
+            "id": "T2",
+            "type": "tier",
+            "data": {
+              "id": "T2",
+              "name": "层级-T2",
+              "instructions": "   "
+            }
+          },
+          {
+            "id": "implementer",
+            "type": "role",
+            "data": {
+              "id": "implementer",
+              "name": "角色-implementer",
+              "role": "implementer",
+              "systemPrompt": "旧实现者提示",
+              "tools": [
+                "write_file"
+              ]
+            }
+          },
+          {
+            "id": "impl-node",
+            "type": "role",
+            "data": {
+              "id": "impl-node",
+              "name": "实现副本",
+              "role": "implementer",
+              "systemPrompt": "新实现者提示",
+              "tools": [
+                "edit_file"
+              ]
+            }
+          },
+          {
+            "id": "general",
+            "type": "role",
+            "data": {
+              "id": "general",
+              "name": "角色-general",
+              "role": "general",
+              "tools": []
+            }
+          },
+          {
+            "id": "reviewer",
+            "type": "role",
+            "data": {
+              "id": "reviewer",
+              "name": "角色-reviewer",
+              "role": "reviewer",
+              "systemPrompt": "只评审"
+            }
+          },
+          {
+            "id": "G4",
+            "type": "gate",
+            "data": {
+              "id": "G4",
+              "name": "实现"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "t1-g4",
+            "source": "T1",
+            "target": "G4",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "g4-impl-node",
+            "source": "G4",
+            "target": "impl-node",
+            "type": "gate-role"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  "
+        }
+      },
+      {
+        "op": "role-override",
+        "input": {
+          "name": "implementer"
+        }
+      },
+      {
+        "op": "role-override",
+        "input": {
+          "name": "general"
+        }
+      },
+      {
+        "op": "role-override",
+        "input": {
+          "name": "impl-node"
+        }
+      },
+      {
+        "op": "role-override",
+        "input": {
+          "name": "reviewer"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T2",
+          "task_shape": "t2 has no gates",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "x"
+            }
+          ]
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": [
+              {
+                "id": "main",
+                "type": "agent",
+                "data": {
+                  "id": "main",
+                  "name": "主 Agent main",
+                  "tools": [
+                    "read_file",
+                    "read_file"
+                  ]
+                }
+              },
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "reviewer",
+                "type": "role",
+                "data": {
+                  "id": "reviewer",
+                  "name": "角色-reviewer",
+                  "role": "reviewer"
+                }
+              },
+              {
+                "id": "G9",
+                "type": "gate",
+                "data": {
+                  "id": "G9",
+                  "name": "复核"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g9",
+                "source": "T1",
+                "target": "G9",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "g9-reviewer",
+                "source": "G9",
+                "target": "reviewer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "role-override",
+        "input": {
+          "name": "implementer"
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "alt graph"
+        }
+      }
+    ]
+  },
+  {
+    "name": "custom-role-overrides-blank",
+    "harness": {
+      "kind": "document",
+      "document": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "main",
+            "type": "agent",
+            "data": {
+              "id": "main",
+              "name": "主 Agent main",
+              "tools": [],
+              "systemPrompt": "   "
+            }
+          },
+          {
+            "id": "T1",
+            "type": "tier",
+            "data": {
+              "id": "T1",
+              "name": "层级-T1",
+              "instructions": " 　"
+            }
+          },
+          {
+            "id": "implementer",
+            "type": "role",
+            "data": {
+              "id": "implementer",
+              "name": "角色-implementer",
+              "role": "implementer",
+              "systemPrompt": "",
+              "tools": [
+                "",
+                "read_file",
+                5
+              ]
+            }
+          },
+          {
+            "id": "G4",
+            "type": "gate",
+            "data": {
+              "id": "G4",
+              "name": "门禁-G4"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "t1-g4",
+            "source": "T1",
+            "target": "G4",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "g4-implementer",
+            "source": "G4",
+            "target": "implementer",
+            "type": "gate-role"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "blank overrides"
+        }
+      },
+      {
+        "op": "role-override",
+        "input": {
+          "name": "implementer"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "custom-unbound-gates",
+    "harness": {
+      "kind": "document",
+      "document": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "T1",
+            "type": "tier",
+            "data": {
+              "id": "T1",
+              "name": "层级-T1"
+            }
+          },
+          {
+            "id": "G4",
+            "type": "gate",
+            "data": {
+              "id": "G4",
+              "name": "门禁-G4"
+            }
+          },
+          {
+            "id": "G5",
+            "type": "gate",
+            "data": {
+              "id": "G5",
+              "name": "门禁-G5"
+            }
+          },
+          {
+            "id": "main",
+            "type": "agent",
+            "data": {
+              "id": "main",
+              "name": "主 Agent main"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "t1-g4",
+            "source": "T1",
+            "target": "G4",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "t1-g5",
+            "source": "T1",
+            "target": "G5",
+            "type": "tier-gate",
+            "order": 2
+          },
+          {
+            "id": "g5-main",
+            "source": "G5",
+            "target": "main",
+            "type": "gate-role"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "unbound"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T0",
+          "task_shape": "trivial"
+        }
+      }
+    ]
+  },
+  {
+    "name": "custom-loop-and-reset",
+    "harness": {
+      "kind": "document",
+      "document": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "T1",
+            "type": "tier",
+            "data": {
+              "id": "T1",
+              "name": "层级-T1"
+            }
+          },
+          {
+            "id": "G1",
+            "type": "gate",
+            "data": {
+              "id": "G1",
+              "name": "门禁-G1"
+            }
+          },
+          {
+            "id": "G2",
+            "type": "gate",
+            "data": {
+              "id": "G2",
+              "name": "复验",
+              "onFail": "loop-to:G3"
+            }
+          },
+          {
+            "id": "G3",
+            "type": "gate",
+            "data": {
+              "id": "G3",
+              "name": "门禁-G3"
+            }
+          },
+          {
+            "id": "reviewer",
+            "type": "role",
+            "data": {
+              "id": "reviewer",
+              "name": "角色-reviewer",
+              "role": "reviewer"
+            }
+          },
+          {
+            "id": "verifier",
+            "type": "role",
+            "data": {
+              "id": "verifier",
+              "name": "角色-verifier",
+              "role": "verifier"
+            }
+          },
+          {
+            "id": "implementer",
+            "type": "role",
+            "data": {
+              "id": "implementer",
+              "name": "角色-implementer",
+              "role": "implementer"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "t1-g1",
+            "source": "T1",
+            "target": "G1",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "t1-g2",
+            "source": "T1",
+            "target": "G2",
+            "type": "tier-gate",
+            "order": 2
+          },
+          {
+            "id": "t1-g3",
+            "source": "T1",
+            "target": "G3",
+            "type": "tier-gate",
+            "order": 3
+          },
+          {
+            "id": "g1-reviewer",
+            "source": "G1",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "g2-verifier",
+            "source": "G2",
+            "target": "verifier",
+            "type": "gate-role"
+          },
+          {
+            "id": "g3-implementer",
+            "source": "G3",
+            "target": "implementer",
+            "type": "gate-role"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "loops"
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "reviewer",
+          "agentId": "r1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "verifier",
+          "agentId": "v1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "verifier",
+          "agentId": "v2",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [
+              {
+                "argv": "pnpm test",
+                "exitCode": 0
+              }
+            ],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "invalid-harness-set",
+    "harness": {
+      "kind": "document",
+      "document": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "T1",
+            "type": "tier",
+            "data": {
+              "id": "T1",
+              "name": "层级-T1"
+            }
+          },
+          {
+            "id": "G4",
+            "type": "gate",
+            "data": {
+              "id": "G4",
+              "name": "实现"
+            }
+          },
+          {
+            "id": "implementer",
+            "type": "role",
+            "data": {
+              "id": "implementer",
+              "name": "角色-implementer",
+              "role": "implementer"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "t1-g4",
+            "source": "T1",
+            "target": "G4",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "g4-implementer",
+            "source": "G4",
+            "target": "implementer",
+            "type": "gate-role"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 2,
+            "nodes": [
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现"
+                }
+              },
+              {
+                "id": "implementer",
+                "type": "role",
+                "data": {
+                  "id": "implementer",
+                  "name": "角色-implementer",
+                  "role": "implementer"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": "nope",
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": [
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现"
+                }
+              },
+              {
+                "id": "implementer",
+                "type": "role",
+                "data": {
+                  "id": "implementer",
+                  "name": "角色-implementer",
+                  "role": "implementer"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": [
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现"
+                }
+              },
+              {
+                "id": "implementer",
+                "type": "role",
+                "data": {
+                  "id": "implementer",
+                  "name": "角色-implementer",
+                  "role": "implementer"
+                }
+              },
+              {
+                "id": "wizard",
+                "type": "role",
+                "data": {
+                  "id": "wizard",
+                  "name": "角色-wizard",
+                  "role": "wizard"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": [
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现",
+                  "onFail": "loop-to:ghost"
+                }
+              },
+              {
+                "id": "implementer",
+                "type": "role",
+                "data": {
+                  "id": "implementer",
+                  "name": "角色-implementer",
+                  "role": "implementer"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": [
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现"
+                }
+              },
+              {
+                "id": "implementer",
+                "type": "role",
+                "data": {
+                  "id": "implementer",
+                  "name": "角色-implementer",
+                  "role": "implementer"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              },
+              {
+                "id": "ghost",
+                "source": "ghost",
+                "target": "G4",
+                "type": "tier-gate"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": [
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现"
+                }
+              },
+              {
+                "id": "implementer",
+                "type": "role",
+                "data": {
+                  "id": "implementer",
+                  "name": "角色-implementer",
+                  "role": "implementer"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": "one"
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": null
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "old graph"
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": [
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现"
+                }
+              },
+              {
+                "id": "G5",
+                "type": "gate",
+                "data": {
+                  "id": "G5",
+                  "name": "评审"
+                }
+              },
+              {
+                "id": "implementer",
+                "type": "role",
+                "data": {
+                  "id": "implementer",
+                  "name": "角色-implementer",
+                  "role": "implementer"
+                }
+              },
+              {
+                "id": "reviewer",
+                "type": "role",
+                "data": {
+                  "id": "reviewer",
+                  "name": "角色-reviewer",
+                  "role": "reviewer"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "t1-g5",
+                "source": "T1",
+                "target": "G5",
+                "type": "tier-gate",
+                "order": 2
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              },
+              {
+                "id": "g5-reviewer",
+                "source": "G5",
+                "target": "reviewer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "gate",
+        "input": {
+          "role": "implementer",
+          "agentId": "i1",
+          "childResult": {
+            "status": "completed",
+            "summary": "did it",
+            "findings": [],
+            "checked": [
+              "src/a.ts:1"
+            ],
+            "filesChanged": [
+              "src/a.ts"
+            ],
+            "commands": [],
+            "blockMissing": false,
+            "valid": true
+          }
+        }
+      },
+      {
+        "op": "set-harness",
+        "input": {
+          "document": {
+            "version": 1,
+            "nodes": [
+              {
+                "id": "T1",
+                "type": "tier",
+                "data": {
+                  "id": "T1",
+                  "name": "层级-T1"
+                }
+              },
+              {
+                "id": "G4",
+                "type": "gate",
+                "data": {
+                  "id": "G4",
+                  "name": "实现"
+                }
+              },
+              {
+                "id": "G5",
+                "type": "gate",
+                "data": {
+                  "id": "G5",
+                  "name": "评审"
+                }
+              },
+              {
+                "id": "implementer",
+                "type": "role",
+                "data": {
+                  "id": "implementer",
+                  "name": "角色-implementer",
+                  "role": "implementer"
+                }
+              },
+              {
+                "id": "reviewer",
+                "type": "role",
+                "data": {
+                  "id": "reviewer",
+                  "name": "角色-reviewer",
+                  "role": "reviewer"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "t1-g4",
+                "source": "T1",
+                "target": "G4",
+                "type": "tier-gate",
+                "order": 1
+              },
+              {
+                "id": "t1-g5",
+                "source": "T1",
+                "target": "G5",
+                "type": "tier-gate",
+                "order": 2
+              },
+              {
+                "id": "g4-implementer",
+                "source": "G4",
+                "target": "implementer",
+                "type": "gate-role"
+              },
+              {
+                "id": "g5-reviewer",
+                "source": "G5",
+                "target": "reviewer",
+                "type": "gate-role"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "new graph"
+        }
+      },
+      {
+        "op": "reset",
+        "input": {}
+      }
+    ]
+  },
+  {
+    "name": "invalid-admit-inputs",
+    "harness": {
+      "kind": "default"
+    },
+    "steps": [
+      {
+        "op": "admit",
+        "input": {}
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T9",
+          "task_shape": "x"
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": 5,
+          "task_shape": "x"
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1"
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "   "
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": " 　﻿"
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": 5
+        }
+      },
+      {
+        "op": "admit",
+        "input": null
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "ok",
+          "lanes": []
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "ok",
+          "lanes": null
+        }
+      },
+      {
+        "op": "admit",
+        "input": {
+          "tier": "T1",
+          "task_shape": "again"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[package]
+name = "meow-tool-exec"
+description = "MeowCode 工具执行器（meow-tool-exec）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-tool-core = { path = "../meow-tool-core" }
+meow-context = { path = "../meow-context" }
+meow-store = { path = "../meow-store" }
+meow-edit = { path = "../meow-edit" }
+meow-patch = { path = "../meow-patch" }
+meow-fs = { path = "../meow-fs" }
+meow-sandbox = { path = "../meow-sandbox" }
+# run_code 的 JS 沙箱：QuickJS 绑定。没有它就只能「不执行只回显」，那等于把 run_code 废掉。
+rquickjs = { version = "0.15", default-features = false, features = ["std"] }
+# 命令输出的旧码页回退（gb18030 / big5 / shift_jis / euc-kr / ibm866）。
+# 中文 Windows 的 OEM 码页就是 936，不带这条回退，命令输出里的中文会整段变乱码。
+encoding_rs = "0.8"
+# shellMisuseHint / sleepHint 的模式：全部按 JS 正则语义跑（`\b` / `\d` 是 ASCII 语义，
+# 所以统一关掉 Unicode 字符类，否则 `ésleep 5` 这类输入会和 Node 分叉）。
+regex = "1"
+
+[target.'cfg(unix)'.dependencies]
+# POSIX 上杀进程组（`kill(-pid, SIGKILL)`）需要 libc；Windows 走 taskkill，不依赖它。
+libc = "0.2"
+
+[dev-dependencies]
+# 契约测试要直接读 fixture JSON、跑归一化正则，并驱动沙箱设置单例。
+serde_json = { workspace = true }
+regex = "1"
+meow-context = { path = "../meow-context" }
+meow-sandbox = { path = "../meow-sandbox" }

@@ -1,0 +1,13 @@
+{
+  "result": "{\"ok\":true,\"id\":\"mine\",\"path\":\"<root>/.meowcode/plugins/mine\"}",
+  "tree": {
+    ".meowcode/.marketplace/ai-plugin-mine.json": "{\"id\":\"mine\",\"createdAt\":\"<ts>\"}\n",
+    ".meowcode/.marketplace/manual-plugin-mine.json": "{\"id\":\"mine\",\"type\":\"plugin\",\"target\":\"plugins/mine\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/plugins/mine/index.ts": "// @meowcode name: 示例插件\n// @meowcode description: v2\nexport default (api) => {\n  api.registerTool({\n    name: \"word_count\",\n    description: \"统计字数\",\n    parameters: { type: \"object\", properties: {} },\n    execute: async () => ({ ok: true, output: \"1\" }),\n  });\n};\n",
+    ".meowcode/plugins/mine/plugin.json": "{\n  \"id\": \"mine\",\n  \"name\": \"示例插件\",\n  \"version\": \"0.0.1\",\n  \"apiVersion\": 2,\n  \"main\": \"index.ts\",\n  \"permissions\": [\n    \"tools\",\n    \"hooks\",\n    \"commands\",\n    \"storage\"\n  ]\n}\n"
+  },
+  "skillCalls": 0,
+  "reloadIds": [
+    "mine"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"approval\":null,\"policy\":null,\"risk\":{\"level\":\"medium\",\"categories\":[\"env_dump\"],\"reasons\":[\"会导出全部环境变量（可能包含密钥）\"]}}",
+  "throws": false
+}

@@ -1,0 +1,1 @@
+{"statuses":[{"fake":{"status":"failed","toolCount":0,"error":"MCP server config needs either \"command\" (stdio) or \"url\" (http)"}}],"tools":null,"calls":null,"resources":null,"wire":[]}

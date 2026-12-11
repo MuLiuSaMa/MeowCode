@@ -1,0 +1,28 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"extension-authoring\",\"type\":\"plugin\",\"name\":\"技能与插件创作\",\"description\":\"让 AI 直接帮你新建技能或插件：技能写入 ~/.meowcode/skills 并即刻可用，插件写入 ~/.meowcode/plugins 后热重载加载。插件是任意代码，创建前会弹审批。\",\"category\":\"内置\",\"source\":\"builtin\",\"tags\":[\"skill\",\"plugin\",\"authoring\"],\"version\":\"1.0\"},\"detail\":\"让 agent 直接帮你**新建技能或插件**，创建完就是已安装、可用的状态。\\n\\n## 它能做什么\\n\\n- **创建技能**（`create_skill`）：把一套流程或知识写成 `SKILL.md`，安装到 `~/.meowcode/skills/<id>/`。创建后出现在输入框 `/` 面板与「我的」，下一轮对话起进入技能索引。\\n- **创建插件**（`create_plugin`）：生成单文件插件，安装到 `~/.meowcode/plugins/<id>.ts`，写入后热重载插件系统，新工具下一轮即可调用。可在「已加载插件」与「我的」看到。\\n\\n## 安全边界\\n\\n- 插件是**任意代码**：`create_plugin` 每次调用都会弹审批，确认后才落盘并加载；不需要时在插件页停用或卸载。\\n- 只覆盖本功能创建的产物：已有同名技能/插件若不是 AI 创建的、或来自市场/内置，一律拒绝覆盖。\\n- 技能创建会让上下文里的技能索引变化一次（下一轮生效）。\\n- 当前只支持单文件插件；需要 UI 面板或多文件目录的插件请手动放置。\\n\\n## 使用方式\\n\\n对话里直接说「帮我做一个技能：……」「帮我加一个统计字数的插件」，模型会确认需求并调用对应工具；内置技能「技能与插件创作」里有完整的调用约定与插件 API 示例。\\n\"}",
+      "body": {
+        "item": {
+          "id": "extension-authoring",
+          "type": "plugin",
+          "name": "技能与插件创作",
+          "description": "让 AI 直接帮你新建技能或插件：技能写入 ~/.meowcode/skills 并即刻可用，插件写入 ~/.meowcode/plugins 后热重载加载。插件是任意代码，创建前会弹审批。",
+          "category": "内置",
+          "source": "builtin",
+          "tags": [
+            "skill",
+            "plugin",
+            "authoring"
+          ],
+          "version": "1.0"
+        },
+        "detail": "让 agent 直接帮你**新建技能或插件**，创建完就是已安装、可用的状态。\n\n## 它能做什么\n\n- **创建技能**（`create_skill`）：把一套流程或知识写成 `SKILL.md`，安装到 `~/.meowcode/skills/<id>/`。创建后出现在输入框 `/` 面板与「我的」，下一轮对话起进入技能索引。\n- **创建插件**（`create_plugin`）：生成单文件插件，安装到 `~/.meowcode/plugins/<id>.ts`，写入后热重载插件系统，新工具下一轮即可调用。可在「已加载插件」与「我的」看到。\n\n## 安全边界\n\n- 插件是**任意代码**：`create_plugin` 每次调用都会弹审批，确认后才落盘并加载；不需要时在插件页停用或卸载。\n- 只覆盖本功能创建的产物：已有同名技能/插件若不是 AI 创建的、或来自市场/内置，一律拒绝覆盖。\n- 技能创建会让上下文里的技能索引变化一次（下一轮生效）。\n- 当前只支持单文件插件；需要 UI 面板或多文件目录的插件请手动放置。\n\n## 使用方式\n\n对话里直接说「帮我做一个技能：……」「帮我加一个统计字数的插件」，模型会确认需求并调用对应工具；内置技能「技能与插件创作」里有完整的调用约定与插件 API 示例。\n"
+      },
+      "requests": []
+    }
+  ]
+}

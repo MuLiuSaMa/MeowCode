@@ -1,0 +1,533 @@
+{
+  "cases": [
+    {
+      "op": "mentionPathKey",
+      "value": "D:\\repo\\a.ts",
+      "result": "d:/repo/a.ts"
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "d:/repo/a.ts",
+      "result": "d:/repo/a.ts"
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "D:/repo//a.ts",
+      "result": "d:/repo//a.ts"
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "/home/me/a.ts",
+      "result": "/home/me/a.ts"
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "/home/me/../me/a.ts",
+      "result": "/home/me/../me/a.ts"
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "relative/a.ts",
+      "result": "relative/a.ts"
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "./a.ts",
+      "result": "./a.ts"
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "",
+      "result": ""
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "\\\\server\\share\\a.ts",
+      "result": "//server/share/a.ts"
+    },
+    {
+      "op": "mentionPathKey",
+      "value": "C:relative",
+      "result": "c:relative"
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "",
+      "result": []
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "@a.ts",
+      "result": [
+        "a.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "see @a.ts and @b.ts",
+      "result": [
+        "a.ts",
+        "b.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "see @a.ts and @a.ts",
+      "result": [
+        "a.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "mail me@example.com",
+      "result": []
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "(@a.ts) （@b.ts） ，@c.ts，；@d.ts；、@e.ts、。@f.ts。",
+      "result": [
+        "a.ts",
+        "b.ts",
+        "c.ts",
+        "d.ts",
+        "e.ts",
+        "f.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "@\"with space.ts\" and @plain.ts",
+      "result": [
+        "with space.ts",
+        "plain.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "trailing @a.ts, and @b.ts; plus @c.ts! and @d.ts?",
+      "result": [
+        "a.ts",
+        "b.ts",
+        "c.ts",
+        "d.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "@a.ts@inner @b.ts",
+      "result": [
+        "a.ts",
+        "b.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "text\n@line-start.ts",
+      "result": [
+        "line-start.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "@",
+      "result": []
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "@ ",
+      "result": []
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "@\"unterminated",
+      "result": []
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "中文@文件.ts 与 @中文/路径.ts",
+      "result": [
+        "中文/路径.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "@a.ts。@b.ts",
+      "result": [
+        "a.ts",
+        "b.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "  @leading-space.ts",
+      "result": [
+        "leading-space.ts"
+      ]
+    },
+    {
+      "op": "extractFileMentions",
+      "text": "@a.ts\t@b.ts",
+      "result": [
+        "a.ts",
+        "b.ts"
+      ]
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "",
+      "result": []
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "【附件】a.ts · D:/w/a.ts",
+      "result": [
+        "D:/w/a.ts"
+      ]
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "【附件】a.ts · D:/w/a.ts\n【附件】b.pdf · D:/w/b.pdf",
+      "result": [
+        "D:/w/a.ts",
+        "D:/w/b.pdf"
+      ]
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "【附件】a.ts · D:/w/a.ts\n【附件】a.ts · D:/w/a.ts",
+      "result": [
+        "D:/w/a.ts"
+      ]
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "【附件】a.ts · D:/w/a.ts\n\n正文 【附件】c · D:/w/c",
+      "result": [
+        "D:/w/a.ts"
+      ]
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "正文\n\n【附件】c · D:/w/c",
+      "result": []
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "【附件】 · D:/w/a.ts",
+      "result": [
+        "D:/w/a.ts"
+      ]
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "【附件】a.ts ·",
+      "result": []
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "  【附件】a.ts · D:/w/a.ts  ",
+      "result": [
+        "D:/w/a.ts"
+      ]
+    },
+    {
+      "op": "extractAttachmentPaths",
+      "text": "【附件】a.ts ·  D:/w/a.ts ",
+      "result": [
+        "D:/w/a.ts"
+      ]
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "",
+      "result": ""
+    },
+    {
+      "op": "referenceLabel",
+      "text": "",
+      "result": ""
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "【附件】a.ts · D:/w/a.ts",
+      "result": ""
+    },
+    {
+      "op": "referenceLabel",
+      "text": "【附件】a.ts · D:/w/a.ts",
+      "result": "附件：a.ts"
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "【附件】a.ts · D:/w/a.ts\n\n正文",
+      "result": "正文"
+    },
+    {
+      "op": "referenceLabel",
+      "text": "【附件】a.ts · D:/w/a.ts\n\n正文",
+      "result": "附件：a.ts"
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "【附件】a.ts · D:/w/a.ts\n【技能引用】x · skill-id\n【插件引用】p · plugin-id\n【插件命令】c · cmd\n\n正文",
+      "result": "正文"
+    },
+    {
+      "op": "referenceLabel",
+      "text": "【附件】a.ts · D:/w/a.ts\n【技能引用】x · skill-id\n【插件引用】p · plugin-id\n【插件命令】c · cmd\n\n正文",
+      "result": "附件：a.ts · 技能：x · 插件：p、c"
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "【附件】a.ts/ · D:/w/a.ts\n\n正文",
+      "result": "正文"
+    },
+    {
+      "op": "referenceLabel",
+      "text": "【附件】a.ts/ · D:/w/a.ts\n\n正文",
+      "result": "附件：a.ts"
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "【附件】 · D:/w/a.ts\n\n正文",
+      "result": "正文"
+    },
+    {
+      "op": "referenceLabel",
+      "text": "【附件】 · D:/w/a.ts\n\n正文",
+      "result": "附件：D:/w/a.ts"
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "【技能引用】x · skill\n\n",
+      "result": ""
+    },
+    {
+      "op": "referenceLabel",
+      "text": "【技能引用】x · skill\n\n",
+      "result": "技能：x"
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "正文 【附件】a.ts · D:/w/a.ts",
+      "result": "正文 【附件】a.ts · D:/w/a.ts"
+    },
+    {
+      "op": "referenceLabel",
+      "text": "正文 【附件】a.ts · D:/w/a.ts",
+      "result": ""
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "\n\n【附件】a.ts · D:/w/a.ts\n\n正文",
+      "result": "正文"
+    },
+    {
+      "op": "referenceLabel",
+      "text": "\n\n【附件】a.ts · D:/w/a.ts\n\n正文",
+      "result": "附件：a.ts"
+    },
+    {
+      "op": "stripReferenceHeader",
+      "text": "【附件】a.ts · D:/w/a.ts\n\n",
+      "result": ""
+    },
+    {
+      "op": "referenceLabel",
+      "text": "【附件】a.ts · D:/w/a.ts\n\n",
+      "result": "附件：a.ts"
+    },
+    {
+      "op": "collectAttachmentRoots",
+      "messages": [],
+      "result": []
+    },
+    {
+      "op": "collectInjectedPaths",
+      "messages": [],
+      "result": []
+    },
+    {
+      "op": "collectAttachmentRoots",
+      "messages": [
+        {
+          "role": "user",
+          "content": "【附件】a.ts · D:/w/a.ts\n\n正文"
+        }
+      ],
+      "result": [
+        "D:\\w\\a.ts"
+      ]
+    },
+    {
+      "op": "collectInjectedPaths",
+      "messages": [
+        {
+          "role": "user",
+          "content": "【附件】a.ts · D:/w/a.ts\n\n正文"
+        }
+      ],
+      "result": []
+    },
+    {
+      "op": "collectAttachmentRoots",
+      "messages": [
+        {
+          "role": "user",
+          "content": "【附件】a.ts · D:/w/a.ts\n\n正文"
+        },
+        {
+          "role": "assistant",
+          "content": "【附件】ignored · D:/w/ignored"
+        },
+        {
+          "role": "user",
+          "content": "【附件】A.TS · d:/W/a.ts\n【附件】b.pdf · D:/w/b.pdf\n\n正文"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "not a string"
+            }
+          ]
+        }
+      ],
+      "result": [
+        "D:\\w\\a.ts",
+        "D:\\w\\b.pdf"
+      ]
+    },
+    {
+      "op": "collectInjectedPaths",
+      "messages": [
+        {
+          "role": "user",
+          "content": "【附件】a.ts · D:/w/a.ts\n\n正文"
+        },
+        {
+          "role": "assistant",
+          "content": "【附件】ignored · D:/w/ignored"
+        },
+        {
+          "role": "user",
+          "content": "【附件】A.TS · d:/W/a.ts\n【附件】b.pdf · D:/w/b.pdf\n\n正文"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "not a string"
+            }
+          ]
+        }
+      ],
+      "result": []
+    },
+    {
+      "op": "collectAttachmentRoots",
+      "messages": [
+        {
+          "role": "user",
+          "content": "【附件】rel · relative/a.ts\n\n正文"
+        }
+      ],
+      "result": []
+    },
+    {
+      "op": "collectInjectedPaths",
+      "messages": [
+        {
+          "role": "user",
+          "content": "【附件】rel · relative/a.ts\n\n正文"
+        }
+      ],
+      "result": []
+    },
+    {
+      "op": "collectAttachmentRoots",
+      "messages": [
+        {
+          "role": "user",
+          "content": "注入块 {\"path\":\"D:\\\\w\\\\a.ts\"} 与 {\"path\":\"D:/w/a.ts\"} 与 {\"path\":\"./rel.ts\"}"
+        }
+      ],
+      "result": []
+    },
+    {
+      "op": "collectInjectedPaths",
+      "messages": [
+        {
+          "role": "user",
+          "content": "注入块 {\"path\":\"D:\\\\w\\\\a.ts\"} 与 {\"path\":\"D:/w/a.ts\"} 与 {\"path\":\"./rel.ts\"}"
+        }
+      ],
+      "result": [
+        "D:/w/a.ts",
+        "rel.ts"
+      ]
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": null,
+      "result": 8000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": null,
+      "result": 8000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": 0,
+      "result": 8000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": -1,
+      "result": 8000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": "NaN",
+      "result": 8000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": 1,
+      "result": 2000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": 1000,
+      "result": 2000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": 10000,
+      "result": 2000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": 39999,
+      "result": 2000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": 40000,
+      "result": 2000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": 200000,
+      "result": 10000
+    },
+    {
+      "op": "mentionTokenBudget",
+      "value": 1000000000,
+      "result": 12000
+    }
+  ]
+}

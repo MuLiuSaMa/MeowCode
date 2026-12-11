@@ -1,0 +1,14 @@
+{
+  "name": "write-under-file-deep",
+  "tool": "write_file",
+  "result": {
+    "output": "ENOTDIR: not a directory, mkdir '<root>\\f.txt'",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "f.txt": "eA=="
+    }
+  }
+}

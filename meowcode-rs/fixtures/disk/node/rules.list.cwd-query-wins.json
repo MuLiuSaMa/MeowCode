@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "rules": [
+      {
+        "name": "other",
+        "title": "另一个工作区",
+        "size": 20,
+        "mtime": "<mtime>"
+      }
+    ]
+  },
+  "tree": {
+    "other-workspace/.meowcode/rules/other.md": "# 另一个工作区",
+    "workspace/.meowcode/rules/default.md": "# 默认工作区"
+  }
+}

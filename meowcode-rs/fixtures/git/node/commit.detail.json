@@ -1,0 +1,13 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"commit\":{\"sha\":\"425ba8b66aa16e880b12949dc3c132a3cc983f7a\",\"short\":\"425ba8b\",\"author\":\"Meow Contract\",\"email\":\"contract@meowcode.test\",\"time\":1767323045,\"parents\":[\"f6fe6e77fda49330d2807db67c494d263fb04365\"],\"subject\":\"rename and edit\",\"body\":\"body first\\nbody second\"},\"files\":[{\"path\":\"new.txt\",\"origPath\":\"old.txt\",\"index\":\"renamed\",\"worktree\":null}],\"fileCount\":1,\"patch\":\"diff --git a/old.txt b/new.txt\\nsimilarity index 73%\\nrename from old.txt\\nrename to new.txt\\nindex 4cb29ea..f384549 100644\\n--- a/old.txt\\n+++ b/new.txt\\n@@ -1,3 +1,4 @@\\n one\\n two\\n three\\n+four\\n\",\"truncated\":false}"
+    }
+  ],
+  "shas": {
+    "HEAD": "425ba8b66aa16e880b12949dc3c132a3cc983f7a"
+  }
+}

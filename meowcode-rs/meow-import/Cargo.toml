@@ -1,0 +1,24 @@
+[package]
+name = "meow-import"
+description = "从其它 AI 客户端导入配置：来源探测与导入计划（只读）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-protocol = { path = "../meow-protocol" }
+meow-store = { path = "../meow-store" }
+# `node:sqlite` → `rusqlite`。`bundled` 是必须的：Windows 上没有系统 sqlite3 开发库，
+# 不打包就得手写链接脚本。Node 侧的 `node:sqlite` 用的也是它自己打包的那份 SQLite。
+rusqlite = { version = "0.37", features = ["bundled"] }
+# `node:zlib` 的 `zstdDecompressSync` → `zstd`。只解**第一帧**、忽略尾随数据，
+# 这一点必须和 Node 一致（见 lib.rs 里 `decompress_first_frame`）。
+zstd = "0.13"
+# `smol-toml` → `toml`。`preserve_order` 让表按文档顺序迭代，
+# 否则 `Object.entries(mcp_servers)` 的顺序（= plan 里 mcp 条目的顺序）会和 Node 不一样。
+toml = { version = "0.8", features = ["preserve_order"] }

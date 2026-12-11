@@ -1,0 +1,4 @@
+{
+  "kind": "proxyNormalize",
+  "url": "http://proxy.local:8080"
+}

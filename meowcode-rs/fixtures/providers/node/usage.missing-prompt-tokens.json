@@ -1,0 +1,12 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "usage": {
+      "outputTokens": 3
+    },
+    "finishReason": "stop"
+  }
+}

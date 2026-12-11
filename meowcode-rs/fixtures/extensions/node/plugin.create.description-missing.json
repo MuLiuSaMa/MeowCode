@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"description 必填：一句话介绍\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

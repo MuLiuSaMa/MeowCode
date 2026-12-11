@@ -1,0 +1,376 @@
+{
+  "token": "task-recovery-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "session.running-projects-interrupted",
+      "request": {
+        "method": "GET",
+        "path": "/session"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"subagent\",\"id\":\"sa-bbbb-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"callId\":\"call-bbbb\",\"description\":\"Worker bbbb\",\"agentType\":\"general\",\"background\":true,\"status\":\"completed\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000}\n{\"type\":\"subagent\",\"id\":\"sa-cccc-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"callId\":\"call-cccc\",\"description\":\"Worker cccc\",\"agentType\":\"general\",\"background\":true,\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000,\"error\":\"stopped by task tool\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"worktree\":null,\"filePath\":\"<root>/sessions/parent.jsonl\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messageCount\":2,\"title\":null,\"plan\":null,\"compactionSummary\":null,\"running\":false,\"runningSessionId\":null,\"runningSessionIds\":[],\"pendingApproval\":null,\"pendingApprovals\":[],\"pendingAsk\":null,\"queuedPrompts\":[],\"recoveredPrompts\":[],\"approvalMode\":\"auto\",\"mode\":\"default\",\"agentProfile\":\"standard\",\"harnessArchitecture\":\"standard\",\"lastTurn\":{\"status\":\"completed\"},\"compactingSessionIds\":[],\"lastError\":null,\"usage\":null,\"metrics\":null,\"subagents\":[{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"interrupted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"},{\"agentId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-bbbb\",\"description\":\"Worker bbbb\",\"agentType\":\"general\",\"background\":true,\"status\":\"completed\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000},{\"agentId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-cccc\",\"description\":\"Worker cccc\",\"agentType\":\"general\",\"background\":true,\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000,\"error\":\"stopped by task tool\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}]}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"subagent\",\"id\":\"sa-bbbb-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"callId\":\"call-bbbb\",\"description\":\"Worker bbbb\",\"agentType\":\"general\",\"background\":true,\"status\":\"completed\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000}\n{\"type\":\"subagent\",\"id\":\"sa-cccc-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"callId\":\"call-cccc\",\"description\":\"Worker cccc\",\"agentType\":\"general\",\"background\":true,\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000,\"error\":\"stopped by task tool\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+        }
+      }
+    },
+    {
+      "name": "session.no-subagents",
+      "request": {
+        "method": "GET",
+        "path": "/session"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"worktree\":null,\"filePath\":\"<root>/sessions/parent.jsonl\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messageCount\":2,\"title\":null,\"plan\":null,\"compactionSummary\":null,\"running\":false,\"runningSessionId\":null,\"runningSessionIds\":[],\"pendingApproval\":null,\"pendingApprovals\":[],\"pendingAsk\":null,\"queuedPrompts\":[],\"recoveredPrompts\":[],\"approvalMode\":\"auto\",\"mode\":\"default\",\"agentProfile\":\"standard\",\"harnessArchitecture\":\"standard\",\"lastTurn\":{\"status\":\"completed\"},\"compactingSessionIds\":[],\"lastError\":null,\"usage\":null,\"metrics\":null,\"subagents\":[]}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "messages.running-open-turn",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Worker\",\"agentType\":\"general\",\"title\":null,\"status\":\"interrupted\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"child task\"},{\"role\":\"assistant\",\"content\":\"partial child\"}],\"compaction\":null,\"compactions\":[],\"usage\":null,\"lastTurn\":null,\"openTurn\":true}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.running-closed-completed",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"child done\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Worker\",\"agentType\":\"general\",\"title\":null,\"status\":\"completed\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"child task\"},{\"role\":\"assistant\",\"content\":\"child done\"}],\"compaction\":null,\"compactions\":[],\"usage\":null,\"lastTurn\":{\"status\":\"completed\"},\"openTurn\":false}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"child done\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.stale-error",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"error\",\"error\":\"boom\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Worker\",\"agentType\":\"general\",\"title\":null,\"status\":\"failed\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"child task\"}],\"compaction\":null,\"compactions\":[],\"usage\":null,\"lastTurn\":{\"status\":\"error\",\"error\":\"boom\"},\"openTurn\":false}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"error\",\"error\":\"boom\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.stopped-aborted",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000,\"error\":\"stopped by task tool\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"aborted\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Worker\",\"agentType\":\"general\",\"title\":null,\"status\":\"aborted\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"child task\"}],\"compaction\":null,\"compactions\":[],\"usage\":null,\"lastTurn\":{\"status\":\"aborted\"},\"openTurn\":false}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000,\"error\":\"stopped by task tool\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"aborted\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.missing-transcript",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_not_found\",\"message\":\"Subagent transcript not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "abort.not-running",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/abort"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+      },
+      "expect": {
+        "status": 409,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_running\",\"message\":\"Subagent is not running.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+        }
+      }
+    },
+    {
+      "name": "abort.invalid-id",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/not-a-uuid/abort"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"agentId must be a subagent session id.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "abort.no-session",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/abort"
+      },
+      "seed": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"agentId must be a subagent session id.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "prompt.stopped",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "again"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000,\"error\":\"stopped by task tool\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"child done\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_prompt_failed\",\"message\":\"Subagent was stopped and cannot be resumed; spawn a new subagent instead.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000,\"error\":\"stopped by task tool\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"child done\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n"
+        }
+      }
+    },
+    {
+      "name": "prompt.missing-transcript",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "again"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"completed\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_prompt_failed\",\"message\":\"Subagent not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"completed\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "prompt.empty-message",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "   "
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"completed\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"child done\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"message must not be empty.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-end\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"completed\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"durationMs\":5000}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"child done\"}}\n{\"type\":\"turn_end\",\"id\":\"ce1\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n"
+        }
+      }
+    },
+    {
+      "name": "prompt.resume-no-provider",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "keep going"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_prompt_failed\",\"message\":\"No configured model provider.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n{\"type\":\"turn_end\",\"id\":\"<id>\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"interrupted\",\"error\":\"The app was restarted before this turn completed.\"}\n{\"type\":\"recovery\",\"id\":\"<id>\",\"parentId\":\"<id>\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"actions\":[\"closed interrupted turn\"]}\n"
+        }
+      }
+    },
+    {
+      "name": "prompt.resume-open-child-no-provider",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "keep going"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n{\"type\":\"approval_requested\",\"id\":\"ap1\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"callId\":\"child-call\",\"tool\":\"run_command\",\"input\":{\"command\":\"rm -rf build\"},\"turnId\":\"t1\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_prompt_failed\",\"message\":\"No configured model provider.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n{\"type\":\"approval_requested\",\"id\":\"ap1\",\"parentId\":\"c2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"callId\":\"child-call\",\"tool\":\"run_command\",\"input\":{\"command\":\"rm -rf build\"},\"turnId\":\"t1\"}\n{\"type\":\"approval\",\"id\":\"<id>\",\"parentId\":\"ap1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"callId\":\"child-call\",\"tool\":\"run_command\",\"input\":{\"command\":\"rm -rf build\"},\"approved\":false,\"turnId\":\"t1\",\"reason\":\"restored_denied\"}\n{\"type\":\"turn_end\",\"id\":\"<id>\",\"parentId\":\"<id>\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\",\"status\":\"interrupted\",\"error\":\"The app was restarted before this turn completed.\"}\n{\"type\":\"recovery\",\"id\":\"<id>\",\"parentId\":\"<id>\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"actions\":[\"denied pending approval for run_command\",\"closed interrupted turn\"]}\n"
+        }
+      }
+    },
+    {
+      "name": "steer.not-running",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/steer",
+        "body": {
+          "message": "look here"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_steer_failed\",\"message\":\"Subagent not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"keep going\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"done\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"subagent\",\"id\":\"sa-aaaa-run\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-aaaa\",\"description\":\"Worker aaaa\",\"agentType\":\"general\",\"background\":true,\"status\":\"running\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"rootSessionId\":\"11111111-1111-4111-8111-111111111111\",\"agentKind\":\"subagent\",\"agentType\":\"general\",\"parentCallId\":\"call-1\",\"description\":\"Worker\"}\n{\"type\":\"message\",\"id\":\"c1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"child task\"}}\n{\"type\":\"turn_start\",\"id\":\"ct1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"message\",\"id\":\"c2\",\"parentId\":\"ct1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"partial child\"}}\n"
+        }
+      }
+    }
+  ]
+}

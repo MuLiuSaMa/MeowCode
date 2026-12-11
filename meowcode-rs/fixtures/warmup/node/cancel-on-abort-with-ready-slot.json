@@ -1,0 +1,57 @@
+{
+  "sessionId": "00001728-0000-4000-8000-000000000000",
+  "systemMessages": [
+    {
+      "role": "system",
+      "content": "SYSTEM PROMPT"
+    }
+  ],
+  "steps": [
+    {
+      "op": "usage",
+      "sessionId": "00001728-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001728-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001728-0000-4000-8000-000000000000\",\"phase\":\"completed\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98195
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "cancel",
+      "sessionId": "00001728-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001728-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001728-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001728-0000-4000-8000-000000000000\",\"phase\":\"completed\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98265
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "take",
+      "sessionId": "00001728-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": {
+        "summary": "AFTER-ABORT",
+        "prefixLength": 1
+      }
+    }
+  ]
+}

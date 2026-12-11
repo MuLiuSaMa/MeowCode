@@ -1,0 +1,1 @@
+{"statuses":[{"fake":{"status":"failed","toolCount":0,"error":"Server's protocol version is not supported: 1999-01-01"}}],"tools":null,"calls":null,"resources":null,"wire":[{"dir":"c2s","transport":"stdio","message":{"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"meowcode","version":"1.2.0"}},"jsonrpc":"2.0","id":0}}]}

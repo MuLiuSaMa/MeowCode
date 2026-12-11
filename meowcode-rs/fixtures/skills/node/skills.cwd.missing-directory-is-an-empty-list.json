@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"shared\",\"name\":\"shared\",\"description\":\"user 层\",\"source\":\"user\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "shared",
+        "name": "shared",
+        "description": "user 层",
+        "source": "user"
+      }
+    ]
+  }
+}

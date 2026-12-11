@@ -1,0 +1,185 @@
+{
+  "steps": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp1.json",
+        "count": 3,
+        "bytes": 14,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp2.json",
+        "count": 2,
+        "bytes": 8,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp3.json",
+        "count": 1,
+        "bytes": 4,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp4.json",
+        "count": 1,
+        "bytes": 4,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": "75138792a9ae9784ce2912d1a7764e4c434958cf25dfe763412e5bcd6943cd65"
+    },
+    {
+      "ok": true,
+      "json": "b374aab51428a279e845321d6a405d3e818c1c0cb705f7f3396ded837c093ba7"
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true,
+      "json": {
+        "keep.txt": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f",
+        "drop.txt": "d90ee9ccf6bea1d2942a7b21319338198dec2a746f8a0d0771621f00da2e0864"
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "keep.txt": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "keep.txt": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+      }
+    },
+    {
+      "ok": true,
+      "text": "keep"
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true,
+      "text": "drop"
+    },
+    {
+      "ok": true,
+      "text": "journal-live"
+    },
+    {
+      "ok": true,
+      "json": null
+    }
+  ]
+}

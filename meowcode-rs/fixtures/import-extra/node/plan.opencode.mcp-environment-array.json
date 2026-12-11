@@ -1,0 +1,11 @@
+{
+  "plan": [
+    "{\"group\":\"mcp\",\"name\":\"arr\",\"entry\":{\"command\":\"npx\",\"args\":[\"x\"],\"env\":[\"A=1\",\"B=2\"]}}",
+    "{\"group\":\"mcp\",\"name\":\"obj\",\"entry\":{\"command\":\"npx\",\"args\":[\"y\"],\"env\":{\"2\":\"two\",\"b\":\"3\",\"N\":2}}}",
+    "{\"group\":\"mcp\",\"name\":\"remote\",\"entry\":{\"url\":\"https://x.example/mcp\"}}"
+  ],
+  "applied": "{\"status\":\"imported\"}",
+  "tree": {
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"arr\":{\"command\":\"npx\",\"args\":[\"x\"],\"env\":[\"A=1\",\"B=2\"]}}}"
+  }
+}

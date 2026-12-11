@@ -1,0 +1,22 @@
+[package]
+name = "meow-plugin"
+description = "MeowCode 插件系统只读层：目录发现、plugin.json 校验、启用状态与贡献归并"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+# 插件 id / 命令名的 `localeCompare`（含描述符与 markdown 命令的稳定排序）
+icu_collator = "2.4"
+# `locale!("en")`：`icu_collator` 自己不导出 locale 宏
+icu_locale_core = "2.4"
+# `trim` / JS `\s` / UTF-16 长度：manifest 字段与 `@meowcode` 头注释的边界
+meow-store = { path = "../meow-store" }
+# hook 事件的 22 个名字（合并语义在 meow-hooks，本 crate 只做注册顺序与归属）
+meow-hooks = { path = "../meow-hooks" }
+# 动态工具保留名（内置工具名 + task/update_plan/admit + browser_ 前缀）
+meow-tool-shared = { path = "../meow-tool-shared" }

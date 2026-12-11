@@ -1,0 +1,11 @@
+{
+  "tools": [
+    {
+      "name": "a",
+      "description": "a 的说明",
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

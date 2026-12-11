@@ -1,0 +1,14 @@
+{
+  "name": "edit-replace-all-two",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.ts (2 replacements)\n--- a/a.ts\n+++ b/a.ts\n  function a() {\n-   return 1;\n+   yield 1;\n  }\n  \n  function b() {\n-   return 2;\n+   yield 2;\n  }\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.ts": "ZnVuY3Rpb24gYSgpIHsKICB5aWVsZCAxOwp9CgpmdW5jdGlvbiBiKCkgewogIHlpZWxkIDI7Cn0K"
+    }
+  }
+}

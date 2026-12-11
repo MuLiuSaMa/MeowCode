@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"recursive_delete\"],\"reasons\":[\"robocopy /MIR 会镜像删除目标目录内容\"]}",
+  "throws": false
+}

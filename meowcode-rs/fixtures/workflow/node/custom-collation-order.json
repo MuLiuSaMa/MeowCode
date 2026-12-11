@@ -1,0 +1,282 @@
+{
+  "name": "custom-collation-order",
+  "harness": {
+    "kind": "document",
+    "document": {
+      "version": 1,
+      "nodes": [
+        {
+          "id": "T1",
+          "type": "tier",
+          "data": {
+            "id": "T1",
+            "name": "层级-T1"
+          }
+        },
+        {
+          "id": "G10",
+          "type": "gate",
+          "data": {
+            "id": "G10",
+            "name": "门禁-G10"
+          }
+        },
+        {
+          "id": "G2",
+          "type": "gate",
+          "data": {
+            "id": "G2",
+            "name": "门禁-G2"
+          }
+        },
+        {
+          "id": "g2",
+          "type": "gate",
+          "data": {
+            "id": "g2",
+            "name": "门禁-g2"
+          }
+        },
+        {
+          "id": "G-2",
+          "type": "gate",
+          "data": {
+            "id": "G-2",
+            "name": "门禁-G-2"
+          }
+        },
+        {
+          "id": "G_2",
+          "type": "gate",
+          "data": {
+            "id": "G_2",
+            "name": "门禁-G_2"
+          }
+        },
+        {
+          "id": "G 2",
+          "type": "gate",
+          "data": {
+            "id": "G 2",
+            "name": "门禁-G 2"
+          }
+        },
+        {
+          "id": "z-no-order",
+          "type": "gate",
+          "data": {
+            "id": "z-no-order",
+            "name": "门禁-z-no-order"
+          }
+        },
+        {
+          "id": "a-zero",
+          "type": "gate",
+          "data": {
+            "id": "a-zero",
+            "name": "门禁-a-zero"
+          }
+        },
+        {
+          "id": "reviewer",
+          "type": "role",
+          "data": {
+            "id": "reviewer",
+            "name": "角色-reviewer",
+            "role": "reviewer"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "t1-G10",
+          "source": "T1",
+          "target": "G10",
+          "type": "tier-gate",
+          "order": 1
+        },
+        {
+          "id": "t1-G2",
+          "source": "T1",
+          "target": "G2",
+          "type": "tier-gate",
+          "order": 1
+        },
+        {
+          "id": "t1-g2",
+          "source": "T1",
+          "target": "g2",
+          "type": "tier-gate",
+          "order": 1
+        },
+        {
+          "id": "t1-G-2",
+          "source": "T1",
+          "target": "G-2",
+          "type": "tier-gate",
+          "order": 1
+        },
+        {
+          "id": "t1-G_2",
+          "source": "T1",
+          "target": "G_2",
+          "type": "tier-gate",
+          "order": 1
+        },
+        {
+          "id": "t1-G 2",
+          "source": "T1",
+          "target": "G 2",
+          "type": "tier-gate",
+          "order": 1
+        },
+        {
+          "id": "t1-z-no-order",
+          "source": "T1",
+          "target": "z-no-order",
+          "type": "tier-gate"
+        },
+        {
+          "id": "t1-a-zero",
+          "source": "T1",
+          "target": "a-zero",
+          "type": "tier-gate",
+          "order": 0
+        },
+        {
+          "id": "binding-G10",
+          "source": "G10",
+          "target": "reviewer",
+          "type": "gate-role"
+        },
+        {
+          "id": "binding-G2",
+          "source": "G2",
+          "target": "reviewer",
+          "type": "gate-role"
+        },
+        {
+          "id": "binding-g2",
+          "source": "g2",
+          "target": "reviewer",
+          "type": "gate-role"
+        },
+        {
+          "id": "binding-G-2",
+          "source": "G-2",
+          "target": "reviewer",
+          "type": "gate-role"
+        },
+        {
+          "id": "binding-G_2",
+          "source": "G_2",
+          "target": "reviewer",
+          "type": "gate-role"
+        },
+        {
+          "id": "binding-G 2",
+          "source": "G 2",
+          "target": "reviewer",
+          "type": "gate-role"
+        },
+        {
+          "id": "binding-z-no-order",
+          "source": "z-no-order",
+          "target": "reviewer",
+          "type": "gate-role"
+        },
+        {
+          "id": "binding-a-zero",
+          "source": "a-zero",
+          "target": "reviewer",
+          "type": "gate-role"
+        }
+      ]
+    }
+  },
+  "maxRepairs": null,
+  "steps": [
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "collation"
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T1, single lane \"main\"): collation\nRoute from the architecture graph: a-zero(门禁-a-zero, by reviewer) → G 2(门禁-G 2, by reviewer) → G_2(门禁-G_2, by reviewer) → G-2(门禁-G-2, by reviewer) → G10(门禁-G10, by reviewer) → g2(门禁-g2, by reviewer) → G2(门禁-G2, by reviewer) → z-no-order(门禁-z-no-order, by reviewer).\nDispatch gates with task(agent_type=<role>, lane_id=\"main\"). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T1, single lane \\\"main\\\"): collation\\nRoute from the architecture graph: a-zero(门禁-a-zero, by reviewer) → G 2(门禁-G 2, by reviewer) → G_2(门禁-G_2, by reviewer) → G-2(门禁-G-2, by reviewer) → G10(门禁-G10, by reviewer) → g2(门禁-g2, by reviewer) → G2(门禁-G2, by reviewer) → z-no-order(门禁-z-no-order, by reviewer).\\nDispatch gates with task(agent_type=<role>, lane_id=\\\"main\\\"). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: collation\n- lane main [active] await a-zero (门禁-a-zero, by reviewer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "collation",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "collation",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "a-zero",
+                "G 2",
+                "G_2",
+                "G-2",
+                "G10",
+                "g2",
+                "G2",
+                "z-no-order"
+              ],
+              "gates": {
+                "a-zero": "pending",
+                "G 2": "pending",
+                "G_2": "pending",
+                "G-2": "pending",
+                "G10": "pending",
+                "g2": "pending",
+                "G2": "pending",
+                "z-no-order": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "collation",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "collation",
+              "status": "active",
+              "gates": {
+                "a-zero": "pending",
+                "G 2": "pending",
+                "G_2": "pending",
+                "G-2": "pending",
+                "G10": "pending",
+                "g2": "pending",
+                "G2": "pending",
+                "z-no-order": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: collation\\n- lane main [active] await a-zero (门禁-a-zero, by reviewer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"collation\",\"lanes\":[{\"id\":\"main\",\"objective\":\"collation\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"a-zero\",\"G 2\",\"G_2\",\"G-2\",\"G10\",\"g2\",\"G2\",\"z-no-order\"],\"gates\":{\"a-zero\":\"pending\",\"G 2\":\"pending\",\"G_2\":\"pending\",\"G-2\":\"pending\",\"G10\":\"pending\",\"g2\":\"pending\",\"G2\":\"pending\",\"z-no-order\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"collation\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"collation\",\"status\":\"active\",\"gates\":{\"a-zero\":\"pending\",\"G 2\":\"pending\",\"G_2\":\"pending\",\"G-2\":\"pending\",\"G10\":\"pending\",\"g2\":\"pending\",\"G2\":\"pending\",\"z-no-order\":\"pending\"},\"repairCount\":0}]}}"
+    }
+  ]
+}

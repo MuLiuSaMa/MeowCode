@@ -1,0 +1,8 @@
+{"type":"session","version":1,"id":"sess-alpha","cwd":"D:\\alpha","createdAt":"2026-11-01T08:00:00.000Z"}
+{"type":"message","id":"m1","parentId":null,"timestamp":"2026-11-01T08:00:01.000Z","message":{"role":"user","content":"Plan the parser refactor for session-store"}}
+{"type":"tool_call_started","id":"t1","parentId":"m1","timestamp":"2026-11-01T08:00:02.000Z","tool":"read_file","input":{"path":"src/agent/session-store.ts"}}
+{"type":"message","id":"m2","parentId":"m1","timestamp":"2026-11-01T08:00:03.000Z","message":{"role":"tool","content":"file contents mentioning the word parser as tool output"}}
+{"type":"message","id":"m3","parentId":"m1","timestamp":"2026-11-01T08:00:04.000Z","message":{"role":"assistant","content":"I read session-store.ts. The Parser needs to be split.\n\nSecond   line with   spaces and a tab\there."}}
+{"type":"usage","id":"u1","parentId":"m3","timestamp":"2026-11-01T08:00:04.500Z","roundId":"r1","inputTokens":10,"outputTokens":5}
+{"type":"title","id":"t","parentId":"m3","timestamp":"2026-11-01T08:00:05.000Z","title":"Parser planning"}
+{"type":"message","id":"m4","parentId":"m3","timestamp":"2026-11-01T08:00:06.000Z","message":{"role":"user","content":"Thanks, remember the parser plan"}}

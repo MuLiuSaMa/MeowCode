@@ -1,0 +1,40 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"q3\",\"name\":\"a\\\"b\",\"description\":\"a\",\"source\":\"project\"},{\"id\":\"q4\",\"name\":\"q4\",\"description\":\"\",\"source\":\"project\"},{\"id\":\"q5\",\"name\":\"q5\",\"description\":\"\",\"source\":\"project\"},{\"id\":\"q1\",\"name\":\"quoted\",\"description\":\"  spaced  \",\"source\":\"project\"},{\"id\":\"q2\",\"name\":\"single\",\"description\":\"a\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "q3",
+        "name": "a\"b",
+        "description": "a",
+        "source": "project"
+      },
+      {
+        "id": "q4",
+        "name": "q4",
+        "description": "",
+        "source": "project"
+      },
+      {
+        "id": "q5",
+        "name": "q5",
+        "description": "",
+        "source": "project"
+      },
+      {
+        "id": "q1",
+        "name": "quoted",
+        "description": "  spaced  ",
+        "source": "project"
+      },
+      {
+        "id": "q2",
+        "name": "single",
+        "description": "a",
+        "source": "project"
+      }
+    ]
+  }
+}

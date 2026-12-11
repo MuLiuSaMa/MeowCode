@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "\n- [fresh](fresh.md) — 新条目\n",
+    ".meowcode/memory/fresh.md": "---\ndescription: 新条目\ncreated: 2026-05-06\n---\n正文\n"
+  }
+}

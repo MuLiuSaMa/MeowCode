@@ -1,0 +1,14 @@
+{
+  "name": "edit-not-found-with-line-numbers",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.txt\nNote: line-number prefix stripped.\n--- a/a.txt\n+++ b/a.txt\n- alpha\n+ x\n  beta\n  gamma\n  delta\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "eApiZXRhCmdhbW1hCmRlbHRhCg=="
+    }
+  }
+}

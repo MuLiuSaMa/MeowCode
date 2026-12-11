@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "appId": "qoder",
+    "groups": [
+      {
+        "id": "mcp",
+        "imported": [
+          "github"
+        ],
+        "skipped": [],
+        "failed": []
+      }
+    ],
+    "mcpChanged": true
+  },
+  "tree": {
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\"}}}"
+  }
+}

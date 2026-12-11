@@ -1,0 +1,42 @@
+[
+  {
+    "path": "sessions/snapshots/owner-1/base.json",
+    "bytes": 76,
+    "sha256": "62ba670608c924f265a0e5fb4c981e242b28279279821cb376c15551b1037e59"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/3b/3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+    "bytes": 2,
+    "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/e0/e0d2747b9ab7abb6eb65e0373fa1b428a28bd6d8a2380106dcc080f58005ee14",
+    "bytes": 2,
+    "sha256": "e0d2747b9ab7abb6eb65e0373fa1b428a28bd6d8a2380106dcc080f58005ee14"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/fb/fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990",
+    "bytes": 2,
+    "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/index/cp1.json",
+    "bytes": 76,
+    "sha256": "62ba670608c924f265a0e5fb4c981e242b28279279821cb376c15551b1037e59"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/index/cp2.json",
+    "bytes": 76,
+    "sha256": "10845d430bda60fe0caeab48c6c1d0181d0037d93dc4b3d521db5463bc722c4f"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/state.json",
+    "bytes": 4,
+    "sha256": "17eed55d881c0dd5fe0935a98d89dd9e52d62aed941f3fb7d17bd490e5aa3e8f"
+  },
+  {
+    "path": "ws/a.txt",
+    "bytes": 2,
+    "sha256": "e0d2747b9ab7abb6eb65e0373fa1b428a28bd6d8a2380106dcc080f58005ee14"
+  }
+]

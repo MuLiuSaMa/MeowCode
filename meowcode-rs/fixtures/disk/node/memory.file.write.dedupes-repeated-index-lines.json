@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "- [dup](dup.md) — 唯一一行\n",
+    ".meowcode/memory/dup.md": "---\ndescription: 唯一一行\n---\n"
+  }
+}

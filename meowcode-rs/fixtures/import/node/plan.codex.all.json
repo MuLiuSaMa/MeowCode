@@ -1,0 +1,31 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "mcp",
+        "name": "node_repl"
+      },
+      {
+        "group": "mcp",
+        "name": "remote"
+      },
+      {
+        "group": "memory",
+        "name": "codex-raw_memories.md"
+      },
+      {
+        "group": "tasks",
+        "name": "Codex session 01a10f32",
+        "key": "codex:01a10f32-a629-7053-8743-14fe151203fa"
+      },
+      {
+        "group": "tasks",
+        "name": "隐藏PawnIO驱动微软商店安装入口",
+        "key": "codex:01a10f2d-f382-73e3-8743-14fe151203fa"
+      }
+    ]
+  }
+}

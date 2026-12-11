@@ -1,0 +1,1281 @@
+{
+  "rootPlaceholder": "<root>",
+  "idPattern": "[a-z0-9._-]+-\\d{8}-\\d{6}-[0-9a-f]{4}",
+  "cases": [
+    {
+      "name": "create.root",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create.subdirectory",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/packages/app/index.ts": "export const a = 1;\n",
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo/packages/app",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create.dirty-main",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/uncommitted.txt": "not in worktree\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create.node-modules",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/.gitignore": "node_modules/\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "ignore node_modules"
+          ]
+        },
+        {
+          "files": {
+            "repo/node_modules/left-pad/index.js": "module.exports = 1;\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create.no-commits",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create.not-a-repo",
+      "files": {
+        "plain/note.txt": "not a repo\n"
+      },
+      "setup": [],
+      "steps": [
+        {
+          "op": "create",
+          "source": "plain",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": []
+    },
+    {
+      "name": "create.missing-path",
+      "setup": [],
+      "steps": [
+        {
+          "op": "create",
+          "source": "missing",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": []
+    },
+    {
+      "name": "create.file-path",
+      "files": {
+        "plain.txt": "a file\n"
+      },
+      "setup": [],
+      "steps": [
+        {
+          "op": "create",
+          "source": "plain.txt",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": []
+    },
+    {
+      "name": "create.fetch-upstream",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees",
+          "fetchUpstream": true
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create.fetch-upstream-ahead",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "clone",
+            "-q",
+            "<root>/remote.git",
+            "other"
+          ]
+        },
+        {
+          "files": {
+            "other/README.md": "# upstream\n"
+          }
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "upstream"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "push",
+            "-q",
+            "origin",
+            "main"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees",
+          "fetchUpstream": true
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create.collision-exhausts-retries",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/.git/worktrees": "not a directory\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "remove.rollback",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        },
+        {
+          "op": "remove",
+          "worktree": "<wt:1>"
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "prune.under-limit",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        },
+        {
+          "op": "prune",
+          "worktreesDir": "worktrees",
+          "maxKeep": 5,
+          "referenced": []
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ],
+      "sleepAfterStepMs": 30
+    },
+    {
+      "name": "prune.missing-dir",
+      "setup": [],
+      "steps": [
+        {
+          "op": "prune",
+          "worktreesDir": "worktrees",
+          "maxKeep": 1,
+          "referenced": []
+        }
+      ],
+      "probes": []
+    },
+    {
+      "name": "prune.ignores-non-worktrees",
+      "files": {
+        "worktrees/plain/keep.txt": "keep\n",
+        "worktrees/loose.txt": "keep\n"
+      },
+      "setup": [],
+      "steps": [
+        {
+          "op": "prune",
+          "worktreesDir": "worktrees",
+          "maxKeep": 1,
+          "referenced": []
+        }
+      ],
+      "probes": []
+    },
+    {
+      "name": "prune.keeps-referenced-and-dirty",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        },
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        },
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        },
+        {
+          "op": "write",
+          "path": "<wt:3>/dirty.txt",
+          "content": "keep me\n"
+        },
+        {
+          "op": "prune",
+          "worktreesDir": "worktrees",
+          "maxKeep": 1,
+          "referenced": [
+            "<wt:2>"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ],
+      "sleepAfterStepMs": 30
+    },
+    {
+      "name": "prune.node-modules-is-not-dirty",
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/.gitignore": "node_modules/\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "ignore node_modules"
+          ]
+        },
+        {
+          "files": {
+            "repo/node_modules/left-pad/index.js": "module.exports = 1;\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        },
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        },
+        {
+          "op": "prune",
+          "worktreesDir": "worktrees",
+          "maxKeep": 1,
+          "referenced": [
+            "<wt:2>"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ],
+      "sleepAfterStepMs": 30
+    },
+    {
+      "name": "prune.broken-worktree-fails",
+      "files": {
+        "worktrees/broken/.git": "gitdir: <root>/repo/.git/worktrees/ghost\n"
+      },
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "create",
+          "source": "repo",
+          "worktreesDir": "worktrees"
+        },
+        {
+          "op": "prune",
+          "worktreesDir": "worktrees",
+          "maxKeep": 1,
+          "referenced": []
+        }
+      ],
+      "probes": [
+        {
+          "cwd": "repo",
+          "args": [
+            "worktree",
+            "list",
+            "--porcelain"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "branch",
+            "--list",
+            "--format=%(refname:short)"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "for-each-ref",
+            "--format=%(refname)",
+            "refs/meowcode-backup/"
+          ]
+        }
+      ],
+      "sleepAfterStepMs": 30
+    }
+  ]
+}

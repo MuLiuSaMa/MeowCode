@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HarnessArchitectureSummary",
+  "description": "左栏「主 Agent」列表项，与 `src/agent/harness-document.ts` 的同名类型同形。",
+  "type": "object",
+  "required": [
+    "builtin",
+    "id"
+  ],
+  "properties": {
+    "builtin": {
+      "type": "boolean"
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "description": "自定义架构的显示名；内置三档为 null（前端用本地档位中文名）",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

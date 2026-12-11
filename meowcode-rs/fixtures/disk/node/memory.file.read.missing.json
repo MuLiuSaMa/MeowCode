@@ -1,0 +1,14 @@
+{
+  "status": 404,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "error": {
+      "code": "not_found",
+      "message": "Memory \"nope\" not found in project scope."
+    }
+  },
+  "tree": {
+    "workspace/.meowcode/memory/MEMORY.md": "- [other](other.md) — 别的"
+  }
+}

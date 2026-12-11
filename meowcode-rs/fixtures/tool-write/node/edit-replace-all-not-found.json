@@ -1,0 +1,14 @@
+{
+  "name": "edit-replace-all-not-found",
+  "tool": "edit_file",
+  "result": {
+    "output": "oldString was not found in a.ts.\nThe file has 8 lines. Current content:\n1: function a() {\n2:   return 1;\n3: }\n4: \n5: function b() {\n6:   return 2;\n7: }\n8: ",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+    }
+  }
+}

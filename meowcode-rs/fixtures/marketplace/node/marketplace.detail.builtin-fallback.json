@@ -1,0 +1,28 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"computer-control\",\"type\":\"plugin\",\"name\":\"电脑控制\",\"description\":\"让 agent 看到并操作这台电脑：截屏、鼠标点击、键盘输入、滚动、拖拽、窗口切换、剪贴板读写（10 个 computer_* 工具）。坐标以最近一次截图的像素空间为准并自动换算 DPI。启用插件即授权 agent 控机，时间线里每个动作可见可中止。\",\"category\":\"内置\",\"source\":\"builtin\",\"tags\":[\"computer\",\"windows\",\"automation\"],\"version\":\"1.0\"},\"detail\":\"让 agent 看到、点到、打出你的电脑：截屏、鼠标点击、键盘输入、滚动、拖拽、窗口切换、剪贴板读写，共 10 个 `computer_*` 工具。实现参考 UI-TARS-desktop（Electron desktopCapturer 截图 + SendInput 注入）与 Anthropic computer-use 的动作空间。\\n\\n## 工作方式\\n\\n1. 先 `computer_screenshot` 截屏（自动缩放到 ≤1280 宽并随结果返回图片）；\\n2. 用 `computer_click` / `computer_scroll` / `computer_drag` 操作——坐标以**最近一次截图的像素空间**为准，插件自动换算成屏幕物理坐标（含 DPI 缩放）；\\n3. `computer_type` 打字走「剪贴板 + CtrlV」（Unicode/IME 可靠，会临时占用并恢复剪贴板）；\\n4. 每个动作后再截屏确认结果，逐步推进。\\n\\n## 窗口与剪贴板\\n\\n`computer_window_list` 列出可见窗口（标题/hwnd/进程名），`computer_window_activate` 把窗口切到前台；`computer_clipboard` 读写文本剪贴板。\\n\\n## 已知边界\\n\\n- 仅支持 Windows；需要桌面会话（锁屏 / 远程会话断开时截图为黑屏或失败）\\n- 以管理员身份运行的窗口收不到普通权限的注入输入（UIPI 系统限制）\\n- 个别应用（全屏独占 / 反作弊 / 部分游戏）对合成输入不敏感\\n- 打字用剪贴板粘贴实现，剪贴板文本会被临时替换（尽力恢复）\\n\\n## 授权模型\\n\\n**在插件页启用本插件 = 授权 agent 控制这台电脑**，工具调用不再逐次弹审批；会话时间线里每个动作可见、可中止。不需要时在插件页停用即可。\\n\"}",
+      "body": {
+        "item": {
+          "id": "computer-control",
+          "type": "plugin",
+          "name": "电脑控制",
+          "description": "让 agent 看到并操作这台电脑：截屏、鼠标点击、键盘输入、滚动、拖拽、窗口切换、剪贴板读写（10 个 computer_* 工具）。坐标以最近一次截图的像素空间为准并自动换算 DPI。启用插件即授权 agent 控机，时间线里每个动作可见可中止。",
+          "category": "内置",
+          "source": "builtin",
+          "tags": [
+            "computer",
+            "windows",
+            "automation"
+          ],
+          "version": "1.0"
+        },
+        "detail": "让 agent 看到、点到、打出你的电脑：截屏、鼠标点击、键盘输入、滚动、拖拽、窗口切换、剪贴板读写，共 10 个 `computer_*` 工具。实现参考 UI-TARS-desktop（Electron desktopCapturer 截图 + SendInput 注入）与 Anthropic computer-use 的动作空间。\n\n## 工作方式\n\n1. 先 `computer_screenshot` 截屏（自动缩放到 ≤1280 宽并随结果返回图片）；\n2. 用 `computer_click` / `computer_scroll` / `computer_drag` 操作——坐标以**最近一次截图的像素空间**为准，插件自动换算成屏幕物理坐标（含 DPI 缩放）；\n3. `computer_type` 打字走「剪贴板 + CtrlV」（Unicode/IME 可靠，会临时占用并恢复剪贴板）；\n4. 每个动作后再截屏确认结果，逐步推进。\n\n## 窗口与剪贴板\n\n`computer_window_list` 列出可见窗口（标题/hwnd/进程名），`computer_window_activate` 把窗口切到前台；`computer_clipboard` 读写文本剪贴板。\n\n## 已知边界\n\n- 仅支持 Windows；需要桌面会话（锁屏 / 远程会话断开时截图为黑屏或失败）\n- 以管理员身份运行的窗口收不到普通权限的注入输入（UIPI 系统限制）\n- 个别应用（全屏独占 / 反作弊 / 部分游戏）对合成输入不敏感\n- 打字用剪贴板粘贴实现，剪贴板文本会被临时替换（尽力恢复）\n\n## 授权模型\n\n**在插件页启用本插件 = 授权 agent 控制这台电脑**，工具调用不再逐次弹审批；会话时间线里每个动作可见、可中止。不需要时在插件页停用即可。\n"
+      },
+      "requests": []
+    }
+  ]
+}

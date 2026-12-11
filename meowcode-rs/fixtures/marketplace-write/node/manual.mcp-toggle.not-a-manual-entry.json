@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_managed\",\"message\":\"mcp/demo-manual is not a manual entry\"}}",
+      "body": {
+        "error": {
+          "code": "not_managed",
+          "message": "mcp/demo-manual is not a manual entry"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/manual\"}}}"
+  }
+}

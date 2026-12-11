@@ -1,0 +1,133 @@
+{
+  "results": [
+    {
+      "entry": "<root>/plugins/hello/index.ts",
+      "id": "hello",
+      "result": {
+        "id": "hello",
+        "name": "Hello",
+        "version": "1.0.0",
+        "apiVersion": 2,
+        "main": "src/main.ts",
+        "client": "ui/client.js",
+        "permissions": [
+          "storage",
+          "ui"
+        ],
+        "engines": {
+          "meowcode": ">=1.0.0"
+        }
+      }
+    },
+    {
+      "entry": "<root>/plugins/minimal/index.ts",
+      "id": "minimal",
+      "result": {
+        "id": "minimal",
+        "version": "0.1",
+        "apiVersion": 2,
+        "permissions": []
+      }
+    },
+    {
+      "entry": "<root>/plugins/fallback-client/index.ts",
+      "id": "fallback-client",
+      "result": {
+        "id": "fallback-client",
+        "version": "1",
+        "apiVersion": 2,
+        "client": "ui/client.js",
+        "permissions": [
+          "ui"
+        ]
+      }
+    },
+    {
+      "entry": "<root>/plugins/engines-empty/index.ts",
+      "id": "engines-empty",
+      "result": {
+        "id": "engines-empty",
+        "version": "1",
+        "apiVersion": 2,
+        "permissions": [],
+        "engines": {
+          "meowcode": ""
+        }
+      }
+    },
+    {
+      "entry": "<root>/plugins/name-absent/index.ts",
+      "id": "name-absent",
+      "result": {
+        "id": "name-absent",
+        "version": "1",
+        "apiVersion": 2,
+        "permissions": []
+      }
+    },
+    {
+      "entry": "<root>/plugins/main-dotdot-inside/index.ts",
+      "id": "main-dotdot-inside",
+      "result": {
+        "id": "main-dotdot-inside",
+        "version": "1",
+        "apiVersion": 2,
+        "main": "src/../index.ts",
+        "permissions": []
+      }
+    },
+    {
+      "entry": "<root>/plugins/unknown-fields/index.ts",
+      "id": "unknown-fields",
+      "result": {
+        "id": "unknown-fields",
+        "version": "1",
+        "apiVersion": 2,
+        "permissions": []
+      }
+    },
+    {
+      "entry": "<root>/plugins/dup-permissions/index.ts",
+      "id": "dup-permissions",
+      "result": {
+        "id": "dup-permissions",
+        "version": "1",
+        "apiVersion": 2,
+        "permissions": [
+          "ui",
+          "tools"
+        ]
+      }
+    },
+    {
+      "entry": "<root>/plugins/engines-number/index.ts",
+      "id": "engines-number",
+      "result": {
+        "id": "engines-number",
+        "version": "1",
+        "apiVersion": 2,
+        "permissions": []
+      }
+    },
+    {
+      "entry": "<root>/plugins/engines-array/index.ts",
+      "id": "engines-array",
+      "result": {
+        "id": "engines-array",
+        "version": "1",
+        "apiVersion": 2,
+        "permissions": []
+      }
+    },
+    {
+      "entry": "<root>/plugins/engines-null/index.ts",
+      "id": "engines-null",
+      "result": {
+        "id": "engines-null",
+        "version": "1",
+        "apiVersion": 2,
+        "permissions": []
+      }
+    }
+  ]
+}

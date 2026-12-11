@@ -1,0 +1,4 @@
+{
+  "resultText": "move a.txt → b.txt\n--- a/a.txt\n+++ b/a.txt\n@@\n- one\n- two\n\\ No newline at end of file\n--- /dev/null\n+++ b/b.txt\n@@\n+ one\n+ two",
+  "throws": false
+}

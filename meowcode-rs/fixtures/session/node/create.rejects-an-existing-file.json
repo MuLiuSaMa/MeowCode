@@ -1,0 +1,39 @@
+{
+  "name": "create.rejects-an-existing-file",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:03.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000005-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:04.000Z"
+      ],
+      "ret": null,
+      "error": {
+        "code": "EEXIST"
+      }
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:03.000Z\"}\n"
+    }
+  }
+}

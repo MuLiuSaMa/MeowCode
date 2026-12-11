@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 110,
+  "bodyText": "{\"path\":\"cjk/中文目录\",\"entries\":[{\"name\":\"中文.txt\",\"path\":\"cjk/中文目录/中文.txt\",\"dir\":false}]}"
+}

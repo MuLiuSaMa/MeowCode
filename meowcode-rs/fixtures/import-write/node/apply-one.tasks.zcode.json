@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    "sessions/2026-10-17T13-51-46-521Z_D-NexBox.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<id-0>\",\"cwd\":\"D:\\\\NexBox\",\"createdAt\":\"2026-10-17T13:51:46.521Z\",\"description\":\"zcode-chat:sess_z1\"}\n{\"type\":\"title\",\"id\":\"<id-1>\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"调研汽水音乐歌单\"}\n{\"type\":\"message\",\"id\":\"<id-2>\",\"parentId\":\"<id-1>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"帮我调研汽水音乐\"}}\n{\"type\":\"message\",\"id\":\"<id-3>\",\"parentId\":\"<id-2>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"已调研完。\"}}\n",
+    "sessions/index.json": "{\"version\":1,\"files\":{\"2026-10-17T13-51-46-521Z_D-NexBox.jsonl\":{\"id\":\"<id-0>\",\"cwd\":\"D:\\\\NexBox\",\"createdAt\":\"2026-10-17T13:51:46.521Z\",\"updatedAt\":\"<updatedAt>\",\"title\":\"调研汽水音乐歌单\",\"messageCount\":2,\"size\":645,\"mtimeMs\":<mtimeMs>}}}"
+  }
+}

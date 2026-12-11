@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 111,
+  "bodyText": "{\"path\":\"cjk\\\\中文目录\\\\中文.txt\",\"mime\":\"text/plain; charset=utf-8\",\"size\":5,\"contentBase64\":\"LYeFuQo=\"}"
+}

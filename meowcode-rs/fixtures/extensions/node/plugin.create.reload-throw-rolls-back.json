@@ -1,0 +1,9 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"reload\",\"error\":\"插件加载失败：kaboom\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": [
+    "throws",
+    "throws"
+  ]
+}

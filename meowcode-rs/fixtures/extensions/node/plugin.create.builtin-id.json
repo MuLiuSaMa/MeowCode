@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"插件 id extension-authoring 是内置插件，不能覆盖\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

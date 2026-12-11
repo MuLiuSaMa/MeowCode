@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"disk_system\"],\"reasons\":[\"diskpart 可以修改磁盘分区\"]}",
+  "throws": false
+}

@@ -1,0 +1,14 @@
+{
+  "name": "move-outside-to",
+  "tool": "move_file",
+  "result": {
+    "output": "Path is outside the workspace: ../b.txt",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QQo="
+    }
+  }
+}

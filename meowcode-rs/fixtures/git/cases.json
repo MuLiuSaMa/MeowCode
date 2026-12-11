@@ -1,0 +1,6744 @@
+{
+  "token": "git-contract-token",
+  "rootPlaceholder": "<root>",
+  "identity": {
+    "GIT_AUTHOR_NAME": "Meow Contract",
+    "GIT_AUTHOR_EMAIL": "contract@meowcode.test",
+    "GIT_COMMITTER_NAME": "Meow Contract",
+    "GIT_COMMITTER_EMAIL": "contract@meowcode.test",
+    "GIT_AUTHOR_DATE": "2026-01-02T03:04:05+0000",
+    "GIT_COMMITTER_DATE": "2026-01-02T03:04:05+0000",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "cases": [
+    {
+      "name": "status.clean",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "status.mixed",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n",
+            "repo/src/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/src/a.txt": "one\ntwo\n",
+            "repo/src/b.txt": "brand new\n",
+            "repo/notes.txt": "hello\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": ""
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "rm",
+            "-q",
+            "-f",
+            "README.md"
+          ]
+        },
+        {
+          "files": {
+            "repo/src/a.txt": "one\ntwo\nthree\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "status.rename",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\ntwo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "mv",
+            "a.txt",
+            "b.txt"
+          ]
+        },
+        {
+          "files": {
+            "repo/b.txt": "one\ntwo\nthree\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "status.binary",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/blob.bin": "\u0000\u0001\u0002old"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/blob.bin": "\u0000\u0001\u0002new"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "status.conflicted",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "base\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "base"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "side"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "side\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "side"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "main\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "main"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "merge",
+            "-q",
+            "side"
+          ],
+          "tolerateFailure": true
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "status.not-a-repo",
+      "files": {
+        "repo/placeholder.txt": "not a repository\n"
+      },
+      "setup": [],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "status.detached",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "checkout",
+            "-q",
+            "--detach"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "status.upstream-ahead-behind",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "clone",
+            "-q",
+            "<root>/remote.git",
+            "other"
+          ]
+        },
+        {
+          "files": {
+            "other/other.txt": "remote side\n"
+          }
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "remote"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "push",
+            "-q"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "fetch",
+            "-q",
+            "origin"
+          ]
+        },
+        {
+          "files": {
+            "repo/local.txt": "local side\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "local"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.worktree",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.index",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff?scope=index"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.commit",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "first"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\ntwo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "second"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff?scope=commit&sha=<sha:HEAD>"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.single-file",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n",
+            "repo/b.txt": "keep\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\ntwo\n",
+            "repo/b.txt": "keep\nchanged\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff?path=a.txt"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.untracked",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/fresh.txt": "first line\nsecond line\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff?path=fresh.txt"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.untracked-binary",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/fresh.bin": "\u0000\u0001binary"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff?path=fresh.bin"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.rename-index",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/old.txt": "one\ntwo\nthree\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "mv",
+            "old.txt",
+            "new.txt"
+          ]
+        },
+        {
+          "files": {
+            "repo/new.txt": "one\ntwo\nthree\nfour\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff?scope=index"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.errors",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff?scope=bogus"
+        },
+        {
+          "method": "GET",
+          "path": "/git/diff?scope=commit&sha=abc"
+        },
+        {
+          "method": "GET",
+          "path": "/git/diff?scope=commit"
+        },
+        {
+          "method": "GET",
+          "path": "/git/diff?path=%20%20"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "diff.not-a-repo",
+      "files": {
+        "repo/placeholder.txt": "not a repository\n"
+      },
+      "setup": [],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/diff"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "stage.paths",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n",
+            "repo/notes.txt": "hello\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "paths": [
+              "README.md"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "stage.all",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n",
+            "repo/notes.txt": "hello\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "all": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "stage.errors",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "paths": "README.md"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "paths": []
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "paths": [
+              5
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "paths": [
+              "../escape.txt"
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "paths": [
+              "C:/absolute.txt"
+            ]
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "stage.too-many-paths",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "paths": [
+              "f0.txt",
+              "f1.txt",
+              "f2.txt",
+              "f3.txt",
+              "f4.txt",
+              "f5.txt",
+              "f6.txt",
+              "f7.txt",
+              "f8.txt",
+              "f9.txt",
+              "f10.txt",
+              "f11.txt",
+              "f12.txt",
+              "f13.txt",
+              "f14.txt",
+              "f15.txt",
+              "f16.txt",
+              "f17.txt",
+              "f18.txt",
+              "f19.txt",
+              "f20.txt",
+              "f21.txt",
+              "f22.txt",
+              "f23.txt",
+              "f24.txt",
+              "f25.txt",
+              "f26.txt",
+              "f27.txt",
+              "f28.txt",
+              "f29.txt",
+              "f30.txt",
+              "f31.txt",
+              "f32.txt",
+              "f33.txt",
+              "f34.txt",
+              "f35.txt",
+              "f36.txt",
+              "f37.txt",
+              "f38.txt",
+              "f39.txt",
+              "f40.txt",
+              "f41.txt",
+              "f42.txt",
+              "f43.txt",
+              "f44.txt",
+              "f45.txt",
+              "f46.txt",
+              "f47.txt",
+              "f48.txt",
+              "f49.txt",
+              "f50.txt",
+              "f51.txt",
+              "f52.txt",
+              "f53.txt",
+              "f54.txt",
+              "f55.txt",
+              "f56.txt",
+              "f57.txt",
+              "f58.txt",
+              "f59.txt",
+              "f60.txt",
+              "f61.txt",
+              "f62.txt",
+              "f63.txt",
+              "f64.txt",
+              "f65.txt",
+              "f66.txt",
+              "f67.txt",
+              "f68.txt",
+              "f69.txt",
+              "f70.txt",
+              "f71.txt",
+              "f72.txt",
+              "f73.txt",
+              "f74.txt",
+              "f75.txt",
+              "f76.txt",
+              "f77.txt",
+              "f78.txt",
+              "f79.txt",
+              "f80.txt",
+              "f81.txt",
+              "f82.txt",
+              "f83.txt",
+              "f84.txt",
+              "f85.txt",
+              "f86.txt",
+              "f87.txt",
+              "f88.txt",
+              "f89.txt",
+              "f90.txt",
+              "f91.txt",
+              "f92.txt",
+              "f93.txt",
+              "f94.txt",
+              "f95.txt",
+              "f96.txt",
+              "f97.txt",
+              "f98.txt",
+              "f99.txt",
+              "f100.txt",
+              "f101.txt",
+              "f102.txt",
+              "f103.txt",
+              "f104.txt",
+              "f105.txt",
+              "f106.txt",
+              "f107.txt",
+              "f108.txt",
+              "f109.txt",
+              "f110.txt",
+              "f111.txt",
+              "f112.txt",
+              "f113.txt",
+              "f114.txt",
+              "f115.txt",
+              "f116.txt",
+              "f117.txt",
+              "f118.txt",
+              "f119.txt",
+              "f120.txt",
+              "f121.txt",
+              "f122.txt",
+              "f123.txt",
+              "f124.txt",
+              "f125.txt",
+              "f126.txt",
+              "f127.txt",
+              "f128.txt",
+              "f129.txt",
+              "f130.txt",
+              "f131.txt",
+              "f132.txt",
+              "f133.txt",
+              "f134.txt",
+              "f135.txt",
+              "f136.txt",
+              "f137.txt",
+              "f138.txt",
+              "f139.txt",
+              "f140.txt",
+              "f141.txt",
+              "f142.txt",
+              "f143.txt",
+              "f144.txt",
+              "f145.txt",
+              "f146.txt",
+              "f147.txt",
+              "f148.txt",
+              "f149.txt",
+              "f150.txt",
+              "f151.txt",
+              "f152.txt",
+              "f153.txt",
+              "f154.txt",
+              "f155.txt",
+              "f156.txt",
+              "f157.txt",
+              "f158.txt",
+              "f159.txt",
+              "f160.txt",
+              "f161.txt",
+              "f162.txt",
+              "f163.txt",
+              "f164.txt",
+              "f165.txt",
+              "f166.txt",
+              "f167.txt",
+              "f168.txt",
+              "f169.txt",
+              "f170.txt",
+              "f171.txt",
+              "f172.txt",
+              "f173.txt",
+              "f174.txt",
+              "f175.txt",
+              "f176.txt",
+              "f177.txt",
+              "f178.txt",
+              "f179.txt",
+              "f180.txt",
+              "f181.txt",
+              "f182.txt",
+              "f183.txt",
+              "f184.txt",
+              "f185.txt",
+              "f186.txt",
+              "f187.txt",
+              "f188.txt",
+              "f189.txt",
+              "f190.txt",
+              "f191.txt",
+              "f192.txt",
+              "f193.txt",
+              "f194.txt",
+              "f195.txt",
+              "f196.txt",
+              "f197.txt",
+              "f198.txt",
+              "f199.txt",
+              "f200.txt",
+              "f201.txt",
+              "f202.txt",
+              "f203.txt",
+              "f204.txt",
+              "f205.txt",
+              "f206.txt",
+              "f207.txt",
+              "f208.txt",
+              "f209.txt",
+              "f210.txt",
+              "f211.txt",
+              "f212.txt",
+              "f213.txt",
+              "f214.txt",
+              "f215.txt",
+              "f216.txt",
+              "f217.txt",
+              "f218.txt",
+              "f219.txt",
+              "f220.txt",
+              "f221.txt",
+              "f222.txt",
+              "f223.txt",
+              "f224.txt",
+              "f225.txt",
+              "f226.txt",
+              "f227.txt",
+              "f228.txt",
+              "f229.txt",
+              "f230.txt",
+              "f231.txt",
+              "f232.txt",
+              "f233.txt",
+              "f234.txt",
+              "f235.txt",
+              "f236.txt",
+              "f237.txt",
+              "f238.txt",
+              "f239.txt",
+              "f240.txt",
+              "f241.txt",
+              "f242.txt",
+              "f243.txt",
+              "f244.txt",
+              "f245.txt",
+              "f246.txt",
+              "f247.txt",
+              "f248.txt",
+              "f249.txt",
+              "f250.txt",
+              "f251.txt",
+              "f252.txt",
+              "f253.txt",
+              "f254.txt",
+              "f255.txt",
+              "f256.txt",
+              "f257.txt",
+              "f258.txt",
+              "f259.txt",
+              "f260.txt",
+              "f261.txt",
+              "f262.txt",
+              "f263.txt",
+              "f264.txt",
+              "f265.txt",
+              "f266.txt",
+              "f267.txt",
+              "f268.txt",
+              "f269.txt",
+              "f270.txt",
+              "f271.txt",
+              "f272.txt",
+              "f273.txt",
+              "f274.txt",
+              "f275.txt",
+              "f276.txt",
+              "f277.txt",
+              "f278.txt",
+              "f279.txt",
+              "f280.txt",
+              "f281.txt",
+              "f282.txt",
+              "f283.txt",
+              "f284.txt",
+              "f285.txt",
+              "f286.txt",
+              "f287.txt",
+              "f288.txt",
+              "f289.txt",
+              "f290.txt",
+              "f291.txt",
+              "f292.txt",
+              "f293.txt",
+              "f294.txt",
+              "f295.txt",
+              "f296.txt",
+              "f297.txt",
+              "f298.txt",
+              "f299.txt",
+              "f300.txt",
+              "f301.txt",
+              "f302.txt",
+              "f303.txt",
+              "f304.txt",
+              "f305.txt",
+              "f306.txt",
+              "f307.txt",
+              "f308.txt",
+              "f309.txt",
+              "f310.txt",
+              "f311.txt",
+              "f312.txt",
+              "f313.txt",
+              "f314.txt",
+              "f315.txt",
+              "f316.txt",
+              "f317.txt",
+              "f318.txt",
+              "f319.txt",
+              "f320.txt",
+              "f321.txt",
+              "f322.txt",
+              "f323.txt",
+              "f324.txt",
+              "f325.txt",
+              "f326.txt",
+              "f327.txt",
+              "f328.txt",
+              "f329.txt",
+              "f330.txt",
+              "f331.txt",
+              "f332.txt",
+              "f333.txt",
+              "f334.txt",
+              "f335.txt",
+              "f336.txt",
+              "f337.txt",
+              "f338.txt",
+              "f339.txt",
+              "f340.txt",
+              "f341.txt",
+              "f342.txt",
+              "f343.txt",
+              "f344.txt",
+              "f345.txt",
+              "f346.txt",
+              "f347.txt",
+              "f348.txt",
+              "f349.txt",
+              "f350.txt",
+              "f351.txt",
+              "f352.txt",
+              "f353.txt",
+              "f354.txt",
+              "f355.txt",
+              "f356.txt",
+              "f357.txt",
+              "f358.txt",
+              "f359.txt",
+              "f360.txt",
+              "f361.txt",
+              "f362.txt",
+              "f363.txt",
+              "f364.txt",
+              "f365.txt",
+              "f366.txt",
+              "f367.txt",
+              "f368.txt",
+              "f369.txt",
+              "f370.txt",
+              "f371.txt",
+              "f372.txt",
+              "f373.txt",
+              "f374.txt",
+              "f375.txt",
+              "f376.txt",
+              "f377.txt",
+              "f378.txt",
+              "f379.txt",
+              "f380.txt",
+              "f381.txt",
+              "f382.txt",
+              "f383.txt",
+              "f384.txt",
+              "f385.txt",
+              "f386.txt",
+              "f387.txt",
+              "f388.txt",
+              "f389.txt",
+              "f390.txt",
+              "f391.txt",
+              "f392.txt",
+              "f393.txt",
+              "f394.txt",
+              "f395.txt",
+              "f396.txt",
+              "f397.txt",
+              "f398.txt",
+              "f399.txt",
+              "f400.txt",
+              "f401.txt",
+              "f402.txt",
+              "f403.txt",
+              "f404.txt",
+              "f405.txt",
+              "f406.txt",
+              "f407.txt",
+              "f408.txt",
+              "f409.txt",
+              "f410.txt",
+              "f411.txt",
+              "f412.txt",
+              "f413.txt",
+              "f414.txt",
+              "f415.txt",
+              "f416.txt",
+              "f417.txt",
+              "f418.txt",
+              "f419.txt",
+              "f420.txt",
+              "f421.txt",
+              "f422.txt",
+              "f423.txt",
+              "f424.txt",
+              "f425.txt",
+              "f426.txt",
+              "f427.txt",
+              "f428.txt",
+              "f429.txt",
+              "f430.txt",
+              "f431.txt",
+              "f432.txt",
+              "f433.txt",
+              "f434.txt",
+              "f435.txt",
+              "f436.txt",
+              "f437.txt",
+              "f438.txt",
+              "f439.txt",
+              "f440.txt",
+              "f441.txt",
+              "f442.txt",
+              "f443.txt",
+              "f444.txt",
+              "f445.txt",
+              "f446.txt",
+              "f447.txt",
+              "f448.txt",
+              "f449.txt",
+              "f450.txt",
+              "f451.txt",
+              "f452.txt",
+              "f453.txt",
+              "f454.txt",
+              "f455.txt",
+              "f456.txt",
+              "f457.txt",
+              "f458.txt",
+              "f459.txt",
+              "f460.txt",
+              "f461.txt",
+              "f462.txt",
+              "f463.txt",
+              "f464.txt",
+              "f465.txt",
+              "f466.txt",
+              "f467.txt",
+              "f468.txt",
+              "f469.txt",
+              "f470.txt",
+              "f471.txt",
+              "f472.txt",
+              "f473.txt",
+              "f474.txt",
+              "f475.txt",
+              "f476.txt",
+              "f477.txt",
+              "f478.txt",
+              "f479.txt",
+              "f480.txt",
+              "f481.txt",
+              "f482.txt",
+              "f483.txt",
+              "f484.txt",
+              "f485.txt",
+              "f486.txt",
+              "f487.txt",
+              "f488.txt",
+              "f489.txt",
+              "f490.txt",
+              "f491.txt",
+              "f492.txt",
+              "f493.txt",
+              "f494.txt",
+              "f495.txt",
+              "f496.txt",
+              "f497.txt",
+              "f498.txt",
+              "f499.txt",
+              "f500.txt",
+              "f501.txt",
+              "f502.txt",
+              "f503.txt",
+              "f504.txt",
+              "f505.txt",
+              "f506.txt",
+              "f507.txt",
+              "f508.txt",
+              "f509.txt",
+              "f510.txt",
+              "f511.txt",
+              "f512.txt",
+              "f513.txt",
+              "f514.txt",
+              "f515.txt",
+              "f516.txt",
+              "f517.txt",
+              "f518.txt",
+              "f519.txt",
+              "f520.txt",
+              "f521.txt",
+              "f522.txt",
+              "f523.txt",
+              "f524.txt",
+              "f525.txt",
+              "f526.txt",
+              "f527.txt",
+              "f528.txt",
+              "f529.txt",
+              "f530.txt",
+              "f531.txt",
+              "f532.txt",
+              "f533.txt",
+              "f534.txt",
+              "f535.txt",
+              "f536.txt",
+              "f537.txt",
+              "f538.txt",
+              "f539.txt",
+              "f540.txt",
+              "f541.txt",
+              "f542.txt",
+              "f543.txt",
+              "f544.txt",
+              "f545.txt",
+              "f546.txt",
+              "f547.txt",
+              "f548.txt",
+              "f549.txt",
+              "f550.txt",
+              "f551.txt",
+              "f552.txt",
+              "f553.txt",
+              "f554.txt",
+              "f555.txt",
+              "f556.txt",
+              "f557.txt",
+              "f558.txt",
+              "f559.txt",
+              "f560.txt",
+              "f561.txt",
+              "f562.txt",
+              "f563.txt",
+              "f564.txt",
+              "f565.txt",
+              "f566.txt",
+              "f567.txt",
+              "f568.txt",
+              "f569.txt",
+              "f570.txt",
+              "f571.txt",
+              "f572.txt",
+              "f573.txt",
+              "f574.txt",
+              "f575.txt",
+              "f576.txt",
+              "f577.txt",
+              "f578.txt",
+              "f579.txt",
+              "f580.txt",
+              "f581.txt",
+              "f582.txt",
+              "f583.txt",
+              "f584.txt",
+              "f585.txt",
+              "f586.txt",
+              "f587.txt",
+              "f588.txt",
+              "f589.txt",
+              "f590.txt",
+              "f591.txt",
+              "f592.txt",
+              "f593.txt",
+              "f594.txt",
+              "f595.txt",
+              "f596.txt",
+              "f597.txt",
+              "f598.txt",
+              "f599.txt",
+              "f600.txt",
+              "f601.txt",
+              "f602.txt",
+              "f603.txt",
+              "f604.txt",
+              "f605.txt",
+              "f606.txt",
+              "f607.txt",
+              "f608.txt",
+              "f609.txt",
+              "f610.txt",
+              "f611.txt",
+              "f612.txt",
+              "f613.txt",
+              "f614.txt",
+              "f615.txt",
+              "f616.txt",
+              "f617.txt",
+              "f618.txt",
+              "f619.txt",
+              "f620.txt",
+              "f621.txt",
+              "f622.txt",
+              "f623.txt",
+              "f624.txt",
+              "f625.txt",
+              "f626.txt",
+              "f627.txt",
+              "f628.txt",
+              "f629.txt",
+              "f630.txt",
+              "f631.txt",
+              "f632.txt",
+              "f633.txt",
+              "f634.txt",
+              "f635.txt",
+              "f636.txt",
+              "f637.txt",
+              "f638.txt",
+              "f639.txt",
+              "f640.txt",
+              "f641.txt",
+              "f642.txt",
+              "f643.txt",
+              "f644.txt",
+              "f645.txt",
+              "f646.txt",
+              "f647.txt",
+              "f648.txt",
+              "f649.txt",
+              "f650.txt",
+              "f651.txt",
+              "f652.txt",
+              "f653.txt",
+              "f654.txt",
+              "f655.txt",
+              "f656.txt",
+              "f657.txt",
+              "f658.txt",
+              "f659.txt",
+              "f660.txt",
+              "f661.txt",
+              "f662.txt",
+              "f663.txt",
+              "f664.txt",
+              "f665.txt",
+              "f666.txt",
+              "f667.txt",
+              "f668.txt",
+              "f669.txt",
+              "f670.txt",
+              "f671.txt",
+              "f672.txt",
+              "f673.txt",
+              "f674.txt",
+              "f675.txt",
+              "f676.txt",
+              "f677.txt",
+              "f678.txt",
+              "f679.txt",
+              "f680.txt",
+              "f681.txt",
+              "f682.txt",
+              "f683.txt",
+              "f684.txt",
+              "f685.txt",
+              "f686.txt",
+              "f687.txt",
+              "f688.txt",
+              "f689.txt",
+              "f690.txt",
+              "f691.txt",
+              "f692.txt",
+              "f693.txt",
+              "f694.txt",
+              "f695.txt",
+              "f696.txt",
+              "f697.txt",
+              "f698.txt",
+              "f699.txt",
+              "f700.txt",
+              "f701.txt",
+              "f702.txt",
+              "f703.txt",
+              "f704.txt",
+              "f705.txt",
+              "f706.txt",
+              "f707.txt",
+              "f708.txt",
+              "f709.txt",
+              "f710.txt",
+              "f711.txt",
+              "f712.txt",
+              "f713.txt",
+              "f714.txt",
+              "f715.txt",
+              "f716.txt",
+              "f717.txt",
+              "f718.txt",
+              "f719.txt",
+              "f720.txt",
+              "f721.txt",
+              "f722.txt",
+              "f723.txt",
+              "f724.txt",
+              "f725.txt",
+              "f726.txt",
+              "f727.txt",
+              "f728.txt",
+              "f729.txt",
+              "f730.txt",
+              "f731.txt",
+              "f732.txt",
+              "f733.txt",
+              "f734.txt",
+              "f735.txt",
+              "f736.txt",
+              "f737.txt",
+              "f738.txt",
+              "f739.txt",
+              "f740.txt",
+              "f741.txt",
+              "f742.txt",
+              "f743.txt",
+              "f744.txt",
+              "f745.txt",
+              "f746.txt",
+              "f747.txt",
+              "f748.txt",
+              "f749.txt",
+              "f750.txt",
+              "f751.txt",
+              "f752.txt",
+              "f753.txt",
+              "f754.txt",
+              "f755.txt",
+              "f756.txt",
+              "f757.txt",
+              "f758.txt",
+              "f759.txt",
+              "f760.txt",
+              "f761.txt",
+              "f762.txt",
+              "f763.txt",
+              "f764.txt",
+              "f765.txt",
+              "f766.txt",
+              "f767.txt",
+              "f768.txt",
+              "f769.txt",
+              "f770.txt",
+              "f771.txt",
+              "f772.txt",
+              "f773.txt",
+              "f774.txt",
+              "f775.txt",
+              "f776.txt",
+              "f777.txt",
+              "f778.txt",
+              "f779.txt",
+              "f780.txt",
+              "f781.txt",
+              "f782.txt",
+              "f783.txt",
+              "f784.txt",
+              "f785.txt",
+              "f786.txt",
+              "f787.txt",
+              "f788.txt",
+              "f789.txt",
+              "f790.txt",
+              "f791.txt",
+              "f792.txt",
+              "f793.txt",
+              "f794.txt",
+              "f795.txt",
+              "f796.txt",
+              "f797.txt",
+              "f798.txt",
+              "f799.txt",
+              "f800.txt",
+              "f801.txt",
+              "f802.txt",
+              "f803.txt",
+              "f804.txt",
+              "f805.txt",
+              "f806.txt",
+              "f807.txt",
+              "f808.txt",
+              "f809.txt",
+              "f810.txt",
+              "f811.txt",
+              "f812.txt",
+              "f813.txt",
+              "f814.txt",
+              "f815.txt",
+              "f816.txt",
+              "f817.txt",
+              "f818.txt",
+              "f819.txt",
+              "f820.txt",
+              "f821.txt",
+              "f822.txt",
+              "f823.txt",
+              "f824.txt",
+              "f825.txt",
+              "f826.txt",
+              "f827.txt",
+              "f828.txt",
+              "f829.txt",
+              "f830.txt",
+              "f831.txt",
+              "f832.txt",
+              "f833.txt",
+              "f834.txt",
+              "f835.txt",
+              "f836.txt",
+              "f837.txt",
+              "f838.txt",
+              "f839.txt",
+              "f840.txt",
+              "f841.txt",
+              "f842.txt",
+              "f843.txt",
+              "f844.txt",
+              "f845.txt",
+              "f846.txt",
+              "f847.txt",
+              "f848.txt",
+              "f849.txt",
+              "f850.txt",
+              "f851.txt",
+              "f852.txt",
+              "f853.txt",
+              "f854.txt",
+              "f855.txt",
+              "f856.txt",
+              "f857.txt",
+              "f858.txt",
+              "f859.txt",
+              "f860.txt",
+              "f861.txt",
+              "f862.txt",
+              "f863.txt",
+              "f864.txt",
+              "f865.txt",
+              "f866.txt",
+              "f867.txt",
+              "f868.txt",
+              "f869.txt",
+              "f870.txt",
+              "f871.txt",
+              "f872.txt",
+              "f873.txt",
+              "f874.txt",
+              "f875.txt",
+              "f876.txt",
+              "f877.txt",
+              "f878.txt",
+              "f879.txt",
+              "f880.txt",
+              "f881.txt",
+              "f882.txt",
+              "f883.txt",
+              "f884.txt",
+              "f885.txt",
+              "f886.txt",
+              "f887.txt",
+              "f888.txt",
+              "f889.txt",
+              "f890.txt",
+              "f891.txt",
+              "f892.txt",
+              "f893.txt",
+              "f894.txt",
+              "f895.txt",
+              "f896.txt",
+              "f897.txt",
+              "f898.txt",
+              "f899.txt",
+              "f900.txt",
+              "f901.txt",
+              "f902.txt",
+              "f903.txt",
+              "f904.txt",
+              "f905.txt",
+              "f906.txt",
+              "f907.txt",
+              "f908.txt",
+              "f909.txt",
+              "f910.txt",
+              "f911.txt",
+              "f912.txt",
+              "f913.txt",
+              "f914.txt",
+              "f915.txt",
+              "f916.txt",
+              "f917.txt",
+              "f918.txt",
+              "f919.txt",
+              "f920.txt",
+              "f921.txt",
+              "f922.txt",
+              "f923.txt",
+              "f924.txt",
+              "f925.txt",
+              "f926.txt",
+              "f927.txt",
+              "f928.txt",
+              "f929.txt",
+              "f930.txt",
+              "f931.txt",
+              "f932.txt",
+              "f933.txt",
+              "f934.txt",
+              "f935.txt",
+              "f936.txt",
+              "f937.txt",
+              "f938.txt",
+              "f939.txt",
+              "f940.txt",
+              "f941.txt",
+              "f942.txt",
+              "f943.txt",
+              "f944.txt",
+              "f945.txt",
+              "f946.txt",
+              "f947.txt",
+              "f948.txt",
+              "f949.txt",
+              "f950.txt",
+              "f951.txt",
+              "f952.txt",
+              "f953.txt",
+              "f954.txt",
+              "f955.txt",
+              "f956.txt",
+              "f957.txt",
+              "f958.txt",
+              "f959.txt",
+              "f960.txt",
+              "f961.txt",
+              "f962.txt",
+              "f963.txt",
+              "f964.txt",
+              "f965.txt",
+              "f966.txt",
+              "f967.txt",
+              "f968.txt",
+              "f969.txt",
+              "f970.txt",
+              "f971.txt",
+              "f972.txt",
+              "f973.txt",
+              "f974.txt",
+              "f975.txt",
+              "f976.txt",
+              "f977.txt",
+              "f978.txt",
+              "f979.txt",
+              "f980.txt",
+              "f981.txt",
+              "f982.txt",
+              "f983.txt",
+              "f984.txt",
+              "f985.txt",
+              "f986.txt",
+              "f987.txt",
+              "f988.txt",
+              "f989.txt",
+              "f990.txt",
+              "f991.txt",
+              "f992.txt",
+              "f993.txt",
+              "f994.txt",
+              "f995.txt",
+              "f996.txt",
+              "f997.txt",
+              "f998.txt",
+              "f999.txt",
+              "f1000.txt",
+              "f1001.txt",
+              "f1002.txt",
+              "f1003.txt",
+              "f1004.txt",
+              "f1005.txt",
+              "f1006.txt",
+              "f1007.txt",
+              "f1008.txt",
+              "f1009.txt",
+              "f1010.txt",
+              "f1011.txt",
+              "f1012.txt",
+              "f1013.txt",
+              "f1014.txt",
+              "f1015.txt",
+              "f1016.txt",
+              "f1017.txt",
+              "f1018.txt",
+              "f1019.txt",
+              "f1020.txt",
+              "f1021.txt",
+              "f1022.txt",
+              "f1023.txt",
+              "f1024.txt",
+              "f1025.txt",
+              "f1026.txt",
+              "f1027.txt",
+              "f1028.txt",
+              "f1029.txt",
+              "f1030.txt",
+              "f1031.txt",
+              "f1032.txt",
+              "f1033.txt",
+              "f1034.txt",
+              "f1035.txt",
+              "f1036.txt",
+              "f1037.txt",
+              "f1038.txt",
+              "f1039.txt",
+              "f1040.txt",
+              "f1041.txt",
+              "f1042.txt",
+              "f1043.txt",
+              "f1044.txt",
+              "f1045.txt",
+              "f1046.txt",
+              "f1047.txt",
+              "f1048.txt",
+              "f1049.txt",
+              "f1050.txt",
+              "f1051.txt",
+              "f1052.txt",
+              "f1053.txt",
+              "f1054.txt",
+              "f1055.txt",
+              "f1056.txt",
+              "f1057.txt",
+              "f1058.txt",
+              "f1059.txt",
+              "f1060.txt",
+              "f1061.txt",
+              "f1062.txt",
+              "f1063.txt",
+              "f1064.txt",
+              "f1065.txt",
+              "f1066.txt",
+              "f1067.txt",
+              "f1068.txt",
+              "f1069.txt",
+              "f1070.txt",
+              "f1071.txt",
+              "f1072.txt",
+              "f1073.txt",
+              "f1074.txt",
+              "f1075.txt",
+              "f1076.txt",
+              "f1077.txt",
+              "f1078.txt",
+              "f1079.txt",
+              "f1080.txt",
+              "f1081.txt",
+              "f1082.txt",
+              "f1083.txt",
+              "f1084.txt",
+              "f1085.txt",
+              "f1086.txt",
+              "f1087.txt",
+              "f1088.txt",
+              "f1089.txt",
+              "f1090.txt",
+              "f1091.txt",
+              "f1092.txt",
+              "f1093.txt",
+              "f1094.txt",
+              "f1095.txt",
+              "f1096.txt",
+              "f1097.txt",
+              "f1098.txt",
+              "f1099.txt",
+              "f1100.txt",
+              "f1101.txt",
+              "f1102.txt",
+              "f1103.txt",
+              "f1104.txt",
+              "f1105.txt",
+              "f1106.txt",
+              "f1107.txt",
+              "f1108.txt",
+              "f1109.txt",
+              "f1110.txt",
+              "f1111.txt",
+              "f1112.txt",
+              "f1113.txt",
+              "f1114.txt",
+              "f1115.txt",
+              "f1116.txt",
+              "f1117.txt",
+              "f1118.txt",
+              "f1119.txt",
+              "f1120.txt",
+              "f1121.txt",
+              "f1122.txt",
+              "f1123.txt",
+              "f1124.txt",
+              "f1125.txt",
+              "f1126.txt",
+              "f1127.txt",
+              "f1128.txt",
+              "f1129.txt",
+              "f1130.txt",
+              "f1131.txt",
+              "f1132.txt",
+              "f1133.txt",
+              "f1134.txt",
+              "f1135.txt",
+              "f1136.txt",
+              "f1137.txt",
+              "f1138.txt",
+              "f1139.txt",
+              "f1140.txt",
+              "f1141.txt",
+              "f1142.txt",
+              "f1143.txt",
+              "f1144.txt",
+              "f1145.txt",
+              "f1146.txt",
+              "f1147.txt",
+              "f1148.txt",
+              "f1149.txt",
+              "f1150.txt",
+              "f1151.txt",
+              "f1152.txt",
+              "f1153.txt",
+              "f1154.txt",
+              "f1155.txt",
+              "f1156.txt",
+              "f1157.txt",
+              "f1158.txt",
+              "f1159.txt",
+              "f1160.txt",
+              "f1161.txt",
+              "f1162.txt",
+              "f1163.txt",
+              "f1164.txt",
+              "f1165.txt",
+              "f1166.txt",
+              "f1167.txt",
+              "f1168.txt",
+              "f1169.txt",
+              "f1170.txt",
+              "f1171.txt",
+              "f1172.txt",
+              "f1173.txt",
+              "f1174.txt",
+              "f1175.txt",
+              "f1176.txt",
+              "f1177.txt",
+              "f1178.txt",
+              "f1179.txt",
+              "f1180.txt",
+              "f1181.txt",
+              "f1182.txt",
+              "f1183.txt",
+              "f1184.txt",
+              "f1185.txt",
+              "f1186.txt",
+              "f1187.txt",
+              "f1188.txt",
+              "f1189.txt",
+              "f1190.txt",
+              "f1191.txt",
+              "f1192.txt",
+              "f1193.txt",
+              "f1194.txt",
+              "f1195.txt",
+              "f1196.txt",
+              "f1197.txt",
+              "f1198.txt",
+              "f1199.txt",
+              "f1200.txt",
+              "f1201.txt",
+              "f1202.txt",
+              "f1203.txt",
+              "f1204.txt",
+              "f1205.txt",
+              "f1206.txt",
+              "f1207.txt",
+              "f1208.txt",
+              "f1209.txt",
+              "f1210.txt",
+              "f1211.txt",
+              "f1212.txt",
+              "f1213.txt",
+              "f1214.txt",
+              "f1215.txt",
+              "f1216.txt",
+              "f1217.txt",
+              "f1218.txt",
+              "f1219.txt",
+              "f1220.txt",
+              "f1221.txt",
+              "f1222.txt",
+              "f1223.txt",
+              "f1224.txt",
+              "f1225.txt",
+              "f1226.txt",
+              "f1227.txt",
+              "f1228.txt",
+              "f1229.txt",
+              "f1230.txt",
+              "f1231.txt",
+              "f1232.txt",
+              "f1233.txt",
+              "f1234.txt",
+              "f1235.txt",
+              "f1236.txt",
+              "f1237.txt",
+              "f1238.txt",
+              "f1239.txt",
+              "f1240.txt",
+              "f1241.txt",
+              "f1242.txt",
+              "f1243.txt",
+              "f1244.txt",
+              "f1245.txt",
+              "f1246.txt",
+              "f1247.txt",
+              "f1248.txt",
+              "f1249.txt",
+              "f1250.txt",
+              "f1251.txt",
+              "f1252.txt",
+              "f1253.txt",
+              "f1254.txt",
+              "f1255.txt",
+              "f1256.txt",
+              "f1257.txt",
+              "f1258.txt",
+              "f1259.txt",
+              "f1260.txt",
+              "f1261.txt",
+              "f1262.txt",
+              "f1263.txt",
+              "f1264.txt",
+              "f1265.txt",
+              "f1266.txt",
+              "f1267.txt",
+              "f1268.txt",
+              "f1269.txt",
+              "f1270.txt",
+              "f1271.txt",
+              "f1272.txt",
+              "f1273.txt",
+              "f1274.txt",
+              "f1275.txt",
+              "f1276.txt",
+              "f1277.txt",
+              "f1278.txt",
+              "f1279.txt",
+              "f1280.txt",
+              "f1281.txt",
+              "f1282.txt",
+              "f1283.txt",
+              "f1284.txt",
+              "f1285.txt",
+              "f1286.txt",
+              "f1287.txt",
+              "f1288.txt",
+              "f1289.txt",
+              "f1290.txt",
+              "f1291.txt",
+              "f1292.txt",
+              "f1293.txt",
+              "f1294.txt",
+              "f1295.txt",
+              "f1296.txt",
+              "f1297.txt",
+              "f1298.txt",
+              "f1299.txt",
+              "f1300.txt",
+              "f1301.txt",
+              "f1302.txt",
+              "f1303.txt",
+              "f1304.txt",
+              "f1305.txt",
+              "f1306.txt",
+              "f1307.txt",
+              "f1308.txt",
+              "f1309.txt",
+              "f1310.txt",
+              "f1311.txt",
+              "f1312.txt",
+              "f1313.txt",
+              "f1314.txt",
+              "f1315.txt",
+              "f1316.txt",
+              "f1317.txt",
+              "f1318.txt",
+              "f1319.txt",
+              "f1320.txt",
+              "f1321.txt",
+              "f1322.txt",
+              "f1323.txt",
+              "f1324.txt",
+              "f1325.txt",
+              "f1326.txt",
+              "f1327.txt",
+              "f1328.txt",
+              "f1329.txt",
+              "f1330.txt",
+              "f1331.txt",
+              "f1332.txt",
+              "f1333.txt",
+              "f1334.txt",
+              "f1335.txt",
+              "f1336.txt",
+              "f1337.txt",
+              "f1338.txt",
+              "f1339.txt",
+              "f1340.txt",
+              "f1341.txt",
+              "f1342.txt",
+              "f1343.txt",
+              "f1344.txt",
+              "f1345.txt",
+              "f1346.txt",
+              "f1347.txt",
+              "f1348.txt",
+              "f1349.txt",
+              "f1350.txt",
+              "f1351.txt",
+              "f1352.txt",
+              "f1353.txt",
+              "f1354.txt",
+              "f1355.txt",
+              "f1356.txt",
+              "f1357.txt",
+              "f1358.txt",
+              "f1359.txt",
+              "f1360.txt",
+              "f1361.txt",
+              "f1362.txt",
+              "f1363.txt",
+              "f1364.txt",
+              "f1365.txt",
+              "f1366.txt",
+              "f1367.txt",
+              "f1368.txt",
+              "f1369.txt",
+              "f1370.txt",
+              "f1371.txt",
+              "f1372.txt",
+              "f1373.txt",
+              "f1374.txt",
+              "f1375.txt",
+              "f1376.txt",
+              "f1377.txt",
+              "f1378.txt",
+              "f1379.txt",
+              "f1380.txt",
+              "f1381.txt",
+              "f1382.txt",
+              "f1383.txt",
+              "f1384.txt",
+              "f1385.txt",
+              "f1386.txt",
+              "f1387.txt",
+              "f1388.txt",
+              "f1389.txt",
+              "f1390.txt",
+              "f1391.txt",
+              "f1392.txt",
+              "f1393.txt",
+              "f1394.txt",
+              "f1395.txt",
+              "f1396.txt",
+              "f1397.txt",
+              "f1398.txt",
+              "f1399.txt",
+              "f1400.txt",
+              "f1401.txt",
+              "f1402.txt",
+              "f1403.txt",
+              "f1404.txt",
+              "f1405.txt",
+              "f1406.txt",
+              "f1407.txt",
+              "f1408.txt",
+              "f1409.txt",
+              "f1410.txt",
+              "f1411.txt",
+              "f1412.txt",
+              "f1413.txt",
+              "f1414.txt",
+              "f1415.txt",
+              "f1416.txt",
+              "f1417.txt",
+              "f1418.txt",
+              "f1419.txt",
+              "f1420.txt",
+              "f1421.txt",
+              "f1422.txt",
+              "f1423.txt",
+              "f1424.txt",
+              "f1425.txt",
+              "f1426.txt",
+              "f1427.txt",
+              "f1428.txt",
+              "f1429.txt",
+              "f1430.txt",
+              "f1431.txt",
+              "f1432.txt",
+              "f1433.txt",
+              "f1434.txt",
+              "f1435.txt",
+              "f1436.txt",
+              "f1437.txt",
+              "f1438.txt",
+              "f1439.txt",
+              "f1440.txt",
+              "f1441.txt",
+              "f1442.txt",
+              "f1443.txt",
+              "f1444.txt",
+              "f1445.txt",
+              "f1446.txt",
+              "f1447.txt",
+              "f1448.txt",
+              "f1449.txt",
+              "f1450.txt",
+              "f1451.txt",
+              "f1452.txt",
+              "f1453.txt",
+              "f1454.txt",
+              "f1455.txt",
+              "f1456.txt",
+              "f1457.txt",
+              "f1458.txt",
+              "f1459.txt",
+              "f1460.txt",
+              "f1461.txt",
+              "f1462.txt",
+              "f1463.txt",
+              "f1464.txt",
+              "f1465.txt",
+              "f1466.txt",
+              "f1467.txt",
+              "f1468.txt",
+              "f1469.txt",
+              "f1470.txt",
+              "f1471.txt",
+              "f1472.txt",
+              "f1473.txt",
+              "f1474.txt",
+              "f1475.txt",
+              "f1476.txt",
+              "f1477.txt",
+              "f1478.txt",
+              "f1479.txt",
+              "f1480.txt",
+              "f1481.txt",
+              "f1482.txt",
+              "f1483.txt",
+              "f1484.txt",
+              "f1485.txt",
+              "f1486.txt",
+              "f1487.txt",
+              "f1488.txt",
+              "f1489.txt",
+              "f1490.txt",
+              "f1491.txt",
+              "f1492.txt",
+              "f1493.txt",
+              "f1494.txt",
+              "f1495.txt",
+              "f1496.txt",
+              "f1497.txt",
+              "f1498.txt",
+              "f1499.txt",
+              "f1500.txt",
+              "f1501.txt",
+              "f1502.txt",
+              "f1503.txt",
+              "f1504.txt",
+              "f1505.txt",
+              "f1506.txt",
+              "f1507.txt",
+              "f1508.txt",
+              "f1509.txt",
+              "f1510.txt",
+              "f1511.txt",
+              "f1512.txt",
+              "f1513.txt",
+              "f1514.txt",
+              "f1515.txt",
+              "f1516.txt",
+              "f1517.txt",
+              "f1518.txt",
+              "f1519.txt",
+              "f1520.txt",
+              "f1521.txt",
+              "f1522.txt",
+              "f1523.txt",
+              "f1524.txt",
+              "f1525.txt",
+              "f1526.txt",
+              "f1527.txt",
+              "f1528.txt",
+              "f1529.txt",
+              "f1530.txt",
+              "f1531.txt",
+              "f1532.txt",
+              "f1533.txt",
+              "f1534.txt",
+              "f1535.txt",
+              "f1536.txt",
+              "f1537.txt",
+              "f1538.txt",
+              "f1539.txt",
+              "f1540.txt",
+              "f1541.txt",
+              "f1542.txt",
+              "f1543.txt",
+              "f1544.txt",
+              "f1545.txt",
+              "f1546.txt",
+              "f1547.txt",
+              "f1548.txt",
+              "f1549.txt",
+              "f1550.txt",
+              "f1551.txt",
+              "f1552.txt",
+              "f1553.txt",
+              "f1554.txt",
+              "f1555.txt",
+              "f1556.txt",
+              "f1557.txt",
+              "f1558.txt",
+              "f1559.txt",
+              "f1560.txt",
+              "f1561.txt",
+              "f1562.txt",
+              "f1563.txt",
+              "f1564.txt",
+              "f1565.txt",
+              "f1566.txt",
+              "f1567.txt",
+              "f1568.txt",
+              "f1569.txt",
+              "f1570.txt",
+              "f1571.txt",
+              "f1572.txt",
+              "f1573.txt",
+              "f1574.txt",
+              "f1575.txt",
+              "f1576.txt",
+              "f1577.txt",
+              "f1578.txt",
+              "f1579.txt",
+              "f1580.txt",
+              "f1581.txt",
+              "f1582.txt",
+              "f1583.txt",
+              "f1584.txt",
+              "f1585.txt",
+              "f1586.txt",
+              "f1587.txt",
+              "f1588.txt",
+              "f1589.txt",
+              "f1590.txt",
+              "f1591.txt",
+              "f1592.txt",
+              "f1593.txt",
+              "f1594.txt",
+              "f1595.txt",
+              "f1596.txt",
+              "f1597.txt",
+              "f1598.txt",
+              "f1599.txt",
+              "f1600.txt",
+              "f1601.txt",
+              "f1602.txt",
+              "f1603.txt",
+              "f1604.txt",
+              "f1605.txt",
+              "f1606.txt",
+              "f1607.txt",
+              "f1608.txt",
+              "f1609.txt",
+              "f1610.txt",
+              "f1611.txt",
+              "f1612.txt",
+              "f1613.txt",
+              "f1614.txt",
+              "f1615.txt",
+              "f1616.txt",
+              "f1617.txt",
+              "f1618.txt",
+              "f1619.txt",
+              "f1620.txt",
+              "f1621.txt",
+              "f1622.txt",
+              "f1623.txt",
+              "f1624.txt",
+              "f1625.txt",
+              "f1626.txt",
+              "f1627.txt",
+              "f1628.txt",
+              "f1629.txt",
+              "f1630.txt",
+              "f1631.txt",
+              "f1632.txt",
+              "f1633.txt",
+              "f1634.txt",
+              "f1635.txt",
+              "f1636.txt",
+              "f1637.txt",
+              "f1638.txt",
+              "f1639.txt",
+              "f1640.txt",
+              "f1641.txt",
+              "f1642.txt",
+              "f1643.txt",
+              "f1644.txt",
+              "f1645.txt",
+              "f1646.txt",
+              "f1647.txt",
+              "f1648.txt",
+              "f1649.txt",
+              "f1650.txt",
+              "f1651.txt",
+              "f1652.txt",
+              "f1653.txt",
+              "f1654.txt",
+              "f1655.txt",
+              "f1656.txt",
+              "f1657.txt",
+              "f1658.txt",
+              "f1659.txt",
+              "f1660.txt",
+              "f1661.txt",
+              "f1662.txt",
+              "f1663.txt",
+              "f1664.txt",
+              "f1665.txt",
+              "f1666.txt",
+              "f1667.txt",
+              "f1668.txt",
+              "f1669.txt",
+              "f1670.txt",
+              "f1671.txt",
+              "f1672.txt",
+              "f1673.txt",
+              "f1674.txt",
+              "f1675.txt",
+              "f1676.txt",
+              "f1677.txt",
+              "f1678.txt",
+              "f1679.txt",
+              "f1680.txt",
+              "f1681.txt",
+              "f1682.txt",
+              "f1683.txt",
+              "f1684.txt",
+              "f1685.txt",
+              "f1686.txt",
+              "f1687.txt",
+              "f1688.txt",
+              "f1689.txt",
+              "f1690.txt",
+              "f1691.txt",
+              "f1692.txt",
+              "f1693.txt",
+              "f1694.txt",
+              "f1695.txt",
+              "f1696.txt",
+              "f1697.txt",
+              "f1698.txt",
+              "f1699.txt",
+              "f1700.txt",
+              "f1701.txt",
+              "f1702.txt",
+              "f1703.txt",
+              "f1704.txt",
+              "f1705.txt",
+              "f1706.txt",
+              "f1707.txt",
+              "f1708.txt",
+              "f1709.txt",
+              "f1710.txt",
+              "f1711.txt",
+              "f1712.txt",
+              "f1713.txt",
+              "f1714.txt",
+              "f1715.txt",
+              "f1716.txt",
+              "f1717.txt",
+              "f1718.txt",
+              "f1719.txt",
+              "f1720.txt",
+              "f1721.txt",
+              "f1722.txt",
+              "f1723.txt",
+              "f1724.txt",
+              "f1725.txt",
+              "f1726.txt",
+              "f1727.txt",
+              "f1728.txt",
+              "f1729.txt",
+              "f1730.txt",
+              "f1731.txt",
+              "f1732.txt",
+              "f1733.txt",
+              "f1734.txt",
+              "f1735.txt",
+              "f1736.txt",
+              "f1737.txt",
+              "f1738.txt",
+              "f1739.txt",
+              "f1740.txt",
+              "f1741.txt",
+              "f1742.txt",
+              "f1743.txt",
+              "f1744.txt",
+              "f1745.txt",
+              "f1746.txt",
+              "f1747.txt",
+              "f1748.txt",
+              "f1749.txt",
+              "f1750.txt",
+              "f1751.txt",
+              "f1752.txt",
+              "f1753.txt",
+              "f1754.txt",
+              "f1755.txt",
+              "f1756.txt",
+              "f1757.txt",
+              "f1758.txt",
+              "f1759.txt",
+              "f1760.txt",
+              "f1761.txt",
+              "f1762.txt",
+              "f1763.txt",
+              "f1764.txt",
+              "f1765.txt",
+              "f1766.txt",
+              "f1767.txt",
+              "f1768.txt",
+              "f1769.txt",
+              "f1770.txt",
+              "f1771.txt",
+              "f1772.txt",
+              "f1773.txt",
+              "f1774.txt",
+              "f1775.txt",
+              "f1776.txt",
+              "f1777.txt",
+              "f1778.txt",
+              "f1779.txt",
+              "f1780.txt",
+              "f1781.txt",
+              "f1782.txt",
+              "f1783.txt",
+              "f1784.txt",
+              "f1785.txt",
+              "f1786.txt",
+              "f1787.txt",
+              "f1788.txt",
+              "f1789.txt",
+              "f1790.txt",
+              "f1791.txt",
+              "f1792.txt",
+              "f1793.txt",
+              "f1794.txt",
+              "f1795.txt",
+              "f1796.txt",
+              "f1797.txt",
+              "f1798.txt",
+              "f1799.txt",
+              "f1800.txt",
+              "f1801.txt",
+              "f1802.txt",
+              "f1803.txt",
+              "f1804.txt",
+              "f1805.txt",
+              "f1806.txt",
+              "f1807.txt",
+              "f1808.txt",
+              "f1809.txt",
+              "f1810.txt",
+              "f1811.txt",
+              "f1812.txt",
+              "f1813.txt",
+              "f1814.txt",
+              "f1815.txt",
+              "f1816.txt",
+              "f1817.txt",
+              "f1818.txt",
+              "f1819.txt",
+              "f1820.txt",
+              "f1821.txt",
+              "f1822.txt",
+              "f1823.txt",
+              "f1824.txt",
+              "f1825.txt",
+              "f1826.txt",
+              "f1827.txt",
+              "f1828.txt",
+              "f1829.txt",
+              "f1830.txt",
+              "f1831.txt",
+              "f1832.txt",
+              "f1833.txt",
+              "f1834.txt",
+              "f1835.txt",
+              "f1836.txt",
+              "f1837.txt",
+              "f1838.txt",
+              "f1839.txt",
+              "f1840.txt",
+              "f1841.txt",
+              "f1842.txt",
+              "f1843.txt",
+              "f1844.txt",
+              "f1845.txt",
+              "f1846.txt",
+              "f1847.txt",
+              "f1848.txt",
+              "f1849.txt",
+              "f1850.txt",
+              "f1851.txt",
+              "f1852.txt",
+              "f1853.txt",
+              "f1854.txt",
+              "f1855.txt",
+              "f1856.txt",
+              "f1857.txt",
+              "f1858.txt",
+              "f1859.txt",
+              "f1860.txt",
+              "f1861.txt",
+              "f1862.txt",
+              "f1863.txt",
+              "f1864.txt",
+              "f1865.txt",
+              "f1866.txt",
+              "f1867.txt",
+              "f1868.txt",
+              "f1869.txt",
+              "f1870.txt",
+              "f1871.txt",
+              "f1872.txt",
+              "f1873.txt",
+              "f1874.txt",
+              "f1875.txt",
+              "f1876.txt",
+              "f1877.txt",
+              "f1878.txt",
+              "f1879.txt",
+              "f1880.txt",
+              "f1881.txt",
+              "f1882.txt",
+              "f1883.txt",
+              "f1884.txt",
+              "f1885.txt",
+              "f1886.txt",
+              "f1887.txt",
+              "f1888.txt",
+              "f1889.txt",
+              "f1890.txt",
+              "f1891.txt",
+              "f1892.txt",
+              "f1893.txt",
+              "f1894.txt",
+              "f1895.txt",
+              "f1896.txt",
+              "f1897.txt",
+              "f1898.txt",
+              "f1899.txt",
+              "f1900.txt",
+              "f1901.txt",
+              "f1902.txt",
+              "f1903.txt",
+              "f1904.txt",
+              "f1905.txt",
+              "f1906.txt",
+              "f1907.txt",
+              "f1908.txt",
+              "f1909.txt",
+              "f1910.txt",
+              "f1911.txt",
+              "f1912.txt",
+              "f1913.txt",
+              "f1914.txt",
+              "f1915.txt",
+              "f1916.txt",
+              "f1917.txt",
+              "f1918.txt",
+              "f1919.txt",
+              "f1920.txt",
+              "f1921.txt",
+              "f1922.txt",
+              "f1923.txt",
+              "f1924.txt",
+              "f1925.txt",
+              "f1926.txt",
+              "f1927.txt",
+              "f1928.txt",
+              "f1929.txt",
+              "f1930.txt",
+              "f1931.txt",
+              "f1932.txt",
+              "f1933.txt",
+              "f1934.txt",
+              "f1935.txt",
+              "f1936.txt",
+              "f1937.txt",
+              "f1938.txt",
+              "f1939.txt",
+              "f1940.txt",
+              "f1941.txt",
+              "f1942.txt",
+              "f1943.txt",
+              "f1944.txt",
+              "f1945.txt",
+              "f1946.txt",
+              "f1947.txt",
+              "f1948.txt",
+              "f1949.txt",
+              "f1950.txt",
+              "f1951.txt",
+              "f1952.txt",
+              "f1953.txt",
+              "f1954.txt",
+              "f1955.txt",
+              "f1956.txt",
+              "f1957.txt",
+              "f1958.txt",
+              "f1959.txt",
+              "f1960.txt",
+              "f1961.txt",
+              "f1962.txt",
+              "f1963.txt",
+              "f1964.txt",
+              "f1965.txt",
+              "f1966.txt",
+              "f1967.txt",
+              "f1968.txt",
+              "f1969.txt",
+              "f1970.txt",
+              "f1971.txt",
+              "f1972.txt",
+              "f1973.txt",
+              "f1974.txt",
+              "f1975.txt",
+              "f1976.txt",
+              "f1977.txt",
+              "f1978.txt",
+              "f1979.txt",
+              "f1980.txt",
+              "f1981.txt",
+              "f1982.txt",
+              "f1983.txt",
+              "f1984.txt",
+              "f1985.txt",
+              "f1986.txt",
+              "f1987.txt",
+              "f1988.txt",
+              "f1989.txt",
+              "f1990.txt",
+              "f1991.txt",
+              "f1992.txt",
+              "f1993.txt",
+              "f1994.txt",
+              "f1995.txt",
+              "f1996.txt",
+              "f1997.txt",
+              "f1998.txt",
+              "f1999.txt",
+              "f2000.txt"
+            ]
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "stage.from-subdir",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n",
+            "repo/sub/keep.txt": "keep\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n"
+          }
+        }
+      ],
+      "sessionCwd": "repo/sub",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "paths": [
+              "README.md"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "unstage.paths",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n",
+            "repo/notes.txt": "hello\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/unstage",
+          "body": {
+            "paths": [
+              "README.md"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "unstage.all",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n",
+            "repo/notes.txt": "hello\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/unstage",
+          "body": {
+            "all": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "unstage.unborn-head",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/unstage",
+          "body": {
+            "paths": [
+              "a.txt"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "unstage.all-unborn-head",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/unstage",
+          "body": {
+            "all": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "discard.tracked-and-untracked",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n",
+            "repo/notes.txt": "hello\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/discard",
+          "body": {
+            "paths": [
+              "README.md",
+              "notes.txt"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "discard.untracked-dir",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/tmp/a.txt": "temporary\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/discard",
+          "body": {
+            "paths": [
+              "tmp/a.txt"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "discard.outside-workspace",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n",
+            "repo/sub/keep.txt": "keep\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n"
+          }
+        }
+      ],
+      "sessionCwd": "repo/sub",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/discard",
+          "body": {
+            "paths": [
+              "README.md"
+            ]
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "discard.errors",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/discard",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/git/discard",
+          "body": {
+            "paths": [
+              "../escape.txt"
+            ]
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "commit.success",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nchanged\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/commit",
+          "body": {
+            "message": "feat: change readme"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        },
+        {
+          "method": "GET",
+          "path": "/git/log"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "commit.multiline",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/commit",
+          "body": {
+            "message": "subject line\n\nbody first\nbody second\n"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/log"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "commit.errors",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/commit",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/git/commit",
+          "body": {
+            "message": 5
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/commit",
+          "body": {
+            "message": ""
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/commit",
+          "body": {
+            "message": "   "
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/commit",
+          "body": {
+            "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/commit",
+          "body": {
+            "message": "nothing staged"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "branches.list",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "feature/x"
+          ]
+        },
+        {
+          "files": {
+            "repo/feature.txt": "feature\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "feature"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/branches"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "branches.list-mixed-case",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "Zeta"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "alpha"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "Beta"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/branches"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "branches.switch",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "feature"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/branches/switch",
+          "body": {
+            "name": "feature"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "branches.switch-stash",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "feature"
+          ]
+        },
+        {
+          "files": {
+            "repo/feature.txt": "feature\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "feature"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nlocal change\n",
+            "repo/scratch.txt": "untracked\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/branches/switch",
+          "body": {
+            "name": "feature",
+            "stash": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "branches.switch-force",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "feature"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nfeature version\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "feature"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nlocal change\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/branches/switch",
+          "body": {
+            "name": "feature",
+            "force": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "branches.switch-dirty",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "feature"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nfeature version\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "feature"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\nlocal change\n"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/branches/switch",
+          "body": {
+            "name": "feature"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "branches.create",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/branches/create",
+          "body": {
+            "name": "feature/x"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/branches"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "branches.create-start-point",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "first"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\ntwo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "second"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/branches/create",
+          "body": {
+            "name": "topic",
+            "startPoint": "HEAD~1"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/branches"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "branches.errors",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "feature"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/branches/switch",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/git/branches/switch",
+          "body": {
+            "name": "   "
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/branches/switch",
+          "body": {
+            "name": "ghost"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/branches/create",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/git/branches/create",
+          "body": {
+            "name": "bad name"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/branches/create",
+          "body": {
+            "name": "feature"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/branches/create",
+          "body": {
+            "name": "topic",
+            "startPoint": "abc"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "log.default",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "first"
+          ]
+        },
+        {
+          "files": {
+            "repo/b.txt": "two\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "second"
+          ]
+        },
+        {
+          "files": {
+            "repo/c.txt": "three\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "third"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/log"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "log.limit-and-skip",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "first"
+          ]
+        },
+        {
+          "files": {
+            "repo/b.txt": "two\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "second"
+          ]
+        },
+        {
+          "files": {
+            "repo/c.txt": "three\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "third"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/log?limit=2"
+        },
+        {
+          "method": "GET",
+          "path": "/git/log?skip=2"
+        },
+        {
+          "method": "GET",
+          "path": "/git/log?limit=2&skip=1"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "log.coercions",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/a.txt": "one\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "first"
+          ]
+        },
+        {
+          "files": {
+            "repo/b.txt": "two\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "second"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/log?limit=abc&skip=xyz"
+        },
+        {
+          "method": "GET",
+          "path": "/git/log?limit=-5&skip=-1"
+        },
+        {
+          "method": "GET",
+          "path": "/git/log?limit=999"
+        },
+        {
+          "method": "GET",
+          "path": "/git/log?limit=1.9&skip=0.5"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "log.empty-repo",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/log"
+        },
+        {
+          "method": "GET",
+          "path": "/git/log?skip=1"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "commit.detail",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/old.txt": "one\ntwo\nthree\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "first"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "mv",
+            "old.txt",
+            "new.txt"
+          ]
+        },
+        {
+          "files": {
+            "repo/new.txt": "one\ntwo\nthree\nfour\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "rename and edit",
+            "-m",
+            "body first\nbody second"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/commit?sha=<sha:HEAD>"
+        }
+      ],
+      "expectHooks": [],
+      "refs": [
+        "HEAD"
+      ]
+    },
+    {
+      "name": "commit.detail-errors",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/commit"
+        },
+        {
+          "method": "GET",
+          "path": "/git/commit?sha="
+        },
+        {
+          "method": "GET",
+          "path": "/git/commit?sha=zzz"
+        },
+        {
+          "method": "GET",
+          "path": "/git/commit?sha=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "push.set-upstream",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/push",
+          "body": {}
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "push.normal",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/local.txt": "local\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "local"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/push",
+          "body": {}
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        },
+        {
+          "method": "POST",
+          "path": "/git/push",
+          "body": {
+            "setUpstream": true
+          }
+        }
+      ],
+      "expectHooks": [
+        "git_changed",
+        "git_changed"
+      ]
+    },
+    {
+      "name": "push.no-origin",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/push",
+          "body": {}
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "push.detached",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "checkout",
+            "-q",
+            "--detach"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/push",
+          "body": {}
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "push.force",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "clone",
+            "-q",
+            "<root>/remote.git",
+            "other"
+          ]
+        },
+        {
+          "files": {
+            "other/other.txt": "remote side\n"
+          }
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "remote"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "push",
+            "-q"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "fetch",
+            "-q",
+            "origin"
+          ]
+        },
+        {
+          "files": {
+            "repo/local.txt": "local\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "local"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/push",
+          "body": {
+            "force": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "push.force-stale",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "clone",
+            "-q",
+            "<root>/remote.git",
+            "other"
+          ]
+        },
+        {
+          "files": {
+            "other/other.txt": "remote side\n"
+          }
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "remote"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "push",
+            "-q"
+          ]
+        },
+        {
+          "files": {
+            "repo/local.txt": "local\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "local"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/push",
+          "body": {
+            "force": true
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "pull.up-to-date",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/pull"
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "pull.fast-forward",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "clone",
+            "-q",
+            "<root>/remote.git",
+            "other"
+          ]
+        },
+        {
+          "files": {
+            "other/other.txt": "remote side\n"
+          }
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "remote"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "push",
+            "-q"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/pull"
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "pull.errors",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/pull"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "pull.diverged",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "--bare",
+            "-b",
+            "main",
+            "remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "<root>/remote.git"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "push",
+            "-q",
+            "-u",
+            "origin",
+            "main"
+          ]
+        },
+        {
+          "cwd": ".",
+          "args": [
+            "clone",
+            "-q",
+            "<root>/remote.git",
+            "other"
+          ]
+        },
+        {
+          "files": {
+            "other/other.txt": "remote side\n"
+          }
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "remote"
+          ]
+        },
+        {
+          "cwd": "other",
+          "args": [
+            "push",
+            "-q"
+          ]
+        },
+        {
+          "files": {
+            "repo/local.txt": "local\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "local"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/pull"
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "resolve.mark",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "base\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "base"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "side"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "side\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "side"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "main\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "main"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "merge",
+            "-q",
+            "side"
+          ],
+          "tolerateFailure": true
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/resolve",
+          "body": {
+            "path": "conflict.txt"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "resolve.ours",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "base\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "base"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "side"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "side\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "side"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "main\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "main"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "merge",
+            "-q",
+            "side"
+          ],
+          "tolerateFailure": true
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/resolve",
+          "body": {
+            "path": "conflict.txt",
+            "side": "ours"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "resolve.theirs",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "base\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "base"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "side"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "side\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "side"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "main\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "main"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "merge",
+            "-q",
+            "side"
+          ],
+          "tolerateFailure": true
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/resolve",
+          "body": {
+            "path": "conflict.txt",
+            "side": "theirs"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/status"
+        }
+      ],
+      "expectHooks": [
+        "git_changed"
+      ]
+    },
+    {
+      "name": "resolve.errors",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/README.md": "# repo\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "init"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/resolve",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/git/resolve",
+          "body": {
+            "path": "   "
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/resolve",
+          "body": {
+            "path": "README.md",
+            "side": "both"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/git/resolve",
+          "body": {
+            "path": "../escape.txt",
+            "side": "mark"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "resolve.outside-workspace",
+      "files": {},
+      "setup": [
+        {
+          "cwd": ".",
+          "args": [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            "repo"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "base\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "base"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "-c",
+            "side"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "side\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "side"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "switch",
+            "-q",
+            "main"
+          ]
+        },
+        {
+          "files": {
+            "repo/conflict.txt": "main\n"
+          }
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "add",
+            "-A"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "commit",
+            "-q",
+            "-m",
+            "main"
+          ]
+        },
+        {
+          "cwd": "repo",
+          "args": [
+            "merge",
+            "-q",
+            "side"
+          ],
+          "tolerateFailure": true
+        },
+        {
+          "files": {
+            "repo/sub/keep.txt": "keep\n"
+          }
+        }
+      ],
+      "sessionCwd": "repo/sub",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/git/resolve",
+          "body": {
+            "path": "conflict.txt",
+            "side": "mark"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "no-session",
+      "files": {
+        "repo/placeholder.txt": "no session\n"
+      },
+      "setup": [],
+      "sessionCwd": null,
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/git/status"
+        },
+        {
+          "method": "POST",
+          "path": "/git/stage",
+          "body": {
+            "all": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/git/branches"
+        }
+      ],
+      "expectHooks": []
+    }
+  ]
+}

@@ -1,0 +1,2998 @@
+{
+  "token": "rewind-routes-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "plan.code",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": true
+          },
+          "capture": {
+            "planId": "planId"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"planId\":\"<planId>\",\"mode\":\"code\",\"checkpoint\":{\"id\":\"cp1\",\"label\":\"改 a\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"messageIndex\":0},\"cwd\":\"<root>/workspace\",\"files\":[{\"path\":\"a.txt\",\"action\":\"restore\",\"target\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"bytes\":3,\"added\":1,\"removed\":1},{\"path\":\"c.txt\",\"action\":\"unchanged\"},{\"path\":\"bin.dat\",\"action\":\"restore\",\"target\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\",\"bytes\":7},{\"path\":\"b.txt\",\"action\":\"delete\",\"bytes\":9,\"target\":null}],\"skipped\":[],\"conversation\":{\"dropMessages\":4,\"totalMessages\":4},\"warnings\":[],\"requiresForce\":false}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "plan.defaults-to-both-and-dry-run",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"planId\":\"<planId>\",\"mode\":\"both\",\"checkpoint\":{\"id\":\"cp1\",\"label\":\"改 a\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"messageIndex\":0},\"cwd\":\"<root>/workspace\",\"files\":[{\"path\":\"a.txt\",\"action\":\"restore\",\"target\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"bytes\":3,\"added\":1,\"removed\":1},{\"path\":\"c.txt\",\"action\":\"unchanged\"},{\"path\":\"bin.dat\",\"action\":\"restore\",\"target\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\",\"bytes\":7},{\"path\":\"b.txt\",\"action\":\"delete\",\"bytes\":9,\"target\":null}],\"skipped\":[],\"conversation\":{\"dropMessages\":4,\"totalMessages\":4},\"warnings\":[],\"requiresForce\":false}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "plan.keep-new-files",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": true,
+            "keepNewFiles": true
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"planId\":\"<planId>\",\"mode\":\"code\",\"checkpoint\":{\"id\":\"cp1\",\"label\":\"改 a\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"messageIndex\":0},\"cwd\":\"<root>/workspace\",\"files\":[{\"path\":\"a.txt\",\"action\":\"restore\",\"target\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"bytes\":3,\"added\":1,\"removed\":1},{\"path\":\"c.txt\",\"action\":\"unchanged\"},{\"path\":\"bin.dat\",\"action\":\"restore\",\"target\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\",\"bytes\":7},{\"path\":\"b.txt\",\"action\":\"unchanged\"}],\"skipped\":[],\"conversation\":{\"dropMessages\":4,\"totalMessages\":4},\"warnings\":[],\"requiresForce\":false}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "plan.conversation-without-snapshot",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp-nosnap",
+            "mode": "conversation"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"planId\":\"<planId>\",\"mode\":\"conversation\",\"checkpoint\":{\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"messageIndex\":4},\"cwd\":\"<root>/workspace\",\"files\":[],\"skipped\":[],\"conversation\":{\"dropMessages\":0,\"totalMessages\":4},\"warnings\":[],\"requiresForce\":false}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "plan.errors",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "  "
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "nowhere"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "filePath": "../escape.jsonl"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp-nosnap",
+            "mode": "code"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"checkpointId is required.\"}}"
+          },
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"checkpointId is required.\"}}"
+          },
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"checkpoint_not_found\",\"message\":\"Checkpoint not found in this session.\"}}"
+          },
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"No session to rewind.\"}}"
+          },
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"no_snapshot\",\"message\":\"该检查点没有文件快照，无法回滚代码（可仅回滚对话）。\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "plan.cwd-changed",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/elsewhere"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": true
+          },
+          "capture": {
+            "planId": "planId"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 409,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"cwd_changed\",\"message\":\"会话工作目录已变化，无法回滚代码（worktree 可能已切换）。\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/elsewhere\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "plan.snapshot-expired",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/gone.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": true
+          },
+          "capture": {
+            "planId": "planId"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"snapshot_expired\",\"message\":\"该检查点的文件快照已过期，无法回滚代码。\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/gone.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "plan.conflict-needs-force",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": true
+          },
+          "capture": {
+            "planId": "planId"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": false,
+            "planId": "<planId>"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"planId\":\"<planId>\",\"mode\":\"code\",\"checkpoint\":{\"id\":\"cp1\",\"label\":\"改 a\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"messageIndex\":0},\"cwd\":\"<root>/workspace\",\"files\":[{\"path\":\"a.txt\",\"action\":\"restore\",\"target\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"bytes\":3,\"added\":1,\"removed\":1,\"conflict\":\"modified_on_disk\"},{\"path\":\"c.txt\",\"action\":\"unchanged\"},{\"path\":\"bin.dat\",\"action\":\"restore\",\"target\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\",\"bytes\":7,\"conflict\":\"modified_on_disk\"},{\"path\":\"b.txt\",\"action\":\"delete\",\"bytes\":9,\"target\":null}],\"skipped\":[],\"conversation\":{\"dropMessages\":4,\"totalMessages\":4},\"warnings\":[\"无法确认 b.txt 是否被外部修改过（快照基线缺失）。\"],\"requiresForce\":true}"
+          },
+          {
+            "status": 409,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"needs_force\",\"message\":\"存在被外部修改过的文件，需要确认覆盖后才能回滚。\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "apply.code",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": true
+          },
+          "capture": {
+            "planId": "planId"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": false,
+            "planId": "<planId>"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"planId\":\"<planId>\",\"mode\":\"code\",\"checkpoint\":{\"id\":\"cp1\",\"label\":\"改 a\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"messageIndex\":0},\"cwd\":\"<root>/workspace\",\"files\":[{\"path\":\"a.txt\",\"action\":\"restore\",\"target\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"bytes\":3,\"added\":1,\"removed\":1},{\"path\":\"c.txt\",\"action\":\"unchanged\"},{\"path\":\"bin.dat\",\"action\":\"restore\",\"target\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\",\"bytes\":7},{\"path\":\"b.txt\",\"action\":\"delete\",\"bytes\":9,\"target\":null}],\"skipped\":[],\"conversation\":{\"dropMessages\":4,\"totalMessages\":4},\"warnings\":[],\"requiresForce\":false}"
+          },
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"rewindId\":\"<rewindId>\",\"applied\":2,\"deleted\":1}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v1\n",
+          "workspace/bin.dat": "\u0000bin-v1",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n{\"type\":\"rewind\",\"id\":\"<entryId>\",\"parentId\":\"title1\",\"timestamp\":\"<ts>\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"journal\":\"<rewindId>\",\"sourceSessionId\":\"contract-session\",\"fileCount\":3}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/journal/<rewindId>.json": "{\"version\":1,\"rewindId\":\"<rewindId>\",\"createdAt\":\"<ts>\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"bin.dat\",\"before\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\",\"after\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "apply.plan-expired",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": false
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "mode": "code",
+            "dryRun": false,
+            "planId": "plan-nope-0000"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"plan_expired\",\"message\":\"预览已过期，请重新预览后再回滚。\"}}"
+          },
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"plan_expired\",\"message\":\"预览已过期，请重新预览后再回滚。\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "apply.both-derives-a-session",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "dryRun": true
+          },
+          "capture": {
+            "planId": "planId"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1",
+            "dryRun": false,
+            "planId": "<planId>"
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"planId\":\"<planId>\",\"mode\":\"both\",\"checkpoint\":{\"id\":\"cp1\",\"label\":\"改 a\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"messageIndex\":0},\"cwd\":\"<root>/workspace\",\"files\":[{\"path\":\"a.txt\",\"action\":\"restore\",\"target\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"bytes\":3,\"added\":1,\"removed\":1},{\"path\":\"c.txt\",\"action\":\"unchanged\"},{\"path\":\"bin.dat\",\"action\":\"restore\",\"target\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\",\"bytes\":7},{\"path\":\"b.txt\",\"action\":\"delete\",\"bytes\":9,\"target\":null}],\"skipped\":[],\"conversation\":{\"dropMessages\":4,\"totalMessages\":4},\"warnings\":[],\"requiresForce\":false}"
+          },
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"rewindId\":\"<rewindId>\",\"applied\":2,\"deleted\":1,\"id\":\"<derivedId>\",\"filePath\":\"<derivedFile>\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\",\"title\":\"回滚源会话（回滚）\"}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v1\n",
+          "workspace/bin.dat": "\u0000bin-v1",
+          "workspace/c.txt": "same\n",
+          "sessions/<derivedSessionFile>": "{\"type\":\"session\",\"version\":2,\"id\":\"<derivedId>\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\",\"parentSessionId\":\"contract-session\",\"rootSessionId\":\"contract-session\",\"snapshotOwnerId\":\"contract-session\"}\n{\"type\":\"title\",\"id\":\"<entryId>\",\"parentId\":null,\"timestamp\":\"<ts>\",\"title\":\"回滚源会话（回滚）\"}\n{\"type\":\"rewind\",\"id\":\"<entryId>\",\"parentId\":\"<entryId>\",\"timestamp\":\"<ts>\",\"checkpointId\":\"cp1\",\"mode\":\"both\",\"journal\":\"<rewindId>\",\"derivedSessionId\":\"<derivedId>\",\"sourceSessionId\":\"contract-session\",\"fileCount\":3}\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/journal/<rewindId>.json": "{\"version\":1,\"rewindId\":\"<rewindId>\",\"createdAt\":\"<ts>\",\"mode\":\"both\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"bin.dat\",\"before\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\",\"after\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<derivedFile>\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "undoable.none",
+      "tree": {
+        "workspace/a.txt": "v2\n",
+        "workspace/b.txt": "new-file\n",
+        "workspace/c.txt": "same\n",
+        "workspace/bin.dat": "\u0000bin-v2",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-src.jsonl",
+        "cwd": "<root>/workspace",
+        "entries": [
+          {
+            "type": "checkpoint",
+            "id": "cp1",
+            "timestamp": "2026-01-01T00:00:01.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "改 a",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp1.json",
+              "count": 3,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts1",
+            "parentId": "cp1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "turnId": "t1",
+            "text": "改 a"
+          },
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": "ts1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te1",
+            "parentId": "m2",
+            "timestamp": "2026-01-01T00:00:03.000Z",
+            "turnId": "t1",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp2",
+            "timestamp": "2026-01-01T00:00:04.000Z",
+            "auto": true,
+            "turnId": "t1",
+            "label": "再来",
+            "fileChanges": [],
+            "snapshot": {
+              "ownerId": "contract-session",
+              "file": "index/cp2.json",
+              "count": 4,
+              "bytes": 0,
+              "cwd": "<root>/workspace"
+            }
+          },
+          {
+            "type": "turn_start",
+            "id": "ts2",
+            "parentId": "cp2",
+            "timestamp": "2026-01-01T00:00:05.000Z",
+            "turnId": "t2",
+            "text": "再来"
+          },
+          {
+            "type": "message",
+            "id": "m3",
+            "parentId": "ts2",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "再来"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m4",
+            "parentId": "m3",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第二答"
+            }
+          },
+          {
+            "type": "turn_end",
+            "id": "te2",
+            "parentId": "m4",
+            "timestamp": "2026-01-01T00:00:06.000Z",
+            "turnId": "t2",
+            "status": "completed"
+          },
+          {
+            "type": "checkpoint",
+            "id": "cp-nosnap",
+            "timestamp": "2026-01-01T00:00:07.000Z",
+            "auto": true,
+            "turnId": "t2",
+            "fileChanges": []
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "te2",
+            "timestamp": "2026-01-01T00:00:08.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/session/rewind/undoable"
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"undoable\":null}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v2",
+          "workspace/c.txt": "same\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<ts>\"}\n{\"type\":\"checkpoint\",\"id\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"改 a\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp1.json\",\"count\":3,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"cp1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"改 a\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"auto\":true,\"turnId\":\"t1\",\"label\":\"再来\",\"fileChanges\":[],\"snapshot\":{\"ownerId\":\"contract-session\",\"file\":\"index/cp2.json\",\"count\":4,\"bytes\":0,\"cwd\":\"<root>/workspace\"}}\n{\"type\":\"turn_start\",\"id\":\"ts2\",\"parentId\":\"cp2\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t2\",\"text\":\"再来\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"ts2\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"再来\"}}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第二答\"}}\n{\"type\":\"turn_end\",\"id\":\"te2\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t2\",\"status\":\"completed\"}\n{\"type\":\"checkpoint\",\"id\":\"cp-nosnap\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"te2\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/index/cp1.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/index/cp2.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "undoable.success",
+      "tree": {
+        "workspace/a.txt": "v1\n",
+        "workspace/bin.dat": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/journal/rw-seed-1.json": "{\"version\":1,\"rewindId\":\"rw-seed-1\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-current.jsonl",
+        "cwd": "<root>/workspace",
+        "header": {
+          "type": "session",
+          "version": 2,
+          "id": "contract-session",
+          "cwd": "<root>/workspace",
+          "createdAt": "2026-01-02T00:00:00.000Z"
+        },
+        "entries": [
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": null,
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "rewind",
+            "id": "rewind-entry-1",
+            "parentId": "m2",
+            "timestamp": "2026-01-03T00:00:00.000Z",
+            "checkpointId": "cp1",
+            "mode": "code",
+            "journal": "rw-seed-1",
+            "sourceSessionId": "contract-session",
+            "fileCount": 2
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "rewind-entry-1",
+            "timestamp": "2026-01-03T00:00:01.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "extra": null,
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/session/rewind/undoable"
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"undoable\":{\"rewindId\":\"<rewindId>\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"fileCount\":2,\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v1\n",
+          "workspace/bin.dat": "\u0000bin-v1",
+          "sessions/rewind-current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"rewind\",\"id\":\"rewind-entry-1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-03T00:00:00.000Z\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"journal\":\"<rewindId>\",\"sourceSessionId\":\"contract-session\",\"fileCount\":2}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"rewind-entry-1\",\"timestamp\":\"2026-01-03T00:00:01.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/journal/<rewindId>.json": "{\"version\":1,\"rewindId\":\"<rewindId>\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-current.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "undo.plan",
+      "tree": {
+        "workspace/a.txt": "v1\n",
+        "workspace/bin.dat": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/journal/rw-seed-1.json": "{\"version\":1,\"rewindId\":\"rw-seed-1\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-current.jsonl",
+        "cwd": "<root>/workspace",
+        "header": {
+          "type": "session",
+          "version": 2,
+          "id": "contract-session",
+          "cwd": "<root>/workspace",
+          "createdAt": "2026-01-02T00:00:00.000Z"
+        },
+        "entries": [
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": null,
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "rewind",
+            "id": "rewind-entry-1",
+            "parentId": "m2",
+            "timestamp": "2026-01-03T00:00:00.000Z",
+            "checkpointId": "cp1",
+            "mode": "code",
+            "journal": "rw-seed-1",
+            "sourceSessionId": "contract-session",
+            "fileCount": 2
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "rewind-entry-1",
+            "timestamp": "2026-01-03T00:00:01.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "extra": null,
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind/undo",
+          "body": {
+            "dryRun": true
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"plan\":{\"planId\":\"<planId>\",\"files\":[{\"path\":\"b.txt\",\"action\":\"restore\",\"target\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"bytes\":9},{\"path\":\"a.txt\",\"action\":\"restore\",\"target\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"bytes\":3,\"added\":1,\"removed\":1}],\"warnings\":[],\"requiresForce\":false},\"undoable\":{\"rewindId\":\"<rewindId>\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"fileCount\":2,\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v1\n",
+          "workspace/bin.dat": "\u0000bin-v1",
+          "sessions/rewind-current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"rewind\",\"id\":\"rewind-entry-1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-03T00:00:00.000Z\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"journal\":\"<rewindId>\",\"sourceSessionId\":\"contract-session\",\"fileCount\":2}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"rewind-entry-1\",\"timestamp\":\"2026-01-03T00:00:01.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/journal/<rewindId>.json": "{\"version\":1,\"rewindId\":\"<rewindId>\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-current.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "undo.apply.code",
+      "tree": {
+        "workspace/a.txt": "v1\n",
+        "workspace/bin.dat": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/journal/rw-seed-1.json": "{\"version\":1,\"rewindId\":\"rw-seed-1\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-current.jsonl",
+        "cwd": "<root>/workspace",
+        "header": {
+          "type": "session",
+          "version": 2,
+          "id": "contract-session",
+          "cwd": "<root>/workspace",
+          "createdAt": "2026-01-02T00:00:00.000Z"
+        },
+        "entries": [
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": null,
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "rewind",
+            "id": "rewind-entry-1",
+            "parentId": "m2",
+            "timestamp": "2026-01-03T00:00:00.000Z",
+            "checkpointId": "cp1",
+            "mode": "code",
+            "journal": "rw-seed-1",
+            "sourceSessionId": "contract-session",
+            "fileCount": 2
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "rewind-entry-1",
+            "timestamp": "2026-01-03T00:00:01.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "extra": null,
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind/undo",
+          "body": {}
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"restored\":2,\"deleted\":0}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v1",
+          "sessions/rewind-current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"rewind\",\"id\":\"rewind-entry-1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-03T00:00:00.000Z\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"journal\":\"<rewindId>\",\"sourceSessionId\":\"contract-session\",\"fileCount\":2}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"rewind-entry-1\",\"timestamp\":\"2026-01-03T00:00:01.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/state.json": "{\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-current.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "undo.errors",
+      "tree": {
+        "workspace/a.txt": "v1\n",
+        "workspace/bin.dat": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/journal/rw-seed-1.json": "{\"version\":1,\"rewindId\":\"rw-seed-1\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-current.jsonl",
+        "cwd": "<root>/workspace",
+        "header": {
+          "type": "session",
+          "version": 2,
+          "id": "contract-session",
+          "cwd": "<root>/workspace",
+          "createdAt": "2026-01-02T00:00:00.000Z"
+        },
+        "entries": [
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": null,
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "rewind",
+            "id": "rewind-entry-1",
+            "parentId": "m2",
+            "timestamp": "2026-01-03T00:00:00.000Z",
+            "checkpointId": "cp1",
+            "mode": "code",
+            "journal": "rw-seed-1",
+            "sourceSessionId": "contract-session",
+            "fileCount": 2
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "rewind-entry-1",
+            "timestamp": "2026-01-03T00:00:01.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "extra": null,
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind/undo",
+          "body": {
+            "rewindId": "rw-nope-1"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind/undo",
+          "body": {
+            "rewindId": "rw-nope-2",
+            "force": true
+          }
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"nothing_to_undo\",\"message\":\"没有可撤销的回滚。\"}}"
+          },
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"nothing_to_undo\",\"message\":\"没有可撤销的回滚。\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v1\n",
+          "workspace/bin.dat": "\u0000bin-v1",
+          "sessions/rewind-current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"rewind\",\"id\":\"rewind-entry-1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-03T00:00:00.000Z\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"journal\":\"<rewindId>\",\"sourceSessionId\":\"contract-session\",\"fileCount\":2}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"rewind-entry-1\",\"timestamp\":\"2026-01-03T00:00:01.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/journal/<rewindId>.json": "{\"version\":1,\"rewindId\":\"<rewindId>\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-current.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "undo.needs-force",
+      "tree": {
+        "workspace/a.txt": "v3\n",
+        "workspace/bin.dat": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/journal/rw-seed-1.json": "{\"version\":1,\"rewindId\":\"rw-seed-1\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2"
+      },
+      "session": {
+        "file": "rewind-current.jsonl",
+        "cwd": "<root>/workspace",
+        "header": {
+          "type": "session",
+          "version": 2,
+          "id": "contract-session",
+          "cwd": "<root>/workspace",
+          "createdAt": "2026-01-02T00:00:00.000Z"
+        },
+        "entries": [
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": null,
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "rewind",
+            "id": "rewind-entry-1",
+            "parentId": "m2",
+            "timestamp": "2026-01-03T00:00:00.000Z",
+            "checkpointId": "cp1",
+            "mode": "code",
+            "journal": "rw-seed-1",
+            "sourceSessionId": "contract-session",
+            "fileCount": 2
+          },
+          {
+            "type": "title",
+            "id": "title1",
+            "parentId": "rewind-entry-1",
+            "timestamp": "2026-01-03T00:00:01.000Z",
+            "title": "回滚源会话"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind/undo",
+          "body": {
+            "dryRun": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind/undo",
+          "body": {}
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"plan\":{\"planId\":\"<planId>\",\"files\":[{\"path\":\"b.txt\",\"action\":\"restore\",\"target\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"bytes\":9},{\"path\":\"a.txt\",\"action\":\"restore\",\"target\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"bytes\":3,\"added\":1,\"removed\":1,\"conflict\":\"modified_on_disk\"}],\"warnings\":[],\"requiresForce\":true},\"undoable\":{\"rewindId\":\"<rewindId>\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"fileCount\":2,\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\"}}"
+          },
+          {
+            "status": 409,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"needs_force\",\"message\":\"回滚后文件又被修改过，需要确认覆盖后才能撤销。\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v3\n",
+          "workspace/bin.dat": "\u0000bin-v1",
+          "sessions/rewind-current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"rewind\",\"id\":\"rewind-entry-1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-03T00:00:00.000Z\",\"checkpointId\":\"cp1\",\"mode\":\"code\",\"journal\":\"<rewindId>\",\"sourceSessionId\":\"contract-session\",\"fileCount\":2}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":\"rewind-entry-1\",\"timestamp\":\"2026-01-03T00:00:01.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/journal/<rewindId>.json": "{\"version\":1,\"rewindId\":\"<rewindId>\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"code\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+          "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-current.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "undo.apply.both-switch-back",
+      "tree": {
+        "workspace/a.txt": "v1\n",
+        "workspace/bin.dat": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/state.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+        "sessions/snapshots/contract-session/journal/rw-seed-2.json": "{\"version\":1,\"rewindId\":\"rw-seed-2\",\"createdAt\":\"2026-01-03T00:00:00.000Z\",\"mode\":\"both\",\"checkpointId\":\"cp1\",\"sourceSessionId\":\"contract-session\",\"sourceFilePath\":\"<root>/sessions/rewind-src.jsonl\",\"files\":[{\"path\":\"a.txt\",\"before\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\",\"after\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\"},{\"path\":\"b.txt\",\"before\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"after\":null}]}",
+        "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+        "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+        "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+        "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+        "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+        "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+        "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"title\",\"id\":\"title-src\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n"
+      },
+      "session": {
+        "file": "rewind-derived.jsonl",
+        "cwd": "<root>/workspace",
+        "header": {
+          "type": "session",
+          "version": 2,
+          "id": "derived-session",
+          "cwd": "<root>/workspace",
+          "createdAt": "2026-01-02T00:00:00.000Z",
+          "parentSessionId": "contract-session",
+          "rootSessionId": "contract-session",
+          "snapshotOwnerId": "contract-session"
+        },
+        "entries": [
+          {
+            "type": "message",
+            "id": "m1",
+            "parentId": null,
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "user",
+              "content": "改 a"
+            }
+          },
+          {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-01-01T00:00:02.000Z",
+            "message": {
+              "role": "assistant",
+              "content": "第一答"
+            }
+          },
+          {
+            "type": "rewind",
+            "id": "rewind-entry-1",
+            "parentId": "m2",
+            "timestamp": "2026-01-03T00:00:00.000Z",
+            "checkpointId": "cp1",
+            "mode": "both",
+            "journal": "rw-seed-2",
+            "derivedSessionId": "derived-session",
+            "sourceSessionId": "contract-session",
+            "fileCount": 2
+          }
+        ]
+      },
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind/undo",
+          "body": {}
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"restored\":2,\"deleted\":0,\"switched\":{\"id\":\"contract-session\",\"filePath\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"title\":\"回滚源会话\"}}"
+          }
+        ],
+        "tree": {
+          "workspace/a.txt": "v2\n",
+          "workspace/b.txt": "new-file\n",
+          "workspace/bin.dat": "\u0000bin-v1",
+          "sessions/rewind-derived.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"derived-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T00:00:00.000Z\",\"parentSessionId\":\"contract-session\",\"rootSessionId\":\"contract-session\",\"snapshotOwnerId\":\"contract-session\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"改 a\"}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一答\"}}\n{\"type\":\"rewind\",\"id\":\"rewind-entry-1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-03T00:00:00.000Z\",\"checkpointId\":\"cp1\",\"mode\":\"both\",\"journal\":\"<rewindId>\",\"derivedSessionId\":\"derived-session\",\"sourceSessionId\":\"contract-session\",\"fileCount\":2}\n",
+          "sessions/rewind-src.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"title\",\"id\":\"title-src\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"title\":\"回滚源会话\"}\n",
+          "sessions/snapshots/contract-session/base.json": "{\"a.txt\":\"2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf\",\"b.txt\":null,\"c.txt\":\"a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6\",\"bin.dat\":\"f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b\"}",
+          "sessions/snapshots/contract-session/blobs/0c/0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427": "new-file\n",
+          "sessions/snapshots/contract-session/blobs/2d/2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf": "v1\n",
+          "sessions/snapshots/contract-session/blobs/62/6299bcd1e31fa73592aabc94d955ef6f04733226b393a9364e8b3cc6a3b18cf9": "\u0000bin-v2",
+          "sessions/snapshots/contract-session/blobs/81/81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56": "v2\n",
+          "sessions/snapshots/contract-session/blobs/a6/a6328afc76e9db71da297ebff4b0d3e7a7eb3b01d917c05a6573fef121b6ecb6": "same\n",
+          "sessions/snapshots/contract-session/blobs/f7/f79be9c208dfa335719412da8ffc6b9824bd89ff66cf81235ee519027cb9f41b": "\u0000bin-v1",
+          "sessions/snapshots/contract-session/state.json": "{\"b.txt\":\"0ce6e1ef5508bccf33e5e98febfe36bc78ef8634fb09af5ef7952c3ae9d6d427\",\"a.txt\":\"81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56\"}",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rewind-src.jsonl\",\"updatedAt\":\"<ts>\"}"
+        }
+      }
+    },
+    {
+      "name": "errors.no-session",
+      "tree": {},
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/session/rewind",
+          "body": {
+            "checkpointId": "cp1"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/session/rewind/undoable"
+        },
+        {
+          "method": "POST",
+          "path": "/session/rewind/undo",
+          "body": {}
+        }
+      ],
+      "expect": {
+        "steps": [
+          {
+            "status": 400,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"No session to rewind.\"}}"
+          },
+          {
+            "status": 200,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"undoable\":null}"
+          },
+          {
+            "status": 404,
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "bodyText": "{\"error\":{\"code\":\"no_session\",\"message\":\"No active session.\"}}"
+          }
+        ],
+        "tree": {}
+      }
+    }
+  ]
+}

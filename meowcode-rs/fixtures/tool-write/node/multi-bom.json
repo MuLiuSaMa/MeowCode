@@ -1,0 +1,14 @@
+{
+  "name": "multi-bom",
+  "tool": "multi_edit",
+  "result": {
+    "output": "Edited a.txt\n--- a/a.txt\n+++ b/a.txt\n- alpha\n+ ALPHA\n  beta\n  gamma\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "77u/QUxQSEEKYmV0YQpnYW1tYQo="
+    }
+  }
+}

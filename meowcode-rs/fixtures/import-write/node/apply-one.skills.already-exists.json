@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "skipped"
+  },
+  "tree": {
+    ".meowcode/skills/present-skill/SKILL.md": "已经在的技能\n"
+  }
+}

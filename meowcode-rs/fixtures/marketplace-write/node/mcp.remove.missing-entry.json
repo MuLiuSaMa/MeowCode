@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_found\",\"message\":\"mcp/ghost not found in mcp.json\"}}",
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "mcp/ghost not found in mcp.json"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"other\":{\"url\":\"https://x\"}}}"
+  }
+}

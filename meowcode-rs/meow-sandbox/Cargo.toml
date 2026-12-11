@@ -1,0 +1,36 @@
+[package]
+name = "meow-sandbox"
+description = "MeowCode 的命令沙箱策略与运行参数（对齐 src/agent/sandbox）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+# 执行器档需要的 Win32 面：进程/作业对象/令牌/ACL/管道/卷信息。
+# 只开用得到的 feature——`windows-sys` 是纯声明 crate，多开 feature 只影响编译量，不引入新包。
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Console",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_Environment",
+  "Win32_System_IO",
+  "Win32_System_JobObjects",
+  "Win32_System_Memory",
+  "Win32_System_Pipes",
+  "Win32_System_SystemServices",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[[bin]]
+name = "meow-sandbox-runner"
+path = "src/bin/runner.rs"

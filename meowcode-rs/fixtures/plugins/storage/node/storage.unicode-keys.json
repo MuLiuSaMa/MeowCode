@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "op": "set"
+    },
+    {
+      "op": "set"
+    },
+    {
+      "op": "get",
+      "found": true,
+      "value": "值"
+    }
+  ],
+  "tree": {
+    ".meowcode/plugin-data/demo.json": "{\n  \"键\": \"值\",\n  \"emoji\": \"😀\"\n}"
+  }
+}

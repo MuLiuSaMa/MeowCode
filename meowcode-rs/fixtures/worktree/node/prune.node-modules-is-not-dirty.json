@@ -1,0 +1,112 @@
+{
+  "steps": [
+    {
+      "result": {
+        "worktree": {
+          "sourceCwd": "<root>\\repo",
+          "repoRoot": "<root>\\repo",
+          "path": "<root>\\worktrees\\<id:1>",
+          "branch": "meowcode/<id:1>",
+          "baseSha": "6dd06b8b88ba278281f6013d7acea0934640ae28",
+          "createdAt": "<createdAt>"
+        },
+        "cwd": "<root>\\worktrees\\<id:1>",
+        "dirty": false
+      }
+    },
+    {
+      "result": {
+        "worktree": {
+          "sourceCwd": "<root>\\repo",
+          "repoRoot": "<root>\\repo",
+          "path": "<root>\\worktrees\\<id:2>",
+          "branch": "meowcode/<id:2>",
+          "baseSha": "6dd06b8b88ba278281f6013d7acea0934640ae28",
+          "createdAt": "<createdAt>"
+        },
+        "cwd": "<root>\\worktrees\\<id:2>",
+        "dirty": false
+      }
+    },
+    {
+      "result": {
+        "removed": 1,
+        "skippedDirty": 0,
+        "skippedReferenced": 0,
+        "failed": 0
+      }
+    }
+  ],
+  "probes": [
+    {
+      "cwd": "repo",
+      "args": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "code": 0,
+      "stdout": "worktree <root>/repo\nHEAD 6dd06b8b88ba278281f6013d7acea0934640ae28\nbranch refs/heads/main\n\nworktree <root>/worktrees/<id:2>\nHEAD 6dd06b8b88ba278281f6013d7acea0934640ae28\nbranch refs/heads/meowcode/<id:2>\n\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "branch",
+        "--list",
+        "--format=%(refname:short)"
+      ],
+      "code": 0,
+      "stdout": "main\nmeowcode/<id:2>\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/meowcode-backup/"
+      ],
+      "code": 0,
+      "stdout": "refs/meowcode-backup/<id:1>\n"
+    }
+  ],
+  "tree": [
+    {
+      "path": "<id:1>",
+      "value": "dir"
+    },
+    {
+      "path": "<id:1>/node_modules",
+      "value": "link:<root>\\repo\\node_modules"
+    },
+    {
+      "path": "<id:2>",
+      "value": "dir"
+    },
+    {
+      "path": "<id:2>/.git",
+      "value": "file:gitdir: <root>/repo/.git/worktrees/<id:2>\n"
+    },
+    {
+      "path": "<id:2>/.gitignore",
+      "value": "file:node_modules/\n"
+    },
+    {
+      "path": "<id:2>/README.md",
+      "value": "file:# repo\n"
+    },
+    {
+      "path": "<id:2>/node_modules",
+      "value": "link:<root>\\repo\\node_modules"
+    }
+  ]
+}

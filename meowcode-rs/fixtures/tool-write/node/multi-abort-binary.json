@@ -1,0 +1,14 @@
+{
+  "name": "multi-abort-binary",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit aborted; nothing was written. a.bin looks like a binary file (NUL byte in the first 4096 bytes); these tools only handle UTF-8 text.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.bin": "QQBCQw=="
+    }
+  }
+}

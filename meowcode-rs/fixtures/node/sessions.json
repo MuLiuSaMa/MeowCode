@@ -1,0 +1,80 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "sessions": [
+      {
+        "id": "sess-echo",
+        "cwd": "D:\\echo",
+        "createdAt": "2026-11-06T10:00:00.000Z",
+        "updatedAt": "2026-11-06T10:05:03.000Z",
+        "title": null,
+        "messageCount": 5,
+        "filePath": "<sessions>\\2026-11-06T10-00-00-000Z_D-echo.jsonl"
+      },
+      {
+        "id": "sess-delta",
+        "cwd": "D:\\delta",
+        "createdAt": "2026-11-05T00:00:00.000Z",
+        "updatedAt": "2026-11-05T00:00:01.000Z",
+        "title": null,
+        "messageCount": 1,
+        "filePath": "<sessions>\\2026-11-05T00-00-00-000Z_D-delta.jsonl"
+      },
+      {
+        "id": "sess-gamma",
+        "cwd": "D:\\gamma",
+        "createdAt": "2026-11-04T12:00:00.000Z",
+        "updatedAt": "2026-11-04T12:00:04.000Z",
+        "title": null,
+        "messageCount": 4,
+        "filePath": "<sessions>\\2026-11-04T12-00-00-000Z_D-gamma.jsonl"
+      },
+      {
+        "id": "sess-crlf",
+        "cwd": "D:\\crlf",
+        "createdAt": "2026-11-03T00:00:00.000Z",
+        "updatedAt": "2026-11-03T00:00:01.000Z",
+        "title": "CRLF session",
+        "messageCount": 1,
+        "filePath": "<sessions>\\2026-11-03T00-00-00-000Z_D-crlf.jsonl"
+      },
+      {
+        "id": "sess-beta",
+        "cwd": "D:\\beta",
+        "createdAt": "2026-11-02T09:30:00.000Z",
+        "updatedAt": "2026-11-02T09:30:20.000Z",
+        "title": "增量索引",
+        "messageCount": 4,
+        "worktree": {
+          "sourceCwd": "D:\\beta",
+          "repoRoot": "D:\\repo",
+          "path": "D:\\wt\\beta-1",
+          "branch": "meowcode/beta-1",
+          "baseSha": "abc123def456",
+          "createdAt": "2026-11-02T09:30:00.000Z"
+        },
+        "filePath": "<sessions>\\2026-11-02T09-30-00-000Z_D-beta.jsonl"
+      },
+      {
+        "id": "sess-alpha",
+        "cwd": "D:\\alpha",
+        "createdAt": "2026-11-01T08:00:00.000Z",
+        "updatedAt": "2026-11-01T08:00:06.000Z",
+        "title": "Parser planning",
+        "messageCount": 4,
+        "filePath": "<sessions>\\2026-11-01T08-00-00-000Z_D-alpha.jsonl"
+      },
+      {
+        "id": "sess-empty",
+        "cwd": "D:\\empty",
+        "createdAt": "2026-10-01T00:00:00.000Z",
+        "updatedAt": "2026-10-01T00:00:00.000Z",
+        "title": null,
+        "messageCount": 0,
+        "filePath": "<sessions>\\2026-10-01T00-00-00-000Z_D-empty.jsonl"
+      }
+    ]
+  }
+}

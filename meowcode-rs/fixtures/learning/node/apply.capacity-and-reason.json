@@ -1,0 +1,71 @@
+{
+  "name": "apply.capacity-and-reason",
+  "steps": [
+    {
+      "op": "applyLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"applied\":[],\"rejected\":[{\"id\":\"project:skill:new\",\"reason\":\"at capacity (2/2); set \\\"replaces\\\" to retire an old skill\"}]}",
+      "error": null
+    },
+    {
+      "op": "applyLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"applied\":[],\"rejected\":[{\"id\":\"project:skill:new\",\"reason\":\"replaces target \\\"missing\\\" not found\"}]}",
+      "error": null
+    },
+    {
+      "op": "applyLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"applied\":[],\"rejected\":[{\"id\":\"project:skill:new\",\"reason\":\"replaces target \\\"proven\\\" has proven value; cannot retire it automatically\"}]}",
+      "error": null
+    },
+    {
+      "op": "applyLearningOps",
+      "uuids": [
+        "00000057-0000-4000-8000-000000000000",
+        "00000059-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:04.000Z",
+        "2026-01-01T00:01:05.000Z",
+        "2026-01-01T00:01:06.000Z"
+      ],
+      "ret": "{\"applied\":[\"project:skill:new\"],\"rejected\":[]}",
+      "error": null
+    },
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"name\":\"new\",\"description\":\"新流程\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm new --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\new\\\\SKILL.md\"},{\"name\":\"old\",\"description\":\"旧流程\",\"status\":\"retired\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm old --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\old\\\\SKILL.md\"},{\"name\":\"proven\",\"description\":\"已验证\",\"status\":\"active\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm proven --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\proven\\\\SKILL.md\"}]",
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000059\",\"ts\":\"2026-01-01T00:01:06.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"new\",\"revision\":1,\"actor\":\"learner\"},{\"id\":\"00000057\",\"ts\":\"2026-01-01T00:01:04.000Z\",\"action\":\"retire\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"old\",\"revision\":1,\"actor\":\"learner\",\"reason\":\"replaced by new at capacity\"}]",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/journal.jsonl": {
+      "utf8": "{\"id\":\"00000057\",\"ts\":\"2026-01-01T00:01:04.000Z\",\"action\":\"retire\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"old\",\"revision\":1,\"actor\":\"learner\",\"reason\":\"replaced by new at capacity\"}\n{\"id\":\"00000059\",\"ts\":\"2026-01-01T00:01:06.000Z\",\"action\":\"apply\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"new\",\"revision\":1,\"actor\":\"learner\"}\n"
+    },
+    "workspace/.meowcode/learning/ledger.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {\n    \"project:skill:proven\": {\n      \"helped\": 3,\n      \"hurt\": 0,\n      \"applied\": 3,\n      \"status\": \"active\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}"
+    },
+    "workspace/.meowcode/learning/skills/new/SKILL.md": {
+      "utf8": "---\nname: new\ndescription: 新流程\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm new --flag\n"
+    },
+    "workspace/.meowcode/learning/skills/old/SKILL.md": {
+      "utf8": "---\nname: old\ndescription: 旧流程\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm old --flag\n"
+    },
+    "workspace/.meowcode/learning/skills/proven/SKILL.md": {
+      "utf8": "---\nname: proven\ndescription: 已验证\norigin: learned\nstatus: active\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm proven --flag\n"
+    }
+  }
+}

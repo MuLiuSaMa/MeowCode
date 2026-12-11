@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-cursor-advance",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "Zmlyc3QKc2Vjb25kCnNhbWUK"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "write-new-nested-dirs",
+  "tool": "write_file",
+  "result": {
+    "output": "Created a.txt (2 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [
+      "deep",
+      "deep/er"
+    ],
+    "files": {
+      "deep/er/a.txt": "eAo="
+    }
+  }
+}

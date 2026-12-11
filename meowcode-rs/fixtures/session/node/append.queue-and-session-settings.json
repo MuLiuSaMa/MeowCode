@@ -1,0 +1,83 @@
+{
+  "name": "append.queue-and-session-settings",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:31.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendQueuedPrompt",
+      "uuids": [
+        "00000035-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:32.000Z"
+      ],
+      "ret": "\"0000003500004000\"",
+      "error": null
+    },
+    {
+      "op": "appendQueuedPrompt",
+      "uuids": [
+        "00000036-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:33.000Z"
+      ],
+      "ret": "\"0000003600004000\"",
+      "error": null
+    },
+    {
+      "op": "appendQueuedPromptRemoved",
+      "uuids": [
+        "00000037-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:34.000Z"
+      ],
+      "ret": "\"0000003700004000\"",
+      "error": null
+    },
+    {
+      "op": "appendSessionSettings",
+      "uuids": [
+        "00000038-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:35.000Z"
+      ],
+      "ret": "\"0000003800004000\"",
+      "error": null
+    },
+    {
+      "op": "appendSessionSettings",
+      "uuids": [
+        "00000039-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:36.000Z"
+      ],
+      "ret": "\"0000003900004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000040-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:31.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"0000003500004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:32.000Z\",\"queueId\":\"q1\",\"text\":\"第一条排队\"}\n{\"type\":\"queued_prompt\",\"id\":\"0000003600004000\",\"parentId\":\"0000003500004000\",\"timestamp\":\"2026-01-01T00:00:33.000Z\",\"queueId\":\"q2\",\"text\":\"第二条排队\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"0000003700004000\",\"parentId\":\"0000003600004000\",\"timestamp\":\"2026-01-01T00:00:34.000Z\",\"queueId\":\"q2\",\"reason\":\"steered\"}\n{\"type\":\"session_settings\",\"id\":\"0000003800004000\",\"parentId\":\"0000003700004000\",\"timestamp\":\"2026-01-01T00:00:35.000Z\",\"approvalMode\":\"auto\",\"mode\":\"code\",\"agentProfile\":\"default\",\"harnessArchitecture\":\"v2\",\"providerId\":\"p1\",\"model\":\"m1\",\"reasoningEffort\":\"high\"}\n{\"type\":\"session_settings\",\"id\":\"0000003900004000\",\"parentId\":\"0000003800004000\",\"timestamp\":\"2026-01-01T00:00:36.000Z\",\"model\":\"m2\"}\n"
+    }
+  }
+}

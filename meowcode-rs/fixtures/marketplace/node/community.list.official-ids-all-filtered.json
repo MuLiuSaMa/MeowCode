@@ -1,0 +1,20 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[],\"icons\":{}}",
+      "body": {
+        "items": [],
+        "icons": {}
+      },
+      "requests": [
+        "https://api.gitcode.com/api/v5/repos/MuLiuSaMa/MeowCode-Plugins/git/trees/main?recursive=1",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-0/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-4/item.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "path": "sessions/snapshots/owner-1/base.json",
+    "bytes": 76,
+    "sha256": "f0cfb0f13f0c57382eebd140bfba4a95f86d4f1c71aaef23836e3149346d2b4f"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/09/0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5",
+    "bytes": 4,
+    "sha256": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/27/27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a",
+    "bytes": 4,
+    "sha256": "27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/76/7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+    "bytes": 3,
+    "sha256": "7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/8b/8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f",
+    "bytes": 5,
+    "sha256": "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/blobs/9d/9d6f965ac832e40a5df6c06afe983e3b449c07b843ff51ce76204de05c690d11",
+    "bytes": 9,
+    "sha256": "9d6f965ac832e40a5df6c06afe983e3b449c07b843ff51ce76204de05c690d11"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/index/cp1.json",
+    "bytes": 184,
+    "sha256": "312f095b6cf3f629c665a0c25fa48d82938c90005f6e22f0cb51b848ad9b2b29"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/index/cp2.json",
+    "bytes": 246,
+    "sha256": "b5452025d4251faa4c72d7fb4a4c558643121c1ed24cfa157d29ac2eb1d29787"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/state.json",
+    "bytes": 246,
+    "sha256": "b5452025d4251faa4c72d7fb4a4c558643121c1ed24cfa157d29ac2eb1d29787"
+  },
+  {
+    "path": "ws/a.txt",
+    "bytes": 5,
+    "sha256": "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f"
+  },
+  {
+    "path": "ws/b.txt",
+    "bytes": 10,
+    "sha256": "84d89877f0d4041efb6bf91a16f0248f2fd573e6af05c19f96bedb9f882f7882"
+  },
+  {
+    "path": "ws/d.txt",
+    "bytes": 4,
+    "sha256": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5"
+  },
+  {
+    "path": "ws/e.txt",
+    "bytes": 4,
+    "sha256": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5"
+  }
+]

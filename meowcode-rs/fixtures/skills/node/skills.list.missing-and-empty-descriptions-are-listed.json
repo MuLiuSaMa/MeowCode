@@ -1,0 +1,34 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"emptydesc\",\"name\":\"emptydesc\",\"description\":\"\",\"source\":\"project\"},{\"id\":\"nodesc\",\"name\":\"nodesc\",\"description\":\"\",\"source\":\"project\"},{\"id\":\"ok\",\"name\":\"ok\",\"description\":\"有描述\",\"source\":\"project\"},{\"id\":\"spacedesc\",\"name\":\"spacedesc\",\"description\":\"\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "emptydesc",
+        "name": "emptydesc",
+        "description": "",
+        "source": "project"
+      },
+      {
+        "id": "nodesc",
+        "name": "nodesc",
+        "description": "",
+        "source": "project"
+      },
+      {
+        "id": "ok",
+        "name": "ok",
+        "description": "有描述",
+        "source": "project"
+      },
+      {
+        "id": "spacedesc",
+        "name": "spacedesc",
+        "description": "",
+        "source": "project"
+      }
+    ]
+  }
+}

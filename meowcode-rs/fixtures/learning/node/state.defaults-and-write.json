@@ -1,0 +1,62 @@
+{
+  "name": "state.defaults-and-write",
+  "steps": [
+    {
+      "op": "readState",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"lastIdleAt\":5,\"watermarks\":{}}",
+      "error": null
+    },
+    {
+      "op": "readState",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"lastIdleAt\":\"x\",\"watermarks\":[1]}",
+      "error": null
+    },
+    {
+      "op": "readState",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"lastIdleAt\":5,\"watermarks\":{}}",
+      "error": null
+    },
+    {
+      "op": "writeState",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readState",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"lastIdleAt\":123,\"watermarks\":{\"s2\":3,\"s1\":1}}",
+      "error": null
+    },
+    {
+      "op": "writeState",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readState",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"lastIdleAt\":0,\"watermarks\":{}}",
+      "error": null
+    }
+  ],
+  "files": {
+    "home/.meowcode/learning/state.json": {
+      "utf8": "{\"version\":1,\"lastIdleAt\":\"x\",\"watermarks\":[1]}"
+    },
+    "workspace/.meowcode/learning/state.json": {
+      "utf8": "{\n  \"lastIdleAt\": 5,\n  \"version\": 1\n}"
+    }
+  }
+}

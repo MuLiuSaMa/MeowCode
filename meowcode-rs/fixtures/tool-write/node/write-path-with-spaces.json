@@ -1,0 +1,14 @@
+{
+  "name": "write-path-with-spaces",
+  "tool": "write_file",
+  "result": {
+    "output": "Created my file.txt (2 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "my file.txt": "eAo="
+    }
+  }
+}

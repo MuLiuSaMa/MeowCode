@@ -1,0 +1,12 @@
+{
+  "name": "delete-absolute-inside",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted <root>/a.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "chunks": [
+    "{\"type\":\"thinking\",\"delta\":\"hidden\"}",
+    "{\"type\":\"finished\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "reasoning": "hidden",
+      "anthropic_thinking": [
+        {
+          "type": "redacted_thinking",
+          "data": "enc"
+        }
+      ]
+    },
+    "usage": {}
+  }
+}

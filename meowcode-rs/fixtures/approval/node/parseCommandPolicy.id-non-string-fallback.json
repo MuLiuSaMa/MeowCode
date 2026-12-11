@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"version\":1,\"rules\":[{\"id\":\"path:a.ts\",\"action\":\"deny\",\"match\":{\"kind\":\"path\",\"value\":\"a.ts\"}}]}",
+  "throws": false
+}

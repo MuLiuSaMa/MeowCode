@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "scope": "user",
+    "cleared": 2
+  },
+  "tree": {
+    ".meowcode/memory/Bad Name.md": "保留我",
+    ".meowcode/memory/notes.txt": "保留我"
+  }
+}

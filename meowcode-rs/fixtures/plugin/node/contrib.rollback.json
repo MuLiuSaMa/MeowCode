@@ -1,0 +1,164 @@
+{
+  "steps": [
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "op": "addHook",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addHook",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addCommand",
+      "ok": true,
+      "value": true
+    },
+    {
+      "op": "addCommand",
+      "ok": true,
+      "value": true
+    },
+    {
+      "op": "addRpc",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "rpcMethodsOf",
+      "ok": true,
+      "value": [
+        "m"
+      ]
+    },
+    {
+      "op": "rollback",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "toolNamesOf",
+      "ok": true,
+      "value": []
+    },
+    {
+      "op": "toolNamesOf",
+      "ok": true,
+      "value": [
+        "b_tool"
+      ]
+    },
+    {
+      "op": "hookHandlers",
+      "ok": true,
+      "value": [
+        "p2"
+      ]
+    },
+    {
+      "op": "listCommands",
+      "ok": true,
+      "value": [
+        {
+          "name": "cmd_b",
+          "source": "plugin:p2"
+        }
+      ]
+    },
+    {
+      "op": "rpcMethodsOf",
+      "ok": true,
+      "value": []
+    },
+    {
+      "op": "listDescriptors",
+      "ok": true,
+      "value": [
+        {
+          "id": "p1",
+          "path": "<root>/plugins/p1.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "tools",
+              "hooks",
+              "commands",
+              "rpc"
+            ]
+          }
+        },
+        {
+          "id": "p2",
+          "path": "<root>/plugins/p2.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p2",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "tools",
+              "hooks",
+              "commands",
+              "rpc"
+            ]
+          },
+          "toolNames": [
+            "b_tool"
+          ],
+          "commandNames": [
+            "cmd_b"
+          ],
+          "hookEvents": [
+            "tool_call"
+          ]
+        }
+      ]
+    },
+    {
+      "op": "unregisterAll",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "listDescriptors",
+      "ok": true,
+      "value": []
+    }
+  ],
+  "snapshot": {
+    "descriptors": [],
+    "commands": []
+  }
+}

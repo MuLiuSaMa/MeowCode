@@ -1,0 +1,79 @@
+{
+  "sessionId": "00001937-0000-4000-8000-000000000000",
+  "systemMessages": [
+    {
+      "role": "system",
+      "content": "SYSTEM PROMPT"
+    }
+  ],
+  "steps": [
+    {
+      "op": "compact",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [
+        {
+          "url": "http://main.local/v1/chat/completions",
+          "bytes": 98385
+        }
+      ],
+      "extraNotes": [
+        "Runtime context: files already read or changed before compaction (paths and net changes; re-read if you need contents):\na.txt"
+      ]
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 1
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 1
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 1
+    },
+    {
+      "op": "advance",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 1
+    },
+    {
+      "op": "advance",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 0
+    },
+    {
+      "op": "take",
+      "sessionId": "00001937-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": null
+    }
+  ]
+}

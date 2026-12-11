@@ -1,0 +1,44 @@
+{
+  "name": "profile.promote-and-evidence-window",
+  "steps": [
+    {
+      "op": "mergeTraits",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:09.000Z",
+        "2026-01-01T00:00:10.000Z"
+      ],
+      "ret": "{\"added\":[],\"updated\":[\"先写测试\"]}",
+      "error": null
+    },
+    {
+      "op": "readProfile",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"traits\":[{\"statement\":\"先写测试\",\"dimension\":\"rigor\",\"confidence\":0.7,\"status\":\"active\",\"evidence\":[\"e2\",\"e3\",\"e4\",\"e5\",\"e6\",\"e7\"],\"lastConfirmed\":\"2026-01-01\",\"note\":\"手工加的字段\"}],\"updatedAt\":\"2026-01-01T00:00:10.000Z\"}",
+      "error": null
+    },
+    {
+      "op": "mergeTraits",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:11.000Z",
+        "2026-01-01T00:00:12.000Z"
+      ],
+      "ret": "{\"added\":[],\"updated\":[\"先写测试\"]}",
+      "error": null
+    },
+    {
+      "op": "readProfile",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"traits\":[{\"statement\":\"先写测试\",\"dimension\":\"rigor\",\"confidence\":0.7999999999999999,\"status\":\"active\",\"evidence\":[\"e2\",\"e3\",\"e4\",\"e5\",\"e6\",\"e7\"],\"lastConfirmed\":\"2026-01-01\",\"note\":\"手工加的字段\"}],\"updatedAt\":\"2026-01-01T00:00:12.000Z\"}",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/profile.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"traits\": [\n    {\n      \"statement\": \"先写测试\",\n      \"dimension\": \"rigor\",\n      \"confidence\": 0.7999999999999999,\n      \"status\": \"active\",\n      \"evidence\": [\n        \"e2\",\n        \"e3\",\n        \"e4\",\n        \"e5\",\n        \"e6\",\n        \"e7\"\n      ],\n      \"lastConfirmed\": \"2026-01-01\",\n      \"note\": \"手工加的字段\"\n    }\n  ],\n  \"updatedAt\": \"2026-01-01T00:00:12.000Z\"\n}"
+    }
+  }
+}

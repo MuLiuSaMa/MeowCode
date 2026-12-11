@@ -1,0 +1,15 @@
+{
+  "plan": {
+    "profile": "anthropic-gateway",
+    "protocol": "anthropic-messages",
+    "ttl": "5m",
+    "enabled": true,
+    "breakpoints": [
+      "tools",
+      "system1",
+      "anchor",
+      "tail"
+    ],
+    "dropped": 0
+  }
+}

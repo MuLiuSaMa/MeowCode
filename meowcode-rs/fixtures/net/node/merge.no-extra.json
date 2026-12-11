@@ -1,0 +1,7 @@
+{
+  "kind": "merge",
+  "headers": {
+    "content-type": "application/json",
+    "x-api-key": "old"
+  }
+}

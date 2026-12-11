@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "headers": {
+    "cache-control": "private, max-age=86400",
+    "connection": "keep-alive",
+    "content-length": "12",
+    "content-type": "application/octet-stream",
+    "date": "Sat, 05 Dec 2026 08:16:24 GMT",
+    "keep-alive": "timeout=5"
+  },
+  "bodyBase64": "ZmlsZS1uYW1lZC1i"
+}

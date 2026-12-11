@@ -1,0 +1,43 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "responseId": "resp_1"
+  },
+  "request": {
+    "model": "contract-model",
+    "input": [
+      {
+        "role": "user",
+        "content": "hi"
+      }
+    ],
+    "stream": true,
+    "store": true
+  },
+  "requests": [
+    {
+      "model": "contract-model",
+      "input": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "stream": true,
+      "store": true
+    }
+  ],
+  "urls": [
+    "https://api.example.com/v1/responses"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

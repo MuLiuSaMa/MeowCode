@@ -1,0 +1,2100 @@
+//! `POST /session/prompt`：真正从 HTTP 起一个回合。
+//!
+//! 对齐 `src/server/server.ts:3082` 的分支（Node 的 `AgentRuntime.prompt` 在
+//! `src/agent/runtime.ts:3530`）：
+//!
+//! ```text
+//! 解析 body → 附件 → 消息非空 → sessionId → 解析会话（404 / 409）→ queueId
+//!          → 视觉 / PDF 模态 → 长度上限 → 202 { accepted: true } → 回合在后台跑
+//! ```
+//!
+//! 响应是 **202 立刻返回**，不是流式：回合的 `message_start` / `assistant_delta` /
+//! `turn_complete` … 全部经 [`EventHub`] 走 `/event` 的 SSE（与 Node 的 `broadcast` 同一套
+//! 重放 / 整流语义）。契约见 `fixtures/prompt-route/cases.json`（`scripts/rust-prompt-route-contract.mjs`）。
+//!
+//! # 会话 actor（同会话串行、跨会话并行）
+//!
+//! `SessionStore` 是 `!Send` 的（`StoreEnv` 里的 `Box<dyn IdSource>`），所以回合不能跨线程
+//! 搬运，也不能放进 `Arc<Mutex<…>>`。这里给每条会话一个**专用线程**（一条会话一个
+//! `tokio` 单线程 runtime），`HostSession` 只活在那个线程里：
+//!
+//! - 同一会话的 prompt 进同一条无界通道，按到达顺序串行执行 —— 与 Node 的
+//!   `promptQueue` 一样是**排队**，不是拒绝（HTTP 一律 202 `{ accepted: true }`）；
+//! - 不同会话各自一条线程，互不影响（Node 的 `backgroundRuntimes` 也是并行的）。
+//!
+//! # 排队项（`queued_prompt`）
+//!
+//! 会话忙（有回合在跑或在通道里等着）时，新 prompt 走 Node `prompt()` 的入队分支
+//! （`runtime.ts:3549-3566`）：登记成 [`SessionQueue`] 里的排队项（可经 `queue/remove|reorder|edit`
+//! 移除 / 排序 / 编辑），轮到它时 `turn_start` 落 `queueId`。body 自带 `queueId` 而会话不忙时，
+//! 是重发一条恢复的排队项：直接起回合并带上那个 id，磁盘上的旧条目随之被判成已交付。
+//!
+//! **落盘时机与 Node 不同**。会话文件只有一个写者——本会话的线程，而它在回合运行期间被
+//! `run_turn` 独占；HTTP 线程只能把排队条目放进代写槽（[`SessionWriteSpool`]），由会话线程在
+//! 自己的下一个写入点（写会话文件 / 写 partial 之前，以及每个回合开始前）取出来落盘：
+//!
+//! - 模型流式输出期间，partial 检查点按 1s / 2KB 节流，条目最多等一个节流周期；
+//! - 模型完全静默、或长命令执行期间没有写入点，条目要等到那之后——这个窗口内进程被杀，
+//!   该条目不会留在磁盘上（Node 是在 HTTP 请求返回前就落盘）。
+//!
+//! 进程重启后内存队列是空的；磁盘上没交付的条目由 `recoveredQueue` 读出来，等用户重发
+//! （Node 同样不自动续跑）。契约见 `tests/prompt_queue.rs` 与 `meow-session/tests/write_spool.rs`。
+//! 契约用例 `prompt.busy` 只比对两次 202 的响应体（`fixtures/prompt-route/cases.json` 里
+//! `expect.turn` 不出现）。
+//!
+//! 打开会话之后、跑第一个 job 之前先做一次恢复（Node 的 `switchSession` → `recoverSession`，
+//! `src/agent/runtime.ts:2628`）：上次进程被杀留下的半截回合（只有 `turn_start`、缺 tool 结果、
+//! `.partial/` 残文、未决审批、未闭合压缩）先收尾，再组装历史、跑新回合。契约见
+//! `fixtures/session-resume/`（`scripts/rust-session-resume-contract.mjs`）。
+//!
+//! # 刻意没接 / 缺少的能力
+//!
+//! 1. **附件（图片 / PDF）的 `pages`**：校验、归一化（`mimeType` 小写、`name` trim + 200 码元、
+//!    缺省 `document.pdf`）与 Node 逐条一致，`TurnPlan` 也有承载位置了；唯一没做的是 Node 会
+//!    解析 PDF 页数写进 `pages`（只用于 token 估算），Rust 侧暂不解析——附件对象因此少一个键。
+//! 2. **交互审批**：`TurnHost::approve` 是同步的（见 `turn_host.rs` 模块文档缺口 1），
+//!    `ask` 模式下 [`ServerTurnHost`] 默认 [`DenyAll`](crate::turn_host::DenyAll)。本路由没有
+//!    「注入自动放行」的入口，所以 `ask` 的写类工具会全部被拒。
+//! 3. **`promptTooLarge`**：Node 在入口按 provider 的 `contextWindow` + token 估算拒绝放不进
+//!    窗口的单条消息（`runtime.ts:10149`）。估算器在 `src/agent/context.ts`，Rust 侧还没迁，
+//!    这里只卡 `MAX_PROMPT_TEXT_CHARS`。
+//! 4. **斜杠命令展开**（`commandIndex.resolve`）、**插件 `prompt_submit` hook**、**system prompt /
+//!    指令装配**：都依赖插件系统与 `meow-context` 的指令层，本批次没有装配入口。
+//! 5. **`task` / `run_command` / MCP 工具**：发给模型的工具目录只保留 `HostToolRunner` 真正能
+//!    执行的 11 个工具（见 [`EXECUTABLE_TOOLS`]），其余定义即便发出去也只会回
+//!    `Unknown tool`。
+//! 6. **provider / 审批模式的运行时热更新**：provider 从环境变量 `MEOWCODE_PROVIDERS` +
+//!    `MEOWCODE_PROVIDER_ID` 读（与 Node 启动时同一条来源，桌面端 `buildServerEnv` 注入）。
+//!    Node 的 `PUT /config/providers` 只改 Node 内存，Rust 进程看不到；审批模式则从会话文件里
+//!    最后一条 `session_settings` 读（Node 每次切换都落盘），所以切换模式在 Rust 侧也能生效。
+
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::mpsc::{self, Receiver};
+use std::sync::{Arc, Mutex, OnceLock};
+
+use axum::body::Bytes;
+use axum::extract::State;
+use axum::http::StatusCode;
+use axum::response::Response;
+
+use meow_core::governance::{Governance, GovernanceMode};
+use meow_core::task::TaskState;
+use meow_core::tools::ToolCallInput;
+use meow_core::turn::{TurnHost, TurnPlan};
+use meow_protocol::ErrorBody;
+use meow_session::SessionError;
+use meow_session::SessionStore;
+use meow_session::json::{JsString, JsValue};
+use meow_session::{IdSource, RandomIds, SessionWriteSpool, SpooledWrite};
+use serde_json::{Map, Value};
+
+use crate::approvals::{ApprovalBroker, InteractiveApproval};
+use crate::events::EventHub;
+use crate::runtime_settings::RuntimeSettings;
+use crate::turn_host::{AbortFlag, HostSession, ServerTurnHost};
+use crate::{AppState, json_response};
+
+/// Node 的单条 prompt 上限（`server.ts:616`）。JS 的 `.length` 是 UTF-16 码元。
+const MAX_PROMPT_TEXT_CHARS: usize = 1_000_000;
+/// 单条消息最多 3 张图（`server.ts:601`）。
+const MAX_PROMPT_IMAGES: usize = 3;
+/// 单张图 base64 上限（`server.ts:602`）。
+const MAX_PROMPT_IMAGE_BASE64: usize = 2_600_000;
+/// 单条消息最多 2 份 PDF（`server.ts:610`）。
+const MAX_PROMPT_DOCUMENTS: usize = 2;
+/// 单份 PDF base64 上限（`server.ts:611`）。
+const MAX_PROMPT_DOCUMENT_BASE64: usize = 28_000_000;
+/// `queueId` 上限（`server.ts:3121`）。
+const MAX_QUEUE_ID_CHARS: usize = 100;
+
+/// `HostToolRunner` 真正实现了的工具（`READ_TOOLS` + `meow-tool-write` 的 6 个写类工具 +
+/// `run_command` / `job` / `meow-tool-misc` 的 5 个）。
+///
+/// 工具目录从 `fixtures/tools/tool-definitions.json` 读——那份 fixture 是 Node
+/// `toolDefinitions` 的逐字节导出（`meow-tools` 的契约测试守着它）。名单里的名字都必须有
+/// 执行器，否则发出去只会回 `Unknown tool`。`task` 不在这里：它要按会话档位重写角色与并发
+/// 上限，由 [`crate::task_runtime::tool_catalog_with_task`] 追加。
+/// 静态定义里只剩 `task` 不在这份名单。
+/// 插件创作三件套的定义（内置插件动态注册，静态表里没有）。
+///
+/// Node 把它们挂在 `runtime.ts:2193-2196` 的 `[...combined, ...pluginTools]`，也就是
+/// `admit` 与 MCP 之后；顺序影响工具前缀缓存，调用方要照这个位置追加。
+pub fn plugin_tool_definitions() -> Vec<Value> {
+    // 薄 Node 宿主在线时以它的动态工具表为准（含三件套与已安装插件注册的工具），
+    // 空表也照用（宿主没注册就不对外宣告）；离线时才回落到 Rust 内置的创作三件套。
+    if let Some(definitions) = crate::node_peer::dynamic_tool_definitions() {
+        return definitions;
+    }
+    crate::tool_authoring::definitions()
+}
+
+/// [`plugin_tool_definitions`] 的异步版本：给 async 路由用，避免 blocking HTTP 占住
+/// tokio worker（宿主卡住时会拖住 `/event` 之类的高频请求）。
+pub async fn plugin_tool_definitions_async() -> Vec<Value> {
+    tokio::task::spawn_blocking(plugin_tool_definitions)
+        .await
+        .unwrap_or_else(|_| crate::tool_authoring::definitions())
+}
+
+const EXECUTABLE_TOOLS: [&str; 31] = [
+    "list_dir",
+    "read_file",
+    "read_many",
+    "glob",
+    "grep",
+    "write_file",
+    "edit_file",
+    "multi_edit",
+    "delete_file",
+    "move_file",
+    "apply_patch",
+    "run_command",
+    "job",
+    "git",
+    "memory_read",
+    "memory_write",
+    "memory_delete",
+    "update_plan",
+    // 虚拟工具与 misc 执行器：这三个都有真实落点（回合分支 / `tool_misc`），
+    // 之前漏在名单外，模型看不到就用不了。
+    "ask_user",
+    "context_status",
+    "session_search",
+    "read_video",
+    "show_video",
+    "web_search",
+    "web_fetch",
+    // LSP 诊断与动态工具检索（`tool_misc`），以及插件创作三件套（`tool_authoring`）
+    "diagnostics",
+    "tool_search",
+    "run_code",
+    "plugin_authoring_guide",
+    "create_skill",
+    "create_plugin",
+];
+
+// ---------------------------------------------------------------------------
+// POST /session/prompt
+// ---------------------------------------------------------------------------
+
+/// `POST /session/prompt` → `202 { accepted: true }`（回合在会话线程里跑）。
+pub async fn session_prompt(State(state): State<AppState>, body: Bytes) -> Response {
+    let body = match parse_json_body(&body) {
+        Ok(body) => body,
+        Err(message) => return invalid_request(&message),
+    };
+    let attachments = match parse_attachments(&body) {
+        Ok(attachments) => attachments,
+        Err(message) => return invalid_request(&message),
+    };
+    // 只发附件不写字是合法的（截图 / 拖 PDF 后直接回车）；两者都没有才拒绝。
+    let message = body.get("message").and_then(Value::as_str).unwrap_or("");
+    if meow_store::js::is_blank_js(message) && attachments.is_empty() {
+        return invalid_request("message must be a non-empty string");
+    }
+    let session_id = match optional_session_id(&body) {
+        Ok(session_id) => session_id,
+        Err(()) => return invalid_request("sessionId must be a non-empty string"),
+    };
+    let session_path = match resolve_session(&state, session_id.as_deref()).await {
+        Ok(path) => path,
+        Err(response) => return response,
+    };
+    if let Some(queue_id) = body.get("queueId") {
+        let valid = queue_id
+            .as_str()
+            .map(str::trim)
+            .filter(|id| !id.is_empty())
+            .is_some_and(|id| utf16_len(id) <= MAX_QUEUE_ID_CHARS);
+        if !valid {
+            return invalid_request("queueId must be a non-empty string");
+        }
+    }
+    let provider = active_provider();
+    if !attachments.images.is_empty() && !accepts_images(provider.as_ref()) {
+        return invalid_request(
+            "当前模型未开启识图。请在设置 → 模型里勾选「图片」输入模态后再发送图片。",
+        );
+    }
+    if !attachments.documents.is_empty() && !accepts_pdf(provider.as_ref()) {
+        return invalid_request(
+            "当前模型未开启 PDF 输入。请在设置 → 模型里勾选「PDF」输入模态（需要 Anthropic Messages 或 OpenAI Responses 协议）。",
+        );
+    }
+    let prompt_text = message.to_owned();
+    // 斜杠命令（markdown 声明式 / 插件代码式）：命中则展开，未命中原样透传。插件命令 chip 的
+    // 首行标记保留给前端渲染卡片，命令本体在空行之后（`server.ts:3150-3168`）。
+    // 展开失败按原文发送——插件的问题不该打断用户输入。
+    let prompt_text = {
+        // 命令根在工作区与 home 下：cwd 取会话头（与回合同源），读不到就跳过展开。
+        let workspace = SessionStore::load(&session_path)
+            .ok()
+            .and_then(|store| session_cwd(&store))
+            .map(std::path::PathBuf::from);
+        let home = crate::tool_misc::default_home_dir();
+        // 插件代码命令会走本机回环 HTTP：放进阻塞池，宿主卡住时不占 tokio worker
+        let expansion = match workspace {
+            Some(workspace) => {
+                let text = prompt_text.clone();
+                tokio::task::spawn_blocking(move || {
+                    crate::slash_commands::expand_prompt_checked(
+                        &text,
+                        &workspace,
+                        &home,
+                        // 插件代码命令转发到薄 Node 宿主；宿主离线时等同 NoPluginCommands
+                        &crate::slash_commands::PeerPluginCommands,
+                    )
+                })
+                .await
+                .unwrap_or_else(|error| Err(error.to_string()))
+            }
+            None => Ok(None),
+        };
+        match expansion {
+            Ok(Some(expanded)) => expanded,
+            Ok(None) => prompt_text,
+            Err(error) => {
+                eprintln!("[meow-server] command expansion failed: {error}");
+                prompt_text
+            }
+        }
+    };
+    let length = utf16_len(&prompt_text);
+    if length > MAX_PROMPT_TEXT_CHARS {
+        return json_response(
+            StatusCode::PAYLOAD_TOO_LARGE,
+            &ErrorBody::new(
+                "prompt_too_large",
+                format!(
+                    "消息过长（{} 字符，最多 {}）。请把大段内容放进文件后让模型读取。",
+                    group_digits(&length.to_string()),
+                    group_digits(&MAX_PROMPT_TEXT_CHARS.to_string()),
+                ),
+            ),
+        );
+    }
+    // `runtime.promptTooLarge`：历史可以交给压缩，当前这一条不能——入口就用真实 token 估算
+    // 拒绝，别先发给模型再吃 400。窗口 / 输出预留都来自当前服务商。
+    if let Some(error) = prompt_too_large(provider.as_ref(), &prompt_text, &attachments) {
+        return json_response(
+            StatusCode::PAYLOAD_TOO_LARGE,
+            &ErrorBody::new("prompt_too_large", error.message()),
+        );
+    }
+    // body 自带的 `queueId`：重发一条恢复的排队项时带上，`turn_start` 落它而不是 `text`
+    let queue_id = body
+        .get("queueId")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|id| !id.is_empty())
+        .map(str::to_owned);
+    enqueue(
+        state.inner.events.clone(),
+        state.approvals(),
+        session_path.clone(),
+        queue_id,
+        prompt_text,
+        attachments.images,
+        attachments.documents,
+    );
+    json_response(
+        StatusCode::ACCEPTED,
+        &serde_json::json!({ "accepted": true }),
+    )
+}
+
+fn invalid_request(message: &str) -> Response {
+    json_response(
+        StatusCode::BAD_REQUEST,
+        &ErrorBody::new("invalid_request", message),
+    )
+}
+
+/// Node 的 `readJsonBody`：空 body 当 `{}`，解析失败抛错 → 外层 catch 回 400 invalid_request。
+fn parse_json_body(body: &Bytes) -> Result<Value, String> {
+    if body.is_empty() {
+        return Ok(Value::Object(Map::new()));
+    }
+    serde_json::from_slice(body).map_err(|error| format!("Invalid JSON body: {error}"))
+}
+
+/// `invalidSessionId(value)`：`undefined` 放行；其余必须是 trim 后非空的字符串。
+fn optional_session_id(body: &Value) -> Result<Option<String>, ()> {
+    match body.get("sessionId") {
+        None => Ok(None),
+        Some(Value::String(value)) => {
+            let trimmed = value.trim();
+            if trimmed.is_empty() {
+                Err(())
+            } else {
+                Ok(Some(trimmed.to_owned()))
+            }
+        }
+        Some(_) => Err(()),
+    }
+}
+
+/// 解析 `body.sessionId` 指向的会话文件；不带 sessionId 时用 `state.json` 的当前会话。
+///
+/// Node 的 `resolveRuntime` 只认两种会话：**当前会话**与**后台 runtime**（`backgroundRuntimes`）。
+/// Rust 没有常驻 runtime，等价物是「`state.json` 指向的会话」与「已经投过回合、actor 线程
+/// 还在的会话」——其余一律 404 `session_not_found`（Node 的文案就是「不在跑」）。会话文件
+/// 存在但既不是当前会话、也没起过回合时同样 404，与 Node 一致。
+///
+/// `state.json` 缺失 / 指向的文件没了时与 Node 启动恢复失败一样回 409 no_session
+/// （与 `/session/messages` 等只读路由同一条来源，见 `routes_session_read.rs` 的模块文档）。
+pub(crate) async fn resolve_session(
+    state: &AppState,
+    session_id: Option<&str>,
+) -> Result<PathBuf, Response> {
+    let sessions_dir = state.inner.catalog.sessions_dir().to_path_buf();
+    let current = tokio::task::spawn_blocking(move || {
+        meow_store::history::current_session_file(&sessions_dir)
+    })
+    .await
+    .ok()
+    .flatten()
+    .filter(|path| path.is_file());
+    let Some(session_id) = session_id else {
+        return current.ok_or_else(no_session);
+    };
+    let id = session_id.to_owned();
+    let catalog = state.inner.clone();
+    let path = tokio::task::spawn_blocking(move || {
+        catalog
+            .catalog
+            .list_sessions()
+            .into_iter()
+            .find(|session| session.id == id)
+            .map(|session| PathBuf::from(session.file_path))
+    })
+    .await
+    .ok()
+    .flatten()
+    .ok_or_else(not_running)?;
+    let is_current = current.as_deref() == Some(path.as_path());
+    let is_running = actors()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .contains_key(&path);
+    if is_current || is_running {
+        Ok(path)
+    } else {
+        Err(not_running())
+    }
+}
+
+fn no_session() -> Response {
+    json_response(
+        StatusCode::CONFLICT,
+        &ErrorBody::new("no_session", "No active session. Create a session first."),
+    )
+}
+
+fn not_running() -> Response {
+    json_response(
+        StatusCode::NOT_FOUND,
+        &ErrorBody::new("session_not_found", "That session is not running."),
+    )
+}
+
+// ---------------------------------------------------------------------------
+// 附件校验（与 `parsePromptAttachments` 逐条一致）
+// ---------------------------------------------------------------------------
+
+/// 归一化后的附件（与 Node 的 `ToolImage` / `ToolDocument` 同形同键序）。
+#[derive(Debug, Default, Clone)]
+pub struct PromptAttachments {
+    images: Vec<Value>,
+    documents: Vec<Value>,
+}
+
+impl PromptAttachments {
+    fn is_empty(&self) -> bool {
+        self.images.is_empty() && self.documents.is_empty()
+    }
+}
+
+fn parse_attachments(body: &Value) -> Result<PromptAttachments, String> {
+    let mut parsed = PromptAttachments::default();
+    if let Some(raw) = body.get("images").filter(|value| !value.is_null()) {
+        let list = raw
+            .as_array()
+            .ok_or_else(|| "images must be an array".to_owned())?;
+        if list.len() > MAX_PROMPT_IMAGES {
+            return Err(format!("at most {MAX_PROMPT_IMAGES} images per message"));
+        }
+        for item in list {
+            let mime_type = item
+                .get("mimeType")
+                .and_then(Value::as_str)
+                .map(str::to_lowercase)
+                .unwrap_or_default();
+            let data = item.get("data").and_then(Value::as_str).unwrap_or("");
+            if !matches!(
+                mime_type.as_str(),
+                "image/png" | "image/jpeg" | "image/webp" | "image/gif"
+            ) {
+                let shown = if mime_type.is_empty() {
+                    "(empty)".to_owned()
+                } else {
+                    mime_type
+                };
+                return Err(format!("unsupported image type: {shown}"));
+            }
+            if data.is_empty() {
+                return Err("image data must be a base64 string".to_owned());
+            }
+            if data.len() > MAX_PROMPT_IMAGE_BASE64 {
+                return Err("image is too large (max 2 MB each)".to_owned());
+            }
+            // Node 的 `{ mimeType, data }`：键序就是构造顺序
+            let mut image = serde_json::Map::new();
+            image.insert("mimeType".to_owned(), Value::from(mime_type));
+            image.insert("data".to_owned(), Value::from(data));
+            parsed.images.push(Value::Object(image));
+        }
+    }
+    if let Some(raw) = body.get("documents").filter(|value| !value.is_null()) {
+        let list = raw
+            .as_array()
+            .ok_or_else(|| "documents must be an array".to_owned())?;
+        if list.len() > MAX_PROMPT_DOCUMENTS {
+            return Err(format!(
+                "at most {MAX_PROMPT_DOCUMENTS} documents per message"
+            ));
+        }
+        for item in list {
+            let mime_type = item
+                .get("mimeType")
+                .and_then(Value::as_str)
+                .map(str::to_lowercase)
+                .unwrap_or_default();
+            let data = item.get("data").and_then(Value::as_str).unwrap_or("");
+            if mime_type != "application/pdf" {
+                let shown = if mime_type.is_empty() {
+                    "(empty)".to_owned()
+                } else {
+                    mime_type
+                };
+                return Err(format!("unsupported document type: {shown} (PDF only)"));
+            }
+            if data.is_empty() {
+                return Err("document data must be a base64 string".to_owned());
+            }
+            if data.len() > MAX_PROMPT_DOCUMENT_BASE64 {
+                return Err("document is too large (max 20 MB each)".to_owned());
+            }
+            // Node 的 `{ mimeType, data, name, pages? }`：name trim 后截 200 码元、缺省 document.pdf
+            let mut document = serde_json::Map::new();
+            document.insert("mimeType".to_owned(), Value::from(mime_type));
+            document.insert("data".to_owned(), Value::from(data));
+            document.insert("name".to_owned(), Value::from(document_name(item)));
+        }
+    }
+    Ok(parsed)
+}
+
+// ---------------------------------------------------------------------------
+// provider（`MEOWCODE_PROVIDERS` / `MEOWCODE_PROVIDER_ID`）
+// ---------------------------------------------------------------------------
+
+/// 服务商表：启动时由 `MEOWCODE_PROVIDERS` 播种，之后 `PUT /config/providers` 热替换。
+///
+/// 名字保留 `from_env` 是为了不动既有调用点，但**读的是运行态注册表**——否则设置页换了
+/// 服务商，只有一条路径生效。
+pub(crate) fn providers_from_env() -> Vec<Value> {
+    crate::provider_registry::providers()
+}
+
+/// Node 的 `activeProvider()`：见 `provider_registry::active_provider`。
+fn active_provider() -> Option<Value> {
+    crate::provider_registry::active_provider()
+}
+
+/// `name.trim().slice(0, 200)`，空则 `document.pdf`（`server.ts:675`）。
+fn document_name(item: &Value) -> String {
+    let name = item
+        .get("name")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .unwrap_or_default();
+    let units: Vec<u16> = name.encode_utf16().take(200).collect();
+    let sliced = String::from_utf16_lossy(&units);
+    if sliced.is_empty() {
+        "document.pdf".to_owned()
+    } else {
+        sliced
+    }
+}
+
+/// `runtime.promptTooLarge`（`runtime.ts:10149`）：单条消息 + 附件是否已经放不进窗口。
+///
+/// 估算口径与 Node 同一个函数（`estimateMessageTokens`）；没有窗口（或窗口 <= 0）时不拦。
+/// 输出预留用 `clampOutputTokens`，否则会被 1024 的安全余量误判。
+fn prompt_too_large(
+    provider: Option<&Value>,
+    text: &str,
+    attachments: &PromptAttachments,
+) -> Option<meow_context::estimate::PromptTooLargeError> {
+    let window = provider
+        .and_then(|provider| provider.get("contextWindow"))
+        .and_then(Value::as_f64)
+        .unwrap_or(0.0);
+    if window <= 0.0 {
+        return None;
+    }
+    let provider = provider?;
+    let mut message = serde_json::Map::new();
+    message.insert("role".to_owned(), Value::String("user".to_owned()));
+    message.insert("content".to_owned(), Value::String(text.to_owned()));
+    if !attachments.images.is_empty() {
+        message.insert(
+            "images".to_owned(),
+            Value::Array(attachments.images.clone()),
+        );
+    }
+    if !attachments.documents.is_empty() {
+        message.insert(
+            "documents".to_owned(),
+            Value::Array(attachments.documents.clone()),
+        );
+    }
+    let input = meow_context::estimate::estimate_message_tokens(&Value::Object(message));
+    let output = meow_context::budget::clamp_output_tokens(provider, input, None);
+    if input + output + meow_context::CONTEXT_SAFETY_TOKENS > window {
+        return Some(meow_context::estimate::PromptTooLargeError::new(
+            input, output, window,
+        ));
+    }
+    None
+}
+
+fn accepts_images(provider: Option<&Value>) -> bool {
+    provider
+        .and_then(|provider| provider.get("inputModalities"))
+        .and_then(Value::as_array)
+        .is_some_and(|list| list.iter().any(|item| item == "image"))
+}
+
+/// 既要声明 `pdf` 模态，协议也要能承载文档块（chat completions 没有 file 块）。
+fn accepts_pdf(provider: Option<&Value>) -> bool {
+    let Some(provider) = provider else {
+        return false;
+    };
+    let has_pdf = provider
+        .get("inputModalities")
+        .and_then(Value::as_array)
+        .is_some_and(|list| list.iter().any(|item| item == "pdf"));
+    let protocol = provider
+        .get("protocol")
+        .and_then(Value::as_str)
+        .unwrap_or("openai-chat-completions");
+    has_pdf && protocol != "openai-chat-completions"
+}
+
+// ---------------------------------------------------------------------------
+// 会话 actor
+// ---------------------------------------------------------------------------
+
+/// 一条排队项（Node `promptQueue` 的条目）。附件不进队列——Rust 的回合还不接附件。
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct QueuedPrompt {
+    pub id: String,
+    pub text: String,
+    /// 排队期间留在内存里的附件（Node 同样不把图片写进磁盘：进程退出就丢）
+    pub images: Vec<Value>,
+    pub documents: Vec<Value>,
+}
+
+/// 一条 prompt 的投递方式。
+enum TurnJob {
+    /// 直接起回合。`queue_id` 是 body 自带的：重发一条恢复的排队项时，`turn_start` 要带上
+    /// 它的 id，磁盘上那条 `queued_prompt` 才会被判成已交付。
+    Direct {
+        queue_id: Option<String>,
+        text: String,
+        images: Vec<Value>,
+        documents: Vec<Value>,
+    },
+    /// 会话忙时入的队；正文在 [`SessionQueue`] 里，轮到它时才起回合。
+    Queued { id: String },
+    /// 「继续子 Agent」：在父会话线程里跑一条合成的 `task mode="resume"` 调用。
+    SubagentResume { agent_id: String, message: String },
+}
+
+/// 一条会话的排队状态：HTTP 线程与该会话的回合线程共享。
+///
+/// 对应 Node `AgentRuntime` 的 `promptQueue`：会话有回合在跑（或在通道里等着）时，新 prompt
+/// 登记成排队项并以 `queued_prompt` 条目落盘；轮到它时 `turn_start` 带 `queueId`。进程重启后
+/// 内存队列是空的，磁盘上没交付的条目由 `recoveredQueue` 读出来，等用户重发。
+pub struct SessionQueue {
+    /// 排队中的 prompt（先进先出；`queue/reorder` 调整顺序）。
+    items: Mutex<std::collections::VecDeque<QueuedPrompt>>,
+    /// 已投递、还没跑完的回合数：大于 0 表示会话忙。
+    in_flight: std::sync::atomic::AtomicUsize,
+    /// 代写槽：排队条目由会话线程写进会话文件（见 [`SpooledWrite`]）。
+    spool: SessionWriteSpool,
+}
+
+impl SessionQueue {
+    fn new() -> Self {
+        Self {
+            items: Mutex::new(std::collections::VecDeque::new()),
+            in_flight: std::sync::atomic::AtomicUsize::new(0),
+            spool: SessionWriteSpool::default(),
+        }
+    }
+
+    fn in_flight(&self) -> usize {
+        self.in_flight.load(std::sync::atomic::Ordering::SeqCst)
+    }
+
+    fn track(&self) {
+        self.in_flight
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    }
+
+    fn untrack(&self) {
+        self.in_flight
+            .fetch_sub(1, std::sync::atomic::Ordering::SeqCst);
+    }
+
+    /// `prompt()` 的入队分支（`runtime.ts:3549-3566`）：登记排队项并投递代写。
+    /// 没给 `queueId` 时按 Node 的 `queueId ?? randomUUID()` 生成。返回它的 id。
+    fn push(
+        &self,
+        queue_id: Option<String>,
+        text: String,
+        images: Vec<Value>,
+        documents: Vec<Value>,
+    ) -> String {
+        let id = queue_id.unwrap_or_else(|| RandomIds::default().next_uuid());
+        self.items
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .push_back(QueuedPrompt {
+                id: id.clone(),
+                text: text.clone(),
+                images,
+                documents,
+            });
+        self.spool.push(SpooledWrite::QueuedPrompt {
+            queue_id: id.clone(),
+            text,
+        });
+        id
+    }
+
+    /// `queuedPrompts` getter（`runtime.ts:2426`）。
+    pub fn snapshots(&self) -> Vec<QueuedPrompt> {
+        self.items
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .iter()
+            .cloned()
+            .collect()
+    }
+
+    /// `removeQueuedPrompt`（`runtime.ts:3585`）：不在队列里返回 `false`。
+    pub fn remove(&self, id: &str) -> bool {
+        let removed = {
+            let mut items = self
+                .items
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner());
+            let Some(index) = items.iter().position(|item| item.id == id) else {
+                return false;
+            };
+            items.remove(index)
+        };
+        if let Some(item) = removed {
+            self.spool.push(SpooledWrite::QueuedPromptRemoved {
+                queue_id: item.id,
+                reason: "user".to_owned(),
+            });
+        }
+        true
+    }
+
+    /// `reorderQueuedPrompt`（`runtime.ts:3594`）：把 `id` 移到 `before_id` 之前
+    /// （`None` = 队尾）。锚点不在队列里时保持原样并返回 `false`。
+    pub fn reorder(&self, id: &str, before_id: Option<&str>) -> bool {
+        let mut items = self
+            .items
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let Some(from) = items.iter().position(|item| item.id == id) else {
+            return false;
+        };
+        let Some(before) = before_id else {
+            let item = items.remove(from).expect("index was just found");
+            items.push_back(item);
+            return true;
+        };
+        if before == id {
+            return true;
+        }
+        let Some(to) = items.iter().position(|item| item.id == before) else {
+            return false;
+        };
+        let item = items.remove(from).expect("index was just found");
+        // 移走 `from` 之后，原本排在它后面的锚点下标减一
+        let at = if to > from { to - 1 } else { to };
+        items.insert(at, item);
+        true
+    }
+
+    /// `editQueuedPrompt`（`runtime.ts:3606`）：原位替换正文；会话日志按 `queueId` 再追加
+    /// 一条 `queued_prompt`（恢复时后一条覆盖前一条）。
+    pub fn edit(&self, id: &str, text: &str) -> bool {
+        let mut items = self
+            .items
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let Some(item) = items.iter_mut().find(|item| item.id == id) else {
+            return false;
+        };
+        item.text = text.to_owned();
+        self.spool.push(SpooledWrite::QueuedPrompt {
+            queue_id: id.to_owned(),
+            text: text.to_owned(),
+        });
+        true
+    }
+
+    /// 会话线程轮到一条排队项：把它取走。排队期间被移除的返回 `None`（不再执行）。
+    fn take(&self, id: &str) -> Option<QueuedPrompt> {
+        let mut items = self
+            .items
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let index = items.iter().position(|item| item.id == id)?;
+        items.remove(index)
+    }
+}
+
+/// 每条会话的中止旗标：`POST /session/abort` 从这里拿。
+///
+/// 键是会话 id（Node 的 `runtime.current.session.id`）。条目在第一次跑回合时登记，
+/// 之后一直保留——Node 的 runtime 也是常驻的，空闲时 `abort()` 是空操作但仍回 200。
+fn aborts() -> &'static Mutex<HashMap<String, AbortFlag>> {
+    static ABORTS: OnceLock<Mutex<HashMap<String, AbortFlag>>> = OnceLock::new();
+    ABORTS.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// 登记一条会话的中止旗标（回合线程启动时调用，重复登记覆盖）。
+pub fn register_abort(session_id: &str, flag: AbortFlag) {
+    aborts()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .insert(session_id.to_owned(), flag);
+}
+
+/// 置位一条会话的中止旗标。返回 `false` 表示这个会话没在这个进程里跑过回合
+/// （↔ Node 的 `resolveRuntime` 找不到 runtime → 404）。
+pub fn abort_session(session_id: &str) -> bool {
+    let table = aborts()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    match table.get(session_id) {
+        Some(flag) => {
+            flag.abort();
+            true
+        }
+        None => false,
+    }
+}
+
+/// 一条会话的会话线程句柄：投递入口 + 该会话的排队状态。
+struct ActorHandle {
+    tx: mpsc::Sender<TurnJob>,
+    queue: Arc<SessionQueue>,
+}
+
+/// 一条会话的入口。条目在进程生命周期内常驻；会话文件被删掉后重新建会话会得到新路径。
+fn actors() -> &'static Mutex<HashMap<PathBuf, Arc<ActorHandle>>> {
+    static ACTORS: OnceLock<Mutex<HashMap<PathBuf, Arc<ActorHandle>>>> = OnceLock::new();
+    ACTORS.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// 某条会话的排队状态；这条会话在本进程里还没投递过 prompt 时是 `None`。
+pub(crate) fn session_queue(path: &std::path::Path) -> Option<Arc<SessionQueue>> {
+    actors()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(path)
+        .map(|handle| handle.queue.clone())
+}
+
+/// 把一条「继续子 Agent」投进父会话的 actor（没有就现起一条）。
+///
+/// 返回 `false` 表示投递失败（actor 线程起不来 / 已退出），调用方不能假装成功。
+pub(crate) fn submit_subagent_resume(
+    events: Arc<EventHub>,
+    approvals: Arc<ApprovalBroker>,
+    parent_path: &Path,
+    agent_id: &str,
+    message: &str,
+) -> bool {
+    let mut table = actors()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    let handle = table
+        .entry(parent_path.to_path_buf())
+        .or_insert_with(|| {
+            Arc::new(spawn_actor(
+                parent_path.to_path_buf(),
+                events.clone(),
+                approvals.clone(),
+            ))
+        })
+        .clone();
+    handle.queue.track();
+    let job = TurnJob::SubagentResume {
+        agent_id: agent_id.to_owned(),
+        message: message.to_owned(),
+    };
+    match handle.tx.send(job) {
+        Ok(()) => true,
+        Err(_) => {
+            handle.queue.untrack();
+            table.remove(parent_path);
+            false
+        }
+    }
+}
+
+/// 把一条 prompt 投进会话线程；同一会话按到达顺序串行，跨会话并行。
+///
+/// 会话忙（有回合在跑或在通道里等着）时走 Node `prompt()` 的入队分支：登记排队项、把
+/// `queued_prompt` 交给会话线程落盘；否则直接起回合。
+fn enqueue(
+    events: Arc<EventHub>,
+    approvals: Arc<ApprovalBroker>,
+    path: PathBuf,
+    mut queue_id: Option<String>,
+    mut text: String,
+    mut images: Vec<Value>,
+    mut documents: Vec<Value>,
+) {
+    let mut table = actors()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    for attempt in 0..2 {
+        let fresh = table
+            .entry(path.clone())
+            .or_insert_with(|| {
+                Arc::new(spawn_actor(path.clone(), events.clone(), approvals.clone()))
+            })
+            .clone();
+        let job = submit(&fresh, queue_id, text, images, documents);
+        match fresh.tx.send(job) {
+            Ok(()) => return,
+            // 线程已经退出（理论上只会在启动失败时发生）：撤掉这次登记，重建一次再投。
+            Err(mpsc::SendError(returned)) if attempt == 0 => {
+                let resend = take_for_resend(&fresh.queue, returned);
+                fresh.queue.untrack();
+                table.remove(&path);
+                let Some(resend) = resend else {
+                    return;
+                };
+                (queue_id, text, images, documents) = resend;
+            }
+            Err(_) => {
+                eprintln!("[meow-server] turn actor for {} is gone", path.display());
+                return;
+            }
+        }
+    }
+}
+
+/// 按会话忙闲决定投递方式，并登记在途计数。
+fn submit(
+    handle: &ActorHandle,
+    queue_id: Option<String>,
+    text: String,
+    images: Vec<Value>,
+    documents: Vec<Value>,
+) -> TurnJob {
+    let job = if handle.queue.in_flight() > 0 {
+        TurnJob::Queued {
+            id: handle.queue.push(queue_id, text, images, documents),
+        }
+    } else {
+        TurnJob::Direct {
+            queue_id,
+            text,
+            images,
+            documents,
+        }
+    };
+    handle.queue.track();
+    job
+}
+
+/// 会话线程没接住这条投递：把还没执行的 prompt 原样取出来准备重投。排队期间已被
+/// `queue/remove` 移除的返回 `None`（不必再投）。
+type Resend = (Option<String>, String, Vec<Value>, Vec<Value>);
+
+fn take_for_resend(queue: &SessionQueue, job: TurnJob) -> Option<Resend> {
+    match job {
+        TurnJob::Direct {
+            queue_id,
+            text,
+            images,
+            documents,
+        } => Some((queue_id, text, images, documents)),
+        TurnJob::Queued { id } => queue
+            .take(&id)
+            .map(|item| (Some(item.id), item.text, item.images, item.documents)),
+        // 续聊不走排队项，没有可重投的正文。
+        TurnJob::SubagentResume { .. } => None,
+    }
+}
+
+fn spawn_actor(
+    path: PathBuf,
+    events: Arc<EventHub>,
+    approvals: Arc<ApprovalBroker>,
+) -> ActorHandle {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+    let index = NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    let (tx, rx) = mpsc::channel();
+    let queue = Arc::new(SessionQueue::new());
+    let label = format!("meow-turn-{index}");
+    let actor_queue = queue.clone();
+    if let Err(error) = std::thread::Builder::new()
+        .name(label)
+        .spawn(move || actor_loop(path, events, approvals, actor_queue, rx))
+    {
+        eprintln!("[meow-server] failed to spawn a turn actor: {error}");
+    }
+    ActorHandle { tx, queue }
+}
+
+fn actor_loop(
+    path: PathBuf,
+    events: Arc<EventHub>,
+    approvals: Arc<ApprovalBroker>,
+    queue: Arc<SessionQueue>,
+    jobs: Receiver<TurnJob>,
+) {
+    let runtime = match tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+    {
+        Ok(runtime) => runtime,
+        Err(error) => {
+            eprintln!("[meow-server] failed to start the turn runtime: {error}");
+            return;
+        }
+    };
+    let mut session: Option<HostSession> = None;
+    // 治理状态跨回合存活（Node 的 `AgentRuntime.workflow`）：admit 之后下一回合仍续同一张图。
+    let mut governance: Option<Governance> = None;
+    // runtime 级状态（Node 的 `AgentRuntime` 字段）：落盘 locator 表 + 压缩熔断计数。
+    let runtime_state: crate::turn_host::SharedRuntime =
+        std::sync::Arc::new(std::sync::Mutex::new(Default::default()));
+    for job in jobs {
+        if session.is_none() {
+            match load_recovered_session(&path) {
+                Ok(loaded) => session = Some(loaded),
+                Err(error) => {
+                    eprintln!(
+                        "[meow-server] cannot load session {} for a turn: {error}",
+                        path.display()
+                    );
+                    queue.untrack();
+                    continue;
+                }
+            }
+        }
+        let Some(loaded) = session.as_mut() else {
+            queue.untrack();
+            continue;
+        };
+        // 排队条目由本线程代写：挂上代写槽，先把回合之外积压的条目落盘
+        // （会话刚加载、或上一轮结束后入队的）。
+        loaded.store_mut().set_write_spool(queue.spool.clone());
+        loaded.store_mut().drain_write_spool();
+        // `task` 的子会话根：`this.sessionsDir`（会话文件都在这一层）。
+        let sessions_dir = path.parent().map(Path::to_path_buf).unwrap_or_default();
+        match job {
+            TurnJob::Direct {
+                queue_id,
+                text,
+                images,
+                documents,
+            } => {
+                runtime.block_on(run_job(
+                    loaded,
+                    &events,
+                    &approvals,
+                    &mut governance,
+                    &runtime_state,
+                    &sessions_dir,
+                    TurnInput::new(queue_id, text, images, documents),
+                ));
+            }
+            TurnJob::Queued { id } => {
+                // 排队项在这里才算离开队列：此前被 `queue/remove` 移除的不再执行。
+                if let Some(item) = queue.take(&id) {
+                    runtime.block_on(run_job(
+                        loaded,
+                        &events,
+                        &approvals,
+                        &mut governance,
+                        &runtime_state,
+                        &sessions_dir,
+                        TurnInput::new(Some(item.id), item.text, item.images, item.documents),
+                    ));
+                }
+            }
+            TurnJob::SubagentResume { agent_id, message } => {
+                runtime.block_on(run_subagent_resume_job(
+                    loaded,
+                    &events,
+                    &approvals,
+                    &runtime_state,
+                    &sessions_dir,
+                    &agent_id,
+                    &message,
+                ));
+            }
+        }
+        queue.untrack();
+    }
+}
+
+/// 打开会话并收尾上次进程留下的半截回合（Node 的 `switchSession` → `recoverSession`）。
+///
+/// 必须在跑第一个 job 之前：否则新回合会接在一个还开着的旧回合后面，历史里也会缺
+/// tool 配对 / 半截回答。恢复失败就当作会话打不开（记日志、丢弃这个 job，下一次投递重试）。
+fn load_recovered_session(path: &std::path::Path) -> Result<HostSession, SessionError> {
+    let mut session = HostSession::load(path)?;
+    let recovery = crate::session_actor::recover_host_session(&mut session)?;
+    if recovery.recovered {
+        eprintln!(
+            "[meow-server] recovered session {}: {}",
+            path.display(),
+            recovery.actions.join(", ")
+        );
+    }
+    Ok(session)
+}
+
+/// 取（或新建）一条会话的中止旗标并登记到进程表里。
+fn abort_flag_for(session: &HostSession) -> AbortFlag {
+    let session_id = session.id().unwrap_or_default();
+    let flag = {
+        let table = aborts()
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        table.get(&session_id).cloned()
+    };
+    match flag {
+        Some(flag) => flag,
+        None => {
+            let flag = AbortFlag::new();
+            register_abort(&session_id, flag.clone());
+            flag
+        }
+    }
+}
+
+/// 一个待执行的回合：正文、排队项 id 与内存里的附件。
+struct TurnInput {
+    queue_id: Option<String>,
+    text: String,
+    images: Vec<Value>,
+    documents: Vec<Value>,
+}
+
+impl TurnInput {
+    fn new(
+        queue_id: Option<String>,
+        text: String,
+        images: Vec<Value>,
+        documents: Vec<Value>,
+    ) -> Self {
+        Self {
+            queue_id,
+            text,
+            images,
+            documents,
+        }
+    }
+}
+
+async fn run_job(
+    session: &mut HostSession,
+    events: &Arc<EventHub>,
+    approvals: &Arc<ApprovalBroker>,
+    governance: &mut Option<Governance>,
+    runtime_state: &crate::turn_host::SharedRuntime,
+    sessions_dir: &std::path::Path,
+    input: TurnInput,
+) {
+    let TurnInput {
+        queue_id,
+        text,
+        images,
+        documents,
+    } = input;
+    // 交互审批：回合线程阻塞等 /approval/response，中止旗标同时交给工具执行面。
+    // 旗标按会话常驻（`POST /session/abort` 要在另一条线程上把它置位），每回合开跑前复位。
+    let abort = abort_flag_for(session);
+    abort.reset();
+    let policy = InteractiveApproval::new(approvals.clone(), abort.clone());
+    let Ok(session_id) = session.id() else {
+        eprintln!("[meow-server] session header has no id; dropping the turn");
+        return;
+    };
+    // 与 Node 一样：没有可用 provider 时 `prompt()` 的 Promise 直接拒绝，路由已经回过 202。
+    let Some(provider) = active_provider() else {
+        eprintln!(
+            "[meow-server] turn for {session_id} skipped: no configured model provider (MEOWCODE_PROVIDERS)"
+        );
+        return;
+    };
+    // `task` 生产装配：档位 / 并发上限 / 角色 / 子会话目录（见 task_runtime 模块文档）。
+    let task_runtime =
+        crate::task_runtime::production(session.store(), sessions_dir, provider.clone());
+    // 主模型 transport：代理每次起回合读当前 `RuntimeSettings`（`PUT /config/proxy` 后下一
+    // 回合生效；Node 的 dispatcher 也是下一次请求生效）。这是 `meow-providers` 的
+    // transport 构造点，env 只在 RuntimeSettings 构造时作初值。
+    let target = meow_providers::model_request::completion_url(
+        provider
+            .get("baseUrl")
+            .and_then(Value::as_str)
+            .unwrap_or_default(),
+        meow_providers::net::Protocol::parse(provider.get("protocol").and_then(Value::as_str)),
+    );
+    let proxy =
+        crate::settings_bridge::proxy_url(&RuntimeSettings::shared(), Some(&target), &|name| {
+            std::env::var(name).ok()
+        });
+    let transport = match meow_providers::net::ReqwestTransport::new(proxy.as_deref()) {
+        Ok(transport) => transport,
+        Err(error) => {
+            eprintln!("[meow-server] turn transport is unavailable: {error}");
+            return;
+        }
+    };
+    let host = ServerTurnHost::with_client(
+        events.clone(),
+        meow_providers::net::Client::new(Arc::new(transport)),
+    )
+    .with_abort(abort)
+    .with_approval(Box::new(policy))
+    .with_runtime(runtime_state.clone())
+    .with_task_runtime(task_runtime.clone());
+    let approval_mode = approval_mode(session.store());
+    let Some(workspace) = session_cwd(session.store()) else {
+        eprintln!("[meow-server] session {session_id} has no cwd; dropping the turn");
+        return;
+    };
+    // 治理状态活在 actor 循环里（Node 的 runtime 常驻、`workflow` 跨回合；这里的宿主每回合
+    // 重建，所以回合开始时交给宿主、结束时取回）。模式 = `options.governance ?? "goal"`
+    // （server.ts 从不传）；chat mode / 架构图从会话文件恢复（`/session/mode` 等切档路由仍在
+    // Node，但两侧经盘上一致）。已知偏差：架构图只在本会话线程首次起回合时装载一次，
+    // 之后 `PUT /harness` 的改动不会热生效（Node 由 `harness_changed` → `refreshHarness`
+    // 重载），要等会话线程重建。
+    if governance.is_none() {
+        *governance = Some(new_governance(session.store(), Path::new(&workspace)));
+    }
+    rearm_completed_run(
+        governance
+            .as_mut()
+            .expect("governance was just constructed"),
+    );
+    let mut host = host
+        .with_governance(governance.take().expect("governance was just constructed"))
+        .with_workspace(&workspace);
+    // 语色：Node `runTurn` → `ensureSpeechStyleContext`（`runtime.ts:4602`、`:10038-10060`）。
+    // 选择「回合开始时追加」而不是「PUT 时落盘」：Node 的 PUT 只改 runtime 字段，注记是
+    // 回合边界按历史去重后 `appendContextNote(..., "style")` 的。这里同样先比对历史，再落
+    // `context_note("style")`，并把文本放到本回合消息尾部（Node 的 effectiveMessages 会把
+    // 该条目投影成 user 消息；Rust 的 history_messages 不重建 context_note，所以手工补这一条）。
+    let settings = RuntimeSettings::shared();
+    let speech_note =
+        crate::settings_bridge::speech_style_turn(&settings, session.store().entries());
+    let speech_note = match speech_note {
+        Some((note, persist)) => {
+            if persist {
+                if let Err(error) = session
+                    .store_mut()
+                    .append_context_note(note.clone(), "style")
+                {
+                    eprintln!("[meow-server] failed to append the speech style note: {error}");
+                }
+            }
+            Some(note)
+        }
+        None => None,
+    };
+    let plan = TurnPlan {
+        session_id,
+        turn_id: host.next_uuid(),
+        text,
+        queue_id,
+        provider,
+        // 主路径投影（`runtime.ts:4797` 的 `projectForMainPath`）：旧截图 / 文档按滞回线裁掉，
+        // 只改「发给模型的这一份」，不动落盘历史。
+        // 系统消息在前、历史在后（Node 的 `initialMessages` = systemMessages + effectiveMessages）
+        messages: system_messages(
+            session.store(),
+            Path::new(&workspace),
+            &crate::tool_misc::default_home_dir(),
+            &approval_mode,
+        )
+        .into_iter()
+        .chain(meow_context::project_for_main_path(&history_messages(
+            session.store(),
+        )))
+        .chain(
+            speech_note
+                .into_iter()
+                .map(|note| serde_json::json!({ "role": "user", "content": note })),
+        )
+        .collect(),
+        // 工具目录经宿主追加：治理开启挂 admit（`runtime.ts:2169` 的
+        // `[...base, admitToolDefinition]`）；接上 MCP 后动态定义也走这一条路。
+        tools: {
+            let mut tools = host.tools(crate::task_runtime::tool_catalog_with_task(&task_runtime));
+            // 插件动态工具排最后（`runtime.ts:2193-2196`，admit / MCP 之后）
+            tools.extend(plugin_tool_definitions());
+            tools
+        },
+        approval_mode: approval_mode.clone(),
+        workspace: Some(workspace.clone()),
+        images,
+        documents,
+    };
+    let runner = host
+        .runner(&workspace, &approval_mode)
+        .with_chat_mode(&chat_mode(session.store()))
+        .with_session_id(&session.id().unwrap_or_default());
+    let outcome = session.run_turn(&mut host, &runner, &plan).await;
+    // 治理状态交回 actor 循环：admit 之后下一回合仍续同一张图
+    *governance = host.take_governance();
+    if let Err(error) = session.store_mut().flush() {
+        eprintln!("[meow-server] failed to flush the session: {error}");
+    }
+    if outcome.status != "completed" {
+        eprintln!(
+            "[meow-server] turn {} ended with {}{}",
+            plan.turn_id,
+            outcome.status,
+            outcome
+                .error
+                .as_deref()
+                .map(|error| format!(": {error}"))
+                .unwrap_or_default()
+        );
+    }
+}
+
+/// 续聊一个已结束的子 Agent：装配与 [`run_job`] 同源，直接以合成 `task` 调用进 core。
+async fn run_subagent_resume_job(
+    session: &mut HostSession,
+    events: &Arc<EventHub>,
+    approvals: &Arc<ApprovalBroker>,
+    runtime_state: &crate::turn_host::SharedRuntime,
+    sessions_dir: &std::path::Path,
+    agent_id: &str,
+    message: &str,
+) {
+    let abort = abort_flag_for(session);
+    abort.reset();
+    let policy = InteractiveApproval::new(approvals.clone(), abort.clone());
+    let Ok(session_id) = session.id() else {
+        eprintln!("[meow-server] session header has no id; dropping the subagent resume");
+        return;
+    };
+    let Some(provider) = active_provider() else {
+        eprintln!(
+            "[meow-server] subagent resume for {agent_id} skipped: no configured model provider (MEOWCODE_PROVIDERS)"
+        );
+        return;
+    };
+    let task_runtime =
+        crate::task_runtime::production(session.store(), sessions_dir, provider.clone());
+    let config = task_runtime.config.clone();
+    let target = meow_providers::model_request::completion_url(
+        provider
+            .get("baseUrl")
+            .and_then(Value::as_str)
+            .unwrap_or_default(),
+        meow_providers::net::Protocol::parse(provider.get("protocol").and_then(Value::as_str)),
+    );
+    let proxy =
+        crate::settings_bridge::proxy_url(&RuntimeSettings::shared(), Some(&target), &|name| {
+            std::env::var(name).ok()
+        });
+    let transport = match meow_providers::net::ReqwestTransport::new(proxy.as_deref()) {
+        Ok(transport) => transport,
+        Err(error) => {
+            eprintln!("[meow-server] subagent resume transport is unavailable: {error}");
+            return;
+        }
+    };
+    let host = ServerTurnHost::with_client(
+        events.clone(),
+        meow_providers::net::Client::new(Arc::new(transport)),
+    )
+    .with_abort(abort)
+    .with_approval(Box::new(policy))
+    .with_runtime(runtime_state.clone())
+    .with_task_runtime(task_runtime);
+    let approval_mode = approval_mode(session.store());
+    let Some(workspace) = session_cwd(session.store()) else {
+        eprintln!("[meow-server] session {session_id} has no cwd; dropping the subagent resume");
+        return;
+    };
+    let mut host = host.with_workspace(&workspace);
+    let call_id = host.next_uuid();
+    let mut arguments = Map::new();
+    arguments.insert("mode".to_owned(), Value::from("resume"));
+    arguments.insert("agent_id".to_owned(), Value::from(agent_id));
+    arguments.insert("prompt".to_owned(), Value::from(message));
+    // `validate_task_input` 要求 resume 带非空 description；实际描述取自子转录头。
+    arguments.insert("description".to_owned(), Value::from(message));
+    let call = ToolCallInput {
+        id: call_id.clone(),
+        name: "task".to_owned(),
+        arguments: Value::Object(arguments).to_string(),
+    };
+    let plan = TurnPlan {
+        session_id,
+        turn_id: call_id,
+        queue_id: None,
+        text: String::new(),
+        provider,
+        messages: Vec::new(),
+        tools: Vec::new(),
+        approval_mode: approval_mode.clone(),
+        workspace: Some(workspace.clone()),
+        images: Vec::new(),
+        documents: Vec::new(),
+    };
+    let mut task_state = TaskState {
+        profile_name: config.profile_name.clone(),
+        max_foreground: config.max_foreground,
+        live_foreground: 0,
+        live_background: 0,
+        starting: 0,
+        started_this_turn: 0,
+        budget: config.budget,
+        task_tool_enabled: config.depth < config.max_depth && config.budget > 0,
+        allowed_roles: config.allowed_roles.clone(),
+    };
+    let runner = host
+        .runner(&workspace, &approval_mode)
+        .with_chat_mode(&chat_mode(session.store()))
+        .with_session_id(&plan.session_id);
+    let mut log = meow_core::SessionLog::new(session.store_mut());
+    let outcome = meow_core::turn::run_task_call(
+        &mut host,
+        &mut log,
+        &runner,
+        &plan,
+        &config,
+        &mut task_state,
+        &call,
+    )
+    .await;
+    if let Err(error) = log.flush() {
+        eprintln!("[meow-server] failed to flush the session: {error}");
+    }
+    match outcome {
+        Ok(result) if !result.ok => eprintln!(
+            "[meow-server] subagent resume for {agent_id} failed: {}",
+            result.output
+        ),
+        Err(error) => eprintln!("[meow-server] subagent resume for {agent_id} failed: {error}"),
+        Ok(_) => {}
+    }
+}
+
+/// 会话头里的 `cwd`（`path.resolve` 过的绝对路径）。
+fn session_cwd(store: &SessionStore) -> Option<String> {
+    store
+        .entries()
+        .first()
+        .and_then(|header| header.get("cwd"))
+        .and_then(JsValue::as_string)
+        .map(JsString::to_string_lossy)
+}
+
+/// 最后一条 `session_settings.approvalMode`（Node 每次切换都会落盘）；没有就是 `auto`。
+fn approval_mode(store: &SessionStore) -> String {
+    for entry in store.entries().iter().rev() {
+        let is_settings = entry
+            .get("type")
+            .and_then(JsValue::as_string)
+            .map(JsString::to_string_lossy)
+            .as_deref()
+            == Some("session_settings");
+        if !is_settings {
+            continue;
+        }
+        if let Some(mode) = entry
+            .get("approvalMode")
+            .and_then(JsValue::as_string)
+            .map(JsString::to_string_lossy)
+        {
+            return normalize_approval_mode(&mode);
+        }
+    }
+    "auto".to_owned()
+}
+
+fn normalize_approval_mode(value: &str) -> String {
+    match value {
+        "default" => "ask",
+        "read-only" | "ask" | "auto" | "full" => value,
+        _ => "auto",
+    }
+    .to_owned()
+}
+
+/// `session.sessionSettings.<key>`：最后一条带这个键的 `session_settings` 条目里的字符串值。
+///
+/// Node 的 `appendSessionSettings` 每次切换都追加一条、只写变化的键，恢复时取「最后一条
+/// 含该键的值」（`session-recovery.ts:214-224`）。带空串的键也算数——空串是显式的
+/// 「跟随档位」，要能覆盖更早的选择。
+fn last_setting(store: &SessionStore, key: &str) -> Option<String> {
+    last_setting_in(store.entries(), key)
+}
+
+/// 同一套口径，但直接吃条目切片（`/session/context` 只有条目、没有 store）。
+fn last_setting_in(entries: &[JsValue], key: &str) -> Option<String> {
+    entries.iter().rev().find_map(|entry| {
+        let is_settings = entry
+            .get("type")
+            .and_then(JsValue::as_string)
+            .map(JsString::to_string_lossy)
+            .as_deref()
+            == Some("session_settings");
+        if !is_settings {
+            return None;
+        }
+        entry
+            .get(key)
+            .and_then(JsValue::as_string)
+            .map(JsString::to_string_lossy)
+    })
+}
+
+/// `approvalMode` 的条目版（缺省 `auto`，与 Node 的新 runtime 一致）。
+pub(crate) fn approval_mode_from(entries: &[JsValue]) -> String {
+    last_setting_in(entries, "approvalMode").unwrap_or_else(|| "auto".to_owned())
+}
+
+/// 会话模式 `session_settings.mode`（`setSessionMode` 落盘、切会话恢复）；没有就是 `default`。
+///
+/// 治理的 `governanceApplies()` 用它：goal 模式下门禁才武装（`runtime.ts:5353-5357`）。
+pub(crate) fn chat_mode(store: &SessionStore) -> String {
+    match last_setting(store, "mode").as_deref() {
+        Some(mode @ ("plan" | "goal")) => mode.to_owned(),
+        _ => "default".to_owned(),
+    }
+}
+
+/// 当前生效的架构图 id：`harnessArchitecture || agentProfile`（`runtime.ts:2899`）。
+///
+/// 两者都由 `session_settings` 落盘：自定义架构写 `harnessArchitecture`（取消时写空串），
+/// 档位写 `agentProfile`（非法值回落 `standard`，`agent-profiles.ts:179`）。
+fn harness_architecture_id(store: &SessionStore) -> String {
+    if let Some(architecture) =
+        last_setting(store, "harnessArchitecture").filter(|value| !value.is_empty())
+    {
+        return architecture;
+    }
+    match last_setting(store, "agentProfile").as_deref() {
+        Some(profile @ ("standard" | "minimal" | "complex")) => profile.to_owned(),
+        _ => "standard".to_owned(),
+    }
+}
+
+/// 新的用户请求 = 新任务：上一条**已完成**的 run 清空，门禁重新武装（`runtime.ts:3917`）。
+/// run 还活跃时不动它——没走完门禁链的任务跨回合续同一张图。
+fn rearm_completed_run(governance: &mut Governance) {
+    if governance.state().is_some_and(|run| run.completed) {
+        governance.workflow().reset();
+    }
+}
+
+/// 首个回合的治理状态（对齐 `AgentRuntime` 的构造与 `switchSession` 的恢复）。
+fn new_governance(store: &SessionStore, workspace: &Path) -> Governance {
+    let document =
+        meow_store::harness_document::load_document(workspace, &harness_architecture_id(store));
+    Governance::with_harness(GovernanceMode::Goal, chat_mode(store), &document)
+}
+
+/// 会话历史：`message` 条目的 `message` 字段（不含本轮用户消息，循环自己追加）。
+/// 一回合的系统消息（`runtime.ts:9969` 的 `systemMessages()`）：基线 → instructions →
+/// 增量段（行为 + 环境）。顺序就是缓存语义，别调换。
+///
+/// 指令段（AGENTS.md / 规则 / 记忆 / 技能索引）由 `meow_prompt::instructions` 装配；
+/// 在它接上之前这里只发基线与增量段——但**基线必须发**：没有 system 消息时模型拿不到
+/// 任何工作方式约束，回答质量会明显低于 Node。
+fn system_messages(
+    store: &SessionStore,
+    workspace: &Path,
+    home: &Path,
+    approval_mode: &str,
+) -> Vec<Value> {
+    system_parts(store.entries(), workspace, home, approval_mode).to_messages()
+}
+
+/// 一回合 system 消息的三个组成部分（`/session/context` 的估算要用同一份）。
+pub(crate) struct SystemParts {
+    pub baseline: String,
+    pub instructions: Option<String>,
+    pub segments: Vec<String>,
+    /// 技能索引正文（随 instructions 一起发；单独留出来做归因）
+    pub skill_index: Option<String>,
+    pub skill_count: usize,
+}
+
+impl SystemParts {
+    pub(crate) fn to_messages(&self) -> Vec<Value> {
+        let mut messages = vec![serde_json::json!({ "role": "system", "content": self.baseline })];
+        if let Some(text) = self.instructions.as_deref() {
+            messages.push(serde_json::json!({ "role": "system", "content": text }));
+        }
+        for segment in &self.segments {
+            messages.push(serde_json::json!({ "role": "system", "content": segment }));
+        }
+        messages
+    }
+}
+
+/// 装配 system 消息的三段。指令段与增量段都要读盘，回合与 `/session/context` 共用。
+pub(crate) fn system_parts(
+    entries: &[JsValue],
+    workspace: &Path,
+    home: &Path,
+    approval_mode: &str,
+) -> SystemParts {
+    system_parts_with_settings(
+        entries,
+        workspace,
+        home,
+        approval_mode,
+        &RuntimeSettings::shared(),
+    )
+}
+
+/// 同 [`system_parts`]，但由调用方给运行态（单测注入，避免进程级单例串味）。
+pub(crate) fn system_parts_with_settings(
+    entries: &[JsValue],
+    workspace: &Path,
+    home: &Path,
+    approval_mode: &str,
+    settings: &RuntimeSettings,
+) -> SystemParts {
+    let profile_id =
+        last_setting_in(entries, "agentProfile").unwrap_or_else(|| "standard".to_owned());
+    let baseline = meow_agents::agent_profile_for(&profile_id)
+        .profile()
+        .map(|profile| profile.prompt.to_string())
+        .unwrap_or_else(meow_agents::base_system_prompt);
+    // 指令段（AGENTS.md / CLAUDE.md / 规则 / @引用 / 祖先 / 记忆 / 技能索引）：Node 把它放在
+    // 基线之后、增量段之前（`runtime.ts:9988`），它是稳定段，缓存断点落在这里。
+    // 内置技能根与 Node 同源（`builtinSkillsDir()`）：桌面端注入 `MEOWCODE_MARKETPLACE_DIR`。
+    let builtin = meow_store::skills::builtin_skills_dir();
+    let instructions =
+        crate::settings_bridge::load_instructions(settings, workspace, home, builtin.as_deref());
+    let instructions_text = instructions.text.clone().filter(|text| !text.is_empty());
+    let platform = if cfg!(windows) { "win32" } else { "linux" };
+    let facts = meow_prompt::EnvironmentFacts {
+        workspace: workspace.to_string_lossy().to_string(),
+        platform: Some(platform.to_owned()),
+        approval_mode: Some(approval_mode.to_owned()),
+        today: None,
+        shell: None,
+    };
+    // `MEOWCODE_SHELL` / `$SHELL` 与 Node 同源（`buildEnvironmentSegment` 的入参）。
+    let env = meow_prompt::ShellEnv {
+        meowcode_shell: std::env::var("MEOWCODE_SHELL").ok(),
+        shell: std::env::var("SHELL").ok(),
+    };
+    let segments = meow_prompt::build_agent_segments(&facts, platform, &env, &|path: &str| {
+        Path::new(path).is_file()
+    });
+    SystemParts {
+        baseline,
+        instructions: instructions_text,
+        segments,
+        skill_index: instructions.skill_index.clone(),
+        skill_count: instructions.skill_count,
+    }
+}
+
+fn history_messages(store: &SessionStore) -> Vec<Value> {
+    let mut messages = Vec::new();
+    for entry in store.entries() {
+        let is_message = entry
+            .get("type")
+            .and_then(JsValue::as_string)
+            .map(JsString::to_string_lossy)
+            .as_deref()
+            == Some("message");
+        if !is_message {
+            continue;
+        }
+        let Some(message) = entry.get("message") else {
+            continue;
+        };
+        let Some(text) = message.stringify() else {
+            continue;
+        };
+        if let Ok(value) = serde_json::from_str::<Value>(&text) {
+            messages.push(value);
+        }
+    }
+    messages
+}
+
+/// 工具目录：`fixtures/tools/tool-definitions.json` 里 [`EXECUTABLE_TOOLS`] 的子集。
+pub(crate) fn tool_catalog() -> Vec<Value> {
+    static CATALOG: OnceLock<Vec<Value>> = OnceLock::new();
+    let mut catalog = CATALOG
+        .get_or_init(|| {
+            let definitions: Value =
+                serde_json::from_str(include_str!("../../fixtures/tools/tool-definitions.json"))
+                    .expect("fixtures/tools/tool-definitions.json is valid JSON");
+            definitions
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
+                .into_iter()
+                .filter(|definition| {
+                    definition["function"]["name"]
+                        .as_str()
+                        .is_some_and(|name| EXECUTABLE_TOOLS.contains(&name))
+                })
+                .collect()
+        })
+        .clone();
+    // 插件创作三件套是 Node 的动态工具（内置插件注册），不在这份静态 fixture 里。
+    // 插件三件套由调用方按 Node 的顺序追加（admit / MCP 之后），见
+    // `plugin_tool_definitions`。
+    // `web_search` / `web_fetch` 只在当前 provider 真有能力时出现（Node 的
+    // `webSearchSupported()` / `webToolsForTurn`）：注入后端的条件与这里同源，
+    // 发出去却执行不了只会让模型撞一次 `Unknown tool`。
+    // 记忆总开关关闭：`memory_*` 三条一起撤下（`runtime.ts:2157-2162`）。
+    // 文件仍在磁盘，模型要读就用普通 `read_file`。
+    if !RuntimeSettings::shared().memory_enabled() {
+        catalog.retain(|definition| {
+            let name = definition["function"]["name"].as_str().unwrap_or_default();
+            !matches!(name, "memory_read" | "memory_write" | "memory_delete")
+        });
+    }
+    let web = web_tool_definitions(
+        !crate::web_tools::search_available(),
+        !crate::web_tools::fetch_available(),
+    );
+    catalog.retain(|definition| {
+        let name = definition["function"]["name"].as_str().unwrap_or_default();
+        !web.contains(&name)
+    });
+    catalog
+}
+
+/// 当前 env 下不可用的 web 工具名。
+fn web_tool_definitions(no_search: bool, no_fetch: bool) -> Vec<&'static str> {
+    let mut skipped = Vec::new();
+    if no_search {
+        skipped.push("web_search");
+    }
+    if no_fetch {
+        skipped.push("web_fetch");
+    }
+    skipped
+}
+
+// ---------------------------------------------------------------------------
+// JS 语义小工具
+// ---------------------------------------------------------------------------
+
+/// `string.length`：UTF-16 码元。
+fn utf16_len(text: &str) -> usize {
+    text.encode_utf16().count()
+}
+
+/// `number.toLocaleString()`：逗号分组的千分位（`1000001` → `1,000,001`）。
+fn group_digits(digits: &str) -> String {
+    let mut out = String::with_capacity(digits.len() + digits.len() / 3);
+    for (index, ch) in digits.chars().enumerate() {
+        if index > 0 && (digits.len() - index) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(ch);
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn digit_grouping_matches_to_locale_string() {
+        assert_eq!(group_digits("1000001"), "1,000,001");
+        assert_eq!(group_digits("1000000"), "1,000,000");
+        assert_eq!(group_digits("999"), "999");
+        assert_eq!(group_digits("7"), "7");
+    }
+
+    #[test]
+    fn prompt_too_large_uses_the_real_token_estimator() {
+        let small = serde_json::json!({
+            "id": "tiny",
+            "contextWindow": 4_000,
+            "maxTokens": 1_000,
+        });
+        let attachments = parse_attachments(&serde_json::json!({})).unwrap();
+        // 4 万字符的英文 ≈ 1 万 tokens，加上输出预留与安全余量必然放不进 4000
+        let error =
+            prompt_too_large(Some(&small), &"a".repeat(40_000), &attachments).expect("must reject");
+        assert_eq!(error.context_window, 4_000.0);
+        assert!(error.message().starts_with("当前消息/附件约 "));
+        // 短文本放得下
+        assert!(prompt_too_large(Some(&small), "hi", &attachments).is_none());
+        // 没有窗口 / 窗口非法：不拦（Node 的 `!window || window <= 0`）
+        assert!(prompt_too_large(None, &"a".repeat(40_000), &attachments).is_none());
+        let no_window = serde_json::json!({ "id": "x", "contextWindow": 0 });
+        assert!(prompt_too_large(Some(&no_window), &"a".repeat(40_000), &attachments).is_none());
+    }
+
+    #[test]
+    fn attachments_follow_the_node_error_messages() {
+        let error = parse_attachments(&serde_json::json!({"images": "x"})).unwrap_err();
+        assert_eq!(error, "images must be an array");
+        let error = parse_attachments(
+            &serde_json::json!({"images": [{"mimeType": "image/bmp", "data": "a"}]}),
+        )
+        .unwrap_err();
+        assert_eq!(error, "unsupported image type: image/bmp");
+        let error = parse_attachments(&serde_json::json!({"images": [{"mimeType": "image/png"}]}))
+            .unwrap_err();
+        assert_eq!(error, "image data must be a base64 string");
+        let error = parse_attachments(
+            &serde_json::json!({"documents": [{"mimeType": "text/plain", "data": "a"}]}),
+        )
+        .unwrap_err();
+        assert_eq!(error, "unsupported document type: text/plain (PDF only)");
+        assert!(
+            parse_attachments(&serde_json::json!({}))
+                .unwrap()
+                .is_empty()
+        );
+        assert!(
+            !parse_attachments(&serde_json::json!({
+                "images": [{"mimeType": "IMAGE/PNG", "data": "aGk="}]
+            }))
+            .unwrap()
+            .is_empty()
+        );
+    }
+
+    #[test]
+    fn system_messages_put_the_baseline_first_then_the_segments() {
+        let (dir, mut store) = session_with_settings("system-messages", &[]);
+        std::fs::write(dir.join("AGENTS.md"), "WORKSPACE RULE MARKER").unwrap();
+        let messages = system_messages(&store, &dir, &dir, "auto");
+        // 基线 → 指令段 → 增量段（行为 + 环境）
+        assert_eq!(messages.len(), 4, "{messages:?}");
+        // 基线 = 档位提示词（没有设置时 standard 档）
+        assert_eq!(
+            messages[0]["content"].as_str().unwrap(),
+            meow_agents::base_system_prompt()
+        );
+        // 指令段：AGENTS.md 走 `<!-- source: -->` 标记，记忆段（这里只有准则）跟在后面
+        let instructions = messages[1]["content"].as_str().unwrap();
+        assert!(
+            instructions.starts_with(meow_prompt::instructions::INSTRUCTIONS_PREFIX),
+            "{instructions}"
+        );
+        assert!(
+            instructions.contains(
+                "<!-- source: AGENTS.md -->
+WORKSPACE RULE MARKER"
+            ),
+            "{instructions}"
+        );
+        assert!(instructions.contains("## Memory"), "{instructions}");
+        assert!(instructions.contains("memory_write"), "{instructions}");
+        assert!(
+            messages[2]["content"]
+                .as_str()
+                .unwrap()
+                .contains("Working rules beyond the baseline:")
+        );
+        let environment = messages[3]["content"].as_str().unwrap();
+        assert!(
+            environment.starts_with("Environment: workspace "),
+            "{environment}"
+        );
+        assert!(environment.contains("approval auto"), "{environment}");
+        let _ = store.close();
+        let _ = std::fs::remove_dir_all(dir);
+
+        // 会话里的档位设置会影响基线
+        let (dir, mut store) = session_with_settings(
+            "system-messages-minimal",
+            &[serde_json::json!({"agentProfile": "minimal"})],
+        );
+        let minimal = system_messages(&store, &dir, &dir, "auto");
+        assert_eq!(
+            minimal[0]["content"].as_str().unwrap(),
+            meow_agents::minimal_system_prompt()
+        );
+        let _ = store.close();
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn tool_catalog_only_contains_tools_with_executors() {
+        let catalog = tool_catalog();
+        // web 工具只在当前 env 的 provider 真有能力时出现，其余静态工具恒在。
+        let skipped = web_tool_definitions(
+            !crate::web_tools::search_available(),
+            !crate::web_tools::fetch_available(),
+        );
+        // 插件三件套由 `plugin_tool_definitions()` 在装配层追加，不在 `tool_catalog()` 里
+        assert_eq!(
+            catalog.len(),
+            EXECUTABLE_TOOLS.len() - skipped.len() - plugin_tool_definitions().len()
+        );
+        for definition in &catalog {
+            let name = definition["function"]["name"].as_str().unwrap();
+            assert!(EXECUTABLE_TOOLS.contains(&name), "{name}");
+            assert!(!skipped.contains(&name), "{name} must not be advertised");
+        }
+    }
+
+    /// 建一个带若干 `session_settings` 条目的会话（每个对象一条，按传入顺序追加）。
+    fn session_with_settings(
+        name: &str,
+        settings: &[serde_json::Value],
+    ) -> (PathBuf, SessionStore) {
+        let dir = std::env::temp_dir().join(format!(
+            "meow-prompt-settings-{}-{name}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("create temp dir");
+        let path = dir.join("session.jsonl");
+        let mut session =
+            HostSession::create(&path, dir.to_str().expect("temp dir is UTF-8")).expect("session");
+        for entry in settings {
+            let entry = JsValue::parse(&entry.to_string()).expect("settings json");
+            session
+                .store_mut()
+                .append_session_settings(&entry)
+                .expect("append session settings");
+        }
+        session.close().expect("close session");
+        let store = SessionStore::load(&path).expect("reload session");
+        (dir, store)
+    }
+
+    #[test]
+    fn session_settings_are_read_from_the_last_entry_that_carries_the_key() {
+        let (dir, store) = session_with_settings(
+            "settings",
+            &[
+                serde_json::json!({ "approvalMode": "auto", "mode": "goal", "agentProfile": "minimal" }),
+                serde_json::json!({ "mode": "default", "harnessArchitecture": "custom-graph" }),
+                serde_json::json!({ "harnessArchitecture": "" }),
+            ],
+        );
+        // 空串是显式的「跟随档位」，要盖掉更早的自定义架构选择
+        assert_eq!(chat_mode(&store), "default");
+        assert_eq!(harness_architecture_id(&store), "minimal");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn session_settings_fall_back_to_the_node_defaults() {
+        let (dir, store) = session_with_settings(
+            "defaults",
+            &[
+                serde_json::json!({ "mode": "bogus", "agentProfile": "bogus", "approvalMode": "auto" }),
+            ],
+        );
+        assert_eq!(chat_mode(&store), "default");
+        assert_eq!(harness_architecture_id(&store), "standard");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_completed_run_rearms_the_gate_but_an_active_run_carries_over() {
+        let mut governance = Governance::new(GovernanceMode::Goal, "goal");
+        assert!(governance.needs_admission(), "fresh runtime is gated");
+        // T0：架构图上没有门禁，声明即完成
+        governance
+            .admit(&serde_json::json!({ "tier": "T0", "task_shape": "trivial" }))
+            .is_ok()
+            .then_some(())
+            .expect("T0 admission succeeds");
+        assert!(
+            !governance.needs_admission(),
+            "admitted run unlocked the gate"
+        );
+        rearm_completed_run(&mut governance);
+        assert!(
+            governance.needs_admission(),
+            "a completed run is cleared for the next task"
+        );
+
+        // T1：单 lane、门禁未走完 → run 活跃，下一条用户请求不清空
+        governance
+            .admit(&serde_json::json!({ "tier": "T1", "task_shape": "audit the widget" }))
+            .is_ok()
+            .then_some(())
+            .expect("T1 admission succeeds");
+        rearm_completed_run(&mut governance);
+        assert!(
+            !governance.needs_admission(),
+            "an active run keeps the gate unlocked"
+        );
+        assert!(governance.gate_reason("write_file").is_none());
+    }
+
+    fn ids(queue: &SessionQueue) -> Vec<String> {
+        queue.snapshots().into_iter().map(|item| item.id).collect()
+    }
+
+    fn queued(queue: &SessionQueue, id: &str) {
+        queue.push(
+            Some(id.to_owned()),
+            format!("text of {id}"),
+            Vec::new(),
+            Vec::new(),
+        );
+    }
+
+    #[test]
+    fn queue_items_follow_the_node_reorder_semantics() {
+        let queue = SessionQueue::new();
+        queued(&queue, "a");
+        queued(&queue, "b");
+        queued(&queue, "c");
+        assert_eq!(ids(&queue), ["a", "b", "c"]);
+
+        // 移到锚点之前
+        assert!(queue.reorder("c", Some("a")));
+        assert_eq!(ids(&queue), ["c", "a", "b"]);
+        // 锚点在原位置之后：按「移走之后」的锚点下标插入（`runtime.ts:3599-3601`）
+        assert!(queue.reorder("c", Some("b")));
+        assert_eq!(ids(&queue), ["a", "c", "b"]);
+        // `beforeId = null` 是队尾
+        assert!(queue.reorder("a", None));
+        assert_eq!(ids(&queue), ["c", "b", "a"]);
+        // 自己是自己的锚点：原样
+        assert!(queue.reorder("b", Some("b")));
+        assert_eq!(ids(&queue), ["c", "b", "a"]);
+        // 不在队列里的 id / 锚点：`false` 且队列不变
+        assert!(!queue.reorder("missing", None));
+        assert!(!queue.reorder("a", Some("missing")));
+        assert_eq!(ids(&queue), ["c", "b", "a"]);
+    }
+
+    #[test]
+    fn queue_edits_are_spooled_for_the_session_writer() {
+        let queue = SessionQueue::new();
+        // 没给 id 时按 Node 的 `queueId ?? randomUUID()` 生成，且互不相同
+        let first = queue.push(None, "one".to_owned(), Vec::new(), Vec::new());
+        let second = queue.push(None, "two".to_owned(), Vec::new(), Vec::new());
+        assert!(!first.is_empty() && first != second);
+        let before = queue.spool.pending().len();
+
+        // 编辑：原位替换，正文进代写槽（会话日志按 queueId 再追加一条）
+        assert!(queue.edit(&first, "one (edited)"));
+        assert_eq!(
+            queue.snapshots()[0].text,
+            "one (edited)",
+            "position in the queue is kept"
+        );
+        assert_eq!(
+            queue.spool.pending()[before..],
+            [SpooledWrite::QueuedPrompt {
+                queue_id: first.clone(),
+                text: "one (edited)".to_owned()
+            }]
+        );
+
+        // 移除：离开队列，代写一条 `queued_prompt_removed`（reason: "user"）
+        assert!(queue.remove(&second));
+        assert_eq!(ids(&queue), [first.as_str()]);
+        assert_eq!(
+            queue.spool.pending().last(),
+            Some(&SpooledWrite::QueuedPromptRemoved {
+                queue_id: second.clone(),
+                reason: "user".to_owned()
+            })
+        );
+        // 不在队列里：`false`，不产生代写
+        let pending = queue.spool.pending().len();
+        assert!(!queue.remove(&second));
+        assert!(!queue.edit("missing", "x"));
+        assert_eq!(queue.spool.pending().len(), pending);
+    }
+
+    #[test]
+    fn a_queued_prompt_is_taken_exactly_once_when_its_turn_comes_up() {
+        let queue = SessionQueue::new();
+        queued(&queue, "a");
+        queue.track();
+        queue.track();
+        assert_eq!(queue.in_flight(), 2, "two delivered turns are in flight");
+        let item = queue.take("a").expect("queued item");
+        assert_eq!(item.text, "text of a");
+        assert!(queue.take("a").is_none(), "already taken");
+        assert!(queue.take("removed-while-queued").is_none());
+        queue.untrack();
+        assert_eq!(queue.in_flight(), 1);
+    }
+
+    #[test]
+    fn system_parts_reads_live_memory_and_instruction_switches() {
+        let root =
+            std::env::temp_dir().join(format!("meow-prompt-settings-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let ws = root.join("ws");
+        let home = root.join("home");
+        std::fs::create_dir_all(&ws).expect("ws");
+        std::fs::create_dir_all(home.join(".meowcode").join("memory")).expect("memory");
+        std::fs::write(ws.join("AGENTS.md"), "system-parts-agents-marker").expect("agents");
+        std::fs::write(
+            home.join(".meowcode").join("memory").join("MEMORY.md"),
+            "- [note](note.md) — system-parts-memory-marker",
+        )
+        .expect("memory index");
+
+        let all = RuntimeSettings::from_lookup(|_| None);
+        let parts = system_parts_with_settings(&[], &ws, &home, "auto", &all);
+        let text = parts.instructions.unwrap_or_default();
+        assert!(text.contains("system-parts-agents-marker"), "{text}");
+        assert!(text.contains("system-parts-memory-marker"), "{text}");
+
+        let off = RuntimeSettings::from_lookup(|key| match key {
+            "MEOWCODE_MEMORY" => Some("0".to_owned()),
+            _ => None,
+        });
+        let parts = system_parts_with_settings(&[], &ws, &home, "auto", &off);
+        let text = parts.instructions.unwrap_or_default();
+        assert!(text.contains("system-parts-agents-marker"), "{text}");
+        assert!(!text.contains("## Memory"), "{text}");
+        assert!(!text.contains("system-parts-memory-marker"), "{text}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+}

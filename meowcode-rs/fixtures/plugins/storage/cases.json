@@ -1,0 +1,179 @@
+{
+  "cases": [
+    {
+      "name": "storage.empty-get",
+      "pluginId": "demo",
+      "ops": [
+        {
+          "op": "get",
+          "key": "missing"
+        }
+      ]
+    },
+    {
+      "name": "storage.set-get",
+      "pluginId": "demo",
+      "ops": [
+        {
+          "op": "set",
+          "key": "theme",
+          "value": "dark"
+        },
+        {
+          "op": "get",
+          "key": "theme"
+        }
+      ]
+    },
+    {
+      "name": "storage.set-nested",
+      "pluginId": "demo",
+      "ops": [
+        {
+          "op": "set",
+          "key": "config",
+          "value": {
+            "a": 1,
+            "b": [
+              true,
+              null,
+              "x"
+            ],
+            "c": {
+              "d": 2
+            }
+          }
+        },
+        {
+          "op": "get",
+          "key": "config"
+        }
+      ]
+    },
+    {
+      "name": "storage.delete-existing-and-missing",
+      "pluginId": "demo",
+      "tree": {
+        ".meowcode/plugin-data/demo.json": "{\n  \"keep\": 1,\n  \"drop\": 2\n}"
+      },
+      "ops": [
+        {
+          "op": "delete",
+          "key": "drop"
+        },
+        {
+          "op": "delete",
+          "key": "absent"
+        },
+        {
+          "op": "get",
+          "key": "keep"
+        }
+      ]
+    },
+    {
+      "name": "storage.integer-key-order",
+      "pluginId": "demo",
+      "tree": {
+        ".meowcode/plugin-data/demo.json": "{\"z\":1,\"10\":\"a\",\"2\":\"b\"}"
+      },
+      "ops": [
+        {
+          "op": "set",
+          "key": "y",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "key": "1",
+          "value": "one"
+        }
+      ]
+    },
+    {
+      "name": "storage.sanitize-id",
+      "pluginId": "a/b c",
+      "ops": [
+        {
+          "op": "set",
+          "key": "k",
+          "value": "v"
+        }
+      ]
+    },
+    {
+      "name": "storage.corrupt-file",
+      "pluginId": "demo",
+      "tree": {
+        ".meowcode/plugin-data/demo.json": "{bad"
+      },
+      "ops": [
+        {
+          "op": "get",
+          "key": "x"
+        },
+        {
+          "op": "set",
+          "key": "x",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "storage.unicode-keys",
+      "pluginId": "demo",
+      "ops": [
+        {
+          "op": "set",
+          "key": "键",
+          "value": "值"
+        },
+        {
+          "op": "set",
+          "key": "emoji",
+          "value": "😀"
+        },
+        {
+          "op": "get",
+          "key": "键"
+        }
+      ]
+    },
+    {
+      "name": "storage.overwrite-key",
+      "pluginId": "demo",
+      "ops": [
+        {
+          "op": "set",
+          "key": "a",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "key": "b",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "key": "a",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "storage.null-value",
+      "pluginId": "demo",
+      "ops": [
+        {
+          "op": "set",
+          "key": "nil",
+          "value": null
+        },
+        {
+          "op": "get",
+          "key": "nil"
+        }
+      ]
+    }
+  ]
+}

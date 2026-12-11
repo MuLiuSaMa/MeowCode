@@ -1,0 +1,14 @@
+{
+  "name": "multi-count-aggregation",
+  "tool": "multi_edit",
+  "result": {
+    "output": "Edited a.txt (4 replacements)\n--- a/a.txt\n+++ b/a.txt\n- a\n- b\n- a\n- b\n+ A\n+ B\n+ A\n+ B\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QQpCCkEKQgo="
+    }
+  }
+}

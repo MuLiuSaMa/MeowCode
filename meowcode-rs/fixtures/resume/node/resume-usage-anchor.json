@@ -1,0 +1,32 @@
+{
+  "name": "resume-usage-anchor",
+  "sessionId": "00000000-0000-4000-8000-000000000000",
+  "before": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"full\",\"mode\":\"plan\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"legacy\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"full\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"legacy\"}}\n{\"type\":\"message\",\"id\":\"0000000400004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-x\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}}]}}\n{\"type\":\"message\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"ok\",\"tool_call_id\":\"call-x\",\"name\":\"read_file\"}}\n{\"type\":\"message\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-y\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"b.txt\\\"}\"}}]}}\n{\"type\":\"message\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"orphan\",\"tool_call_id\":\"gone\"}}\n{\"type\":\"context_note\",\"id\":\"0000000800004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"source\":\"plugin\",\"content\":\"inline note\"}\n{\"type\":\"usage\",\"id\":\"0000000900004000\",\"parentId\":\"0000000800004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"inputTokens\":777,\"outputTokens\":3,\"source\":\"chat\",\"turnId\":\"t1\"}\n{\"type\":\"turn_end\",\"id\":\"0000001000004000\",\"parentId\":\"0000000900004000\",\"timestamp\":\"2026-01-01T00:00:10.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n",
+  "after": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"full\",\"mode\":\"plan\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"legacy\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"full\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"legacy\"}}\n{\"type\":\"message\",\"id\":\"0000000400004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-x\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}}]}}\n{\"type\":\"message\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"ok\",\"tool_call_id\":\"call-x\",\"name\":\"read_file\"}}\n{\"type\":\"message\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-y\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"b.txt\\\"}\"}}]}}\n{\"type\":\"message\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"orphan\",\"tool_call_id\":\"gone\"}}\n{\"type\":\"context_note\",\"id\":\"0000000800004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"source\":\"plugin\",\"content\":\"inline note\"}\n{\"type\":\"usage\",\"id\":\"0000000900004000\",\"parentId\":\"0000000800004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"inputTokens\":777,\"outputTokens\":3,\"source\":\"chat\",\"turnId\":\"t1\"}\n{\"type\":\"turn_end\",\"id\":\"0000001000004000\",\"parentId\":\"0000000900004000\",\"timestamp\":\"2026-01-01T00:00:10.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n",
+  "partialBefore": null,
+  "partialAfter": null,
+  "recovery": {
+    "recovered": false,
+    "interrupted": false,
+    "actions": [],
+    "approvalMode": "full",
+    "mode": "plan",
+    "agentProfile": "standard",
+    "harnessArchitecture": null,
+    "lastUsageInputTokens": 777,
+    "lastUsageAnchor": {
+      "inputTokens": 777,
+      "messageCount": 4
+    },
+    "lastError": null
+  },
+  "recoveryJson": "{\"recovered\":false,\"interrupted\":false,\"actions\":[],\"approvalMode\":\"full\",\"mode\":\"plan\",\"agentProfile\":\"standard\",\"harnessArchitecture\":null,\"lastUsageInputTokens\":777,\"lastUsageAnchor\":{\"inputTokens\":777,\"messageCount\":4},\"lastError\":null}",
+  "recoveryIds": [],
+  "recoveryDates": [],
+  "tree": {
+    "dirs": [],
+    "files": [
+      "<sessionFile>"
+    ]
+  }
+}

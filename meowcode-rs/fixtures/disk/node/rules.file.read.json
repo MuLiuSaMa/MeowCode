@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "name": "note",
+    "content": "# 标题\n正文\n",
+    "mtime": "<mtime>"
+  },
+  "tree": {
+    "workspace/.meowcode/rules/note.md": "# 标题\n正文\n"
+  }
+}

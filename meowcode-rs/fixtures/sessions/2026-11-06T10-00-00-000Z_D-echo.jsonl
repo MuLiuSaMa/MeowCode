@@ -1,0 +1,55 @@
+{"type":"session","version":1,"id":"sess-echo","cwd":"D:\\echo","createdAt":"2026-11-06T10:00:00.000Z"}
+{"type":"turn_start","turnId":"t1","parentId":null,"timestamp":"2026-11-06T10:00:00.000Z","text":"summarize the parser results"}
+{"type":"message","id":"e1","parentId":null,"timestamp":"2026-11-06T10:00:01.000Z","message":{"role":"user","content":"summarize the parser results"}}
+{"type":"usage","id":"u1","parentId":"e1","timestamp":"2026-11-06T10:00:02.000Z","roundId":"r1","turnId":"t1","inputTokens":1200,"outputTokens":80,"cacheReadTokens":1024,"cacheWriteTokens":0}
+{"type":"usage","id":"u2","parentId":"e1","timestamp":"2026-11-06T10:00:02.500Z","roundId":"r1","turnId":"t1","source":"title","inputTokens":50,"outputTokens":5,"cacheReadTokens":0}
+{"type":"file_change","id":"f1","parentId":"e1","timestamp":"2026-11-06T10:00:03.000Z","path":"src/a.ts","operation":"edit_file","diff":"+ x\n- y\n+ z","before":"y","after":"x\nz"}
+{"type":"checkpoint","id":"cp1","parentId":"e1","timestamp":"2026-11-06T10:00:03.500Z","label":"before edit","auto":true,"turnId":"t1","fileChanges":[{"path":"src/a.ts","operation":"edit_file","added":2,"removed":1}],"snapshot":{"count":2,"bytes":4096,"dir":"cp1"}}
+{"type":"message","id":"e2","parentId":"e1","timestamp":"2026-11-06T10:00:40.000Z","message":{"role":"assistant","content":"Done: the parser results are summarized."}}
+{"type":"turn_end","turnId":"t1","parentId":"e2","timestamp":"2026-11-06T10:00:42.250Z","status":"completed"}
+{"type":"compaction_summary","id":"cs0","parentId":"e2","timestamp":"2026-11-06T10:00:43.000Z","summary":"Old-style summary without a started marker."}
+{"type":"turn_start","turnId":"t2","parentId":"e2","timestamp":"2026-11-06T10:05:00.000Z"}
+{"type":"message","id":"e3","parentId":"e2","timestamp":"2026-11-06T10:05:01.000Z","message":{"role":"user","content":"second turn with an image"}}
+{"type":"message","id":"e4","parentId":"e3","timestamp":"2026-11-06T10:05:02.000Z","message":{"role":"user","content":"look at this"},"images":[{"mimeType":"image/png","data":"iVBORw0KGgo="}],"imageRefs":[{"file":"sess-echo/e4-img0.png","mimeType":"image/png"}]}
+{"type":"message","id":"e5","parentId":"e4","timestamp":"2026-11-06T10:05:03.000Z","message":{"role":"tool","content":"tool output"}}
+{"type":"usage","id":"u-t2-0","parentId":"e5","timestamp":"2026-11-06T10:05:04.000Z","roundId":"r-0","turnId":"t2","inputTokens":900,"outputTokens":45,"cacheReadTokens":0,"tokensPerSecond":12.5}
+{"type":"usage","id":"u-t2-1","parentId":"e5","timestamp":"2026-11-06T10:05:05.000Z","roundId":"r-1","turnId":"t2","inputTokens":901,"outputTokens":45,"cacheReadTokens":3,"tokensPerSecond":12.6}
+{"type":"usage","id":"u-t2-2","parentId":"e5","timestamp":"2026-11-06T10:05:06.000Z","roundId":"r-2","turnId":"t2","inputTokens":902,"outputTokens":45,"cacheReadTokens":6,"tokensPerSecond":12.7}
+{"type":"usage","id":"u-t2-3","parentId":"e5","timestamp":"2026-11-06T10:05:07.000Z","roundId":"r-3","turnId":"t2","inputTokens":903,"outputTokens":45,"cacheReadTokens":9,"tokensPerSecond":12.8}
+{"type":"usage","id":"u-t2-4","parentId":"e5","timestamp":"2026-11-06T10:05:08.000Z","roundId":"r-4","turnId":"t2","inputTokens":904,"outputTokens":45,"cacheReadTokens":12,"tokensPerSecond":12.9}
+{"type":"usage","id":"u-t2-5","parentId":"e5","timestamp":"2026-11-06T10:05:09.000Z","roundId":"r-5","turnId":"t2","inputTokens":905,"outputTokens":45,"cacheReadTokens":15,"tokensPerSecond":13}
+{"type":"usage","id":"u-t2-6","parentId":"e5","timestamp":"2026-11-06T10:05:10.000Z","roundId":"r-6","turnId":"t2","inputTokens":906,"outputTokens":45,"cacheReadTokens":18,"tokensPerSecond":13.1}
+{"type":"usage","id":"u-t2-7","parentId":"e5","timestamp":"2026-11-06T10:05:11.000Z","roundId":"r-7","turnId":"t2","inputTokens":907,"outputTokens":45,"cacheReadTokens":21,"tokensPerSecond":13.2}
+{"type":"usage","id":"u-t2-8","parentId":"e5","timestamp":"2026-11-06T10:05:12.000Z","roundId":"r-8","turnId":"t2","inputTokens":908,"outputTokens":45,"cacheReadTokens":24,"tokensPerSecond":13.3}
+{"type":"usage","id":"u-t2-9","parentId":"e5","timestamp":"2026-11-06T10:05:13.000Z","roundId":"r-9","turnId":"t2","inputTokens":909,"outputTokens":45,"cacheReadTokens":27,"tokensPerSecond":13.4}
+{"type":"usage","id":"u-t2-10","parentId":"e5","timestamp":"2026-11-06T10:05:14.000Z","roundId":"r-10","turnId":"t2","inputTokens":910,"outputTokens":45,"cacheReadTokens":30,"tokensPerSecond":13.5}
+{"type":"usage","id":"u-t2-11","parentId":"e5","timestamp":"2026-11-06T10:05:15.000Z","roundId":"r-11","turnId":"t2","inputTokens":911,"outputTokens":45,"cacheReadTokens":33,"tokensPerSecond":13.6}
+{"type":"usage","id":"u-t2-12","parentId":"e5","timestamp":"2026-11-06T10:05:16.000Z","roundId":"r-12","turnId":"t2","inputTokens":912,"outputTokens":45,"cacheReadTokens":36,"tokensPerSecond":13.7}
+{"type":"usage","id":"u-t2-13","parentId":"e5","timestamp":"2026-11-06T10:05:17.000Z","roundId":"r-13","turnId":"t2","inputTokens":913,"outputTokens":45,"cacheReadTokens":39,"tokensPerSecond":13.8}
+{"type":"usage","id":"u-t2-14","parentId":"e5","timestamp":"2026-11-06T10:05:18.000Z","roundId":"r-14","turnId":"t2","inputTokens":914,"outputTokens":45,"cacheReadTokens":42,"tokensPerSecond":13.9}
+{"type":"usage","id":"u-t2-15","parentId":"e5","timestamp":"2026-11-06T10:05:19.000Z","roundId":"r-15","turnId":"t2","inputTokens":915,"outputTokens":45,"cacheReadTokens":45,"tokensPerSecond":14}
+{"type":"usage","id":"u-t2-16","parentId":"e5","timestamp":"2026-11-06T10:05:20.000Z","roundId":"r-16","turnId":"t2","inputTokens":916,"outputTokens":45,"cacheReadTokens":48,"tokensPerSecond":14.1}
+{"type":"usage","id":"u-t2-17","parentId":"e5","timestamp":"2026-11-06T10:05:21.000Z","roundId":"r-17","turnId":"t2","inputTokens":917,"outputTokens":45,"cacheReadTokens":51,"tokensPerSecond":14.2}
+{"type":"usage","id":"u-t2-18","parentId":"e5","timestamp":"2026-11-06T10:05:22.000Z","roundId":"r-18","turnId":"t2","inputTokens":918,"outputTokens":45,"cacheReadTokens":54,"tokensPerSecond":14.3}
+{"type":"usage","id":"u-t2-19","parentId":"e5","timestamp":"2026-11-06T10:05:23.000Z","roundId":"r-19","turnId":"t2","inputTokens":919,"outputTokens":45,"cacheReadTokens":57,"tokensPerSecond":14.4}
+{"type":"usage","id":"u-t2-20","parentId":"e5","timestamp":"2026-11-06T10:05:24.000Z","roundId":"r-20","turnId":"t2","inputTokens":920,"outputTokens":45,"cacheReadTokens":60,"tokensPerSecond":14.5}
+{"type":"usage","id":"u-t2-21","parentId":"e5","timestamp":"2026-11-06T10:05:25.000Z","roundId":"r-21","turnId":"t2","inputTokens":921,"outputTokens":45,"cacheReadTokens":63,"tokensPerSecond":14.6}
+{"type":"usage","id":"u-t2-22","parentId":"e5","timestamp":"2026-11-06T10:05:26.000Z","roundId":"r-22","turnId":"t2","inputTokens":922,"outputTokens":45,"cacheReadTokens":66,"tokensPerSecond":14.7}
+{"type":"usage","id":"u-t2-23","parentId":"e5","timestamp":"2026-11-06T10:05:27.000Z","roundId":"r-23","turnId":"t2","inputTokens":923,"outputTokens":45,"cacheReadTokens":69,"tokensPerSecond":14.8}
+{"type":"usage","id":"u-t2-24","parentId":"e5","timestamp":"2026-11-06T10:05:28.000Z","roundId":"r-24","turnId":"t2","inputTokens":924,"outputTokens":45,"cacheReadTokens":72,"tokensPerSecond":14.9}
+{"type":"usage","id":"u-t2-25","parentId":"e5","timestamp":"2026-11-06T10:05:29.000Z","roundId":"r-25","turnId":"t2","inputTokens":925,"outputTokens":45,"cacheReadTokens":75,"tokensPerSecond":15}
+{"type":"usage","id":"u-t2-26","parentId":"e5","timestamp":"2026-11-06T10:05:30.000Z","roundId":"r-26","turnId":"t2","inputTokens":926,"outputTokens":45,"cacheReadTokens":78,"tokensPerSecond":15.1}
+{"type":"usage","id":"u-t2-27","parentId":"e5","timestamp":"2026-11-06T10:05:31.000Z","roundId":"r-27","turnId":"t2","inputTokens":927,"outputTokens":45,"cacheReadTokens":81,"tokensPerSecond":15.2}
+{"type":"usage","id":"u-t2-28","parentId":"e5","timestamp":"2026-11-06T10:05:32.000Z","roundId":"r-28","turnId":"t2","inputTokens":928,"outputTokens":45,"cacheReadTokens":84,"tokensPerSecond":15.3}
+{"type":"usage","id":"u-t2-29","parentId":"e5","timestamp":"2026-11-06T10:05:33.000Z","roundId":"r-29","turnId":"t2","inputTokens":929,"outputTokens":45,"cacheReadTokens":87,"tokensPerSecond":15.4}
+{"type":"usage","id":"u-t2-30","parentId":"e5","timestamp":"2026-11-06T10:05:34.000Z","roundId":"r-30","turnId":"t2","inputTokens":930,"outputTokens":45,"cacheReadTokens":90,"tokensPerSecond":15.5}
+{"type":"usage","id":"u-t2-31","parentId":"e5","timestamp":"2026-11-06T10:05:35.000Z","roundId":"r-31","turnId":"t2","inputTokens":931,"outputTokens":45,"cacheReadTokens":93,"tokensPerSecond":15.6}
+{"type":"usage","id":"u-t2-32","parentId":"e5","timestamp":"2026-11-06T10:05:36.000Z","roundId":"r-32","turnId":"t2","inputTokens":932,"outputTokens":45,"cacheReadTokens":96,"tokensPerSecond":15.7}
+{"type":"usage","id":"u-t2-33","parentId":"e5","timestamp":"2026-11-06T10:05:37.000Z","roundId":"r-33","turnId":"t2","inputTokens":933,"outputTokens":45,"cacheReadTokens":99,"tokensPerSecond":15.8}
+{"type":"turn_end","turnId":"t2","parentId":"e5","timestamp":"2026-11-06T10:05:45.500Z","status":"completed"}
+{"type":"compaction_started","id":"c1","parentId":"e5","timestamp":"2026-11-06T10:05:50.000Z","compactionId":"c1","messageIndex":3}
+{"type":"compaction_summary","id":"cs1","parentId":"e5","timestamp":"2026-11-06T10:05:51.000Z","summary":"Earlier discussion about the parser."}
+{"type":"compaction_end","id":"ce1","parentId":"e5","timestamp":"2026-11-06T10:05:52.000Z","compactionId":"c1","status":"completed"}
+{"type":"compaction_started","id":"c2","parentId":"e5","timestamp":"2026-11-06T10:05:54.000Z","compactionId":"c2"}
+{"type":"compaction_quality","id":"cq1","parentId":"e5","timestamp":"2026-11-06T10:05:55.000Z","compactionId":"c1","baselineCount":4,"rereadPaths":["src/a.ts"],"windowTurns":2}
+{"type":"checkpoint","id":"cp2","parentId":"e5","timestamp":"2026-11-06T10:05:56.000Z","auto":false,"fileChanges":[]}

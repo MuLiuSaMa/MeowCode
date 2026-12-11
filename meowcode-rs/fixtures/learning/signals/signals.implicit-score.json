@@ -1,0 +1,40 @@
+{
+  "name": "signals.implicit-score",
+  "steps": [
+    {
+      "op": "computeImplicitScore",
+      "uuids": [],
+      "dates": [],
+      "ret": "1",
+      "error": null
+    },
+    {
+      "op": "computeImplicitScore",
+      "uuids": [],
+      "dates": [],
+      "ret": "0.5",
+      "error": null
+    },
+    {
+      "op": "computeImplicitScore",
+      "uuids": [],
+      "dates": [],
+      "ret": "-0.5",
+      "error": null
+    },
+    {
+      "op": "computeImplicitScore",
+      "uuids": [],
+      "dates": [],
+      "ret": "-1",
+      "error": null
+    },
+    {
+      "op": "computeImplicitScore",
+      "uuids": [],
+      "dates": [],
+      "ret": "-1",
+      "error": null
+    }
+  ]
+}

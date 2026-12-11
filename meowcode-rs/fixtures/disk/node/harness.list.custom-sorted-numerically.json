@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "workspace": "<root>/workspace",
+    "architectures": [
+      {
+        "id": "standard",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "minimal",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "complex",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "custom-1",
+        "name": "一",
+        "builtin": false
+      },
+      {
+        "id": "custom-2",
+        "name": "二",
+        "builtin": false
+      },
+      {
+        "id": "custom-10",
+        "name": "十",
+        "builtin": false
+      }
+    ]
+  },
+  "tree": {
+    "workspace/.meowcode/harness/custom-1.json": "{\"metadata\":{\"name\":\"一\"}}",
+    "workspace/.meowcode/harness/custom-10.json": "{\"metadata\":{\"name\":\"十\"}}",
+    "workspace/.meowcode/harness/custom-2.json": "{\"metadata\":{\"name\":\"二\"}}"
+  }
+}

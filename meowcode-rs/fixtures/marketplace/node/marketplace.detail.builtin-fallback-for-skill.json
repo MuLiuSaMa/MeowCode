@@ -1,0 +1,27 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"claude-code-hooks\",\"type\":\"plugin\",\"name\":\"Claude Code hooks 桥接\",\"description\":\"读取 ~/.claude 与工作区 .claude 下的 settings.json，把 Claude Code 生态的 hook 脚本桥接进 MeowCode：PreToolUse / PostToolUse / UserPromptSubmit / Stop / SessionStart 五个事件，退出码与 JSON stdout 语义与 Claude Code 一致。脚本即配即用，不需要时在插件页停用。\",\"category\":\"内置\",\"source\":\"builtin\",\"tags\":[\"claude-code\",\"hooks\"],\"version\":\"1.0\"},\"detail\":\"把 **Claude Code 生态的 hooks 脚本**桥接进 MeowCode：读取 Claude Code 的 settings.json，按相同的事件语义与退出码约定执行你现成的 hook 脚本，无需改写。\\n\\n## 读取的配置\\n\\n按以下顺序拼接（全部执行，本地优先）：\\n\\n1. `~/.claude/settings.json`（全局）\\n2. `<工作区>/.claude/settings.json`（项目）\\n3. `<工作区>/.claude/settings.local.json`（项目本地）\\n\\n## 事件映射\\n\\n| Claude Code 事件 | MeowCode hook | 行为 |\\n| --- | --- | --- |\\n| `PreToolUse` | `tool_call` | 退出码 2 阻止工具执行（stderr 作为原因返回给模型）；stdout JSON `permissionDecision: deny` 同样阻止；`matcher` 正则匹配工具名 |\\n| `PostToolUse` | `tool_result` | block 决策退化为在工具输出后附注原因（工具已执行，无法撤销） |\\n| `UserPromptSubmit` | `prompt_submit` | block 拦截提交；`additionalContext` 追加进提交文本 |\\n| `Stop` | `turn_stop` | `decision: block` / `continue: false` 拦截回合收尾并续跑（如强制跑测试）；`stop_hook_active` 透传 |\\n| `SessionStart` | `session_start` | 仅观察 |\\n\\n## 执行模型\\n\\n每个 command 经 shell 子进程运行（macOS / Linux 走 `sh`，Windows 走 `cmd`），hook 上下文以 Claude Code 的 JSON 格式写入 stdin；每条 command 可单独配置 `timeout`（秒，默认 60），超时按非阻断错误放行。\\n\\n## 信任模型\\n\\nCC hooks 是**你自己配置的任意代码**，信任级别与 `run_command` 的 full 模式相同。不需要时在插件页停用本插件（只写禁用列表，不删任何文件）；Windows 上 `.sh` 脚本需写成 `bash script.sh`。\\n\"}",
+      "body": {
+        "item": {
+          "id": "claude-code-hooks",
+          "type": "plugin",
+          "name": "Claude Code hooks 桥接",
+          "description": "读取 ~/.claude 与工作区 .claude 下的 settings.json，把 Claude Code 生态的 hook 脚本桥接进 MeowCode：PreToolUse / PostToolUse / UserPromptSubmit / Stop / SessionStart 五个事件，退出码与 JSON stdout 语义与 Claude Code 一致。脚本即配即用，不需要时在插件页停用。",
+          "category": "内置",
+          "source": "builtin",
+          "tags": [
+            "claude-code",
+            "hooks"
+          ],
+          "version": "1.0"
+        },
+        "detail": "把 **Claude Code 生态的 hooks 脚本**桥接进 MeowCode：读取 Claude Code 的 settings.json，按相同的事件语义与退出码约定执行你现成的 hook 脚本，无需改写。\n\n## 读取的配置\n\n按以下顺序拼接（全部执行，本地优先）：\n\n1. `~/.claude/settings.json`（全局）\n2. `<工作区>/.claude/settings.json`（项目）\n3. `<工作区>/.claude/settings.local.json`（项目本地）\n\n## 事件映射\n\n| Claude Code 事件 | MeowCode hook | 行为 |\n| --- | --- | --- |\n| `PreToolUse` | `tool_call` | 退出码 2 阻止工具执行（stderr 作为原因返回给模型）；stdout JSON `permissionDecision: deny` 同样阻止；`matcher` 正则匹配工具名 |\n| `PostToolUse` | `tool_result` | block 决策退化为在工具输出后附注原因（工具已执行，无法撤销） |\n| `UserPromptSubmit` | `prompt_submit` | block 拦截提交；`additionalContext` 追加进提交文本 |\n| `Stop` | `turn_stop` | `decision: block` / `continue: false` 拦截回合收尾并续跑（如强制跑测试）；`stop_hook_active` 透传 |\n| `SessionStart` | `session_start` | 仅观察 |\n\n## 执行模型\n\n每个 command 经 shell 子进程运行（macOS / Linux 走 `sh`，Windows 走 `cmd`），hook 上下文以 Claude Code 的 JSON 格式写入 stdin；每条 command 可单独配置 `timeout`（秒，默认 60），超时按非阻断错误放行。\n\n## 信任模型\n\nCC hooks 是**你自己配置的任意代码**，信任级别与 `run_command` 的 full 模式相同。不需要时在插件页停用本插件（只写禁用列表，不删任何文件）；Windows 上 `.sh` 脚本需写成 `bash script.sh`。\n"
+      },
+      "requests": []
+    }
+  ]
+}

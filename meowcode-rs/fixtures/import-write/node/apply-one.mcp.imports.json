@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"github\":{\"url\":\"https://api.githubcopilot.com/mcp/\"}}}"
+  }
+}

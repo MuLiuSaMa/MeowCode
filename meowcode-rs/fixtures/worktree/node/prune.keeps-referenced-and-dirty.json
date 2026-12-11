@@ -1,0 +1,129 @@
+{
+  "steps": [
+    {
+      "result": {
+        "worktree": {
+          "sourceCwd": "<root>\\repo",
+          "repoRoot": "<root>\\repo",
+          "path": "<root>\\worktrees\\<id:1>",
+          "branch": "meowcode/<id:1>",
+          "baseSha": "6120bb8a83769f6d6358794148f4d3b1159b4d11",
+          "createdAt": "<createdAt>"
+        },
+        "cwd": "<root>\\worktrees\\<id:1>",
+        "dirty": false
+      }
+    },
+    {
+      "result": {
+        "worktree": {
+          "sourceCwd": "<root>\\repo",
+          "repoRoot": "<root>\\repo",
+          "path": "<root>\\worktrees\\<id:2>",
+          "branch": "meowcode/<id:2>",
+          "baseSha": "6120bb8a83769f6d6358794148f4d3b1159b4d11",
+          "createdAt": "<createdAt>"
+        },
+        "cwd": "<root>\\worktrees\\<id:2>",
+        "dirty": false
+      }
+    },
+    {
+      "result": {
+        "worktree": {
+          "sourceCwd": "<root>\\repo",
+          "repoRoot": "<root>\\repo",
+          "path": "<root>\\worktrees\\<id:3>",
+          "branch": "meowcode/<id:3>",
+          "baseSha": "6120bb8a83769f6d6358794148f4d3b1159b4d11",
+          "createdAt": "<createdAt>"
+        },
+        "cwd": "<root>\\worktrees\\<id:3>",
+        "dirty": false
+      }
+    },
+    {
+      "result": null
+    },
+    {
+      "result": {
+        "removed": 1,
+        "skippedDirty": 1,
+        "skippedReferenced": 1,
+        "failed": 0
+      }
+    }
+  ],
+  "probes": [
+    {
+      "cwd": "repo",
+      "args": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "code": 0,
+      "stdout": "worktree <root>/repo\nHEAD 6120bb8a83769f6d6358794148f4d3b1159b4d11\nbranch refs/heads/main\n\nworktree <root>/worktrees/<id:2>\nHEAD 6120bb8a83769f6d6358794148f4d3b1159b4d11\nbranch refs/heads/meowcode/<id:2>\n\nworktree <root>/worktrees/<id:3>\nHEAD 6120bb8a83769f6d6358794148f4d3b1159b4d11\nbranch refs/heads/meowcode/<id:3>\n\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "branch",
+        "--list",
+        "--format=%(refname:short)"
+      ],
+      "code": 0,
+      "stdout": "main\nmeowcode/<id:2>\nmeowcode/<id:3>\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/meowcode-backup/"
+      ],
+      "code": 0,
+      "stdout": "refs/meowcode-backup/<id:1>\n"
+    }
+  ],
+  "tree": [
+    {
+      "path": "<id:2>",
+      "value": "dir"
+    },
+    {
+      "path": "<id:2>/.git",
+      "value": "file:gitdir: <root>/repo/.git/worktrees/<id:2>\n"
+    },
+    {
+      "path": "<id:2>/README.md",
+      "value": "file:# repo\n"
+    },
+    {
+      "path": "<id:3>",
+      "value": "dir"
+    },
+    {
+      "path": "<id:3>/.git",
+      "value": "file:gitdir: <root>/repo/.git/worktrees/<id:3>\n"
+    },
+    {
+      "path": "<id:3>/README.md",
+      "value": "file:# repo\n"
+    },
+    {
+      "path": "<id:3>/dirty.txt",
+      "value": "file:keep me\n"
+    }
+  ]
+}

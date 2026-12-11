@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"invalid marketplace id: Bad ID\"}}",
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid marketplace id: Bad ID"
+        }
+      },
+      "requests": []
+    }
+  ]
+}

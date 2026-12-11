@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"version\":1,\"rules\":[{\"id\":\"x\",\"action\":\"allow\",\"match\":{\"kind\":\"tool\",\"value\":\"t\"}}]}",
+  "throws": false
+}

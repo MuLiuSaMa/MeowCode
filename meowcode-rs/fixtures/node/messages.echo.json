@@ -1,0 +1,328 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "summarize the parser results"
+      },
+      {
+        "role": "assistant",
+        "content": "Done: the parser results are summarized."
+      },
+      {
+        "role": "user",
+        "content": "second turn with an image"
+      },
+      {
+        "role": "user",
+        "content": "look at this",
+        "imageRefs": [
+          {
+            "file": "sess-echo/e4-img0.png",
+            "mimeType": "image/png"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "tool output"
+      }
+    ],
+    "compaction": {
+      "messageIndex": 3,
+      "summary": "Earlier discussion about the parser."
+    },
+    "compactions": [
+      {
+        "messageIndex": 2,
+        "summary": "Old-style summary without a started marker.",
+        "status": "completed"
+      },
+      {
+        "messageIndex": 3,
+        "status": "completed",
+        "summary": "Earlier discussion about the parser."
+      },
+      {
+        "messageIndex": 5,
+        "status": "interrupted"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "timestamp": "2026-11-06T10:00:03.500Z",
+        "label": "before edit",
+        "auto": true,
+        "turnId": "t1",
+        "fileChanges": [
+          {
+            "path": "src/a.ts",
+            "operation": "edit_file",
+            "added": 2,
+            "removed": 1
+          }
+        ],
+        "messageIndex": 1,
+        "snapshot": {
+          "count": 2,
+          "bytes": 4096,
+          "dir": "cp1"
+        },
+        "hasSnapshot": true,
+        "fileCount": 2
+      },
+      {
+        "id": "cp2",
+        "timestamp": "2026-11-06T10:05:56.000Z",
+        "auto": false,
+        "fileChanges": [],
+        "messageIndex": 5,
+        "hasSnapshot": false,
+        "fileCount": 0
+      }
+    ],
+    "turnChanges": [
+      {
+        "turnId": "t1",
+        "messageIndex": 2,
+        "checkpointId": "cp1",
+        "canRewind": true,
+        "files": [
+          {
+            "path": "src/a.ts",
+            "added": 2,
+            "removed": 1
+          }
+        ]
+      }
+    ],
+    "turnDurations": [
+      {
+        "turnId": "t1",
+        "messageIndex": 2,
+        "durationMs": 42250,
+        "status": "completed",
+        "endedAt": "2026-11-06T10:00:42.250Z",
+        "usage": {
+          "inputTokens": 1200,
+          "outputTokens": 80,
+          "cacheReadTokens": 1024,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1280
+        }
+      },
+      {
+        "turnId": "t2",
+        "messageIndex": 5,
+        "durationMs": 45500,
+        "status": "completed",
+        "endedAt": "2026-11-06T10:05:45.500Z",
+        "usage": {
+          "inputTokens": 31161,
+          "outputTokens": 1530,
+          "cacheReadTokens": 1683,
+          "cacheWriteTokens": 0,
+          "totalTokens": 32691
+        }
+      }
+    ],
+    "usageSamples": [
+      {
+        "inputTokens": 904,
+        "outputTokens": 45,
+        "cacheReadTokens": 12,
+        "tokensPerSecond": 12.9
+      },
+      {
+        "inputTokens": 905,
+        "outputTokens": 45,
+        "cacheReadTokens": 15,
+        "tokensPerSecond": 13
+      },
+      {
+        "inputTokens": 906,
+        "outputTokens": 45,
+        "cacheReadTokens": 18,
+        "tokensPerSecond": 13.1
+      },
+      {
+        "inputTokens": 907,
+        "outputTokens": 45,
+        "cacheReadTokens": 21,
+        "tokensPerSecond": 13.2
+      },
+      {
+        "inputTokens": 908,
+        "outputTokens": 45,
+        "cacheReadTokens": 24,
+        "tokensPerSecond": 13.3
+      },
+      {
+        "inputTokens": 909,
+        "outputTokens": 45,
+        "cacheReadTokens": 27,
+        "tokensPerSecond": 13.4
+      },
+      {
+        "inputTokens": 910,
+        "outputTokens": 45,
+        "cacheReadTokens": 30,
+        "tokensPerSecond": 13.5
+      },
+      {
+        "inputTokens": 911,
+        "outputTokens": 45,
+        "cacheReadTokens": 33,
+        "tokensPerSecond": 13.6
+      },
+      {
+        "inputTokens": 912,
+        "outputTokens": 45,
+        "cacheReadTokens": 36,
+        "tokensPerSecond": 13.7
+      },
+      {
+        "inputTokens": 913,
+        "outputTokens": 45,
+        "cacheReadTokens": 39,
+        "tokensPerSecond": 13.8
+      },
+      {
+        "inputTokens": 914,
+        "outputTokens": 45,
+        "cacheReadTokens": 42,
+        "tokensPerSecond": 13.9
+      },
+      {
+        "inputTokens": 915,
+        "outputTokens": 45,
+        "cacheReadTokens": 45,
+        "tokensPerSecond": 14
+      },
+      {
+        "inputTokens": 916,
+        "outputTokens": 45,
+        "cacheReadTokens": 48,
+        "tokensPerSecond": 14.1
+      },
+      {
+        "inputTokens": 917,
+        "outputTokens": 45,
+        "cacheReadTokens": 51,
+        "tokensPerSecond": 14.2
+      },
+      {
+        "inputTokens": 918,
+        "outputTokens": 45,
+        "cacheReadTokens": 54,
+        "tokensPerSecond": 14.3
+      },
+      {
+        "inputTokens": 919,
+        "outputTokens": 45,
+        "cacheReadTokens": 57,
+        "tokensPerSecond": 14.4
+      },
+      {
+        "inputTokens": 920,
+        "outputTokens": 45,
+        "cacheReadTokens": 60,
+        "tokensPerSecond": 14.5
+      },
+      {
+        "inputTokens": 921,
+        "outputTokens": 45,
+        "cacheReadTokens": 63,
+        "tokensPerSecond": 14.6
+      },
+      {
+        "inputTokens": 922,
+        "outputTokens": 45,
+        "cacheReadTokens": 66,
+        "tokensPerSecond": 14.7
+      },
+      {
+        "inputTokens": 923,
+        "outputTokens": 45,
+        "cacheReadTokens": 69,
+        "tokensPerSecond": 14.8
+      },
+      {
+        "inputTokens": 924,
+        "outputTokens": 45,
+        "cacheReadTokens": 72,
+        "tokensPerSecond": 14.9
+      },
+      {
+        "inputTokens": 925,
+        "outputTokens": 45,
+        "cacheReadTokens": 75,
+        "tokensPerSecond": 15
+      },
+      {
+        "inputTokens": 926,
+        "outputTokens": 45,
+        "cacheReadTokens": 78,
+        "tokensPerSecond": 15.1
+      },
+      {
+        "inputTokens": 927,
+        "outputTokens": 45,
+        "cacheReadTokens": 81,
+        "tokensPerSecond": 15.2
+      },
+      {
+        "inputTokens": 928,
+        "outputTokens": 45,
+        "cacheReadTokens": 84,
+        "tokensPerSecond": 15.3
+      },
+      {
+        "inputTokens": 929,
+        "outputTokens": 45,
+        "cacheReadTokens": 87,
+        "tokensPerSecond": 15.4
+      },
+      {
+        "inputTokens": 930,
+        "outputTokens": 45,
+        "cacheReadTokens": 90,
+        "tokensPerSecond": 15.5
+      },
+      {
+        "inputTokens": 931,
+        "outputTokens": 45,
+        "cacheReadTokens": 93,
+        "tokensPerSecond": 15.6
+      },
+      {
+        "inputTokens": 932,
+        "outputTokens": 45,
+        "cacheReadTokens": 96,
+        "tokensPerSecond": 15.7
+      },
+      {
+        "inputTokens": 933,
+        "outputTokens": 45,
+        "cacheReadTokens": 99,
+        "tokensPerSecond": 15.8
+      }
+    ],
+    "compactionQuality": {
+      "type": "compaction_quality",
+      "id": "cq1",
+      "parentId": "e5",
+      "timestamp": "2026-11-06T10:05:55.000Z",
+      "compactionId": "c1",
+      "baselineCount": 4,
+      "rereadPaths": [
+        "src/a.ts"
+      ],
+      "windowTurns": 2
+    }
+  }
+}

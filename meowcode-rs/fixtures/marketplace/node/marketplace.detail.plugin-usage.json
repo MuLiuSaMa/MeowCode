@@ -1,0 +1,27 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\",\"usage\":\"## 使用说明\\n\\n正文\"},\"detail\":\"## 使用说明\\n\\n正文\"}",
+      "body": {
+        "item": {
+          "id": "demo-plugin",
+          "type": "plugin",
+          "name": "Demo Plugin",
+          "description": "A demo plugin",
+          "category": "开发工具",
+          "source": "metis",
+          "tags": [],
+          "version": "1.0.0",
+          "entry": "plugins/demo-plugin.ts",
+          "entryKind": "file",
+          "usage": "## 使用说明\n\n正文"
+        },
+        "detail": "## 使用说明\n\n正文"
+      },
+      "requests": []
+    }
+  ]
+}

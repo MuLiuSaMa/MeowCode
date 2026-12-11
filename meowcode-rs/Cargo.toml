@@ -1,0 +1,70 @@
+[workspace]
+resolver = "3"
+members = [
+  "meow-protocol",
+  "meow-providers",
+  "meow-store",
+  "meow-learning",
+  "meow-marketplace",
+  "meow-plugin",
+  "meow-import",
+  "meow-git",
+  "meow-tools",
+  "meow-session",
+  "meow-snapshot",
+  "meow-mcp",
+  "meow-sandbox",
+  "meow-hooks",
+  "meow-lsp",
+  "meow-context",
+  "meow-agents",
+  "meow-approval",
+  "meow-fs",
+  "meow-prompt",
+  "meow-edit",
+  "meow-patch",
+  "meow-mentions",
+  "meow-tool-core",
+  "meow-tool-shared",
+  "meow-tool-read",
+  "meow-tool-media",
+  "meow-tool-write",
+  "meow-tool-exec",
+  "meow-tool-misc",
+  "meow-events",
+  "meow-loop",
+  "meow-cache",
+  "meow-core",
+  "meow-server",
+  "meow-workflow",
+]
+
+[workspace.package]
+version = "1.6.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+# preserve_order：事件的 JSON 键序与 Node 一致（`{ ...event, seq }` 把 seq 放在末尾）；
+# float_roundtrip：浮点解析保证正确舍入——默认的快速路径对长小数会差 1 ULP，
+#   回放出来就和 Node 的 JSON.stringify 对不上（真实会话里的 tokensPerSecond 踩到过）；
+# raw_value：会话历史回放时消息体零拷贝地借用输入文本。
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "raw_value"] }
+tokio = { version = "1", features = [
+  "rt-multi-thread",
+  "macros",
+  "net",
+  "io-util",
+  "io-std",
+  "sync",
+  "time",
+] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tokio-util = { version = "0.7", features = ["io"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+schemars = "0.8"
+ts-rs = "11"

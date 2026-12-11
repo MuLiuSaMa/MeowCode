@@ -1,0 +1,18 @@
+{
+  "steps": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "invalid_harness",
+          "message": "Document 'edges' must be an array."
+        }
+      },
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"主 Agent\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ]\n}\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 77,
+  "bodyText": "{\"path\":\"pic.png\",\"mime\":\"image/png\",\"size\":8,\"contentBase64\":\"iVBORw0KGgo=\"}"
+}

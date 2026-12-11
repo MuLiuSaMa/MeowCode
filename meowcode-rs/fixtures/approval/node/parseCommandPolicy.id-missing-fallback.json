@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"version\":1,\"rules\":[{\"id\":\"command-exact:npm test\",\"action\":\"allow\",\"match\":{\"kind\":\"command-exact\",\"value\":\"npm test\"}}]}",
+  "throws": false
+}

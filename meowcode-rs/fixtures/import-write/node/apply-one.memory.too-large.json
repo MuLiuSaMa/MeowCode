@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "failed",
+    "reason": "larger than 524288 bytes"
+  },
+  "tree": {}
+}

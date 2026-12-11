@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "input": "D:\\a.ts",
+      "href": "file:///D:/a.ts"
+    },
+    {
+      "input": "D:\\a b.ts",
+      "href": "file:///D:/a%20b.ts"
+    },
+    {
+      "input": "D:\\中文.ts",
+      "href": "file:///D:/%E4%B8%AD%E6%96%87.ts"
+    },
+    {
+      "input": "D:\\a{b}`c.ts",
+      "href": "file:///D:/a%7Bb%7D%60c.ts"
+    },
+    {
+      "input": "D:\\a\"b<c>.ts",
+      "href": "file:///D:/a%22b%3Cc%3E.ts"
+    },
+    {
+      "input": "D:\\a#b.ts",
+      "href": "file:///D:/a%23b.ts"
+    },
+    {
+      "input": "D:\\a?b.ts",
+      "href": "file:///D:/a%3Fb.ts"
+    },
+    {
+      "input": "D:\\a%b.ts",
+      "href": "file:///D:/a%25b.ts"
+    },
+    {
+      "input": "D:\\a\\b\\c.ts",
+      "href": "file:///D:/a/b/c.ts"
+    },
+    {
+      "input": "D:\\emoji😀.ts",
+      "href": "file:///D:/emoji%F0%9F%98%80.ts"
+    },
+    {
+      "input": "D:\\tab\there.ts",
+      "href": "file:///D:/tab%09here.ts"
+    }
+  ]
+}

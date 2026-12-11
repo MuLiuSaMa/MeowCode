@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"patch\":\"diff --git a/old.txt b/new.txt\\nsimilarity index 73%\\nrename from old.txt\\nrename to new.txt\\nindex 4cb29ea..f384549 100644\\n--- a/old.txt\\n+++ b/new.txt\\n@@ -1,3 +1,4 @@\\n one\\n two\\n three\\n+four\\n\",\"binary\":false,\"truncated\":false,\"added\":1,\"removed\":0}"
+    }
+  ],
+  "shas": {}
+}

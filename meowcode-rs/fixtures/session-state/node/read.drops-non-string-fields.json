@@ -1,0 +1,64 @@
+{
+  "name": "read.drops-non-string-fields",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "seedState": "{\"version\":7,\"lastSessionFile\":123,\"sideLastSessionFile\":false,\"updatedAt\":\"1999-01-01T00:00:00.000Z\",\"extra\":{\"nested\":true}}",
+  "steps": [
+    {
+      "label": "startup",
+      "ops": [
+        {
+          "op": "remember",
+          "file": "<root>/sessions/a.jsonl"
+        }
+      ],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYS5qc29ubCIsInVwZGF0ZWRBdCI6IjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiJ9",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/a.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "label": "GET /session",
+      "ops": [],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYS5qc29ubCIsInVwZGF0ZWRBdCI6IjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiJ9",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/a.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      },
+      "observation": {
+        "status": 200,
+        "body": {
+          "cwd": "<root>/workspace",
+          "filePath": "<root>/sessions/a.jsonl"
+        }
+      }
+    },
+    {
+      "label": "GET /side/session",
+      "ops": [],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYS5qc29ubCIsInVwZGF0ZWRBdCI6IjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiJ9",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/a.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      },
+      "observation": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "no_session",
+            "message": "No side session."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"id and type (skill|plugin|mcp) are required\"}}",
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "id and type (skill|plugin|mcp) are required"
+        }
+      }
+    }
+  ],
+  "tree": {
+    "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}",
+    "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+    "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+    "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+    "bundles/skills/demo-skill/reference.md": "官方参考\n"
+  }
+}

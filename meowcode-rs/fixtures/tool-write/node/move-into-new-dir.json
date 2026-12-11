@@ -1,0 +1,17 @@
+{
+  "name": "move-into-new-dir",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved a.txt → deep/er/b.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [
+      "deep",
+      "deep/er"
+    ],
+    "files": {
+      "deep/er/b.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

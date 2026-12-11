@@ -1,0 +1,2 @@
+{"type":"oops","id":"not-a-session"}
+{"type":"message","id":"x","parentId":null,"timestamp":"2026-01-01T00:00:00.000Z","message":{"role":"user","content":"this file has no valid header and must be skipped"}}

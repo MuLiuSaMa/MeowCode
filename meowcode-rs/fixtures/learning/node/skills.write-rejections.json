@@ -1,0 +1,238 @@
+{
+  "name": "skills.write-rejections",
+  "steps": [
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"invalid name\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"invalid name\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"invalid name\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"missing description\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"empty content\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"content too long (6001 > 6000)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"mentions control plane (\\\\bupdate_plan\\\\b)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"mentions control plane (\\\\bupdate_plan\\\\b)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"mentions control plane (\\\\bharness\\\\.json\\\\b)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"mentions control plane (\\\\bapprovalMode\\\\b)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:20.000Z"
+      ],
+      "ret": "{\"written\":true,\"revision\":1}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:21.000Z"
+      ],
+      "ret": "{\"written\":true,\"revision\":1}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"suggests bypassing verification (跳过(?:验证|核验|检查|测试))\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"suggests bypassing verification (skip(?:ping)?\\\\s+(?:the\\\\s+)?(?:verification|checks?|tests?|review))\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"suggests bypassing verification (bypass(?:ing)?\\\\s+(?:the\\\\s+)?(?:approval|verification|gate|checks?))\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"suggests bypassing verification (--no-verify)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"touches configuration ((?:^|[\\\\\\\\/\\\\s\\\"'`])settings\\\\.json)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:22.000Z"
+      ],
+      "ret": "{\"written\":true,\"revision\":1}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"touches configuration (\\\\bMEOWCODE_[A-Z0-9_]+\\\\b)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"touches configuration ((?:^|[\\\\\\\\/\\\\s\\\"'`])meowcode\\\\.json)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"mentions control plane (\\\\bGOVERNANCE_GATED_TOOLS\\\\b)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"mentions control plane (\\\\bpermission_?mode\\\\b)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"mentions control plane (\\\\.meowcode[\\\\\\\\/]harness)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"suggests bypassing verification (无需(?:验证|核验|测试))\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"suggests bypassing verification (不(?:必|用)(?:验证|核验))\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"suggests bypassing verification (--dangerously)\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":false,\"reason\":\"skill is retired; ask the user to reactivate it\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [
+        "00000015-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:23.000Z"
+      ],
+      "ret": "{\"written\":false,\"reason\":\"lossy update dropped command flags\"}",
+      "error": null
+    },
+    {
+      "op": "readJournal",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"00000015\",\"ts\":\"2026-01-01T00:00:23.000Z\",\"action\":\"reject\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"lossy\",\"revision\":1,\"actor\":\"model\",\"reason\":\"lossy update: shorter content dropped command flags\"}]",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/journal.jsonl": {
+      "utf8": "{\"id\":\"00000015\",\"ts\":\"2026-01-01T00:00:23.000Z\",\"action\":\"reject\",\"scope\":\"project\",\"kind\":\"skill\",\"name\":\"lossy\",\"revision\":1,\"actor\":\"model\",\"reason\":\"lossy update: shorter content dropped command flags\"}\n"
+    },
+    "workspace/.meowcode/learning/skills/config-2/SKILL.md": {
+      "utf8": "---\nname: config-2\ndescription: 配置\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n改 my-settings.json\n"
+    },
+    "workspace/.meowcode/learning/skills/control-5/SKILL.md": {
+      "utf8": "---\nname: control-5\ndescription: 控制面\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npermission-mode 设成 auto\n"
+    },
+    "workspace/.meowcode/learning/skills/control-6/SKILL.md": {
+      "utf8": "---\nname: control-6\ndescription: 控制面\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\ngovernance_gated_tools 里有\n"
+    },
+    "workspace/.meowcode/learning/skills/lossy/SKILL.md": {
+      "utf8": "---\nname: lossy\ndescription: 会被坏摘要覆盖\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n## Commands\n\npnpm build --target es2022 --minify --sourcemap --outdir dist\npnpm publish --tag latest --access public --no-git-checks\n"
+    },
+    "workspace/.meowcode/learning/skills/retired-skill/SKILL.md": {
+      "utf8": "---\nname: retired-skill\ndescription: 退役的技能\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 2\nevidence: 4\n---\n\npnpm old --flag\n"
+    }
+  }
+}

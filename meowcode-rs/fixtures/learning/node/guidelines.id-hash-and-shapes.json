@@ -1,0 +1,48 @@
+{
+  "name": "guidelines.id-hash-and-shapes",
+  "steps": [
+    {
+      "op": "guidelineId",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"ouzgw7\"",
+      "error": null
+    },
+    {
+      "op": "guidelineId",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"ouzgw7\"",
+      "error": null
+    },
+    {
+      "op": "guidelineId",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"000000\"",
+      "error": null
+    },
+    {
+      "op": "guidelineId",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"iid9jx\"",
+      "error": null
+    },
+    {
+      "op": "guidelineId",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"50nep4\"",
+      "error": null
+    },
+    {
+      "op": "guidelineId",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"ogf52q\"",
+      "error": null
+    }
+  ],
+  "files": {}
+}

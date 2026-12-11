@@ -1,0 +1,1036 @@
+{
+  "token": "plugin-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "discover.empty-roots",
+      "kind": "discover",
+      "roots": [
+        {
+          "dir": "<root>/missing-project",
+          "source": "project"
+        },
+        {
+          "dir": "<root>/missing-user",
+          "source": "user"
+        }
+      ]
+    },
+    {
+      "name": "discover.file-kinds",
+      "kind": "discover",
+      "tree": {
+        "plugins/alpha.mts": "export default () => {};\n",
+        "plugins/beta.js": "export default () => {};\n",
+        "plugins/gamma.mjs": "export default () => {};\n",
+        "plugins/delta.cjs": "export default () => {};\n",
+        "plugins/single.ts": "export default () => {};\n",
+        "plugins/upper.TS": "export default () => {};\n",
+        "plugins/weird.test.mts": "export default () => {};\n",
+        "plugins/types.d.ts": "export {};\n",
+        "plugins/foo.test.ts": "export default () => {};\n",
+        "plugins/foo.test.tsx": "export default () => {};\n",
+        "plugins/foo.spec.ts": "export default () => {};\n",
+        "plugins/bar.spec.tsx": "export default () => {};\n",
+        "plugins/notes.md": "# not a plugin\n",
+        "plugins/extensionless": "x\n",
+        "plugins/nested/inner.ts": "export default () => {};\n"
+      },
+      "dirs": [
+        "plugins/nested"
+      ],
+      "roots": [
+        {
+          "dir": "<root>/plugins",
+          "source": "project"
+        }
+      ]
+    },
+    {
+      "name": "discover.directory-entries",
+      "kind": "discover",
+      "tree": {
+        "plugins/index-ts/index.ts": "export default () => {};\n",
+        "plugins/index-js/index.js": "export default () => {};\n",
+        "plugins/index-mjs/index.mjs": "export default () => {};\n",
+        "plugins/index-cjs/index.cjs": "module.exports = () => {};\n",
+        "plugins/pkg-main/package.json": "{\"main\":\"./lib/entry.js\"}",
+        "plugins/pkg-main/lib/entry.js": "module.exports = () => {};\n",
+        "plugins/pkg-main-missing/package.json": "{\"main\":\"./lib/gone.js\"}",
+        "plugins/manifest-main/index.ts": "export default () => {};\n",
+        "plugins/manifest-main/plugin.json": "{\"main\":\"src/entry.js\"}",
+        "plugins/manifest-main/src/entry.js": "module.exports = () => {};\n",
+        "plugins/manifest-main-missing/index.ts": "export default () => {};\n",
+        "plugins/manifest-main-missing/plugin.json": "{\"main\":\"src/gone.js\"}",
+        "plugins/manifest-outside/index.ts": "export default () => {};\n",
+        "plugins/manifest-outside/plugin.json": "{\"main\":\"../evil.js\"}",
+        "plugins/evil.js": "module.exports = () => {};\n",
+        "plugins/manifest-broken/index.ts": "export default () => {};\n",
+        "plugins/manifest-broken/plugin.json": "{ not json",
+        "plugins/manifest-main-empty/index.ts": "export default () => {};\n",
+        "plugins/manifest-main-empty/plugin.json": "{\"main\":\"\"}",
+        "plugins/pkg-dir-main/package.json": "{\"main\":\".\"}"
+      },
+      "dirs": [
+        "plugins/empty-dir"
+      ],
+      "roots": [
+        {
+          "dir": "<root>/plugins",
+          "source": "project"
+        }
+      ]
+    },
+    {
+      "name": "discover.multi-root",
+      "kind": "discover",
+      "tree": {
+        "project/dup.ts": "export default () => {};\n",
+        "project/project-only.ts": "export default () => {};\n",
+        "project/project-wins.ts": "export default () => {};\n",
+        "user/dup.ts": "export default () => {};\n",
+        "user/project-wins.ts": "export default () => {};\n",
+        "user/user-only.ts": "export default () => {};\n",
+        "builtin/dup.ts": "export default () => {};\n",
+        "builtin/builtin-only.ts": "export default () => {};\n"
+      },
+      "roots": [
+        {
+          "dir": "<root>/project",
+          "source": "project"
+        },
+        {
+          "dir": "<root>/user",
+          "source": "user"
+        },
+        {
+          "dir": "<root>/builtin",
+          "source": "builtin"
+        }
+      ]
+    },
+    {
+      "name": "discover.multi-root-builtin-first",
+      "kind": "discover",
+      "tree": {
+        "builtin/dup.ts": "export default () => {};\n",
+        "project/dup.ts": "export default () => {};\n",
+        "user/dup.ts": "export default () => {};\n",
+        "project/p.ts": "export default () => {};\n",
+        "user/p.ts": "export default () => {};\n",
+        "user/u.ts": "export default () => {};\n"
+      },
+      "roots": [
+        {
+          "dir": "<root>/builtin",
+          "source": "builtin"
+        },
+        {
+          "dir": "<root>/project",
+          "source": "project"
+        },
+        {
+          "dir": "<root>/user",
+          "source": "user"
+        }
+      ]
+    },
+    {
+      "name": "manifest.missing",
+      "kind": "manifest",
+      "entries": [
+        {
+          "entry": "<root>/plugins/none/index.ts",
+          "id": "none"
+        }
+      ]
+    },
+    {
+      "name": "manifest.valid",
+      "kind": "manifest",
+      "tree": {
+        "plugins/hello/index.ts": "export default () => {};\n",
+        "plugins/hello/plugin.json": "{\"id\":\"hello\",\"name\":\"Hello\",\"version\":\"1.0.0\",\"apiVersion\":2,\"main\":\"src/main.ts\",\"client\":\"ui/client.js\",\"permissions\":[\"storage\",\"ui\",\"ui\"],\"engines\":{\"meowcode\":\">=1.0.0\"}}",
+        "plugins/hello/ui/client.js": "return { apply() {} };\n",
+        "plugins/minimal/index.ts": "export default () => {};\n",
+        "plugins/minimal/plugin.json": "{\"id\":\"minimal\",\"version\":\"0.1\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/fallback-client/index.ts": "export default () => {};\n",
+        "plugins/fallback-client/plugin.json": "{\"id\":\"fallback-client\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"ui\"]}",
+        "plugins/fallback-client/ui/client.js": "return {};\n",
+        "plugins/engines-empty/index.ts": "export default () => {};\n",
+        "plugins/engines-empty/plugin.json": "{\"id\":\"engines-empty\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"engines\":{\"meowcode\":\"\"}}",
+        "plugins/name-absent/index.ts": "export default () => {};\n",
+        "plugins/name-absent/plugin.json": "{\"id\":\"name-absent\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/main-dotdot-inside/index.ts": "export default () => {};\n",
+        "plugins/main-dotdot-inside/plugin.json": "{\"id\":\"main-dotdot-inside\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"main\":\"src/../index.ts\"}",
+        "plugins/unknown-fields/index.ts": "export default () => {};\n",
+        "plugins/unknown-fields/plugin.json": "{\"id\":\"unknown-fields\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"extra\":{\"nested\":true}}",
+        "plugins/dup-permissions/index.ts": "export default () => {};\n",
+        "plugins/dup-permissions/plugin.json": "{\"id\":\"dup-permissions\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"ui\",\"tools\",\"ui\"]}",
+        "plugins/engines-number/index.ts": "export default () => {};\n",
+        "plugins/engines-number/plugin.json": "{\"id\":\"engines-number\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"engines\":5}",
+        "plugins/engines-array/index.ts": "export default () => {};\n",
+        "plugins/engines-array/plugin.json": "{\"id\":\"engines-array\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"engines\":[]}",
+        "plugins/engines-null/index.ts": "export default () => {};\n",
+        "plugins/engines-null/plugin.json": "{\"id\":\"engines-null\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"engines\":null}"
+      },
+      "entries": [
+        {
+          "entry": "<root>/plugins/hello/index.ts",
+          "id": "hello"
+        },
+        {
+          "entry": "<root>/plugins/minimal/index.ts",
+          "id": "minimal"
+        },
+        {
+          "entry": "<root>/plugins/fallback-client/index.ts",
+          "id": "fallback-client"
+        },
+        {
+          "entry": "<root>/plugins/engines-empty/index.ts",
+          "id": "engines-empty"
+        },
+        {
+          "entry": "<root>/plugins/name-absent/index.ts",
+          "id": "name-absent"
+        },
+        {
+          "entry": "<root>/plugins/main-dotdot-inside/index.ts",
+          "id": "main-dotdot-inside"
+        },
+        {
+          "entry": "<root>/plugins/unknown-fields/index.ts",
+          "id": "unknown-fields"
+        },
+        {
+          "entry": "<root>/plugins/dup-permissions/index.ts",
+          "id": "dup-permissions"
+        },
+        {
+          "entry": "<root>/plugins/engines-number/index.ts",
+          "id": "engines-number"
+        },
+        {
+          "entry": "<root>/plugins/engines-array/index.ts",
+          "id": "engines-array"
+        },
+        {
+          "entry": "<root>/plugins/engines-null/index.ts",
+          "id": "engines-null"
+        }
+      ]
+    },
+    {
+      "name": "manifest.errors",
+      "kind": "manifest",
+      "tree": {
+        "plugins/bad-json-property/plugin.json": "{ not json",
+        "plugins/bad-json-empty/plugin.json": "",
+        "plugins/bad-json-comma/plugin.json": "{\"a\":1,}",
+        "plugins/bad-json-token/plugin.json": "[1,]",
+        "plugins/bad-json-after/plugin.json": "{\"a\":1} x",
+        "plugins/bad-json-number/plugin.json": "01",
+        "plugins/bad-json-string/plugin.json": "{\"a\":\"b",
+        "plugins/bad-json-control/plugin.json": "{\"a\":\"b\nc\"}",
+        "plugins/non-object-null/plugin.json": "null",
+        "plugins/non-object-number/plugin.json": "42",
+        "plugins/non-object-string/plugin.json": "\"x\"",
+        "plugins/non-object-array/plugin.json": "[1]",
+        "plugins/api-missing/plugin.json": "{\"id\":\"api-missing\",\"version\":\"1\",\"permissions\":[]}",
+        "plugins/api-string/plugin.json": "{\"id\":\"api-string\",\"version\":\"1\",\"apiVersion\":\"2\",\"permissions\":[]}",
+        "plugins/api-float/plugin.json": "{\"id\":\"api-float\",\"version\":\"1\",\"apiVersion\":2.5,\"permissions\":[]}",
+        "plugins/id-missing/plugin.json": "{\"version\":\"1\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/id-mismatch/plugin.json": "{\"id\":\"other\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/id-number/plugin.json": "{\"id\":5,\"version\":\"1\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/version-missing/plugin.json": "{\"id\":\"version-missing\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/version-empty/plugin.json": "{\"id\":\"version-empty\",\"version\":\"\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/version-space/plugin.json": "{\"id\":\"version-space\",\"version\":\"   \",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/version-number/plugin.json": "{\"id\":\"version-number\",\"version\":1,\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/name-number/plugin.json": "{\"id\":\"name-number\",\"name\":5,\"version\":\"1\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/name-null/plugin.json": "{\"id\":\"name-null\",\"name\":null,\"version\":\"1\",\"apiVersion\":2,\"permissions\":[]}",
+        "plugins/permissions-missing/plugin.json": "{\"id\":\"permissions-missing\",\"version\":\"1\",\"apiVersion\":2}",
+        "plugins/permissions-object/plugin.json": "{\"id\":\"permissions-object\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":{}}",
+        "plugins/permission-unknown/plugin.json": "{\"id\":\"permission-unknown\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"tools\",\"root\"]}",
+        "plugins/permission-number/plugin.json": "{\"id\":\"permission-number\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"tools\",5]}",
+        "plugins/permission-null/plugin.json": "{\"id\":\"permission-null\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[null]}",
+        "plugins/permission-array/plugin.json": "{\"id\":\"permission-array\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[[\"tools\"]]}",
+        "plugins/main-empty/plugin.json": "{\"id\":\"main-empty\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"main\":\"\"}",
+        "plugins/main-space/plugin.json": "{\"id\":\"main-space\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"main\":\"  \"}",
+        "plugins/main-number/plugin.json": "{\"id\":\"main-number\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"main\":5}",
+        "plugins/main-outside/plugin.json": "{\"id\":\"main-outside\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"main\":\"../evil.ts\"}",
+        "plugins/client-not-ui/plugin.json": "{\"id\":\"client-not-ui\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"ui\"],\"client\":\"client.js\"}",
+        "plugins/client-wrong-ext/plugin.json": "{\"id\":\"client-wrong-ext\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"ui\"],\"client\":\"ui/client.ts\"}",
+        "plugins/client-dotdot/plugin.json": "{\"id\":\"client-dotdot\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"ui\"],\"client\":\"ui/../client.js\"}",
+        "plugins/client-missing/plugin.json": "{\"id\":\"client-missing\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"ui\"],\"client\":\"ui/client.js\"}",
+        "plugins/client-no-ui-perm/plugin.json": "{\"id\":\"client-no-ui-perm\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"storage\"],\"client\":\"ui/client.js\"}",
+        "plugins/client-fallback-no-ui/plugin.json": "{\"id\":\"client-fallback-no-ui\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[\"storage\"]}",
+        "plugins/engines-meowcode-number/plugin.json": "{\"id\":\"engines-meowcode-number\",\"version\":\"1\",\"apiVersion\":2,\"permissions\":[],\"engines\":{\"meowcode\":5}}",
+        "plugins/client-no-ui-perm/ui/client.js": "return {};\n",
+        "plugins/client-fallback-no-ui/ui/client.js": "return {};\n"
+      },
+      "entries": [
+        {
+          "entry": "<root>/plugins/bad-json-property/index.ts",
+          "id": "bad-json-property"
+        },
+        {
+          "entry": "<root>/plugins/bad-json-empty/index.ts",
+          "id": "bad-json-empty"
+        },
+        {
+          "entry": "<root>/plugins/bad-json-comma/index.ts",
+          "id": "bad-json-comma"
+        },
+        {
+          "entry": "<root>/plugins/bad-json-token/index.ts",
+          "id": "bad-json-token"
+        },
+        {
+          "entry": "<root>/plugins/bad-json-after/index.ts",
+          "id": "bad-json-after"
+        },
+        {
+          "entry": "<root>/plugins/bad-json-number/index.ts",
+          "id": "bad-json-number"
+        },
+        {
+          "entry": "<root>/plugins/bad-json-string/index.ts",
+          "id": "bad-json-string"
+        },
+        {
+          "entry": "<root>/plugins/bad-json-control/index.ts",
+          "id": "bad-json-control"
+        },
+        {
+          "entry": "<root>/plugins/non-object-null/index.ts",
+          "id": "non-object-null"
+        },
+        {
+          "entry": "<root>/plugins/non-object-number/index.ts",
+          "id": "non-object-number"
+        },
+        {
+          "entry": "<root>/plugins/non-object-string/index.ts",
+          "id": "non-object-string"
+        },
+        {
+          "entry": "<root>/plugins/non-object-array/index.ts",
+          "id": "non-object-array"
+        },
+        {
+          "entry": "<root>/plugins/api-missing/index.ts",
+          "id": "api-missing"
+        },
+        {
+          "entry": "<root>/plugins/api-string/index.ts",
+          "id": "api-string"
+        },
+        {
+          "entry": "<root>/plugins/api-float/index.ts",
+          "id": "api-float"
+        },
+        {
+          "entry": "<root>/plugins/id-missing/index.ts",
+          "id": "id-missing"
+        },
+        {
+          "entry": "<root>/plugins/id-mismatch/index.ts",
+          "id": "id-mismatch"
+        },
+        {
+          "entry": "<root>/plugins/id-number/index.ts",
+          "id": "id-number"
+        },
+        {
+          "entry": "<root>/plugins/version-missing/index.ts",
+          "id": "version-missing"
+        },
+        {
+          "entry": "<root>/plugins/version-empty/index.ts",
+          "id": "version-empty"
+        },
+        {
+          "entry": "<root>/plugins/version-space/index.ts",
+          "id": "version-space"
+        },
+        {
+          "entry": "<root>/plugins/version-number/index.ts",
+          "id": "version-number"
+        },
+        {
+          "entry": "<root>/plugins/name-number/index.ts",
+          "id": "name-number"
+        },
+        {
+          "entry": "<root>/plugins/name-null/index.ts",
+          "id": "name-null"
+        },
+        {
+          "entry": "<root>/plugins/permissions-missing/index.ts",
+          "id": "permissions-missing"
+        },
+        {
+          "entry": "<root>/plugins/permissions-object/index.ts",
+          "id": "permissions-object"
+        },
+        {
+          "entry": "<root>/plugins/permission-unknown/index.ts",
+          "id": "permission-unknown"
+        },
+        {
+          "entry": "<root>/plugins/permission-number/index.ts",
+          "id": "permission-number"
+        },
+        {
+          "entry": "<root>/plugins/permission-null/index.ts",
+          "id": "permission-null"
+        },
+        {
+          "entry": "<root>/plugins/permission-array/index.ts",
+          "id": "permission-array"
+        },
+        {
+          "entry": "<root>/plugins/main-empty/index.ts",
+          "id": "main-empty"
+        },
+        {
+          "entry": "<root>/plugins/main-space/index.ts",
+          "id": "main-space"
+        },
+        {
+          "entry": "<root>/plugins/main-number/index.ts",
+          "id": "main-number"
+        },
+        {
+          "entry": "<root>/plugins/main-outside/index.ts",
+          "id": "main-outside"
+        },
+        {
+          "entry": "<root>/plugins/client-not-ui/index.ts",
+          "id": "client-not-ui"
+        },
+        {
+          "entry": "<root>/plugins/client-wrong-ext/index.ts",
+          "id": "client-wrong-ext"
+        },
+        {
+          "entry": "<root>/plugins/client-dotdot/index.ts",
+          "id": "client-dotdot"
+        },
+        {
+          "entry": "<root>/plugins/client-missing/index.ts",
+          "id": "client-missing"
+        },
+        {
+          "entry": "<root>/plugins/client-no-ui-perm/index.ts",
+          "id": "client-no-ui-perm"
+        },
+        {
+          "entry": "<root>/plugins/client-fallback-no-ui/index.ts",
+          "id": "client-fallback-no-ui"
+        },
+        {
+          "entry": "<root>/plugins/engines-meowcode-number/index.ts",
+          "id": "engines-meowcode-number"
+        }
+      ]
+    },
+    {
+      "name": "load.empty",
+      "kind": "load",
+      "workspace": "<root>/workspace",
+      "home": "<root>/home",
+      "builtin": "<root>/builtin"
+    },
+    {
+      "name": "load.descriptors",
+      "kind": "load",
+      "tree": {
+        "workspace/.meowcode/plugins/flat.ts": "export default () => {};\n",
+        "workspace/.meowcode/plugins/header/index.ts": "// @meowcode name: 头名\n// @meowcode description: 头介绍\nexport default () => {};\n",
+        "workspace/.meowcode/plugins/manifest-named/index.ts": "export default () => {};\n",
+        "workspace/.meowcode/plugins/manifest-named/plugin.json": "{\"id\":\"manifest-named\",\"name\":\"显示名\",\"version\":\"1.0.0\",\"apiVersion\":2,\"permissions\":[\"tools\"]}",
+        "workspace/.meowcode/plugins/manifest-unnamed/index.ts": "export default () => {};\n",
+        "workspace/.meowcode/plugins/manifest-unnamed/plugin.json": "{\"id\":\"manifest-unnamed\",\"version\":\"2.0.0\",\"apiVersion\":2,\"permissions\":[]}",
+        "workspace/.meowcode/plugins/off/index.ts": "export default (api) => { api.registerTool({ name: 'off_tool', description: 'x', parameters: { type: 'object', properties: {} }, execute: async () => ({ ok: true, output: 'x' }) }); };\n",
+        "workspace/.meowcode/plugins/shadow-me.ts": "export default () => {};\n",
+        "home/.meowcode/plugins/ai-made.ts": "export default () => {};\n",
+        "home/.meowcode/plugins/user-one/index.ts": "export default () => {};\n",
+        "home/.meowcode/plugins/shadow-me.ts": "export default () => {};\n",
+        "home/.meowcode/.marketplace/ai-plugin-ai-made.json": "{}\n",
+        "builtin/builtin-one/index.js": "export default () => {};\n"
+      },
+      "workspace": "<root>/workspace",
+      "home": "<root>/home",
+      "builtin": "<root>/builtin",
+      "disabled": [
+        "off"
+      ]
+    },
+    {
+      "name": "load.manifest-errors",
+      "kind": "load",
+      "tree": {
+        "workspace/.meowcode/plugins/bad-json/index.ts": "export default () => {};\n",
+        "workspace/.meowcode/plugins/bad-json/plugin.json": "{",
+        "workspace/.meowcode/plugins/bad-version/index.ts": "export default () => {};\n",
+        "workspace/.meowcode/plugins/bad-version/plugin.json": "{\"id\":\"bad-version\",\"version\":\"1\",\"apiVersion\":3,\"permissions\":[]}",
+        "workspace/.meowcode/plugins/ok/index.ts": "export default () => {};\n"
+      },
+      "workspace": "<root>/workspace",
+      "home": "<root>/home",
+      "builtin": "<root>/builtin"
+    },
+    {
+      "name": "load.user-shadowed",
+      "kind": "load",
+      "tree": {
+        "workspace/.meowcode/plugins/dup.ts": "export default () => {};\n",
+        "home/.meowcode/plugins/dup.ts": "export default () => {};\n",
+        "home/.meowcode/plugins/only-user.ts": "export default () => {};\n",
+        "builtin/dup.ts": "export default () => {};\n"
+      },
+      "workspace": "<root>/workspace",
+      "home": "<root>/home",
+      "builtin": "<root>/builtin"
+    },
+    {
+      "name": "contrib.tools",
+      "kind": "registry",
+      "ops": [
+        {
+          "op": "addPlugin",
+          "id": "p1",
+          "source": "user",
+          "path": "<root>/plugins/p1.ts",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "tools"
+            ]
+          }
+        },
+        {
+          "op": "addPlugin",
+          "id": "p2",
+          "source": "user",
+          "path": "<root>/plugins/p2.ts",
+          "manifest": {
+            "id": "p2",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": []
+          }
+        },
+        {
+          "op": "addPlugin",
+          "id": "p3",
+          "source": "user",
+          "path": "<root>/plugins/p3.ts",
+          "manifest": null
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p1",
+          "name": "ok_tool"
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p1",
+          "name": "read_file"
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p1",
+          "name": "browser_open"
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p1",
+          "name": "task"
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p2",
+          "name": "denied_tool"
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p3",
+          "name": "legacy_tool"
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p1",
+          "name": "ok_tool"
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p3",
+          "name": "ok_tool"
+        },
+        {
+          "op": "toolNamesOf",
+          "pluginId": "p1"
+        },
+        {
+          "op": "toolNamesOf",
+          "pluginId": "p2"
+        },
+        {
+          "op": "toolNamesOf",
+          "pluginId": "p3"
+        },
+        {
+          "op": "listDescriptors"
+        }
+      ]
+    },
+    {
+      "name": "contrib.commands",
+      "kind": "registry",
+      "ops": [
+        {
+          "op": "addPlugin",
+          "id": "p1",
+          "source": "user",
+          "path": "<root>/plugins/p1.ts",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "commands"
+            ]
+          }
+        },
+        {
+          "op": "addPlugin",
+          "id": "p2",
+          "source": "user",
+          "path": "<root>/plugins/p2.ts",
+          "manifest": {
+            "id": "p2",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": []
+          }
+        },
+        {
+          "op": "addPlugin",
+          "id": "p3",
+          "source": "user",
+          "path": "<root>/plugins/p3.ts",
+          "manifest": null
+        },
+        {
+          "op": "addCommand",
+          "pluginId": "p1",
+          "name": "deploy",
+          "description": "Deploy"
+        },
+        {
+          "op": "addCommand",
+          "pluginId": "p2",
+          "name": "deploy",
+          "description": "Nope"
+        },
+        {
+          "op": "addCommand",
+          "pluginId": "p3",
+          "name": "deploy"
+        },
+        {
+          "op": "addCommand",
+          "pluginId": "p3",
+          "name": "rollback",
+          "description": ""
+        },
+        {
+          "op": "permits",
+          "pluginId": "p2",
+          "permission": "commands"
+        },
+        {
+          "op": "permits",
+          "pluginId": "p3",
+          "permission": "commands"
+        },
+        {
+          "op": "listCommands"
+        },
+        {
+          "op": "listDescriptors"
+        }
+      ]
+    },
+    {
+      "name": "contrib.hooks",
+      "kind": "registry",
+      "ops": [
+        {
+          "op": "addPlugin",
+          "id": "p1",
+          "source": "user",
+          "path": "<root>/plugins/p1.ts",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "hooks"
+            ]
+          }
+        },
+        {
+          "op": "addPlugin",
+          "id": "p2",
+          "source": "user",
+          "path": "<root>/plugins/p2.ts",
+          "manifest": {
+            "id": "p2",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": []
+          }
+        },
+        {
+          "op": "addPlugin",
+          "id": "p3",
+          "source": "user",
+          "path": "<root>/plugins/p3.ts",
+          "manifest": null
+        },
+        {
+          "op": "addHook",
+          "pluginId": "p1",
+          "event": "tool_call"
+        },
+        {
+          "op": "addHook",
+          "pluginId": "p2",
+          "event": "tool_call"
+        },
+        {
+          "op": "addHook",
+          "pluginId": "p3",
+          "event": "turn_end"
+        },
+        {
+          "op": "addHook",
+          "pluginId": "p1",
+          "event": "session_start"
+        },
+        {
+          "op": "addHook",
+          "pluginId": "p3",
+          "event": "tool_call"
+        },
+        {
+          "op": "hookEventsOf",
+          "pluginId": "p1"
+        },
+        {
+          "op": "hookEventsOf",
+          "pluginId": "p2"
+        },
+        {
+          "op": "hookEventsOf",
+          "pluginId": "p3"
+        },
+        {
+          "op": "hookHandlers",
+          "event": "tool_call"
+        },
+        {
+          "op": "hookHandlers",
+          "event": "turn_end"
+        },
+        {
+          "op": "hookHandlers",
+          "event": "prompt_submit"
+        },
+        {
+          "op": "listDescriptors"
+        }
+      ]
+    },
+    {
+      "name": "contrib.rpc",
+      "kind": "registry",
+      "ops": [
+        {
+          "op": "addPlugin",
+          "id": "p1",
+          "source": "user",
+          "path": "<root>/plugins/p1.ts",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "rpc"
+            ]
+          }
+        },
+        {
+          "op": "addPlugin",
+          "id": "p3",
+          "source": "user",
+          "path": "<root>/plugins/p3.ts",
+          "manifest": null
+        },
+        {
+          "op": "addRpc",
+          "pluginId": "p1",
+          "method": "ping"
+        },
+        {
+          "op": "addRpc",
+          "pluginId": "p1",
+          "method": "ping"
+        },
+        {
+          "op": "addRpc",
+          "pluginId": "p1",
+          "method": "pong"
+        },
+        {
+          "op": "addRpc",
+          "pluginId": "p3",
+          "method": "ping"
+        },
+        {
+          "op": "addRpc",
+          "pluginId": "p1",
+          "method": "nope"
+        },
+        {
+          "op": "rpcMethodsOf",
+          "pluginId": "p1"
+        },
+        {
+          "op": "rpcMethodsOf",
+          "pluginId": "p3"
+        },
+        {
+          "op": "listDescriptors"
+        }
+      ]
+    },
+    {
+      "name": "contrib.rollback",
+      "kind": "registry",
+      "ops": [
+        {
+          "op": "addPlugin",
+          "id": "p1",
+          "source": "user",
+          "path": "<root>/plugins/p1.ts",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "tools",
+              "hooks",
+              "commands",
+              "rpc"
+            ]
+          }
+        },
+        {
+          "op": "addPlugin",
+          "id": "p2",
+          "source": "user",
+          "path": "<root>/plugins/p2.ts",
+          "manifest": {
+            "id": "p2",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "tools",
+              "hooks",
+              "commands",
+              "rpc"
+            ]
+          }
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p1",
+          "name": "a_tool"
+        },
+        {
+          "op": "addTool",
+          "pluginId": "p2",
+          "name": "b_tool"
+        },
+        {
+          "op": "addHook",
+          "pluginId": "p1",
+          "event": "tool_call"
+        },
+        {
+          "op": "addHook",
+          "pluginId": "p2",
+          "event": "tool_call"
+        },
+        {
+          "op": "addCommand",
+          "pluginId": "p1",
+          "name": "cmd_a"
+        },
+        {
+          "op": "addCommand",
+          "pluginId": "p2",
+          "name": "cmd_b"
+        },
+        {
+          "op": "addRpc",
+          "pluginId": "p1",
+          "method": "m"
+        },
+        {
+          "op": "rpcMethodsOf",
+          "pluginId": "p1"
+        },
+        {
+          "op": "rollback",
+          "pluginId": "p1"
+        },
+        {
+          "op": "toolNamesOf",
+          "pluginId": "p1"
+        },
+        {
+          "op": "toolNamesOf",
+          "pluginId": "p2"
+        },
+        {
+          "op": "hookHandlers",
+          "event": "tool_call"
+        },
+        {
+          "op": "listCommands"
+        },
+        {
+          "op": "rpcMethodsOf",
+          "pluginId": "p1"
+        },
+        {
+          "op": "listDescriptors"
+        },
+        {
+          "op": "unregisterAll"
+        },
+        {
+          "op": "listDescriptors"
+        }
+      ]
+    },
+    {
+      "name": "commands.markdown",
+      "kind": "commands",
+      "tree": {
+        "workspace/.meowcode/commands/deploy.md": "---\ndescription: Deploy the app\n---\nrun $ARGUMENTS and $ARGUMENTS\n",
+        "workspace/.meowcode/commands/beta.md": "plain body\n",
+        "workspace/.meowcode/commands/empty.md": "---\ndescription: Empty\n---\n\n",
+        "workspace/.meowcode/commands/notes.txt": "not a command\n",
+        "home/.meowcode/commands/deploy.md": "---\ndescription: user deploy\n---\nuser body\n",
+        "home/.meowcode/commands/gamma.md": "---\ndescription: Gamma\n---\ngamma body\n"
+      },
+      "roots": [
+        {
+          "dir": "<root>/workspace/.meowcode/commands",
+          "source": "project"
+        },
+        {
+          "dir": "<root>/home/.meowcode/commands",
+          "source": "user"
+        }
+      ],
+      "expand": [
+        {
+          "name": "deploy",
+          "args": "  one two  "
+        },
+        {
+          "name": "deploy",
+          "args": ""
+        },
+        {
+          "name": "beta",
+          "args": "x"
+        },
+        {
+          "name": "beta",
+          "args": "   "
+        },
+        {
+          "name": "gamma",
+          "args": " y "
+        }
+      ]
+    },
+    {
+      "name": "commands.index",
+      "kind": "command-index",
+      "tree": {
+        "workspace/.meowcode/commands/beta.md": "---\ndescription: Beta\n---\nbeta body\n",
+        "home/.meowcode/commands/alpha.md": "alpha body\n"
+      },
+      "workspace": "<root>/workspace",
+      "home": "<root>/home",
+      "ops": [
+        {
+          "op": "addPlugin",
+          "id": "p1",
+          "source": "user",
+          "path": "<root>/plugins/p1.ts",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "commands"
+            ]
+          }
+        },
+        {
+          "op": "addCommand",
+          "pluginId": "p1",
+          "name": "beta",
+          "description": "Plugin beta"
+        },
+        {
+          "op": "addCommand",
+          "pluginId": "p1",
+          "name": "plugin-cmd",
+          "description": "Plugin cmd"
+        }
+      ]
+    },
+    {
+      "name": "skills.roots",
+      "kind": "skills",
+      "tree": {
+        "workspace/.meowcode/skills/project-skill/SKILL.md": "---\nname: project-skill\ndescription: Project skill\n---\nproject body\n",
+        "workspace/.meowcode/skills/shared/SKILL.md": "---\nname: shared\ndescription: Project shared\n---\nproject shared\n",
+        "workspace/.meowcode/learning/skills/learned-project/SKILL.md": "---\nname: learned-project\ndescription: Learned project\nalways: true\norigin: learned\n---\nlearned project\n",
+        "workspace/.meowcode/learning/skills/retired/SKILL.md": "---\nname: retired\ndescription: Retired\nstatus: retired\n---\nretired\n",
+        "home/.meowcode/skills/user-skill/SKILL.md": "---\nname: user-skill\ndescription: User skill\n---\nuser body\n",
+        "home/.meowcode/skills/shared/SKILL.md": "---\nname: shared\ndescription: User shared\n---\nuser shared\n",
+        "home/.meowcode/learning/skills/learned-user/SKILL.md": "---\nname: learned-user\ndescription: Learned user\n---\nlearned user\n",
+        "builtin/builtin-skill/SKILL.md": "---\nname: builtin-skill\ndescription: Builtin skill\n---\nbuiltin body\n",
+        "builtin/shared/SKILL.md": "---\nname: shared\ndescription: Builtin shared\n---\nbuiltin shared\n"
+      },
+      "workspace": "<root>/workspace",
+      "home": "<root>/home",
+      "builtin": "<root>/builtin"
+    }
+  ]
+}

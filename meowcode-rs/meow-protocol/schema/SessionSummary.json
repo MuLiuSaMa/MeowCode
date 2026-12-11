@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SessionSummary",
+  "description": "会话列表里的一行。字段顺序即 Node 的输出顺序：`{ ...summary, filePath }`。",
+  "type": "object",
+  "required": [
+    "createdAt",
+    "cwd",
+    "filePath",
+    "id",
+    "messageCount",
+    "updatedAt"
+  ],
+  "properties": {
+    "createdAt": {
+      "type": "string"
+    },
+    "cwd": {
+      "type": "string"
+    },
+    "filePath": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "messageCount": {
+      "description": "会话里的消息条数；0 = 还没发过消息",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "title": {
+      "description": "AI 生成或用户手动设置的标题；还没生成过则为 null",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "description": "最后一条消息的时间；会话列表按它倒序",
+      "type": "string"
+    },
+    "worktree": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/SessionWorktree"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "SessionWorktree": {
+      "description": "独立 worktree 元数据；侧栏归组与分支标识用。",
+      "type": "object",
+      "required": [
+        "baseSha",
+        "branch",
+        "createdAt",
+        "path",
+        "repoRoot",
+        "sourceCwd"
+      ],
+      "properties": {
+        "baseSha": {
+          "description": "创建时的 HEAD",
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "path": {
+          "description": "worktree 根",
+          "type": "string"
+        },
+        "repoRoot": {
+          "description": "git 仓库根",
+          "type": "string"
+        },
+        "sourceCwd": {
+          "description": "用户选的项目目录（可能只是仓库子目录）",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "write-overwrite-empty-content",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote a.txt (0 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": ""
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "name": "mcp-call",
+  "traceId": "trace-contract",
+  "platform": "win32",
+  "events": [
+    "{\"type\":\"message_start\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"echo hello over mcp\"}",
+    "{\"type\":\"checkpoint_created\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"checkpointId\":\"0000000400004000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"hasSnapshot\":false,\"label\":\"echo hello over mcp\"}",
+    "{\"type\":\"tool_call_progress\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"count\":1,\"tool\":\"mcp__fake__echo\",\"names\":[\"mcp__fake__echo\"],\"chars\":15}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":90,\"uncachedInputTokens\":90,\"outputTokens\":14}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":90,\"outputTokens\":14,\"cacheState\":\"unknown\",\"cacheReason\":\"not_reported\"}",
+    "{\"type\":\"tool_started\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_mcp\",\"tool\":\"mcp__fake__echo\",\"input\":{\"msg\":\"hello\"}}",
+    "{\"type\":\"tool_output\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_mcp\",\"output\":\"echo:hello\",\"truncated\":false}",
+    "{\"type\":\"tool_finished\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_mcp\",\"ok\":true}",
+    "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"Done.\"}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000016-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":180,\"uncachedInputTokens\":180,\"outputTokens\":3}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000016-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":180,\"outputTokens\":3,\"cacheState\":\"unknown\"}",
+    "{\"type\":\"message_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"Done.\"}",
+    "{\"type\":\"turn_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"status\":\"completed\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"durationMs\":12000,\"endedAt\":\"2026-01-01T00:00:15.000Z\",\"turnUsage\":{\"inputTokens\":270,\"outputTokens\":17,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalTokens\":287},\"checkpointId\":\"0000000400004000\",\"canRewind\":false}"
+  ],
+  "frames": [
+    {
+      "traceId": "trace-contract",
+      "seq": 1,
+      "json": "{\"type\":\"message_start\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"echo hello over mcp\",\"traceId\":\"trace-contract\",\"seq\":1}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 2,
+      "json": "{\"type\":\"checkpoint_created\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"checkpointId\":\"0000000400004000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"hasSnapshot\":false,\"label\":\"echo hello over mcp\",\"traceId\":\"trace-contract\",\"seq\":2}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 3,
+      "json": "{\"type\":\"tool_call_progress\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"count\":1,\"tool\":\"mcp__fake__echo\",\"names\":[\"mcp__fake__echo\"],\"chars\":15,\"traceId\":\"trace-contract\",\"seq\":3}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 4,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":90,\"uncachedInputTokens\":90,\"outputTokens\":14,\"traceId\":\"trace-contract\",\"seq\":4}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 5,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":90,\"outputTokens\":14,\"cacheState\":\"unknown\",\"cacheReason\":\"not_reported\",\"traceId\":\"trace-contract\",\"seq\":5}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 6,
+      "json": "{\"type\":\"tool_started\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_mcp\",\"tool\":\"mcp__fake__echo\",\"input\":{\"msg\":\"hello\"},\"traceId\":\"trace-contract\",\"seq\":6}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 7,
+      "json": "{\"type\":\"tool_output\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_mcp\",\"output\":\"echo:hello\",\"truncated\":false,\"traceId\":\"trace-contract\",\"seq\":7}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 8,
+      "json": "{\"type\":\"tool_finished\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_mcp\",\"ok\":true,\"traceId\":\"trace-contract\",\"seq\":8}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 9,
+      "json": "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"Done.\",\"traceId\":\"trace-contract\",\"seq\":9}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 10,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000016-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":180,\"uncachedInputTokens\":180,\"outputTokens\":3,\"traceId\":\"trace-contract\",\"seq\":10}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 11,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000016-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":180,\"outputTokens\":3,\"cacheState\":\"unknown\",\"traceId\":\"trace-contract\",\"seq\":11}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 12,
+      "json": "{\"type\":\"message_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"Done.\",\"traceId\":\"trace-contract\",\"seq\":12}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 13,
+      "json": "{\"type\":\"turn_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"status\":\"completed\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"durationMs\":12000,\"endedAt\":\"2026-01-01T00:00:15.000Z\",\"turnUsage\":{\"inputTokens\":270,\"outputTokens\":17,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalTokens\":287},\"checkpointId\":\"0000000400004000\",\"canRewind\":false,\"traceId\":\"trace-contract\",\"seq\":13}"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://localhost/v1/chat/completions",
+      "body": "{\"model\":\"m\",\"messages\":[{\"role\":\"system\",\"content\":\"SYSTEM PROMPT\"},{\"role\":\"user\",\"content\":\"echo hello over mcp\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"tool_search\",\"description\":\"Search registered MCP/plugin tools by keyword. A match surfaces deferred tools so they become callable next turn; use it before assuming a capability is missing.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"Keywords, e.g. \\\"browser screenshot\\\" or \\\"figma\\\".\"},\"limit\":{\"type\":\"integer\",\"description\":\"Max matches to surface (1-10, default 5).\"}},\"required\":[\"query\"],\"additionalProperties\":false}}},{\"type\":\"function\",\"function\":{\"name\":\"mcp__fake__echo\",\"description\":\"Echo a message back.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"msg\":{\"type\":\"string\",\"description\":\"Message to echo.\"}},\"required\":[\"msg\"]}}}],\"stream\":true,\"parallel_tool_calls\":true,\"stream_options\":{\"include_usage\":true},\"max_tokens\":4096}"
+    },
+    {
+      "url": "http://localhost/v1/chat/completions",
+      "body": "{\"model\":\"m\",\"messages\":[{\"role\":\"system\",\"content\":\"SYSTEM PROMPT\"},{\"role\":\"user\",\"content\":\"echo hello over mcp\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_mcp\",\"type\":\"function\",\"function\":{\"name\":\"mcp__fake__echo\",\"arguments\":\"{\\\"msg\\\":\\\"hello\\\"}\"}}]},{\"role\":\"tool\",\"content\":\"echo:hello\",\"tool_call_id\":\"call_mcp\",\"name\":\"mcp__fake__echo\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"tool_search\",\"description\":\"Search registered MCP/plugin tools by keyword. A match surfaces deferred tools so they become callable next turn; use it before assuming a capability is missing.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"Keywords, e.g. \\\"browser screenshot\\\" or \\\"figma\\\".\"},\"limit\":{\"type\":\"integer\",\"description\":\"Max matches to surface (1-10, default 5).\"}},\"required\":[\"query\"],\"additionalProperties\":false}}},{\"type\":\"function\",\"function\":{\"name\":\"mcp__fake__echo\",\"description\":\"Echo a message back.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"msg\":{\"type\":\"string\",\"description\":\"Message to echo.\"}},\"required\":[\"msg\"]}}}],\"stream\":true,\"parallel_tool_calls\":true,\"stream_options\":{\"include_usage\":true},\"max_tokens\":4096}"
+    }
+  ],
+  "sessionFile": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n{\"type\":\"title\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"title\":\"Contract turn\"}\n{\"type\":\"checkpoint\",\"id\":\"0000000400004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"auto\":true,\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"label\":\"echo hello over mcp\",\"fileChanges\":[]}\n{\"type\":\"turn_start\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"text\":\"echo hello over mcp\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"message\":{\"role\":\"user\",\"content\":\"echo hello over mcp\"}}\n{\"type\":\"message\",\"id\":\"0000001100004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_mcp\",\"type\":\"function\",\"function\":{\"name\":\"mcp__fake__echo\",\"arguments\":\"{\\\"msg\\\":\\\"hello\\\"}\"}}]}}\n{\"type\":\"usage\",\"id\":\"0000001200004000\",\"parentId\":\"0000001100004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"inputTokens\":90,\"uncachedInputTokens\":90,\"outputTokens\":14,\"source\":\"chat\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"tool_call_started\",\"id\":\"0000001400004000\",\"parentId\":\"0000001200004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"callId\":\"call_mcp\",\"tool\":\"mcp__fake__echo\",\"input\":{\"msg\":\"hello\"}}\n{\"type\":\"message\",\"id\":\"0000001500004000\",\"parentId\":\"0000001400004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"echo:hello\",\"tool_call_id\":\"call_mcp\",\"name\":\"mcp__fake__echo\"}}\n{\"type\":\"message\",\"id\":\"0000002000004000\",\"parentId\":\"0000001500004000\",\"timestamp\":\"2026-01-01T00:00:11.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"Done.\"}}\n{\"type\":\"usage\",\"id\":\"0000002100004000\",\"parentId\":\"0000002000004000\",\"timestamp\":\"2026-01-01T00:00:12.000Z\",\"inputTokens\":180,\"uncachedInputTokens\":180,\"outputTokens\":3,\"source\":\"chat\",\"tokensPerSecond\":1.5,\"roundId\":\"00000016-0000-4000-8000-000000000000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"metrics\",\"id\":\"0000002200004000\",\"parentId\":\"0000002100004000\",\"timestamp\":\"2026-01-01T00:00:13.000Z\",\"responseMs\":7000,\"firstTokenMs\":4000,\"tokensPerSecond\":1.5,\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"status\":\"completed\"}\n{\"type\":\"turn_end\",\"id\":\"0000002300004000\",\"parentId\":\"0000002200004000\",\"timestamp\":\"2026-01-01T00:00:14.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"status\":\"completed\"}\n",
+  "workspace": {},
+  "uuids": [
+    "00000000-0000-4000-8000-000000000000",
+    "00000001-0000-4000-8000-000000000000",
+    "00000002-0000-4000-8000-000000000000",
+    "00000003-0000-4000-8000-000000000000",
+    "00000004-0000-4000-8000-000000000000",
+    "00000005-0000-4000-8000-000000000000",
+    "00000006-0000-4000-8000-000000000000",
+    "00000007-0000-4000-8000-000000000000",
+    "00000008-0000-4000-8000-000000000000",
+    "00000009-0000-4000-8000-000000000000",
+    "00000010-0000-4000-8000-000000000000",
+    "00000011-0000-4000-8000-000000000000",
+    "00000012-0000-4000-8000-000000000000",
+    "00000013-0000-4000-8000-000000000000",
+    "00000014-0000-4000-8000-000000000000",
+    "00000015-0000-4000-8000-000000000000",
+    "00000016-0000-4000-8000-000000000000",
+    "00000017-0000-4000-8000-000000000000",
+    "00000018-0000-4000-8000-000000000000",
+    "00000019-0000-4000-8000-000000000000",
+    "00000020-0000-4000-8000-000000000000",
+    "00000021-0000-4000-8000-000000000000",
+    "00000022-0000-4000-8000-000000000000",
+    "00000023-0000-4000-8000-000000000000"
+  ],
+  "dates": [
+    "2026-01-01T00:00:00.000Z",
+    "2026-01-01T00:00:01.000Z",
+    "2026-01-01T00:00:02.000Z",
+    "2026-01-01T00:00:03.000Z",
+    "2026-01-01T00:00:04.000Z",
+    "2026-01-01T00:00:05.000Z",
+    "2026-01-01T00:00:06.000Z",
+    "2026-01-01T00:00:07.000Z",
+    "2026-01-01T00:00:08.000Z",
+    "2026-01-01T00:00:09.000Z",
+    "2026-01-01T00:00:10.000Z",
+    "2026-01-01T00:00:11.000Z",
+    "2026-01-01T00:00:12.000Z",
+    "2026-01-01T00:00:13.000Z",
+    "2026-01-01T00:00:14.000Z",
+    "2026-01-01T00:00:15.000Z"
+  ],
+  "nowMs": [
+    1767225603000,
+    1767225603000,
+    1767225606000,
+    1767225606000,
+    1767225606000,
+    1767225606000,
+    1767225606000,
+    1767225606000,
+    1767225608000,
+    1767225609000,
+    1767225609000,
+    1767225609000,
+    1767225610000,
+    1767225610000,
+    1767225610000,
+    1767225610000,
+    1767225610000,
+    1767225610000,
+    1767225611000,
+    1767225612000,
+    1767225613000,
+    1767225615000,
+    1767225616000
+  ],
+  "consumed": {
+    "uuids": 24,
+    "dates": 16,
+    "nowMs": 23
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "delete-unicode-name",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted 文件.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

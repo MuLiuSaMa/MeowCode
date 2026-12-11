@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 130,
+  "bodyText": "{\"path\":\"sub\",\"entries\":[{\"name\":\".keep\",\"path\":\"sub/.keep\",\"dir\":false},{\"name\":\"inner.txt\",\"path\":\"sub/inner.txt\",\"dir\":false}]}"
+}

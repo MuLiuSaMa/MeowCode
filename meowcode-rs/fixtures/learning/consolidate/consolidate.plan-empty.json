@@ -1,0 +1,12 @@
+{
+  "name": "consolidate.plan-empty",
+  "steps": [
+    {
+      "op": "buildLearningUserPrompt",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"Today's date: 2026-10-31\\n\\nExisting profile traits: none yet.\\n\\nExisting guidelines: none yet.\\n\\nExisting learned skills: none yet (0/20).\\n\\nConversation:\\n\\nx\"",
+      "error": null
+    }
+  ]
+}

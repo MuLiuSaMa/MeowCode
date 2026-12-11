@@ -1,0 +1,91 @@
+{
+  "steps": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp1.json",
+        "count": 1,
+        "bytes": 6,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp2.json",
+        "count": 0,
+        "bytes": 0,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "orphan.txt": "88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7"
+      }
+    },
+    {
+      "ok": true,
+      "json": {}
+    },
+    {
+      "ok": true,
+      "text": "orphan"
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp3.json",
+        "count": 0,
+        "bytes": 0,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true,
+      "text": "orphan"
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp4.json",
+        "count": 0,
+        "bytes": 0,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true,
+      "json": {}
+    },
+    {
+      "ok": true,
+      "json": {}
+    },
+    {
+      "ok": true,
+      "json": null
+    }
+  ]
+}

@@ -1,0 +1,736 @@
+{
+  "name": "custom-tier-and-overrides",
+  "harness": {
+    "kind": "document",
+    "document": {
+      "version": 1,
+      "nodes": [
+        {
+          "id": "main",
+          "type": "agent",
+          "data": {
+            "id": "main",
+            "name": "主 Agent main",
+            "tools": [
+              "read_file",
+              "run_command"
+            ],
+            "systemPrompt": "  你是自定义主 Agent  "
+          }
+        },
+        {
+          "id": "T1",
+          "type": "tier",
+          "data": {
+            "id": "T1",
+            "name": "层级-T1",
+            "instructions": "所有改动先跑 pnpm test"
+          }
+        },
+        {
+          "id": "T2",
+          "type": "tier",
+          "data": {
+            "id": "T2",
+            "name": "层级-T2",
+            "instructions": "   "
+          }
+        },
+        {
+          "id": "implementer",
+          "type": "role",
+          "data": {
+            "id": "implementer",
+            "name": "角色-implementer",
+            "role": "implementer",
+            "systemPrompt": "旧实现者提示",
+            "tools": [
+              "write_file"
+            ]
+          }
+        },
+        {
+          "id": "impl-node",
+          "type": "role",
+          "data": {
+            "id": "impl-node",
+            "name": "实现副本",
+            "role": "implementer",
+            "systemPrompt": "新实现者提示",
+            "tools": [
+              "edit_file"
+            ]
+          }
+        },
+        {
+          "id": "general",
+          "type": "role",
+          "data": {
+            "id": "general",
+            "name": "角色-general",
+            "role": "general",
+            "tools": []
+          }
+        },
+        {
+          "id": "reviewer",
+          "type": "role",
+          "data": {
+            "id": "reviewer",
+            "name": "角色-reviewer",
+            "role": "reviewer",
+            "systemPrompt": "只评审"
+          }
+        },
+        {
+          "id": "G4",
+          "type": "gate",
+          "data": {
+            "id": "G4",
+            "name": "实现"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "t1-g4",
+          "source": "T1",
+          "target": "G4",
+          "type": "tier-gate",
+          "order": 1
+        },
+        {
+          "id": "g4-impl-node",
+          "source": "G4",
+          "target": "impl-node",
+          "type": "gate-role"
+        }
+      ]
+    }
+  },
+  "maxRepairs": null,
+  "steps": [
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  "
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T1, single lane \"main\"): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\nRoute from the architecture graph: G4(实现, by implementer).\nDispatch gates with task(agent_type=<role>, lane_id=\"main\"). Mutating tools are unblocked.\nTier instructions: 所有改动先跑 pnpm test"
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T1, single lane \\\"main\\\"): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\\nRoute from the architecture graph: G4(实现, by implementer).\\nDispatch gates with task(agent_type=<role>, lane_id=\\\"main\\\"). Mutating tools are unblocked.\\nTier instructions: 所有改动先跑 pnpm test\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": [
+          "read_file",
+          "run_command"
+        ],
+        "rootAgentPrompt": "你是自定义主 Agent",
+        "frontier": "Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "status": "active",
+              "gates": {
+                "G4": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":[\"read_file\",\"run_command\"],\"rootAgentPrompt\":\"你是自定义主 Agent\",\"frontier\":\"Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "role-override",
+      "input": {
+        "name": "implementer"
+      },
+      "expect": {
+        "systemPrompt": "新实现者提示",
+        "tools": [
+          "edit_file"
+        ]
+      },
+      "expectJson": "{\"systemPrompt\":\"新实现者提示\",\"tools\":[\"edit_file\"]}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": [
+          "read_file",
+          "run_command"
+        ],
+        "rootAgentPrompt": "你是自定义主 Agent",
+        "frontier": "Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "status": "active",
+              "gates": {
+                "G4": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":[\"read_file\",\"run_command\"],\"rootAgentPrompt\":\"你是自定义主 Agent\",\"frontier\":\"Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "role-override",
+      "input": {
+        "name": "general"
+      },
+      "expect": {
+        "tools": []
+      },
+      "expectJson": "{\"tools\":[]}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": [
+          "read_file",
+          "run_command"
+        ],
+        "rootAgentPrompt": "你是自定义主 Agent",
+        "frontier": "Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "status": "active",
+              "gates": {
+                "G4": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":[\"read_file\",\"run_command\"],\"rootAgentPrompt\":\"你是自定义主 Agent\",\"frontier\":\"Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "role-override",
+      "input": {
+        "name": "impl-node"
+      },
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": [
+          "read_file",
+          "run_command"
+        ],
+        "rootAgentPrompt": "你是自定义主 Agent",
+        "frontier": "Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "status": "active",
+              "gates": {
+                "G4": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":[\"read_file\",\"run_command\"],\"rootAgentPrompt\":\"你是自定义主 Agent\",\"frontier\":\"Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "role-override",
+      "input": {
+        "name": "reviewer"
+      },
+      "expect": {
+        "systemPrompt": "只评审"
+      },
+      "expectJson": "{\"systemPrompt\":\"只评审\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": [
+          "read_file",
+          "run_command"
+        ],
+        "rootAgentPrompt": "你是自定义主 Agent",
+        "frontier": "Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "status": "active",
+              "gates": {
+                "G4": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":[\"read_file\",\"run_command\"],\"rootAgentPrompt\":\"你是自定义主 Agent\",\"frontier\":\"Governed run (tier T1) active: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "implementer",
+        "agentId": "i1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "main",
+        "gateId": "G4",
+        "message": "Gate G4 passed for lane \"main\" — lane done."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"main\",\"gateId\":\"G4\",\"message\":\"Gate G4 passed for lane \\\"main\\\" — lane done.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": [
+          "read_file",
+          "run_command"
+        ],
+        "rootAgentPrompt": "你是自定义主 Agent",
+        "frontier": null,
+        "state": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "done",
+              "gateOrder": [
+                "G4"
+              ],
+              "gates": {
+                "G4": "passed"
+              },
+              "closers": {
+                "G4": "i1"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "completed": true,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "status": "done",
+              "gates": {
+                "G4": "passed"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":[\"read_file\",\"run_command\"],\"rootAgentPrompt\":\"你是自定义主 Agent\",\"frontier\":null,\"state\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"done\",\"gateOrder\":[\"G4\"],\"gates\":{\"G4\":\"passed\"},\"closers\":{\"G4\":\"i1\"},\"repairCount\":0}],\"completed\":true},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"completed\":true,\"lanes\":[{\"id\":\"main\",\"objective\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"status\":\"done\",\"gates\":{\"G4\":\"passed\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T2",
+        "task_shape": "t2 has no gates",
+        "lanes": [
+          {
+            "id": "a",
+            "objective": "x"
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T2, no gates): t2 has no gates\nNo gates on this tier per the architecture graph — implement directly and verify before reporting done."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T2, no gates): t2 has no gates\\nNo gates on this tier per the architecture graph — implement directly and verify before reporting done.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": [
+          "read_file",
+          "run_command"
+        ],
+        "rootAgentPrompt": "你是自定义主 Agent",
+        "frontier": null,
+        "state": {
+          "tier": "T2",
+          "taskShape": "t2 has no gates",
+          "lanes": [],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "t2 has no gates",
+          "completed": true,
+          "lanes": []
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":[\"read_file\",\"run_command\"],\"rootAgentPrompt\":\"你是自定义主 Agent\",\"frontier\":null,\"state\":{\"tier\":\"T2\",\"taskShape\":\"t2 has no gates\",\"lanes\":[],\"completed\":true},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"t2 has no gates\",\"completed\":true,\"lanes\":[]}}"
+    },
+    {
+      "op": "set-harness",
+      "input": {
+        "document": {
+          "version": 1,
+          "nodes": [
+            {
+              "id": "main",
+              "type": "agent",
+              "data": {
+                "id": "main",
+                "name": "主 Agent main",
+                "tools": [
+                  "read_file",
+                  "read_file"
+                ]
+              }
+            },
+            {
+              "id": "T1",
+              "type": "tier",
+              "data": {
+                "id": "T1",
+                "name": "层级-T1"
+              }
+            },
+            {
+              "id": "reviewer",
+              "type": "role",
+              "data": {
+                "id": "reviewer",
+                "name": "角色-reviewer",
+                "role": "reviewer"
+              }
+            },
+            {
+              "id": "G9",
+              "type": "gate",
+              "data": {
+                "id": "G9",
+                "name": "复核"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "t1-g9",
+              "source": "T1",
+              "target": "G9",
+              "type": "tier-gate",
+              "order": 1
+            },
+            {
+              "id": "g9-reviewer",
+              "source": "G9",
+              "target": "reviewer",
+              "type": "gate-role"
+            }
+          ]
+        }
+      },
+      "expect": true,
+      "expectJson": "true",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": [
+          "read_file"
+        ],
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T2",
+          "taskShape": "t2 has no gates",
+          "lanes": [],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "t2 has no gates",
+          "completed": true,
+          "lanes": []
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":[\"read_file\"],\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T2\",\"taskShape\":\"t2 has no gates\",\"lanes\":[],\"completed\":true},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"t2 has no gates\",\"completed\":true,\"lanes\":[]}}"
+    },
+    {
+      "op": "role-override",
+      "input": {
+        "name": "implementer"
+      },
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": [
+          "read_file"
+        ],
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T2",
+          "taskShape": "t2 has no gates",
+          "lanes": [],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "t2 has no gates",
+          "completed": true,
+          "lanes": []
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":[\"read_file\"],\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T2\",\"taskShape\":\"t2 has no gates\",\"lanes\":[],\"completed\":true},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"t2 has no gates\",\"completed\":true,\"lanes\":[]}}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "alt graph"
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T1, single lane \"main\"): alt graph\nRoute from the architecture graph: G9(复核, by reviewer).\nDispatch gates with task(agent_type=<role>, lane_id=\"main\"). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T1, single lane \\\"main\\\"): alt graph\\nRoute from the architecture graph: G9(复核, by reviewer).\\nDispatch gates with task(agent_type=<role>, lane_id=\\\"main\\\"). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": [
+          "read_file"
+        ],
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: alt graph\n- lane main [active] await G9 (复核, by reviewer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "alt graph",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "alt graph",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G9"
+              ],
+              "gates": {
+                "G9": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "alt graph",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "alt graph",
+              "status": "active",
+              "gates": {
+                "G9": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":[\"read_file\"],\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: alt graph\\n- lane main [active] await G9 (复核, by reviewer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"alt graph\",\"lanes\":[{\"id\":\"main\",\"objective\":\"alt graph\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G9\"],\"gates\":{\"G9\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"alt graph\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"alt graph\",\"status\":\"active\",\"gates\":{\"G9\":\"pending\"},\"repairCount\":0}]}}"
+    }
+  ]
+}

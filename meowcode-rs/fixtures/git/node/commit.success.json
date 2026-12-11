@@ -1,0 +1,23 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"sha\":\"76d226190a68a9cd4cfb6c8e2b760280acb1d4b3\",\"short\":\"76d2261\",\"subject\":\"feat: change readme\"}"
+    },
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"isRepo\":true,\"root\":\"<root>\\\\repo\",\"name\":\"repo\",\"branch\":\"main\",\"detached\":false,\"ahead\":0,\"behind\":0,\"staged\":[],\"unstaged\":[],\"conflicted\":[],\"stagedCount\":0,\"unstagedCount\":0,\"conflictedCount\":0,\"addedTotal\":0,\"removedTotal\":0}"
+    },
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"commits\":[{\"sha\":\"76d226190a68a9cd4cfb6c8e2b760280acb1d4b3\",\"short\":\"76d2261\",\"author\":\"Meow Contract\",\"email\":\"contract@meowcode.test\",\"time\":1767323045,\"parents\":[\"6120bb8a83769f6d6358794148f4d3b1159b4d11\"],\"subject\":\"feat: change readme\"},{\"sha\":\"6120bb8a83769f6d6358794148f4d3b1159b4d11\",\"short\":\"6120bb8\",\"author\":\"Meow Contract\",\"email\":\"contract@meowcode.test\",\"time\":1767323045,\"parents\":[],\"subject\":\"init\"}],\"hasMore\":false}"
+    }
+  ],
+  "shas": {}
+}

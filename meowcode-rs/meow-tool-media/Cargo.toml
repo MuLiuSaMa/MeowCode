@@ -1,0 +1,21 @@
+[package]
+name = "meow-tool-media"
+description = "MeowCode 工具执行器（meow-tool-media）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+# 图片 / PDF 原文的 base64（↔ `buf.toString("base64")`）。
+base64 = { workspace = true }
+meow-tool-core = { path = "../meow-tool-core" }
+meow-context = { path = "../meow-context" }
+meow-store = { path = "../meow-store" }
+meow-edit = { path = "../meow-edit" }
+meow-patch = { path = "../meow-patch" }
+meow-fs = { path = "../meow-fs" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }

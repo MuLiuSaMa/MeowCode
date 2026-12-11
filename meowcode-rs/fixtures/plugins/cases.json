@@ -1,0 +1,242 @@
+{
+  "homePlaceholder": "<home>",
+  "workspacePlaceholder": "<workspace>",
+  "cases": [
+    {
+      "name": "hooks-config.no-files",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {},
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.user-basic",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"PreToolUse\":[{\"matcher\":\"Bash\",\"hooks\":[{\"type\":\"command\",\"command\":\"echo hi\"}]}]}}"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.timeouts-and-matchers",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"a\",\"timeout\":0},{\"type\":\"command\",\"command\":\"b\"},{\"type\":\"command\",\"command\":\"c\",\"timeout\":12.5}]},{\"matcher\":\"\",\"hooks\":[{\"type\":\"command\",\"command\":\"d\",\"timeout\":\"30\"}]}]}}"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.layers-default-scope",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"SessionEnd\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"user-end\"}]}]}}"
+      },
+      "workspace": {
+        ".claude/settings.json": "{\"hooks\":{\"PreToolUse\":[{\"matcher\":\"Edit\",\"hooks\":[{\"type\":\"command\",\"command\":\"project-pre\"}]}]}}",
+        ".claude/settings.local.json": "{\"hooks\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"local-stop\"}]}]}}"
+      }
+    },
+    {
+      "name": "hooks-config.workspace-included",
+      "method": "GET",
+      "path": "/hooks/config",
+      "env": {
+        "hooksScope": "{\"user\":true,\"workspace\":true}"
+      },
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"SessionEnd\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"user-end\"}]}]}}"
+      },
+      "workspace": {
+        ".claude/settings.json": "{\"hooks\":{\"PreToolUse\":[{\"matcher\":\"Edit\",\"hooks\":[{\"type\":\"command\",\"command\":\"project-pre\"}]}]}}",
+        ".claude/settings.local.json": "{\"hooks\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"local-stop\"}]}]}}"
+      }
+    },
+    {
+      "name": "hooks-config.user-excluded",
+      "method": "GET",
+      "path": "/hooks/config",
+      "env": {
+        "hooksScope": "{\"user\":false,\"workspace\":true}"
+      },
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"PreToolUse\":[{\"matcher\":\"Bash\",\"hooks\":[{\"type\":\"command\",\"command\":\"user-pre\"}]}]}}"
+      },
+      "workspace": {
+        ".claude/settings.local.json": "{\"hooks\":{\"PostToolUse\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"local-post\"}]}]}}"
+      }
+    },
+    {
+      "name": "hooks-config.scope-malformed",
+      "method": "GET",
+      "path": "/hooks/config",
+      "env": {
+        "hooksScope": "{not json"
+      },
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"PreToolUse\":[{\"matcher\":\"Bash\",\"hooks\":[{\"type\":\"command\",\"command\":\"user-pre\"}]}]}}"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.run-mode-ask",
+      "method": "GET",
+      "path": "/hooks/config",
+      "env": {
+        "hooksRunMode": "ask"
+      },
+      "home": {},
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.unsupported-events",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"Notification\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"n1\"},{\"type\":\"command\",\"command\":\"n2\"}]},{\"hooks\":[{\"type\":\"command\",\"command\":\"n3\"}]}],\"PreToolUse\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"p1\"}]}]}}",
+        ".claude/settings.local.json": "{\"hooks\":{\"Notification\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"n4\"}]}],\"UnknownEvent\":[]}}"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.empty-settings",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{}"
+      },
+      "workspace": {
+        ".claude/settings.json": "{\"hooks\":{}}"
+      }
+    },
+    {
+      "name": "hooks-config.hooks-empty-array",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":[]}"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.hooks-not-array",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"PreToolUse\":{\"matcher\":\"Bash\"},\"Stop\":\"nope\"}}"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.non-object-settings",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "[]"
+      },
+      "workspace": {
+        ".claude/settings.local.json": "\"text\""
+      }
+    },
+    {
+      "name": "hooks-config.non-command-hooks",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"PreToolUse\":[{\"hooks\":[{\"type\":\"prompt\",\"prompt\":\"x\"},{\"type\":\"command\"},{\"type\":\"command\",\"command\":\"\"},{\"type\":\"command\",\"command\":0},{\"type\":\"command\",\"command\":\"kept\"}]}],\"Stop\":[{\"hooks\":[{\"prompt\":\"no type\"},{\"type\":\"command\",\"command\":\"stop-kept\",\"timeout\":5}]}]}}"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.event-sort",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"user-stop\"}]}],\"PostCompact\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"user-compact\"}]}]}}"
+      },
+      "workspace": {
+        ".claude/settings.json": "{\"hooks\":{\"PreToolUse\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"project-pre\"}]}],\"SessionStart\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"project-start\"}]}]}}"
+      }
+    },
+    {
+      "name": "hooks-config.duplicate-event-keys",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"hooks\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"first\"}]}],\"PreToolUse\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"pre\"}]}],\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"last\"}]}]}}"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.plugin-disabled",
+      "method": "GET",
+      "path": "/hooks/config",
+      "env": {
+        "pluginsDisabled": [
+          "claude-code-hooks"
+        ]
+      },
+      "home": {},
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.plugin-disabled-other",
+      "method": "GET",
+      "path": "/hooks/config",
+      "env": {
+        "pluginsDisabled": [
+          "computer-control"
+        ]
+      },
+      "home": {},
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.malformed-json",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{not json"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.truncated-json",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {},
+      "workspace": {
+        ".claude/settings.json": "{\"hooks\":"
+      }
+    },
+    {
+      "name": "hooks-config.trailing-comma",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "[1,]"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.trailing-garbage",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": "{\"a\":1}x"
+      },
+      "workspace": {}
+    },
+    {
+      "name": "hooks-config.empty-file",
+      "method": "GET",
+      "path": "/hooks/config",
+      "home": {
+        ".claude/settings.json": ""
+      },
+      "workspace": {}
+    }
+  ]
+}

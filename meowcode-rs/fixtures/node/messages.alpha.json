@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Plan the parser refactor for session-store"
+      },
+      {
+        "role": "tool",
+        "content": "file contents mentioning the word parser as tool output"
+      },
+      {
+        "role": "assistant",
+        "content": "I read session-store.ts. The Parser needs to be split.\n\nSecond   line with   spaces and a tab\there."
+      },
+      {
+        "role": "user",
+        "content": "Thanks, remember the parser plan"
+      }
+    ],
+    "compaction": null,
+    "compactions": [],
+    "checkpoints": [],
+    "turnChanges": [],
+    "turnDurations": [],
+    "usageSamples": [],
+    "compactionQuality": null
+  }
+}

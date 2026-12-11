@@ -1,0 +1,14 @@
+{
+  "name": "multi-replace-all",
+  "tool": "multi_edit",
+  "result": {
+    "output": "Edited a.txt (3 replacements)\n--- a/a.txt\n+++ b/a.txt\n- a\n- a\n- a\n+ A\n+ A\n+ A\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QQpBCkEK"
+    }
+  }
+}

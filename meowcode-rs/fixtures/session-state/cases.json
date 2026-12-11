@@ -1,0 +1,220 @@
+{
+  "clock": "2026-01-01T00:00:00.000Z",
+  "root": "<root>",
+  "cases": [
+    {
+      "name": "read.first-launch-no-file",
+      "seedState": null,
+      "seed": {},
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "get": "/session"
+        },
+        {
+          "get": "/side/session"
+        }
+      ]
+    },
+    {
+      "name": "write.first-launch-side",
+      "seedState": null,
+      "seed": {},
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "post": "/side/session/new",
+          "body": {
+            "cwd": "<root>/workspace"
+          }
+        }
+      ]
+    },
+    {
+      "name": "read.corrupt-json-falls-back-to-latest",
+      "seedState": "{\"version\":1,\"lastSessionFile\":",
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n",
+        "sessions/b.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"b\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:02.000Z\"}\n{\"type\":\"message\",\"id\":\"b-m0\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"newer\"}]}}\n"
+      },
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "get": "/session"
+        }
+      ]
+    },
+    {
+      "name": "read.keeps-last-and-side",
+      "seedState": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"sideLastSessionFile\":\"<root>/sessions/side/old.jsonl\",\"updatedAt\":\"1999-01-01T00:00:00.000Z\"}",
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"sideLastSessionFile\":\"<root>/sessions/side/old.jsonl\",\"updatedAt\":\"1999-01-01T00:00:00.000Z\"}",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n",
+        "sessions/b.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"b\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:02.000Z\"}\n{\"type\":\"message\",\"id\":\"b-m0\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"newer\"}]}}\n",
+        "sessions/side/old.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-old\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n"
+      },
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "get": "/session"
+        },
+        {
+          "get": "/side/session"
+        },
+        {
+          "post": "/session/switch",
+          "body": {
+            "filePath": "<root>/sessions/b.jsonl"
+          }
+        },
+        {
+          "get": "/session"
+        }
+      ]
+    },
+    {
+      "name": "read.drops-non-string-fields",
+      "seedState": "{\"version\":7,\"lastSessionFile\":123,\"sideLastSessionFile\":false,\"updatedAt\":\"1999-01-01T00:00:00.000Z\",\"extra\":{\"nested\":true}}",
+      "seed": {
+        "sessions/state.json": "{\"version\":7,\"lastSessionFile\":123,\"sideLastSessionFile\":false,\"updatedAt\":\"1999-01-01T00:00:00.000Z\",\"extra\":{\"nested\":true}}",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n"
+      },
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "get": "/session"
+        },
+        {
+          "get": "/side/session"
+        }
+      ]
+    },
+    {
+      "name": "read.side-pointer-missing-clears",
+      "seedState": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"sideLastSessionFile\":\"<root>/sessions/side/gone.jsonl\"}",
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"sideLastSessionFile\":\"<root>/sessions/side/gone.jsonl\"}",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n"
+      },
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "get": "/session"
+        },
+        {
+          "get": "/side/session"
+        }
+      ]
+    },
+    {
+      "name": "write.workspace-fallback",
+      "seedState": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/gone.jsonl\"}",
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/gone.jsonl\"}",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n",
+        "sessions/c.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"c\",\"cwd\":\"<root>/other-workspace\",\"createdAt\":\"2026-01-01T00:00:02.000Z\"}\n{\"type\":\"message\",\"id\":\"c-m0\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"other workspace\"}]}}\n"
+      },
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "get": "/session"
+        }
+      ]
+    },
+    {
+      "name": "write.switch-across-workspaces",
+      "seedState": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\"}",
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\"}",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n",
+        "sessions/b.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"b\",\"cwd\":\"<root>/other-workspace\",\"createdAt\":\"2026-01-01T00:00:02.000Z\"}\n"
+      },
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "get": "/session"
+        },
+        {
+          "post": "/session/switch",
+          "body": {
+            "filePath": "<root>/sessions/b.jsonl"
+          }
+        },
+        {
+          "get": "/session"
+        }
+      ]
+    },
+    {
+      "name": "read.canonicalizes-key-order",
+      "seedState": "{\"sideLastSessionFile\":\"<root>/sessions/side/old.jsonl\",\"extra\":true,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"version\":3}",
+      "seed": {
+        "sessions/state.json": "{\"sideLastSessionFile\":\"<root>/sessions/side/old.jsonl\",\"extra\":true,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"version\":3}",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n",
+        "sessions/side/old.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-old\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n"
+      },
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "get": "/session"
+        },
+        {
+          "get": "/side/session"
+        }
+      ]
+    },
+    {
+      "name": "write.key-order-side-before-main",
+      "seedState": null,
+      "seed": {},
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "post": "/side/session/new",
+          "body": {
+            "cwd": "<root>/workspace"
+          }
+        },
+        {
+          "post": "/session/new",
+          "body": {
+            "cwd": "<root>/workspace"
+          }
+        },
+        {
+          "get": "/session"
+        }
+      ]
+    },
+    {
+      "name": "write.concurrent-two-fields",
+      "seedState": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"sideLastSessionFile\":\"<root>/sessions/side/old.jsonl\"}",
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"sideLastSessionFile\":\"<root>/sessions/side/old.jsonl\"}",
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n",
+        "sessions/b.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"b\",\"cwd\":\"<root>/other-workspace\",\"createdAt\":\"2026-01-01T00:00:02.000Z\"}\n",
+        "sessions/side/old.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-old\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n"
+      },
+      "workspace": "<root>/workspace",
+      "steps": [
+        {
+          "concurrent": [
+            {
+              "post": "/session/switch",
+              "body": {
+                "filePath": "<root>/sessions/b.jsonl"
+              }
+            },
+            {
+              "post": "/side/session/new",
+              "body": {
+                "cwd": "<root>/workspace"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

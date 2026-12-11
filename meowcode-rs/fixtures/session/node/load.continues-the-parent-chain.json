@@ -1,0 +1,88 @@
+{
+  "name": "load.continues-the-parent-chain",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:05.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendTitle",
+      "uuids": [
+        "00000006-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:06.000Z"
+      ],
+      "ret": "\"0000000600004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000007-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:07.000Z"
+      ],
+      "ret": "\"0000000700004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000008-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "load",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000009-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:08.000Z"
+      ],
+      "ret": "\"0000000900004000\"",
+      "error": null
+    },
+    {
+      "op": "appendTurnEnd",
+      "uuids": [
+        "00000010-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:09.000Z"
+      ],
+      "ret": "\"0000001000004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000011-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:05.000Z\"}\n{\"type\":\"title\",\"id\":\"0000000600004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"title\":\"第一版标题\"}\n{\"type\":\"message\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"message\":{\"role\":\"user\",\"content\":\"你好\"}}\n{\"type\":\"message\",\"id\":\"0000000900004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"在的\"}}\n{\"type\":\"turn_end\",\"id\":\"0000001000004000\",\"parentId\":\"0000000900004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n"
+    }
+  }
+}

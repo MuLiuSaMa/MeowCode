@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"approval\":null,\"policy\":{\"action\":\"deny\",\"rule\":{\"id\":\"deny-force\",\"action\":\"deny\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"git push --force\"},\"reason\":\"禁止强推\"}},\"risk\":{\"level\":\"high\",\"categories\":[\"destructive_git\"],\"reasons\":[\"会执行破坏性 git 操作（强制推送 / 硬重置 / 强制清理）\"]}}",
+  "throws": false
+}

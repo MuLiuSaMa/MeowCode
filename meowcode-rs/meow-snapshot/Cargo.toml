@@ -1,0 +1,21 @@
+[package]
+name = "meow-snapshot"
+description = "MeowCode 的文件快照 blob / GC / rewind journal 与回滚引擎（对齐 src/agent/snapshot-store.ts、src/server/rewind.ts）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "meow_snapshot"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-fs = { path = "../meow-fs" }
+meow-edit = { path = "../meow-edit" }
+
+[dev-dependencies]
+base64 = { workspace = true }

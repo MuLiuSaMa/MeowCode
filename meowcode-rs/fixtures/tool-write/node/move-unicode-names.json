@@ -1,0 +1,14 @@
+{
+  "name": "move-unicode-names",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved 文件.txt → 新文件.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "新文件.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ToolCall",
+  "description": "与 `src/agent/types.ts` 的 `ToolCall` 同形。\n\n`type` 恒为 `\"function\"`；Node 端的类型是字面量而不是 `string`，ts-rs 没法把 `String` 收窄成字面量，所以 `bindings/parity.ts` 不对 `ToolCall` 做同形检查——序列化的 `\"type\": \"function\"` 由 provider 的 replay 契约测试逐字节守住。",
+  "type": "object",
+  "required": [
+    "function",
+    "id",
+    "type"
+  ],
+  "properties": {
+    "function": {
+      "$ref": "#/definitions/ToolCallFunction"
+    },
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "ToolCallFunction": {
+      "type": "object",
+      "required": [
+        "arguments",
+        "name"
+      ],
+      "properties": {
+        "arguments": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "query": "parser",
+    "hits": [
+      {
+        "sessionId": "sess-alpha",
+        "filePath": "<sessions>\\2026-11-01T08-00-00-000Z_D-alpha.jsonl",
+        "title": "Parser planning",
+        "cwd": "D:\\alpha",
+        "createdAt": "2026-11-01T08:00:00.000Z",
+        "titleMatch": true,
+        "totalMatches": 3,
+        "snippets": [
+          {
+            "text": "Plan the parser refactor for session-store",
+            "ranges": [
+              {
+                "start": 9,
+                "end": 15
+              }
+            ],
+            "prefix": false,
+            "suffix": false,
+            "messageIndex": 0,
+            "role": "user"
+          },
+          {
+            "text": "I read session-store.ts. The Parser needs to be split. Second line with spa",
+            "ranges": [
+              {
+                "start": 29,
+                "end": 35
+              }
+            ],
+            "prefix": false,
+            "suffix": true,
+            "messageIndex": 2,
+            "role": "assistant"
+          },
+          {
+            "text": "Thanks, remember the parser plan",
+            "ranges": [
+              {
+                "start": 21,
+                "end": 27
+              }
+            ],
+            "prefix": false,
+            "suffix": false,
+            "messageIndex": 3,
+            "role": "user"
+          }
+        ]
+      }
+    ],
+    "scanned": 8,
+    "skipped": 1,
+    "reindexed": 8,
+    "truncated": false
+  }
+}

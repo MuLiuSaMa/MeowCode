@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-trim-context",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "ICBhbHBoYSAgIApCRVRBCmdhbW1hCmRlbHRhCg=="
+    }
+  }
+}

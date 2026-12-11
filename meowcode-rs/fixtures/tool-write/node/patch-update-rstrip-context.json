@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-rstrip-context",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEgICAKQkVUQQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

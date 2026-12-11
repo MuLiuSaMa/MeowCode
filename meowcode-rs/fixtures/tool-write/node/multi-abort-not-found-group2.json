@@ -1,0 +1,15 @@
+{
+  "name": "multi-abort-not-found-group2",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit aborted at b.txt edit #1 of 1; nothing was written. oldString was not found.\nThe file has 4 lines. Current content:\n1: one\n2: two\n3: three\n4: ",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+      "b.txt": "b25lCnR3bwp0aHJlZQo="
+    }
+  }
+}

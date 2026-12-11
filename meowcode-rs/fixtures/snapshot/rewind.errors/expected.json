@@ -1,0 +1,123 @@
+{
+  "steps": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp-ref.json",
+        "count": 1,
+        "bytes": 2,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": false,
+      "code": "no_snapshot",
+      "message": "该检查点没有文件快照，无法回滚代码（可仅回滚对话）。"
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-l94ze3c7",
+        "mode": "conversation",
+        "checkpoint": {
+          "id": "cp-noref",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [],
+        "requiresForce": false
+      }
+    },
+    {
+      "ok": false,
+      "code": "checkpoint_not_found",
+      "message": "Checkpoint not found in this session."
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": false,
+      "code": "cwd_changed",
+      "message": "会话工作目录已变化，无法回滚代码（worktree 可能已切换）。"
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": false,
+      "code": "snapshot_expired",
+      "message": "该检查点的文件快照已过期，无法回滚代码。"
+    },
+    {
+      "ok": false,
+      "code": "nothing_to_undo",
+      "message": "没有可撤销的回滚。"
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": false,
+      "code": "undo_expired",
+      "message": "撤销窗口已过期（回滚前状态已清理）。"
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true,
+      "json": {
+        "plan": {
+          "planId": "plan-mjwrnn9k-7f9evv18",
+          "files": [],
+          "warnings": [],
+          "requiresForce": false
+        },
+        "undoable": null
+      }
+    },
+    {
+      "ok": false,
+      "code": "nothing_to_undo",
+      "message": "没有可撤销的回滚。"
+    }
+  ]
+}

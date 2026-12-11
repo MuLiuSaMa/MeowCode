@@ -1,0 +1,72 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    }
+  },
+  "request": {
+    "model": "contract-model",
+    "input": [
+      {
+        "role": "user",
+        "content": "hi"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "a",
+        "description": "a 的说明",
+        "parameters": {
+          "type": "object"
+        }
+      }
+    ],
+    "stream": true,
+    "store": false,
+    "max_output_tokens": 4096,
+    "reasoning": {
+      "effort": "high",
+      "summary": "concise"
+    }
+  },
+  "requests": [
+    {
+      "model": "contract-model",
+      "input": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "name": "a",
+          "description": "a 的说明",
+          "parameters": {
+            "type": "object"
+          }
+        }
+      ],
+      "stream": true,
+      "store": false,
+      "max_output_tokens": 4096,
+      "reasoning": {
+        "effort": "high",
+        "summary": "concise"
+      }
+    }
+  ],
+  "urls": [
+    "https://api.example.com/v1/responses"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

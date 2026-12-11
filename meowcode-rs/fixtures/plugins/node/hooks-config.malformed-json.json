@@ -1,0 +1,39 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "enabled": true,
+    "runMode": "auto",
+    "scope": {
+      "user": true,
+      "workspace": false
+    },
+    "files": [
+      {
+        "layer": "user",
+        "path": "<home>/.claude/settings.json",
+        "exists": true,
+        "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "excluded": false,
+        "commands": 0
+      },
+      {
+        "layer": "project",
+        "path": "<workspace>/.claude/settings.json",
+        "exists": false,
+        "excluded": true,
+        "commands": 0
+      },
+      {
+        "layer": "local",
+        "path": "<workspace>/.claude/settings.local.json",
+        "exists": false,
+        "excluded": true,
+        "commands": 0
+      }
+    ],
+    "events": [],
+    "totalCommands": 0,
+    "unsupportedEvents": []
+  }
+}

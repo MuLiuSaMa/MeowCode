@@ -1,0 +1,965 @@
+{
+  "group": "job",
+  "recordedAt": "2026-12-05T00:00:00.000Z",
+  "platform": "win32",
+  "ripgrepPath": "D:\\MeowCode\\node_modules\\.pnpm\\@vscode+ripgrep-win32-x64@1.18.0\\node_modules\\@vscode\\ripgrep-win32-x64\\bin\\rg.exe",
+  "legacyOutputLabel": "gb18030",
+  "outsidePath": "C:/Users/MuLiu/AppData/Local/Temp/meow-exec-contract-outside.txt",
+  "outsideDir": "C:/Users/MuLiu/AppData/Local/Temp/meow-exec-contract-outside-dir",
+  "cases": [
+    {
+      "group": "job",
+      "id": "list-empty",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "list"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": true,
+          "output": "No background jobs."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "unknown-action",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "bogus"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"bogus\" requires job_id."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "unknown-action-with-id",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "bogus",
+            "job_id": "job-x"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "Unknown job action: bogus"
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "missing-job-id",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "output"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"output\" requires job_id."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "missing-job-id-input",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "input",
+            "job_id": "  "
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"input\" requires job_id."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "missing-job-id-wait",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "wait"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"wait\" requires job_id."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "missing-job-id-kill",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "kill"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"kill\" requires job_id."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "not-found",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-nope"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "Job job-nope was not found."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "not-found-offset",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-nope",
+            "offset": 5
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "Job job-nope was not found."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "wait-not-found",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "wait",
+            "job_id": "job-nope",
+            "timeout_ms": 1000
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "Job job-nope was not found."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "wait-not-found-output",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "wait",
+            "job_id": "job-nope",
+            "until": "output",
+            "timeout_ms": 1000
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "Job job-nope was not found."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "kill-not-found",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "kill",
+            "job_id": "job-nope"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": true,
+          "output": "Stopped job job-nope."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "resize-missing-cols",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "resize",
+            "job_id": "job-nope"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"resize\" requires cols (10-500) and rows (1-200)."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "resize-out-of-range",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "resize",
+            "job_id": "job-nope",
+            "cols": 5,
+            "rows": 5
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"resize\" requires cols (10-500) and rows (1-200)."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "resize-rows-out-of-range",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "resize",
+            "job_id": "job-nope",
+            "cols": 80,
+            "rows": 500
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"resize\" requires cols (10-500) and rows (1-200)."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "resize-cols-too-many",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "resize",
+            "job_id": "job-nope",
+            "cols": 501,
+            "rows": 24
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"resize\" requires cols (10-500) and rows (1-200)."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "resize-not-found",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "resize",
+            "job_id": "job-nope",
+            "cols": 80,
+            "rows": 24
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "Job job-nope was not found or does not support resize."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "resize-zero-rows",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "resize",
+            "job_id": "job-nope",
+            "cols": 80,
+            "rows": 0
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"resize\" requires cols (10-500) and rows (1-200)."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "input-missing-data",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "input",
+            "job_id": "job-nope"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"input\" requires data."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "input-empty-data",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": "input",
+            "job_id": "job-nope",
+            "data": ""
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"input\" requires data."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "action-missing",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {}
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"\" requires job_id."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "action-number",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "job",
+          "input": {
+            "action": 7
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": false,
+          "output": "job action \"7\" requires job_id."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "lifecycle",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "run_command",
+          "input": {
+            "command": "node -e \"console.log('JOB-OK')\"",
+            "background": true
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "list"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "wait",
+            "job_id": "job-<0>",
+            "timeout_ms": 15000
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>",
+            "offset": 0
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>",
+            "offset": 3
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>",
+            "offset": 999999
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>",
+            "max_chars": 200
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>",
+            "max_chars": 1
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>",
+            "max_chars": "abc"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "wait",
+            "job_id": "job-<0>",
+            "until": "output",
+            "timeout_ms": 5000
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "input",
+            "job_id": "job-<0>",
+            "data": "hello"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "resize",
+            "job_id": "job-<0>",
+            "cols": 100,
+            "rows": 30
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "kill",
+            "job_id": "job-<0>"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "list"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": true,
+          "output": "Started background job job-<ID>: node -e \"console.log('JOB-OK')\"\nIt keeps running after this turn. Block until it finishes with job {action:\"wait\", job_id} (returns on exit or timeout, default 60s), read what it printed with job {action:\"output\", job_id}, and never sleep between polls. The user can open the terminal tab to interact with it."
+        },
+        {
+          "ok": true,
+          "output": "- job-<ID> [running] node -e \"console.log('JOB-OK')\""
+        },
+        {
+          "ok": true,
+          "output": "JOB-OK\n\n[job job-<ID> · exited (code 0) · next offset 7]"
+        },
+        {
+          "ok": true,
+          "output": "JOB-OK\n\n[job job-<ID> · exited (code 0) · next offset 7]"
+        },
+        {
+          "ok": true,
+          "output": "JOB-OK\n\n[job job-<ID> · exited (code 0) · next offset 7]"
+        },
+        {
+          "ok": true,
+          "output": "-OK\n\n[job job-<ID> · exited (code 0) · next offset 7]"
+        },
+        {
+          "ok": true,
+          "output": "[job job-<ID> · exited (code 0) · next offset 7]\n(no new output)"
+        },
+        {
+          "ok": true,
+          "output": "JOB-OK\n\n[job job-<ID> · exited (code 0) · next offset 7]"
+        },
+        {
+          "ok": true,
+          "output": "JOB-OK\n\n[job job-<ID> · exited (code 0) · next offset 7]"
+        },
+        {
+          "ok": true,
+          "output": "JOB-OK\n\n[job job-<ID> · exited (code 0) · next offset 7]"
+        },
+        {
+          "ok": true,
+          "output": "[job job-<ID> · exited (code 0) · next offset 7]\n(no new output)"
+        },
+        {
+          "ok": true,
+          "output": "Wrote 5 characters to job job-<ID>."
+        },
+        {
+          "ok": false,
+          "output": "Job job-<ID> was not found or does not support resize."
+        },
+        {
+          "ok": true,
+          "output": "Stopped job job-<ID>."
+        },
+        {
+          "ok": false,
+          "output": "Job job-<ID> was not found."
+        },
+        {
+          "ok": true,
+          "output": "No background jobs."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "two-jobs",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "run_command",
+          "input": {
+            "command": "node -e \"console.log('FIRST')\"",
+            "background": true
+          }
+        },
+        {
+          "tool": "run_command",
+          "input": {
+            "command": "node -e \"console.log('SECOND')\"",
+            "background": true
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "list"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<1>"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": true,
+          "output": "Started background job job-<ID>: node -e \"console.log('FIRST')\"\nIt keeps running after this turn. Block until it finishes with job {action:\"wait\", job_id} (returns on exit or timeout, default 60s), read what it printed with job {action:\"output\", job_id}, and never sleep between polls. The user can open the terminal tab to interact with it."
+        },
+        {
+          "ok": true,
+          "output": "Started background job job-<ID>: node -e \"console.log('SECOND')\"\nIt keeps running after this turn. Block until it finishes with job {action:\"wait\", job_id} (returns on exit or timeout, default 60s), read what it printed with job {action:\"output\", job_id}, and never sleep between polls. The user can open the terminal tab to interact with it."
+        },
+        {
+          "ok": true,
+          "output": "- job-<ID> [running] node -e \"console.log('FIRST')\"\n- job-<ID> [running] node -e \"console.log('SECOND')\""
+        },
+        {
+          "ok": true,
+          "output": "[job job-<ID> · running · next offset 0]\n(no new output)"
+        },
+        {
+          "ok": true,
+          "output": "[job job-<ID> · running · next offset 0]\n(no new output)"
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "running-job",
+      "kind": "sequence",
+      "steps": [
+        {
+          "tool": "run_command",
+          "input": {
+            "command": "node -e \"console.log('SLOW');setTimeout(()=>{},30000)\"",
+            "background": true
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "wait",
+            "job_id": "job-<0>",
+            "timeout_ms": 1200
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "wait",
+            "job_id": "job-<0>",
+            "until": "output",
+            "timeout_ms": 5000
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "list"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "kill",
+            "job_id": "job-<0>"
+          }
+        },
+        {
+          "tool": "job",
+          "input": {
+            "action": "output",
+            "job_id": "job-<0>"
+          }
+        }
+      ],
+      "setup": [],
+      "options": {
+        "jobs": "<local>"
+      },
+      "results": [
+        {
+          "ok": true,
+          "output": "Started background job job-<ID>: node -e \"console.log('SLOW');setTimeout(()=>{},30000)\"\nIt keeps running after this turn. Block until it finishes with job {action:\"wait\", job_id} (returns on exit or timeout, default 60s), read what it printed with job {action:\"output\", job_id}, and never sleep between polls. The user can open the terminal tab to interact with it."
+        },
+        {
+          "ok": true,
+          "output": "SLOW\n\n[job job-<ID> · running · next offset 5 · still running after <SECS>s]"
+        },
+        {
+          "ok": true,
+          "output": "SLOW\n\n[job job-<ID> · running · next offset 5]"
+        },
+        {
+          "ok": true,
+          "output": "[job job-<ID> · running · next offset 5 · still running after <SECS>s]\n(no new output)"
+        },
+        {
+          "ok": true,
+          "output": "- job-<ID> [running] node -e \"console.log('SLOW');setTimeout(()=>{},30000)\""
+        },
+        {
+          "ok": true,
+          "output": "Stopped job job-<ID>."
+        },
+        {
+          "ok": false,
+          "output": "Job job-<ID> was not found."
+        }
+      ],
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "background-unavailable",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "echo hi",
+        "background": true
+      },
+      "setup": [],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "Background jobs are not available in this environment."
+      },
+      "tree": []
+    },
+    {
+      "group": "job",
+      "id": "job-unavailable",
+      "kind": "tool",
+      "tool": "job",
+      "input": {
+        "action": "list"
+      },
+      "setup": [],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "ok": false,
+        "output": "Background jobs are not available in this environment."
+      },
+      "tree": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "markdown": [
+    {
+      "name": "beta",
+      "source": "project",
+      "path": "<root>/workspace/.meowcode/commands/beta.md",
+      "body": "plain body"
+    },
+    {
+      "name": "deploy",
+      "description": "Deploy the app",
+      "source": "project",
+      "path": "<root>/workspace/.meowcode/commands/deploy.md",
+      "body": "run $ARGUMENTS and $ARGUMENTS"
+    },
+    {
+      "name": "gamma",
+      "description": "Gamma",
+      "source": "user",
+      "path": "<root>/home/.meowcode/commands/gamma.md",
+      "body": "gamma body"
+    }
+  ],
+  "expanded": [
+    {
+      "name": "deploy",
+      "args": "  one two  ",
+      "output": "run one two and one two"
+    },
+    {
+      "name": "deploy",
+      "args": "",
+      "output": "run  and "
+    },
+    {
+      "name": "beta",
+      "args": "x",
+      "output": "plain body\n\nArguments: x"
+    },
+    {
+      "name": "beta",
+      "args": "   ",
+      "output": "plain body"
+    },
+    {
+      "name": "gamma",
+      "args": " y ",
+      "output": "gamma body\n\nArguments: y"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "result": "{\"ok\":true,\"id\":\"fallback\",\"path\":\"<root>/.meowcode/skills/fallback/SKILL.md\"}",
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-fallback.json": "{\"id\":\"fallback\",\"type\":\"skill\",\"target\":\"skills/fallback\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/skills/fallback/SKILL.md": "---\nname: fallback\ndescription: 描述\n---\n\n正文\n"
+  },
+  "skillCalls": 1,
+  "reloadIds": []
+}

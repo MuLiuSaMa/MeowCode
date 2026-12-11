@@ -1,0 +1,428 @@
+{
+  "steps": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp1.json",
+        "count": 2,
+        "bytes": 8,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-vvua1j6u",
+        "mode": "code",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "<root>/ws/outside.txt",
+            "action": "restore",
+            "target": "82289b3932d70427d6b11b94f922eabfd476976f0174f1a1b944cb0a1553cf2c",
+            "bytes": 6,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "n.txt",
+            "action": "delete",
+            "bytes": 12,
+            "target": null,
+            "conflict": "modified_on_disk"
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [],
+        "requiresForce": true
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-9baecp97",
+        "mode": "code",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "<root>/ws/outside.txt",
+            "action": "restore",
+            "target": "82289b3932d70427d6b11b94f922eabfd476976f0174f1a1b944cb0a1553cf2c",
+            "bytes": 6,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "n.txt",
+            "action": "unchanged",
+            "conflict": "modified_on_disk"
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [],
+        "requiresForce": true
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-4e2beafb",
+        "mode": "code",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "<root>/ws/outside.txt",
+            "action": "restore",
+            "target": "82289b3932d70427d6b11b94f922eabfd476976f0174f1a1b944cb0a1553cf2c",
+            "bytes": 6,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "n.txt",
+            "action": "delete",
+            "bytes": 12,
+            "target": null
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [
+          "无法确认 n.txt 是否被外部修改过（快照基线缺失）。"
+        ],
+        "requiresForce": true
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-wx1w61tn",
+        "mode": "conversation",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "<root>/ws/outside.txt",
+            "action": "restore",
+            "target": "82289b3932d70427d6b11b94f922eabfd476976f0174f1a1b944cb0a1553cf2c",
+            "bytes": 6,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "n.txt",
+            "action": "delete",
+            "bytes": 12,
+            "target": null
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [
+          "无法确认 n.txt 是否被外部修改过（快照基线缺失）。"
+        ],
+        "requiresForce": true
+      }
+    },
+    {
+      "ok": false,
+      "code": "needs_force",
+      "message": "存在被外部修改过的文件，需要确认覆盖后才能回滚。"
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-5eakyx7o",
+        "mode": "code",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "<root>/ws/outside.txt",
+            "action": "restore",
+            "target": "82289b3932d70427d6b11b94f922eabfd476976f0174f1a1b944cb0a1553cf2c",
+            "bytes": 6,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "n.txt",
+            "action": "unchanged"
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [
+          "无法确认 n.txt 是否被外部修改过（快照基线缺失）。"
+        ],
+        "requiresForce": true
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "rewindId": "rw-mjwrnn9k-rrqe58fa",
+        "applied": 2,
+        "deleted": 0,
+        "entrySessionId": "sess-main"
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "a.txt": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+        "<root>/ws/outside.txt": "82289b3932d70427d6b11b94f922eabfd476976f0174f1a1b944cb0a1553cf2c"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-utj7l0q8",
+        "mode": "both",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "<root>/ws/outside.txt",
+            "action": "unchanged"
+          },
+          {
+            "path": "n.txt",
+            "action": "delete",
+            "bytes": 12,
+            "target": null
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [
+          "无法确认 n.txt 是否被外部修改过（快照基线缺失）。"
+        ],
+        "requiresForce": true
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "rewindId": "rw-mjwrnn9k-k6meusdh",
+        "applied": 1,
+        "deleted": 1,
+        "entrySessionId": "sess-derived",
+        "derived": {
+          "id": "sess-derived",
+          "filePath": "<root>/sessions/sess-derived.jsonl"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "a.txt": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+        "<root>/ws/outside.txt": "82289b3932d70427d6b11b94f922eabfd476976f0174f1a1b944cb0a1553cf2c"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-uvqf98vr",
+        "mode": "both",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "restore",
+            "target": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "bytes": 2,
+            "added": 1,
+            "removed": 1,
+            "conflict": "modified_on_disk"
+          },
+          {
+            "path": "<root>/ws/outside.txt",
+            "action": "unchanged"
+          },
+          {
+            "path": "n.txt",
+            "action": "unchanged"
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [],
+        "requiresForce": true
+      }
+    },
+    {
+      "ok": false,
+      "code": "derive_failed",
+      "message": "derive boom"
+    },
+    {
+      "ok": true,
+      "json": {
+        "a.txt": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+        "<root>/ws/outside.txt": "82289b3932d70427d6b11b94f922eabfd476976f0174f1a1b944cb0a1553cf2c"
+      }
+    }
+  ]
+}

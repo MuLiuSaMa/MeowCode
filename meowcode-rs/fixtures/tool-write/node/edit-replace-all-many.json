@@ -1,0 +1,14 @@
+{
+  "name": "edit-replace-all-many",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.txt (12 replacements)\n--- a/a.txt\n+++ b/a.txt\n- x\n- x\n- x\n- x\n- x\n- x\n- x\n- x\n- x\n- x\n- x\n- x\n+ y\n+ y\n+ y\n+ y\n+ y\n+ y\n+ y\n+ y\n+ y\n+ y\n+ y\n+ y\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "eQp5CnkKeQp5CnkKeQp5CnkKeQp5CnkK"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "profile.defaults-and-malformed",
+  "steps": [
+    {
+      "op": "readProfile",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"traits\":[],\"updatedAt\":\"\"}",
+      "error": null
+    },
+    {
+      "op": "readProfile",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"traits\":[],\"updatedAt\":\"\"}",
+      "error": null
+    },
+    {
+      "op": "readProfile",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"traits\":[],\"updatedAt\":\"\"}",
+      "error": null
+    }
+  ],
+  "files": {
+    "home/.meowcode/learning/profile.json": {
+      "utf8": "{\"version\":1,\"traits\":\"nope\",\"updatedAt\":7}"
+    },
+    "workspace/.meowcode/learning/profile.json": {
+      "utf8": "{ definitely not json"
+    }
+  }
+}

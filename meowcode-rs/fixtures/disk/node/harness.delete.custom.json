@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "workspace": "<root>/workspace",
+    "id": "custom-1",
+    "deleted": true
+  },
+  "tree": {
+    "workspace/.meowcode/harness/custom-2.json": "{\"metadata\":{\"name\":\"留下\"}}"
+  }
+}

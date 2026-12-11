@@ -1,0 +1,167 @@
+{
+  "steps": [
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addCommand",
+      "ok": true,
+      "value": true
+    },
+    {
+      "op": "addCommand",
+      "ok": false,
+      "error": "plugin \"p2\" did not declare the \"commands\" permission"
+    },
+    {
+      "op": "addCommand",
+      "ok": true,
+      "value": false
+    },
+    {
+      "op": "addCommand",
+      "ok": true,
+      "value": true
+    },
+    {
+      "op": "permits",
+      "ok": true,
+      "value": false
+    },
+    {
+      "op": "permits",
+      "ok": true,
+      "value": true
+    },
+    {
+      "op": "listCommands",
+      "ok": true,
+      "value": [
+        {
+          "name": "deploy",
+          "description": "Deploy",
+          "source": "plugin:p1"
+        },
+        {
+          "name": "rollback",
+          "description": "",
+          "source": "plugin:p3"
+        }
+      ]
+    },
+    {
+      "op": "listDescriptors",
+      "ok": true,
+      "value": [
+        {
+          "id": "p1",
+          "path": "<root>/plugins/p1.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "commands"
+            ]
+          },
+          "commandNames": [
+            "deploy"
+          ]
+        },
+        {
+          "id": "p2",
+          "path": "<root>/plugins/p2.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p2",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": []
+          }
+        },
+        {
+          "id": "p3",
+          "path": "<root>/plugins/p3.ts",
+          "source": "user",
+          "enabled": true,
+          "commandNames": [
+            "rollback"
+          ]
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "descriptors": [
+      {
+        "id": "p1",
+        "path": "<root>/plugins/p1.ts",
+        "source": "user",
+        "enabled": true,
+        "version": "1.0.0",
+        "manifest": {
+          "id": "p1",
+          "version": "1.0.0",
+          "apiVersion": 2,
+          "permissions": [
+            "commands"
+          ]
+        },
+        "commandNames": [
+          "deploy"
+        ]
+      },
+      {
+        "id": "p2",
+        "path": "<root>/plugins/p2.ts",
+        "source": "user",
+        "enabled": true,
+        "version": "1.0.0",
+        "manifest": {
+          "id": "p2",
+          "version": "1.0.0",
+          "apiVersion": 2,
+          "permissions": []
+        }
+      },
+      {
+        "id": "p3",
+        "path": "<root>/plugins/p3.ts",
+        "source": "user",
+        "enabled": true,
+        "commandNames": [
+          "rollback"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "name": "deploy",
+        "description": "Deploy",
+        "source": "plugin:p1"
+      },
+      {
+        "name": "rollback",
+        "description": "",
+        "source": "plugin:p3"
+      }
+    ]
+  }
+}

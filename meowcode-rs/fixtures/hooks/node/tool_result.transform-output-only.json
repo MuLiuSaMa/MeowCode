@@ -1,0 +1,20 @@
+{
+  "resultText": "{\"output\":\"new\"}",
+  "eventText": "{\"name\":\"read_file\",\"callId\":\"c1\",\"output\":\"new\",\"ok\":true}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

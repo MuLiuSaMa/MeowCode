@@ -1,0 +1,14 @@
+{
+  "name": "write-guard-ignores-small-file",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote small.txt (305 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "small.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSB0aHJlZQpsaW5lIDQKbGluZSA1CmxpbmUgNgpsaW5lIDcKbGluZSA4CmxpbmUgOQpsaW5lIDEwCmxpbmUgMTEKbGluZSAxMgpsaW5lIDEzCmxpbmUgMTQKbGluZSAxNQpsaW5lIDE2CmxpbmUgMTcKbGluZSAxOApsaW5lIDE5CmxpbmUgMjAKbGluZSAyMQpsaW5lIDIyCmxpbmUgMjMKbGluZSAyNApsaW5lIDI1CmxpbmUgMjYKbGluZSAyNwpsaW5lIDI4CmxpbmUgMjkKbGluZSAzMApsaW5lIDMxCmxpbmUgMzIKbGluZSAzMwpsaW5lIDM0CmxpbmUgMzUKbGluZSAzNgpsaW5lIDM3CmxpbmUgMzg="
+    }
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "name": "invalid-admit-inputs",
+  "harness": {
+    "kind": "default"
+  },
+  "maxRepairs": null,
+  "steps": [
+    {
+      "op": "admit",
+      "input": {},
+      "expect": {
+        "ok": false,
+        "error": "tier must be one of \"T0\" | \"T1\" | \"T2\"."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"tier must be one of \\\"T0\\\" | \\\"T1\\\" | \\\"T2\\\".\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T9",
+        "task_shape": "x"
+      },
+      "expect": {
+        "ok": false,
+        "error": "tier must be one of \"T0\" | \"T1\" | \"T2\"."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"tier must be one of \\\"T0\\\" | \\\"T1\\\" | \\\"T2\\\".\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": 5,
+        "task_shape": "x"
+      },
+      "expect": {
+        "ok": false,
+        "error": "tier must be one of \"T0\" | \"T1\" | \"T2\"."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"tier must be one of \\\"T0\\\" | \\\"T1\\\" | \\\"T2\\\".\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1"
+      },
+      "expect": {
+        "ok": false,
+        "error": "task_shape must be a non-empty string."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"task_shape must be a non-empty string.\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "   "
+      },
+      "expect": {
+        "ok": false,
+        "error": "task_shape must be a non-empty string."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"task_shape must be a non-empty string.\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": " 　﻿"
+      },
+      "expect": {
+        "ok": false,
+        "error": "task_shape must be a non-empty string."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"task_shape must be a non-empty string.\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": 5
+      },
+      "expect": {
+        "ok": false,
+        "error": "task_shape must be a non-empty string."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"task_shape must be a non-empty string.\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": null,
+      "expect": {
+        "ok": false,
+        "error": "tier must be one of \"T0\" | \"T1\" | \"T2\"."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"tier must be one of \\\"T0\\\" | \\\"T1\\\" | \\\"T2\\\".\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "ok",
+        "lanes": []
+      },
+      "expect": {
+        "ok": false,
+        "error": "T1 runs on a single implicit lane; pass lanes only for T2."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"T1 runs on a single implicit lane; pass lanes only for T2.\"}",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "ok",
+        "lanes": null
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T1, single lane \"main\"): ok\nRoute from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier).\nDispatch gates with task(agent_type=<role>, lane_id=\"main\"). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T1, single lane \\\"main\\\"): ok\\nRoute from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier).\\nDispatch gates with task(agent_type=<role>, lane_id=\\\"main\\\"). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: ok\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "ok",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "ok",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "ok",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "ok",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: ok\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"ok\",\"lanes\":[{\"id\":\"main\",\"objective\":\"ok\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"ok\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"ok\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "again"
+      },
+      "expect": {
+        "ok": false,
+        "error": "A governed run is already active. Finish its gates (see workflow context) before admitting a new task."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"A governed run is already active. Finish its gates (see workflow context) before admitting a new task.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: ok\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "ok",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "ok",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "ok",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "ok",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: ok\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"ok\",\"lanes\":[{\"id\":\"main\",\"objective\":\"ok\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"ok\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"ok\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    }
+  ]
+}

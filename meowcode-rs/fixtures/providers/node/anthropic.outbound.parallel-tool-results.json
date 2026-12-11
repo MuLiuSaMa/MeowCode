@@ -1,0 +1,124 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "usage": {}
+  },
+  "request": {
+    "model": "claude-sonnet-4-5",
+    "max_tokens": 8192,
+    "messages": [
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "c1",
+            "name": "f",
+            "input": {}
+          },
+          {
+            "type": "tool_use",
+            "id": "c2",
+            "name": "g",
+            "input": {}
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "c1",
+            "content": "一"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "c2",
+            "content": "二"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "hi",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "requests": [
+    {
+      "model": "claude-sonnet-4-5",
+      "max_tokens": 8192,
+      "messages": [
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "c1",
+              "name": "f",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "c2",
+              "name": "g",
+              "input": {}
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "c1",
+              "content": "一"
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "c2",
+              "content": "二"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "hi",
+              "cache_control": {
+                "type": "ephemeral"
+              }
+            }
+          ]
+        }
+      ],
+      "stream": true
+    }
+  ],
+  "urls": [
+    "https://api.anthropic.com/v1/messages"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "anthropic-version": "2023-06-01",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

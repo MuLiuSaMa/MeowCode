@@ -1,0 +1,65 @@
+{
+  "name": "read.canonicalizes-key-order",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "seedState": "{\"sideLastSessionFile\":\"<root>/sessions/side/old.jsonl\",\"extra\":true,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"version\":3}",
+  "steps": [
+    {
+      "label": "startup",
+      "ops": [
+        {
+          "op": "remember",
+          "file": "<root>/sessions/a.jsonl"
+        }
+      ],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYS5qc29ubCIsInNpZGVMYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvc2lkZS9vbGQuanNvbmwiLCJ1cGRhdGVkQXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoifQ==",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/a.jsonl",
+          "sideLastSessionFile": "<root>/sessions/side/old.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "label": "GET /session",
+      "ops": [],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYS5qc29ubCIsInNpZGVMYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvc2lkZS9vbGQuanNvbmwiLCJ1cGRhdGVkQXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoifQ==",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/a.jsonl",
+          "sideLastSessionFile": "<root>/sessions/side/old.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      },
+      "observation": {
+        "status": 200,
+        "body": {
+          "cwd": "<root>/workspace",
+          "filePath": "<root>/sessions/a.jsonl"
+        }
+      }
+    },
+    {
+      "label": "GET /side/session",
+      "ops": [],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYS5qc29ubCIsInNpZGVMYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvc2lkZS9vbGQuanNvbmwiLCJ1cGRhdGVkQXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoifQ==",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/a.jsonl",
+          "sideLastSessionFile": "<root>/sessions/side/old.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      },
+      "observation": {
+        "status": 200,
+        "body": {
+          "cwd": "<root>/workspace",
+          "filePath": "<root>/sessions/side/old.jsonl"
+        }
+      }
+    }
+  ]
+}

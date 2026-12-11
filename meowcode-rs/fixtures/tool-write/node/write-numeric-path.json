@@ -1,0 +1,14 @@
+{
+  "name": "write-numeric-path",
+  "tool": "write_file",
+  "result": {
+    "output": "Created 5 (1 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "5": "eA=="
+    }
+  }
+}

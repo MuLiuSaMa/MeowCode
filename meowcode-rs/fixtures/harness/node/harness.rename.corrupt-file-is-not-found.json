@@ -1,0 +1,18 @@
+{
+  "steps": [
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "architecture custom-1 not found."
+        }
+      },
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "not json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "signals.error-signatures",
+  "steps": [
+    {
+      "op": "extractErrorSignature",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"Error: Cannot find module 'chalk'\"",
+      "error": null
+    },
+    {
+      "op": "extractErrorSignature",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"TS2345\"",
+      "error": null
+    },
+    {
+      "op": "extractErrorSignature",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"ENOENT\"",
+      "error": null
+    },
+    {
+      "op": "extractErrorSignature",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "extractErrorSignature",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"FAILED\"",
+      "error": null
+    },
+    {
+      "op": "extractErrorSignature",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"error at line 2\"",
+      "error": null
+    },
+    {
+      "op": "extractErrorSignature",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"command not found\"",
+      "error": null
+    }
+  ]
+}

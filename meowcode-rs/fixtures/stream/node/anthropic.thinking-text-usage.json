@@ -1,0 +1,31 @@
+{
+  "chunks": [
+    "{\"type\":\"usage\",\"usage\":{\"inputTokens\":160,\"uncachedInputTokens\":100,\"outputTokens\":1,\"cacheReadTokens\":50,\"cacheWriteTokens\":10}}",
+    "{\"type\":\"thinking\",\"delta\":\"想\"}",
+    "{\"type\":\"text\",\"delta\":\"答\"}",
+    "{\"type\":\"usage\",\"usage\":{\"inputTokens\":160,\"uncachedInputTokens\":100,\"outputTokens\":7,\"cacheReadTokens\":50,\"cacheWriteTokens\":10}}",
+    "{\"type\":\"finished\",\"reason\":\"stop\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "答",
+      "reasoning": "想",
+      "anthropic_thinking": [
+        {
+          "type": "thinking",
+          "thinking": "想",
+          "signature": "sig"
+        }
+      ]
+    },
+    "usage": {
+      "inputTokens": 160,
+      "uncachedInputTokens": 100,
+      "outputTokens": 7,
+      "cacheReadTokens": 50,
+      "cacheWriteTokens": 10
+    },
+    "finishReason": "stop"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": 404,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 58,
+  "bodyText": "{\"error\":{\"code\":\"not_found\",\"message\":\"File not found.\"}}"
+}

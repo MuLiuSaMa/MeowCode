@@ -1,0 +1,798 @@
+{
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "write-new-basic",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "hello\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "write-new-nested",
+      "tool": "write_file",
+      "input": {
+        "path": "src/app.ts",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "src"
+        ],
+        "files": {}
+      }
+    },
+    {
+      "name": "write-existing-change",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "one\nTWO\nthree\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\ntwo\nthree\n"
+        }
+      }
+    },
+    {
+      "name": "write-existing-nested",
+      "tool": "write_file",
+      "input": {
+        "path": "src/app.ts",
+        "content": "const b = 2;\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "src"
+        ],
+        "files": {
+          "src/app.ts": "const a = 1;\n"
+        }
+      }
+    },
+    {
+      "name": "write-existing-unchanged",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "one\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\n"
+        }
+      }
+    },
+    {
+      "name": "write-existing-bom-crlf",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "one\nthree\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "﻿one\r\ntwo\r\n"
+        }
+      }
+    },
+    {
+      "name": "write-empty-path",
+      "tool": "write_file",
+      "input": {
+        "path": "   ",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "write-content-number",
+      "tool": "write_file",
+      "input": {
+        "path": "n.txt",
+        "content": 123
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "write-content-null",
+      "tool": "write_file",
+      "input": {
+        "path": "n.txt",
+        "content": null
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "edit-basic",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "two",
+        "newString": "TWO"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\ntwo\nthree\n"
+        }
+      }
+    },
+    {
+      "name": "edit-nested-path",
+      "tool": "edit_file",
+      "input": {
+        "path": "src/app.ts",
+        "oldString": "const",
+        "newString": "let"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "src"
+        ],
+        "files": {
+          "src/app.ts": "const a = 1;\n"
+        }
+      }
+    },
+    {
+      "name": "edit-missing-file",
+      "tool": "edit_file",
+      "input": {
+        "path": "gone.txt",
+        "oldString": "a",
+        "newString": "b"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "edit-not-found",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "nope",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\n"
+        }
+      }
+    },
+    {
+      "name": "edit-not-unique",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "x\nx\n"
+        }
+      }
+    },
+    {
+      "name": "edit-replace-all",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "x\nx\n"
+        }
+      }
+    },
+    {
+      "name": "edit-replace-all-string",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y",
+        "replaceAll": "false"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "x\nx\n"
+        }
+      }
+    },
+    {
+      "name": "edit-no-change",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "one",
+        "newString": "one"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\n"
+        }
+      }
+    },
+    {
+      "name": "edit-delete-text",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "one\n",
+        "newString": ""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\ntwo\n"
+        }
+      }
+    },
+    {
+      "name": "edit-bom-crlf",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "two",
+        "newString": "TWO"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "﻿one\r\ntwo\r\n"
+        }
+      }
+    },
+    {
+      "name": "edit-empty-old-string",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\n"
+        }
+      }
+    },
+    {
+      "name": "edit-missing-new-string",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "two"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\ntwo\n"
+        }
+      }
+    },
+    {
+      "name": "edit-missing-path",
+      "tool": "edit_file",
+      "input": {
+        "oldString": "a",
+        "newString": "b"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "multi-two-files",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "a",
+            "newString": "A"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "b",
+            "newString": "B"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n",
+          "b.txt": "b\n"
+        }
+      }
+    },
+    {
+      "name": "multi-one-file-two-edits",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "a",
+            "newString": "A"
+          },
+          {
+            "path": "a.txt",
+            "oldString": "b",
+            "newString": "B"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\nb\n"
+        }
+      }
+    },
+    {
+      "name": "multi-single-group",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "a",
+            "newString": "A"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n"
+        }
+      }
+    },
+    {
+      "name": "multi-legacy-shape",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "a",
+            "newString": "A"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n"
+        }
+      }
+    },
+    {
+      "name": "multi-invalid-empty-edits",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": []
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "multi-invalid-missing-path",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "oldString": "a",
+            "newString": "A"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "multi-invalid-missing-old",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "newString": "A"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n"
+        }
+      }
+    },
+    {
+      "name": "multi-one-file-unchanged",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "a",
+            "newString": "a"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n"
+        }
+      }
+    },
+    {
+      "name": "multi-missing-file-skips-group",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "a",
+            "newString": "A"
+          },
+          {
+            "path": "gone.txt",
+            "oldString": "x",
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n"
+        }
+      }
+    },
+    {
+      "name": "delete-existing",
+      "tool": "delete_file",
+      "input": {
+        "path": "a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\ntwo\n"
+        }
+      }
+    },
+    {
+      "name": "delete-nested-path",
+      "tool": "delete_file",
+      "input": {
+        "path": "src/app.ts"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "src"
+        ],
+        "files": {
+          "src/app.ts": "const a = 1;\n"
+        }
+      }
+    },
+    {
+      "name": "delete-missing",
+      "tool": "delete_file",
+      "input": {
+        "path": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "delete-empty-path",
+      "tool": "delete_file",
+      "input": {
+        "path": "   "
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "delete-directory",
+      "tool": "delete_file",
+      "input": {
+        "path": "src"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "src"
+        ],
+        "files": {}
+      }
+    },
+    {
+      "name": "delete-empty-file",
+      "tool": "delete_file",
+      "input": {
+        "path": "a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": ""
+        }
+      }
+    },
+    {
+      "name": "move-existing",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\ntwo\n"
+        }
+      }
+    },
+    {
+      "name": "move-nested-path",
+      "tool": "move_file",
+      "input": {
+        "from": "src/app.ts",
+        "to": "lib/app.ts"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "src",
+          "lib"
+        ],
+        "files": {
+          "src/app.ts": "const a = 1;\n"
+        }
+      }
+    },
+    {
+      "name": "move-missing-source",
+      "tool": "move_file",
+      "input": {
+        "from": "x.txt",
+        "to": "y.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "move-empty-from",
+      "tool": "move_file",
+      "input": {
+        "from": "  ",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "move-missing-to",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\n"
+        }
+      }
+    },
+    {
+      "name": "patch-add",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: c.txt\n+hi\n+there\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "patch-update",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n one\n-two\n+TWO\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\ntwo\nthree\n"
+        }
+      }
+    },
+    {
+      "name": "patch-delete",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Delete File: a.txt\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "one\ntwo\n"
+        }
+      }
+    },
+    {
+      "name": "patch-multi-file",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: d.txt\n+d\n*** Update File: a.txt\n@@\n-a\n+A\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n"
+        }
+      }
+    },
+    {
+      "name": "patch-invalid",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "not a patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "patch-missing-file",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: gone.txt\n@@\n-a\n+b\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    },
+    {
+      "name": "patch-bad-context",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-nope\n+x\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n"
+        }
+      }
+    },
+    {
+      "name": "patch-add-existing",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: a.txt\n+hi\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "a\n"
+        }
+      }
+    },
+    {
+      "name": "patch-empty",
+      "tool": "apply_patch",
+      "input": {
+        "patch": ""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MemoryClearResponse",
+  "description": "`DELETE /memory`：`{ scope, cleared }`，`cleared` 是被清掉的条目数。",
+  "type": "object",
+  "required": [
+    "cleared",
+    "scope"
+  ],
+  "properties": {
+    "cleared": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "scope": {
+      "type": "string"
+    }
+  }
+}

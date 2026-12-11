@@ -1,0 +1,14 @@
+{
+  "name": "move-crlf-content",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved a.txt → b.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "b.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+    }
+  }
+}

@@ -1,0 +1,638 @@
+{
+  "token": "session-write-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "switch.valid",
+      "method": "POST",
+      "path": "/session/switch",
+      "body": {
+        "filePath": "<root>/sessions/b.jsonl"
+      },
+      "tree": {
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"message\",\"id\":\"sess-a-m1\",\"parentId\":null,\"timestamp\":\"2026-01-02T04:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"旧会话\"}}\n{\"type\":\"message\",\"id\":\"sess-a-m2\",\"parentId\":\"sess-a-m1\",\"timestamp\":\"2026-01-02T04:01:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"答 旧会话\"}}\n",
+        "sessions/b.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-b\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"message\",\"id\":\"sess-b-m1\",\"parentId\":null,\"timestamp\":\"2026-01-02T04:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"新会话\"}}\n{\"type\":\"message\",\"id\":\"sess-b-m2\",\"parentId\":\"sess-b-m1\",\"timestamp\":\"2026-01-02T04:01:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"答 新会话\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\a.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"sess-b\",\"cwd\":\"<root>/workspace\",\"worktree\":null,\"filePath\":\"<root>\\\\sessions\\\\b.jsonl\",\"messages\":[{\"role\":\"user\",\"content\":\"新会话\"},{\"role\":\"assistant\",\"content\":\"答 新会话\"}]}",
+        "tree": {
+          "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"message\",\"id\":\"sess-a-m1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"旧会话\"}}\n{\"type\":\"message\",\"id\":\"sess-a-m2\",\"parentId\":\"sess-a-m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"答 旧会话\"}}\n",
+          "sessions/b.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-b\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"message\",\"id\":\"sess-b-m1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"新会话\"}}\n{\"type\":\"message\",\"id\":\"sess-b-m2\",\"parentId\":\"sess-b-m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"答 新会话\"}}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\b.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "switch.file-path-outside-sessions",
+      "method": "POST",
+      "path": "/session/switch",
+      "body": {
+        "filePath": "<root>/workspace/x.jsonl"
+      },
+      "tree": {
+        "workspace/x.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-x\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"message\",\"id\":\"sess-x-m1\",\"parentId\":null,\"timestamp\":\"2026-01-02T04:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"x\"}}\n{\"type\":\"message\",\"id\":\"sess-x-m2\",\"parentId\":\"sess-x-m1\",\"timestamp\":\"2026-01-02T04:01:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"答 x\"}}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"filePath must be a session file.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "switch.nested-file-path",
+      "method": "POST",
+      "path": "/session/switch",
+      "body": {
+        "filePath": "<root>/sessions/sub/b.jsonl"
+      },
+      "tree": {
+        "sessions/sub/b.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-b\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"message\",\"id\":\"sess-b-m1\",\"parentId\":null,\"timestamp\":\"2026-01-02T04:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"b\"}}\n{\"type\":\"message\",\"id\":\"sess-b-m2\",\"parentId\":\"sess-b-m1\",\"timestamp\":\"2026-01-02T04:01:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"答 b\"}}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"filePath must be a session file.\"}}",
+        "tree": {
+          "sessions/sub/b.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-b\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"message\",\"id\":\"sess-b-m1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"b\"}}\n{\"type\":\"message\",\"id\":\"sess-b-m2\",\"parentId\":\"sess-b-m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"答 b\"}}\n"
+        }
+      }
+    },
+    {
+      "name": "switch.missing-file",
+      "method": "POST",
+      "path": "/session/switch",
+      "body": {
+        "filePath": "<root>/sessions/nope.jsonl"
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"ENOENT: no such file or directory, open '<root>\\\\sessions\\\\nope.jsonl'\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "switch.invalid-session-file",
+      "method": "POST",
+      "path": "/session/switch",
+      "body": {
+        "filePath": "<root>/sessions/bad.jsonl"
+      },
+      "tree": {
+        "sessions/bad.jsonl": "{\"type\":\"message\",\"id\":\"x\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"Invalid session file: <root>\\\\sessions\\\\bad.jsonl\"}}",
+        "tree": {
+          "sessions/bad.jsonl": "{\"type\":\"message\",\"id\":\"x\"}\n"
+        }
+      }
+    },
+    {
+      "name": "switch.empty-file-path",
+      "method": "POST",
+      "path": "/session/switch",
+      "body": {
+        "filePath": "   "
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"filePath must be a session file.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "sessions-title.rename",
+      "method": "PUT",
+      "path": "/sessions/title",
+      "body": {
+        "filePath": "<root>/sessions/a.jsonl",
+        "title": "  新标题  "
+      },
+      "tree": {
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"message\",\"id\":\"sess-a-m1\",\"parentId\":null,\"timestamp\":\"2026-01-02T04:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"旧会话\"}}\n{\"type\":\"message\",\"id\":\"sess-a-m2\",\"parentId\":\"sess-a-m1\",\"timestamp\":\"2026-01-02T04:01:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"答 旧会话\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\a.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"title\":\"新标题\"}",
+        "tree": {
+          "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"message\",\"id\":\"sess-a-m1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"旧会话\"}}\n{\"type\":\"message\",\"id\":\"sess-a-m2\",\"parentId\":\"sess-a-m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"答 旧会话\"}}\n{\"type\":\"title\",\"id\":\"<entry-id>\",\"parentId\":\"sess-a-m2\",\"timestamp\":\"<timestamp>\",\"title\":\"新标题\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\a.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "sessions-title.clips-at-100",
+      "method": "PUT",
+      "path": "/sessions/title",
+      "body": {
+        "filePath": "<root>/sessions/a.jsonl",
+        "title": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字"
+      },
+      "tree": {
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"message\",\"id\":\"sess-a-m1\",\"parentId\":null,\"timestamp\":\"2026-01-02T04:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"旧会话\"}}\n{\"type\":\"message\",\"id\":\"sess-a-m2\",\"parentId\":\"sess-a-m1\",\"timestamp\":\"2026-01-02T04:01:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"答 旧会话\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\a.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"title\":\"字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字\"}",
+        "tree": {
+          "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"message\",\"id\":\"sess-a-m1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"旧会话\"}}\n{\"type\":\"message\",\"id\":\"sess-a-m2\",\"parentId\":\"sess-a-m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"答 旧会话\"}}\n{\"type\":\"title\",\"id\":\"<entry-id>\",\"parentId\":\"sess-a-m2\",\"timestamp\":\"<timestamp>\",\"title\":\"字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\a.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "sessions-title.empty-title",
+      "method": "PUT",
+      "path": "/sessions/title",
+      "body": {
+        "filePath": "<root>/sessions/a.jsonl",
+        "title": "   "
+      },
+      "tree": {
+        "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"message\",\"id\":\"sess-a-m1\",\"parentId\":null,\"timestamp\":\"2026-01-02T04:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"旧会话\"}}\n{\"type\":\"message\",\"id\":\"sess-a-m2\",\"parentId\":\"sess-a-m1\",\"timestamp\":\"2026-01-02T04:01:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"答 旧会话\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\a.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"title must be a non-empty string.\"}}",
+        "tree": {
+          "sessions/a.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-a\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"message\",\"id\":\"sess-a-m1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"旧会话\"}}\n{\"type\":\"message\",\"id\":\"sess-a-m2\",\"parentId\":\"sess-a-m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"答 旧会话\"}}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\a.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "sessions-title.bad-file-path",
+      "method": "PUT",
+      "path": "/sessions/title",
+      "body": {
+        "filePath": "<root>/workspace/a.jsonl",
+        "title": "x"
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"filePath must be a session file.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "sessions-title.missing-file",
+      "method": "PUT",
+      "path": "/sessions/title",
+      "body": {
+        "filePath": "<root>/sessions/nope.jsonl",
+        "title": "x"
+      },
+      "tree": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"rename_failed\",\"message\":\"ENOENT: no such file or directory, open '<root>\\\\sessions\\\\nope.jsonl'\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "session-new.explicit-cwd",
+      "method": "POST",
+      "path": "/session/new",
+      "body": {
+        "cwd": "<root>/workspace"
+      },
+      "tree": {},
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"<uuid>\",\"cwd\":\"<root>\\\\workspace\",\"filePath\":\"<root>\\\\sessions\\\\<stamp>_<root>-workspace.jsonl\",\"messages\":[]}",
+        "tree": {
+          "sessions/<stamp>_<root>-workspace.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<uuid>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"<timestamp>\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\<stamp>_<root>-workspace.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "session-new.defaults-to-workspace",
+      "method": "POST",
+      "path": "/session/new",
+      "body": {},
+      "tree": {},
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"<uuid>\",\"cwd\":\"<root>\\\\workspace\",\"filePath\":\"<root>\\\\sessions\\\\<stamp>_<root>-workspace.jsonl\",\"messages\":[]}",
+        "tree": {
+          "sessions/<stamp>_<root>-workspace.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<uuid>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"<timestamp>\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\<stamp>_<root>-workspace.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "session-new.approval-mode",
+      "method": "POST",
+      "path": "/session/new",
+      "body": {
+        "cwd": "<root>/workspace",
+        "approvalMode": "read-only"
+      },
+      "tree": {},
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"<uuid>\",\"cwd\":\"<root>\\\\workspace\",\"filePath\":\"<root>\\\\sessions\\\\<stamp>_<root>-workspace.jsonl\",\"messages\":[]}",
+        "tree": {
+          "sessions/<stamp>_<root>-workspace.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<uuid>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"session_settings\",\"id\":\"<entry-id>\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"approvalMode\":\"read-only\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\<stamp>_<root>-workspace.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "session-new.approval-mode-default",
+      "method": "POST",
+      "path": "/session/new",
+      "body": {
+        "cwd": "<root>/workspace",
+        "approvalMode": "default"
+      },
+      "tree": {},
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"<uuid>\",\"cwd\":\"<root>\\\\workspace\",\"filePath\":\"<root>\\\\sessions\\\\<stamp>_<root>-workspace.jsonl\",\"messages\":[]}",
+        "tree": {
+          "sessions/<stamp>_<root>-workspace.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<uuid>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"session_settings\",\"id\":\"<entry-id>\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"approvalMode\":\"ask\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\<stamp>_<root>-workspace.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "session-new.bad-approval-mode",
+      "method": "POST",
+      "path": "/session/new",
+      "body": {
+        "cwd": "<root>/workspace",
+        "approvalMode": "yolo"
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"approvalMode must be \\\"read-only\\\", \\\"ask\\\", \\\"auto\\\", or \\\"full\\\", got yolo\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "export.json",
+      "method": "POST",
+      "path": "/session/export",
+      "body": {
+        "filePath": "<root>/sessions/rich.jsonl",
+        "format": "json"
+      },
+      "tree": {
+        "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"2026-01-02T03:05:00.000Z\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"2026-01-02T03:06:00.000Z\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-02T03:07:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-02T03:08:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-02T03:09:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"2026-01-02T03:11:00.000Z\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"2026-01-02T03:12:00.000Z\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-02T03:13:00.000Z\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"2026-01-02T03:14:00.000Z\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"2026-01-02T03:15:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-02T03:16:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"2026-01-02T03:17:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\n  \"format\": \"meowcode.session.export\",\n  \"version\": 1,\n  \"exportedAt\": \"<timestamp>\",\n  \"session\": {\n    \"id\": \"sess-export\",\n    \"title\": \"导出用的会话\",\n    \"cwd\": \"<root>/workspace\",\n    \"createdAt\": \"<timestamp>\",\n    \"messageCount\": 4,\n    \"providerId\": \"deepseek\",\n    \"model\": \"deepseek-chat\"\n  },\n  \"usage\": {\n    \"inputTokens\": 10,\n    \"outputTokens\": 20,\n    \"cacheReadTokens\": 3,\n    \"cacheWriteTokens\": 4\n  },\n  \"turns\": [\n    {\n      \"index\": 1,\n      \"turnId\": \"turn-1\",\n      \"startedAt\": \"<timestamp>\",\n      \"items\": [\n        {\n          \"kind\": \"user\",\n          \"at\": \"<timestamp>\",\n          \"text\": \"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\",\n          \"images\": [\n            {\n              \"mimeType\": \"image/png\",\n              \"file\": \"sess-export/m1-0.png\"\n            }\n          ],\n          \"documents\": [\n            {\n              \"mimeType\": \"application/pdf\",\n              \"file\": \"sess-export/m1-1.pdf\",\n              \"name\": \"说明.pdf\"\n            }\n          ]\n        },\n        {\n          \"kind\": \"assistant\",\n          \"at\": \"<timestamp>\",\n          \"text\": \"读一下文件。\",\n          \"toolCalls\": [\n            {\n              \"callId\": \"call-1\",\n              \"tool\": \"read_file\",\n              \"input\": {\n                \"path\": \"a.txt\"\n              },\n              \"output\": \"file body\",\n              \"ok\": true\n            },\n            {\n              \"callId\": \"call-2\",\n              \"tool\": \"run_command\",\n              \"input\": \"not json\",\n              \"output\": \"denied\",\n              \"ok\": true\n            }\n          ],\n          \"thinking\": \"先确认文件存在\"\n        },\n        {\n          \"kind\": \"tool\",\n          \"at\": \"<timestamp>\",\n          \"call\": {\n            \"callId\": \"call-1\",\n            \"tool\": \"read_file\",\n            \"input\": {\n              \"path\": \"a.txt\"\n            },\n            \"output\": \"file body\",\n            \"ok\": true\n          }\n        },\n        {\n          \"kind\": \"approval\",\n          \"at\": \"<timestamp>\",\n          \"callId\": \"call-2\",\n          \"tool\": \"run_command\",\n          \"approved\": false,\n          \"reason\": \"不许跑\"\n        },\n        {\n          \"kind\": \"tool\",\n          \"at\": \"<timestamp>\",\n          \"call\": {\n            \"callId\": \"call-2\",\n            \"tool\": \"run_command\",\n            \"input\": \"not json\",\n            \"output\": \"denied\",\n            \"ok\": true\n          }\n        },\n        {\n          \"kind\": \"assistant\",\n          \"at\": \"<timestamp>\",\n          \"text\": \"第一轮结束\",\n          \"toolCalls\": []\n        }\n      ],\n      \"usage\": {\n        \"inputTokens\": 10,\n        \"outputTokens\": 20,\n        \"cacheReadTokens\": 3,\n        \"cacheWriteTokens\": 4\n      },\n      \"status\": \"aborted\",\n      \"error\": \"boom\",\n      \"endedAt\": \"<timestamp>\"\n    }\n  ],\n  \"loose\": {\n    \"index\": 0,\n    \"items\": [\n      {\n        \"kind\": \"assistant\",\n        \"at\": \"<timestamp>\",\n        \"text\": \"游离的一条\",\n        \"toolCalls\": []\n      }\n    ]\n  },\n  \"compactions\": [\n    {\n      \"messageIndex\": 4,\n      \"summary\": \"旧摘要\",\n      \"status\": \"completed\"\n    }\n  ],\n  \"checkpoints\": [\n    {\n      \"id\": \"c1\",\n      \"label\": \"改文件前\",\n      \"auto\": true,\n      \"timestamp\": \"<timestamp>\",\n      \"fileChanges\": [\n        \"a.txt\",\n        \"b.txt\"\n      ]\n    }\n  ]\n}\n",
+        "tree": {
+          "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"<timestamp>\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"<timestamp>\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"<timestamp>\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"<timestamp>\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"<timestamp>\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "export.markdown",
+      "method": "POST",
+      "path": "/session/export",
+      "body": {
+        "filePath": "<root>/sessions/rich.jsonl",
+        "format": "markdown"
+      },
+      "tree": {
+        "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"2026-01-02T03:05:00.000Z\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"2026-01-02T03:06:00.000Z\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-02T03:07:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-02T03:08:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-02T03:09:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"2026-01-02T03:11:00.000Z\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"2026-01-02T03:12:00.000Z\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-02T03:13:00.000Z\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"2026-01-02T03:14:00.000Z\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"2026-01-02T03:15:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-02T03:16:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"2026-01-02T03:17:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "# 导出用的会话\n\n- Session ID: `sess-export`\n- Workspace: `<root>/workspace`\n- Created: <timestamp>\n- Messages: 4\n- Model: `deepseek / deepseek-chat`\n- Usage: in 10 · out 20 · cache read 3 · cache write 4\n- Exported: <timestamp>\n- Source: `<root>\\sessions\\rich.jsonl`\n\n---\n\n> **Turn status**: aborted — boom\n\n> 先看 a.txt\n> &lt;details>用户正文里的标签&lt;/details>\n> ```js\n> const a = 1;\n> ```\n\n![image](sess-export/m1-0.png)\n\n*Document: 说明.pdf*\n\n<details>\n<summary>Thinking</summary>\n\n先确认文件存在\n\n</details>\n\n读一下文件。\n\n> **Approval**: `run_command` → denied (不许跑)\n\n第一轮结束\n\n<details>\n<summary>Tool calls ×2 · read_file, run_command</summary>\n\n#### 1. `read_file`\n\n**Input**\n\n```json\n{\n  \"path\": \"a.txt\"\n}\n```\n\n**Result**\n\n```text\nfile body\n```\n\n#### 2. `run_command`\n\n**Input**\n\n```json\n\"not json\"\n```\n\n**Result**\n\n```text\ndenied\n```\n\n</details>\n\n---\n\n游离的一条\n\n---\n\n> **Checkpoint** — 改文件前 · <timestamp>\n\n- `a.txt`\n- `b.txt`\n\n---\n\n<details>\n<summary>Compactions ×1</summary>\n\n### Compaction 1\n\n旧摘要\n\n</details>\n",
+        "tree": {
+          "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"<timestamp>\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"<timestamp>\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"<timestamp>\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"<timestamp>\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"<timestamp>\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "export.markdown-no-thinking-no-tools-clipped",
+      "method": "POST",
+      "path": "/session/export",
+      "body": {
+        "filePath": "<root>/sessions/rich.jsonl",
+        "format": "markdown",
+        "includeThinking": false,
+        "includeTools": false,
+        "inlineImages": false,
+        "maxToolOutput": 5
+      },
+      "tree": {
+        "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"2026-01-02T03:05:00.000Z\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"2026-01-02T03:06:00.000Z\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-02T03:07:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-02T03:08:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-02T03:09:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"2026-01-02T03:11:00.000Z\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"2026-01-02T03:12:00.000Z\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-02T03:13:00.000Z\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"2026-01-02T03:14:00.000Z\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"2026-01-02T03:15:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-02T03:16:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"2026-01-02T03:17:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "# 导出用的会话\n\n- Session ID: `sess-export`\n- Workspace: `<root>/workspace`\n- Created: <timestamp>\n- Messages: 4\n- Model: `deepseek / deepseek-chat`\n- Usage: in 10 · out 20 · cache read 3 · cache write 4\n- Exported: <timestamp>\n- Source: `<root>\\sessions\\rich.jsonl`\n\n---\n\n> **Turn status**: aborted — boom\n\n> 先看 a.txt\n> &lt;details>用户正文里的标签&lt;/details>\n> ```js\n> const a = 1;\n> ```\n\n![image](assets/sess-export/m1-0.png)\n\n*Document: 说明.pdf*\n\n读一下文件。\n\n> **Approval**: `run_command` → denied (不许跑)\n\n第一轮结束\n\n---\n\n游离的一条\n\n---\n\n> **Checkpoint** — 改文件前 · <timestamp>\n\n- `a.txt`\n- `b.txt`\n\n---\n\n<details>\n<summary>Compactions ×1</summary>\n\n### Compaction 1\n\n旧摘要\n\n</details>\n",
+        "tree": {
+          "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"<timestamp>\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"<timestamp>\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"<timestamp>\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"<timestamp>\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"<timestamp>\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "export.html",
+      "method": "POST",
+      "path": "/session/export",
+      "body": {
+        "filePath": "<root>/sessions/rich.jsonl",
+        "format": "html"
+      },
+      "tree": {
+        "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"2026-01-02T03:05:00.000Z\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"2026-01-02T03:06:00.000Z\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-02T03:07:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-02T03:08:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-02T03:09:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"2026-01-02T03:11:00.000Z\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"2026-01-02T03:12:00.000Z\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-02T03:13:00.000Z\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"2026-01-02T03:14:00.000Z\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"2026-01-02T03:15:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-02T03:16:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"2026-01-02T03:17:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>导出用的会话</title>\n<style>\n  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1f2328; --muted: #6b7280; --border: #e5e7eb; --card: #f6f7f9; --user: #eef4ff; }\n  @media (prefers-color-scheme: dark) { :root { --bg: #16181d; --fg: #e6e8eb; --muted: #9aa1ab; --border: #2b2f36; --card: #1d2026; --user: #1e2735; } }\n  body { margin: 0; padding: 32px 20px 64px; background: var(--bg); color: var(--fg);\n         font: 15px/1.7 -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif; }\n  main { max-width: 860px; margin: 0 auto; }\n  h1 { font-size: 22px; margin: 0 0 16px; }\n  ul.meta { list-style: none; padding: 14px 16px; margin: 0 0 24px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }\n  ul.meta li { display: flex; gap: 12px; font-size: 13px; }\n  ul.meta .k { color: var(--muted); min-width: 92px; }\n  ul.meta .v { word-break: break-all; }\n  .turn { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; }\n  .user { background: var(--user); border-radius: 10px; padding: 10px 14px; margin: 12px 0; }\n  .assistant { margin: 12px 0; white-space: pre-wrap; }\n  .thinking pre, .tool pre { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 12.5px; }\n  details { margin: 10px 0; }\n  summary { cursor: pointer; color: var(--muted); font-size: 13px; }\n  .tool { margin: 10px 0; }\n  .tool .result { max-height: 360px; }\n  .approval, .status { color: var(--muted); font-size: 13px; margin: 8px 0; }\n  img { max-width: 100%; border-radius: 8px; margin: 8px 0; }\n  code { font-family: ui-monospace, Consolas, monospace; }\n</style>\n</head>\n<body>\n<main>\n<h1>导出用的会话</h1>\n<ul class=\"meta\"><li><span class=\"k\">Session ID</span><span class=\"v\">sess-export</span></li><li><span class=\"k\">Workspace</span><span class=\"v\"><root>/workspace</span></li><li><span class=\"k\">Created</span><span class=\"v\"><timestamp></span></li><li><span class=\"k\">Messages</span><span class=\"v\">4</span></li><li><span class=\"k\">Model</span><span class=\"v\">deepseek / deepseek-chat</span></li><li><span class=\"k\">Exported</span><span class=\"v\"><timestamp></span></li></ul>\n<section class=\"turn\"><div class=\"status\">Turn status: aborted — boom</div><div class=\"user\">先看 a.txt<br>&lt;details&gt;用户正文里的标签&lt;/details&gt;<br>```js<br>const a = 1;</div>\n<img alt=\"image\" src=\"sess-export/m1-0.png\">\n<details class=\"thinking\"><summary>Thinking</summary><pre>先确认文件存在</pre></details>\n<div class=\"assistant\">读一下文件。</div>\n<div class=\"approval\">Approval: <code>run_command</code> → denied (不许跑)</div>\n<div class=\"assistant\">第一轮结束</div>\n<details class=\"tools\"><summary>Tool calls ×2 · read_file, run_command</summary><div class=\"tool\"><strong>1. <code>read_file</code></strong><pre>{\n  &quot;path&quot;: &quot;a.txt&quot;\n}</pre><pre class=\"result\">file body</pre></div><div class=\"tool\"><strong>2. <code>run_command</code></strong><pre>&quot;not json&quot;</pre><pre class=\"result\">denied</pre></div></details></section>\n<section class=\"turn\"><div class=\"assistant\">游离的一条</div></section>\n</main>\n</body>\n</html>\n",
+        "tree": {
+          "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"<timestamp>\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"<timestamp>\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"<timestamp>\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"<timestamp>\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"<timestamp>\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "export.defaults-to-markdown",
+      "method": "POST",
+      "path": "/session/export",
+      "body": {
+        "filePath": "<root>/sessions/rich.jsonl"
+      },
+      "tree": {
+        "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-02T03:04:05.000Z\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"2026-01-02T03:05:00.000Z\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"2026-01-02T03:06:00.000Z\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-02T03:07:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-02T03:08:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-02T03:09:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"2026-01-02T03:10:00.000Z\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"2026-01-02T03:11:00.000Z\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"2026-01-02T03:12:00.000Z\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"2026-01-02T03:13:00.000Z\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"2026-01-02T03:14:00.000Z\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"2026-01-02T03:15:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"2026-01-02T03:16:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"2026-01-02T03:17:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"2026-01-02T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "text/markdown; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "# 导出用的会话\n\n- Session ID: `sess-export`\n- Workspace: `<root>/workspace`\n- Created: <timestamp>\n- Messages: 4\n- Model: `deepseek / deepseek-chat`\n- Usage: in 10 · out 20 · cache read 3 · cache write 4\n- Exported: <timestamp>\n- Source: `<root>\\sessions\\rich.jsonl`\n\n---\n\n> **Turn status**: aborted — boom\n\n> 先看 a.txt\n> &lt;details>用户正文里的标签&lt;/details>\n> ```js\n> const a = 1;\n> ```\n\n![image](sess-export/m1-0.png)\n\n*Document: 说明.pdf*\n\n<details>\n<summary>Thinking</summary>\n\n先确认文件存在\n\n</details>\n\n读一下文件。\n\n> **Approval**: `run_command` → denied (不许跑)\n\n第一轮结束\n\n<details>\n<summary>Tool calls ×2 · read_file, run_command</summary>\n\n#### 1. `read_file`\n\n**Input**\n\n```json\n{\n  \"path\": \"a.txt\"\n}\n```\n\n**Result**\n\n```text\nfile body\n```\n\n#### 2. `run_command`\n\n**Input**\n\n```json\n\"not json\"\n```\n\n**Result**\n\n```text\ndenied\n```\n\n</details>\n\n---\n\n游离的一条\n\n---\n\n> **Checkpoint** — 改文件前 · <timestamp>\n\n- `a.txt`\n- `b.txt`\n\n---\n\n<details>\n<summary>Compactions ×1</summary>\n\n### Compaction 1\n\n旧摘要\n\n</details>\n",
+        "tree": {
+          "sessions/rich.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"sess-export\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"<timestamp>\"}\n{\"type\":\"title\",\"id\":\"title1\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"导出用的会话\"}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"title1\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"providerId\":\"deepseek\",\"model\":\"deepseek-chat\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"t1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"先看 a.txt\\n<details>用户正文里的标签</details>\\n```js\\nconst a = 1;\"},\"imageRefs\":[{\"file\":\"sess-export/m1-0.png\",\"mimeType\":\"image/png\"}],\"documentRefs\":[{\"file\":\"sess-export/m1-1.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"说明.pdf\"}]}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"读一下文件。\",\"reasoning\":\"先确认文件存在\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"not json\"}}]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-1\",\"name\":\"read_file\",\"content\":\"file body\"}}\n{\"type\":\"approval\",\"id\":\"a1\",\"parentId\":\"m3\",\"timestamp\":\"<timestamp>\",\"callId\":\"call-2\",\"tool\":\"run_command\",\"approved\":false,\"reason\":\"不许跑\"}\n{\"type\":\"message\",\"id\":\"m3b\",\"parentId\":\"a1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"call-2\",\"name\":\"run_command\",\"content\":\"denied\"}}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"m3b\",\"timestamp\":\"<timestamp>\",\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}\n{\"type\":\"checkpoint\",\"id\":\"c1\",\"parentId\":\"u1\",\"timestamp\":\"<timestamp>\",\"label\":\"改文件前\",\"auto\":true,\"fileChanges\":[\"a.txt\",\"b.txt\"]}\n{\"type\":\"compaction_summary\",\"id\":\"cs1\",\"parentId\":\"c1\",\"timestamp\":\"<timestamp>\",\"summary\":\"旧摘要\"}\n{\"type\":\"compaction_end\",\"id\":\"ce1\",\"parentId\":\"cs1\",\"timestamp\":\"<timestamp>\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m4\",\"parentId\":\"ce1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"第一轮结束\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m4\",\"timestamp\":\"<timestamp>\",\"turnId\":\"turn-1\",\"status\":\"aborted\",\"error\":\"boom\"}\n{\"type\":\"message\",\"id\":\"loose1\",\"parentId\":\"te1\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"游离的一条\"}}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>\\\\sessions\\\\rich.jsonl\",\"updatedAt\":\"<timestamp>\"}"
+        }
+      }
+    },
+    {
+      "name": "export.missing-file",
+      "method": "POST",
+      "path": "/session/export",
+      "body": {
+        "filePath": "<root>/sessions/nope.jsonl",
+        "format": "json"
+      },
+      "tree": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"export_failed\",\"message\":\"ENOENT: no such file or directory, open '<root>\\\\sessions\\\\nope.jsonl'\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "export.bad-file-path",
+      "method": "POST",
+      "path": "/session/export",
+      "body": {
+        "filePath": "<root>/workspace/rich.jsonl",
+        "format": "json"
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"filePath must be a session file.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "answer.no-pending-ask",
+      "method": "POST",
+      "path": "/session/answer",
+      "body": {
+        "callId": "call-1",
+        "answers": [
+          "甲",
+          "乙"
+        ]
+      },
+      "tree": {},
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"success\":true,\"handled\":false}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "answer.single-answer",
+      "method": "POST",
+      "path": "/session/answer",
+      "body": {
+        "callId": "call-1",
+        "answer": "甲"
+      },
+      "tree": {},
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"success\":true,\"handled\":false}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "answer.missing-call-id",
+      "method": "POST",
+      "path": "/session/answer",
+      "body": {
+        "answers": []
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"callId is required\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "queue-remove.blank-id",
+      "method": "POST",
+      "path": "/session/queue/remove",
+      "body": {
+        "id": "  "
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"id must be a non-empty string\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "queue-remove.unknown-id",
+      "method": "POST",
+      "path": "/session/queue/remove",
+      "body": {
+        "id": "q1"
+      },
+      "tree": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_queued\",\"message\":\"Queued prompt not found.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "queue-remove.unknown-session",
+      "method": "POST",
+      "path": "/session/queue/remove",
+      "body": {
+        "id": "q1",
+        "sessionId": "ghost"
+      },
+      "tree": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"session_not_found\",\"message\":\"That session is not running.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "queue-reorder.bad-before-id",
+      "method": "POST",
+      "path": "/session/queue/reorder",
+      "body": {
+        "id": "q1",
+        "beforeId": 5
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"beforeId must be a string or null\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "queue-reorder.unknown-id",
+      "method": "POST",
+      "path": "/session/queue/reorder",
+      "body": {
+        "id": "q1",
+        "beforeId": null
+      },
+      "tree": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_queued\",\"message\":\"Queued prompt not found.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "queue-edit.blank-message",
+      "method": "POST",
+      "path": "/session/queue/edit",
+      "body": {
+        "id": "q1",
+        "message": "  "
+      },
+      "tree": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"message must be a non-empty string\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "queue-edit.unknown-id",
+      "method": "POST",
+      "path": "/session/queue/edit",
+      "body": {
+        "id": "q1",
+        "message": "改一下"
+      },
+      "tree": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_queued\",\"message\":\"Queued prompt not found.\"}}",
+        "tree": {}
+      }
+    }
+  ]
+}

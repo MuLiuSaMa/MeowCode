@@ -1,0 +1,4 @@
+{
+  "resultText": "--- a/a.txt\n+++ b/a.txt\n@@\n  one\n- two\n+ ",
+  "throws": false
+}

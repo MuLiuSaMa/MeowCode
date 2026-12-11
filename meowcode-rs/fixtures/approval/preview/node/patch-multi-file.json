@@ -1,0 +1,4 @@
+{
+  "resultText": "--- /dev/null\n+++ b/d.txt\n@@\n+ d\n--- a/a.txt\n+++ b/a.txt\n@@\n- a\n+ A",
+  "throws": false
+}

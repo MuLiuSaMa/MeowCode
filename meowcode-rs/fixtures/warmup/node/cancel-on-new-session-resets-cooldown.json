@@ -1,0 +1,85 @@
+{
+  "sessionId": "00001915-0000-4000-8000-000000000000",
+  "systemMessages": [
+    {
+      "role": "system",
+      "content": "SYSTEM PROMPT"
+    }
+  ],
+  "steps": [
+    {
+      "op": "usage",
+      "sessionId": "00001878-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001878-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001878-0000-4000-8000-000000000000\",\"phase\":\"failed\",\"error\":\"Provider request failed (401): down-1\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98191
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "cancel",
+      "sessionId": "00001878-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001878-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001878-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001878-0000-4000-8000-000000000000\",\"phase\":\"failed\",\"error\":\"Provider request failed (401): down-2\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98257
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "cancel",
+      "sessionId": "00001878-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "new-session",
+      "sessionId": "00001878-0000-4000-8000-000000000000",
+      "nextSessionId": "00001915-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001915-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001915-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001915-0000-4000-8000-000000000000\",\"phase\":\"completed\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98191
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "take",
+      "sessionId": "00001915-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": {
+        "summary": "NEW-SESSION-WARM",
+        "prefixLength": 1
+      }
+    }
+  ]
+}

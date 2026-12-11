@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"action\":\"allow\",\"rule\":{\"id\":\"allow-git\",\"action\":\"allow\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"git\"}}}",
+  "throws": false
+}

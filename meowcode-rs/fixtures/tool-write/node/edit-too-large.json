@@ -1,0 +1,19 @@
+{
+  "name": "edit-too-large",
+  "tool": "edit_file",
+  "result": {
+    "output": "big.txt is 4194305 bytes, above the 4194304-byte limit these tools will rewrite in full. Read the part you need with read_file offset/limit.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "big.txt": {
+        "$fill": {
+          "byte": 97,
+          "size": 4194305
+        }
+      }
+    }
+  }
+}

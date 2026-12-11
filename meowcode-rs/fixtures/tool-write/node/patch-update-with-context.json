@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-with-context",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKQkVUQQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

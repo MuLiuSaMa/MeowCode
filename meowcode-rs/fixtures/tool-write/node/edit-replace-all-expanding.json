@@ -1,0 +1,14 @@
+{
+  "name": "edit-replace-all-expanding",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.txt (3 replacements)\n--- a/a.txt\n+++ b/a.txt\n- x-x-x\n+ xx-xx-xx\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "eHgteHgteHgK"
+    }
+  }
+}

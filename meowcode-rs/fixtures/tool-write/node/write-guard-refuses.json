@@ -1,0 +1,14 @@
+{
+  "name": "write-guard-refuses",
+  "tool": "write_file",
+  "result": {
+    "output": "write_file refused: this rewrite only changes 2% of 50 lines. Use edit_file or multi_edit instead — they cost a fraction of the tokens. If a full rewrite is really intended, call write_file again with force: true.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5CmxpbmUgNDAKbGluZSA0MQpsaW5lIDQyCmxpbmUgNDMKbGluZSA0NApsaW5lIDQ1CmxpbmUgNDYKbGluZSA0NwpsaW5lIDQ4CmxpbmUgNDk="
+    }
+  }
+}

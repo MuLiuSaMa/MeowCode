@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "mcp",
+        "name": "local-tool"
+      },
+      {
+        "group": "mcp",
+        "name": "remote-tool"
+      },
+      {
+        "group": "tasks",
+        "name": "接入音乐歌单接口",
+        "key": "opencode-chat:ses_oc1"
+      }
+    ]
+  }
+}

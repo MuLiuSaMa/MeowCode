@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"isRepo\":true,\"root\":\"<root>\\\\repo\",\"name\":\"repo\",\"branch\":\"main\",\"detached\":false,\"ahead\":0,\"behind\":0,\"staged\":[],\"unstaged\":[{\"path\":\"blob.bin\",\"index\":null,\"worktree\":\"modified\",\"added\":0,\"removed\":0,\"binary\":true}],\"conflicted\":[],\"stagedCount\":0,\"unstagedCount\":1,\"conflictedCount\":0,\"addedTotal\":0,\"removedTotal\":0}"
+    }
+  ],
+  "shas": {}
+}

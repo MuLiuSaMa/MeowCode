@@ -1,0 +1,23 @@
+{
+  "commands": [
+    {
+      "name": "alpha",
+      "source": "user"
+    },
+    {
+      "name": "beta",
+      "description": "Beta",
+      "source": "project"
+    },
+    {
+      "name": "beta",
+      "description": "Plugin beta",
+      "source": "plugin:p1"
+    },
+    {
+      "name": "plugin-cmd",
+      "description": "Plugin cmd",
+      "source": "plugin:p1"
+    }
+  ]
+}

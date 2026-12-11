@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-at-end-of-file",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQplcHNpbG9uCg=="
+    }
+  }
+}

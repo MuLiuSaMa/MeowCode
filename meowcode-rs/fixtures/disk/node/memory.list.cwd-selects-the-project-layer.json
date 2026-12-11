@@ -1,0 +1,31 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "user": [
+      {
+        "name": "shared",
+        "description": "user 层",
+        "created": null,
+        "mtime": "<mtime>"
+      }
+    ],
+    "project": [
+      {
+        "name": "other-ws",
+        "description": "另一个工作区",
+        "created": null,
+        "mtime": "<mtime>"
+      }
+    ]
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "- [shared](shared.md) — user 层",
+    ".meowcode/memory/shared.md": "---\ndescription: user 层\n---\n",
+    "other-workspace/.meowcode/memory/MEMORY.md": "- [other-ws](other-ws.md) — 另一个工作区",
+    "other-workspace/.meowcode/memory/other-ws.md": "---\ndescription: 另一个工作区\n---\n",
+    "workspace/.meowcode/memory/MEMORY.md": "- [default-ws](default-ws.md) — 默认工作区",
+    "workspace/.meowcode/memory/default-ws.md": "---\ndescription: 默认工作区\n---\n"
+  }
+}

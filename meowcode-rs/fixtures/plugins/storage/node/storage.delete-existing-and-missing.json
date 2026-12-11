@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "op": "delete"
+    },
+    {
+      "op": "delete"
+    },
+    {
+      "op": "get",
+      "found": true,
+      "value": 1
+    }
+  ],
+  "tree": {
+    ".meowcode/plugin-data/demo.json": "{\n  \"keep\": 1\n}"
+  }
+}

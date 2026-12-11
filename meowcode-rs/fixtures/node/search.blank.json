@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "query": "",
+    "hits": [],
+    "scanned": 0,
+    "skipped": 0,
+    "reindexed": 0,
+    "truncated": false
+  }
+}

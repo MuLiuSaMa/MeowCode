@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    "sessions/2026-10-06T03-13-39-000Z_<root>-workspace.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<id-0>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-10-06T03:13:39.000Z\",\"description\":\"codex:01a10f32-a629-7053-8743-14fe151203fa\"}\n{\"type\":\"title\",\"id\":\"<id-1>\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"Codex session 01a10f32\"}\n{\"type\":\"message\",\"id\":\"<id-2>\",\"parentId\":\"<id-1>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"从 Codex 导入的会话（正文未能解析）。\\n\\n标题：Codex session 01a10f32\\n时间：2026-10-06T03:13:39.000Z\\n来源文件：rollout-2026-10-06T11-13-39-01a10f32-a629-7053-8743-14fe151203fa.jsonl.zst\"}}\n",
+    "sessions/index.json": "{\"version\":1,\"files\":{\"2026-10-06T03-13-39-000Z_<root>-workspace.jsonl\":{\"id\":\"<id-0>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-10-06T03:13:39.000Z\",\"updatedAt\":\"<updatedAt>\",\"title\":\"Codex session 01a10f32\",\"messageCount\":1,\"size\":750,\"mtimeMs\":<mtimeMs>}}}"
+  }
+}

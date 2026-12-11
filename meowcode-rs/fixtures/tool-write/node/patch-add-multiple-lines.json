@@ -1,0 +1,14 @@
+{
+  "name": "patch-add-multiple-lines",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nadded new.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "new.txt": "b25lCnR3bwp0aHJlZQo="
+    }
+  }
+}

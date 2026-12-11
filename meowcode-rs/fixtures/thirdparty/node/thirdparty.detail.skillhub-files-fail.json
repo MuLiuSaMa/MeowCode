@@ -1,0 +1,38 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"skillhub-beta\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"Beta\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"beta\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"iconUrl\":\"https://api.skillhub.cn/icons/beta.png\",\"installed\":false}}",
+      "body": {
+        "item": {
+          "id": "skillhub-beta",
+          "type": "skill",
+          "channel": "thirdparty",
+          "name": "Beta",
+          "description": "Beta skill summary",
+          "category": "第三方",
+          "source": "skillhub",
+          "upstream": "skillhub",
+          "slug": "beta",
+          "tags": [],
+          "version": "2.0.0",
+          "entry": "",
+          "entryKind": "dir",
+          "downloads": 200,
+          "updatedAt": 1700000100,
+          "iconUrl": "https://api.skillhub.cn/icons/beta.png",
+          "installed": false
+        }
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://api.skillhub.cn/api/v1/skills/beta",
+    "https://api.skillhub.cn/api/v1/skills/beta/files",
+    "https://api.skillhub.cn/api/v1/skills/beta/files",
+    "https://api.skillhub.cn/api/v1/skills/beta/files",
+    "https://api.skillhub.cn/api/v1/skills/beta/files"
+  ]
+}

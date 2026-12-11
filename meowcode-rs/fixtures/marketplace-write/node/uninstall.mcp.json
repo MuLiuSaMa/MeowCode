@@ -1,0 +1,16 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"uninstalled\":true}",
+      "body": {
+        "uninstalled": true
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"other\":{\"url\":\"https://mcp.example.com/other\"}}}"
+  }
+}

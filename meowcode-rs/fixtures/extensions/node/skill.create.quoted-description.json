@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"名称/介绍含有无法写入 frontmatter 的字符（引号或换行）\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

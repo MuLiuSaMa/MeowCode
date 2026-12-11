@@ -1,0 +1,16 @@
+{
+  "name": "multi-three-files",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit: 3 files updated\n- a.txt (1 replacement)\n- b.txt (1 replacement)\n- c.txt (1 replacement)\nFiles are up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QUxQSEEKYmV0YQpnYW1tYQpkZWx0YQo=",
+      "b.txt": "T05FCnR3bwp0aHJlZQo=",
+      "c.txt": "WAp5Cg=="
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "move-source-directory",
+  "tool": "move_file",
+  "result": {
+    "output": "move_file only moves files; directories are not supported.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [
+      "d"
+    ],
+    "files": {}
+  }
+}

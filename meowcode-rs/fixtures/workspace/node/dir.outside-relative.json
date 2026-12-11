@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 81,
+  "bodyText": "{\"error\":{\"code\":\"outside_workspace\",\"message\":\"Path is outside the workspace.\"}}"
+}

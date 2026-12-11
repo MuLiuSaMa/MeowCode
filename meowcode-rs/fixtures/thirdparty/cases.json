@@ -1,0 +1,2907 @@
+{
+  "token": "thirdparty-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "thirdparty.list.both-sources",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.clawhub-only",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "source": "clawhub"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.skillhub-only",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "source": "skillhub"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.invalid-source-is-ignored",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "source": "evil"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.query-search",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "query": "alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/search",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "results": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "downloads": 100,
+                      "updatedAt": 1700000000
+                    },
+                    {
+                      "slug": "external",
+                      "source": "github",
+                      "summary": "external",
+                      "downloads": 999
+                    },
+                    {
+                      "slug": "external2",
+                      "install": {
+                        "kind": "github"
+                      },
+                      "summary": "external",
+                      "downloads": 998
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50",
+              "keyword": "alpha"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 1
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.blank-query-is-ignored",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "query": "   "
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.clawhub-cursor",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "cursors": "{\"clawhub\":\"c2\"}"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha-2",
+                      "displayName": "Alpha 2",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads",
+              "cursor": "c2"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c3"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 1
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.skillhub-cursor",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "cursors": "{\"skillhub\":\"2\"}"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "2",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta-2",
+                        "name": "Beta 2",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.cursors-invalid-json",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "cursors": "not-json"
+          }
+        }
+      ],
+      "stub": {
+        "routes": []
+      }
+    },
+    {
+      "name": "thirdparty.list.cursors-null",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "cursors": "null"
+          }
+        }
+      ],
+      "stub": {
+        "routes": []
+      }
+    },
+    {
+      "name": "thirdparty.list.cursors-non-object",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "cursors": "\"abc\""
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.cursors-non-string-values",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "cursors": "{\"clawhub\":5,\"skillhub\":\"2\"}"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 1
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "2",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta-2",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.cache-hit",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        },
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.refresh-forces-a-refetch",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        },
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "refresh": "1"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.refresh-other-values-are-ignored",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        },
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "refresh": "0"
+          }
+        },
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "refresh": "true"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.cursor-bypasses-the-cache",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "source": "skillhub"
+          }
+        },
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "source": "skillhub",
+            "cursors": "{\"skillhub\":\"2\"}"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "2",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta-2",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.one-source-fails",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 500,
+                "text": "boom"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.all-sources-fail",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 500,
+                "text": "boom"
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 503,
+                "text": "boom"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.rate-limit-then-ok",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 429,
+                "text": "slow down"
+              },
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 1
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.skillhub-bad-payload",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 1,
+                  "message": "nope"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.icon-download-fails",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 404,
+                "text": "nope"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.icon-without-content-type",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png; charset=binary"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.installed-flag",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "tree": {
+        ".meowcode/skills/clawhub-alpha/SKILL.md": "---\nname: alpha\ndescription: x\n---\n# Alpha body"
+      },
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ],
+                  "nextCursor": "c2"
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100,
+                        "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                      }
+                    ],
+                    "total": 51
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/icons/beta.png",
+            "responses": [
+              {
+                "status": 200,
+                "base64": "iVBORw0KGgo=",
+                "headers": {
+                  "content-type": "image/png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.sort-ties-use-locale-compare",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "source": "skillhub"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "s1",
+                        "name": "alpha",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100
+                      },
+                      {
+                        "slug": "s2",
+                        "name": "Alpha",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100
+                      },
+                      {
+                        "slug": "s3",
+                        "name": "ALPHA",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100
+                      },
+                      {
+                        "slug": "s4",
+                        "name": "a_b",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100
+                      },
+                      {
+                        "slug": "s5",
+                        "name": "a-b",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100
+                      },
+                      {
+                        "slug": "s6",
+                        "name": "a1",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100
+                      },
+                      {
+                        "slug": "s7",
+                        "name": "a b",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100
+                      }
+                    ],
+                    "total": 7
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.filters-and-dedupes",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty",
+          "query": {
+            "source": "clawhub"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "  long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long end  ",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    },
+                    {
+                      "displayName": "No slug",
+                      "summary": "x"
+                    },
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha duplicate",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 999
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    },
+                    {
+                      "slug": "beta",
+                      "displayName": "Beta",
+                      "summary": "b",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": null
+                      },
+                      "updatedAt": null,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    },
+                    {
+                      "slug": "gamma",
+                      "displayName": "",
+                      "summary": "",
+                      "topics": "not-an-array",
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": ""
+                      }
+                    }
+                  ],
+                  "nextCursor": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.list.no-more-pages",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty"
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills",
+            "params": {
+              "limit": "50",
+              "sort": "downloads"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "items": [
+                    {
+                      "slug": "alpha",
+                      "displayName": "Alpha",
+                      "summary": "Alpha skill summary",
+                      "topics": [
+                        "dev",
+                        "tools"
+                      ],
+                      "stats": {
+                        "downloads": 100
+                      },
+                      "updatedAt": 1700000000,
+                      "latestVersion": {
+                        "version": "1.0.0"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/skills",
+            "params": {
+              "page": "1",
+              "pageSize": "50"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "code": 0,
+                  "data": {
+                    "skills": [
+                      {
+                        "slug": "beta",
+                        "name": "Beta",
+                        "summary": "Beta skill summary",
+                        "downloads": 200,
+                        "version": "2.0.0",
+                        "updated_at": 1700000100
+                      }
+                    ],
+                    "total": 1
+                  }
+                },
+                "delayMs": 40
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.clawhub",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "skill": {
+                    "slug": "alpha",
+                    "displayName": "Alpha",
+                    "summary": "Alpha skill summary",
+                    "description": "---\nname: alpha\ndescription: x\n---\n# Alpha body",
+                    "stats": {
+                      "downloads": 100
+                    }
+                  },
+                  "latestVersion": {
+                    "version": "1.0.0"
+                  },
+                  "owner": {
+                    "handle": "alice"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha/versions/1.0.0",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "version": {
+                    "version": "1.0.0",
+                    "files": [
+                      {
+                        "path": "SKILL.md",
+                        "size": 47,
+                        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+                      },
+                      {
+                        "path": "refs/a.md",
+                        "size": 3,
+                        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.clawhub-installed",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "tree": {
+        ".meowcode/skills/clawhub-alpha/SKILL.md": "---\nname: alpha\ndescription: x\n---\n# Alpha body"
+      },
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "skill": {
+                    "slug": "alpha",
+                    "displayName": "Alpha",
+                    "summary": "Alpha skill summary",
+                    "description": "---\nname: alpha\ndescription: x\n---\n# Alpha body",
+                    "stats": {
+                      "downloads": 100
+                    }
+                  },
+                  "latestVersion": {
+                    "version": "1.0.0"
+                  },
+                  "owner": {
+                    "handle": "alice"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha/versions/1.0.0",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "version": {
+                    "version": "1.0.0",
+                    "files": [
+                      {
+                        "path": "SKILL.md",
+                        "size": 47,
+                        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+                      },
+                      {
+                        "path": "refs/a.md",
+                        "size": 3,
+                        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.clawhub-without-description",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "skill": {
+                    "slug": "alpha",
+                    "displayName": "Alpha"
+                  },
+                  "latestVersion": {
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha/versions/1.0.0",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "version": {
+                    "version": "1.0.0",
+                    "files": [
+                      {
+                        "path": "SKILL.md",
+                        "size": 47,
+                        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+                      },
+                      {
+                        "path": "refs/a.md",
+                        "size": 3,
+                        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.skillhub",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "skillhub-beta"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/v1/skills/beta",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "skill": {
+                    "slug": "beta",
+                    "name": "Beta",
+                    "summary": "Beta skill summary",
+                    "downloads": 200,
+                    "version": "2.0.0",
+                    "updated_at": 1700000100,
+                    "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                  },
+                  "owner": {
+                    "handle": "bob"
+                  },
+                  "latestVersion": {
+                    "version": "2.0.0"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/v1/skills/beta/files",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "count": 2,
+                  "files": [
+                    {
+                      "path": "SKILL.md",
+                      "size": 10,
+                      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+                    },
+                    {
+                      "path": "docs/b.md",
+                      "size": 3,
+                      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/v1/skills/beta/file",
+            "params": {
+              "path": "SKILL.md"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "text": "---\nname: beta\ndescription: y\n---\n# Beta body"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.skillhub-without-skill-md",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "skillhub-beta"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/v1/skills/beta",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "skill": {
+                    "slug": "beta",
+                    "name": "Beta",
+                    "summary": "Beta skill summary",
+                    "downloads": 200,
+                    "version": "2.0.0",
+                    "updated_at": 1700000100,
+                    "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/v1/skills/beta/files",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "files": [
+                    {
+                      "path": "docs/b.md",
+                      "size": 3
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.skillhub-files-fail",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "skillhub-beta"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/v1/skills/beta",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "skill": {
+                    "slug": "beta",
+                    "name": "Beta",
+                    "summary": "Beta skill summary",
+                    "downloads": 200,
+                    "version": "2.0.0",
+                    "updated_at": 1700000100,
+                    "iconUrl": "https://api.skillhub.cn/icons/beta.png"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "api.skillhub.cn",
+            "path": "/api/v1/skills/beta/files",
+            "responses": [
+              {
+                "status": 500,
+                "text": "boom"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.missing-id",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail"
+        }
+      ],
+      "stub": {
+        "routes": []
+      }
+    },
+    {
+      "name": "thirdparty.detail.blank-id",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "   "
+          }
+        }
+      ],
+      "stub": {
+        "routes": []
+      }
+    },
+    {
+      "name": "thirdparty.detail.invalid-id",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "evil-skill"
+          }
+        }
+      ],
+      "stub": {
+        "routes": []
+      }
+    },
+    {
+      "name": "thirdparty.detail.invalid-slug",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-..evil"
+          }
+        }
+      ],
+      "stub": {
+        "routes": []
+      }
+    },
+    {
+      "name": "thirdparty.detail.not-found",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "latestVersion": {
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.upstream-500",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "responses": [
+              {
+                "status": 500,
+                "text": "boom"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.transport-failure",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "responses": [
+              {
+                "throw": "boom"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.ambiguous-owner",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "absent": [
+              "owner"
+            ],
+            "responses": [
+              {
+                "status": 409,
+                "json": {
+                  "code": "AMBIGUOUS_SKILL_SLUG",
+                  "matches": [
+                    {
+                      "ownerHandle": "alice"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "params": {
+              "owner": "alice"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "skill": {
+                    "slug": "alpha",
+                    "displayName": "Alpha",
+                    "summary": "Alpha skill summary",
+                    "description": "---\nname: alpha\ndescription: x\n---\n# Alpha body",
+                    "stats": {
+                      "downloads": 100
+                    }
+                  },
+                  "latestVersion": {
+                    "version": "1.0.0"
+                  },
+                  "owner": {
+                    "handle": "alice"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha/versions/1.0.0",
+            "params": {
+              "owner": "alice"
+            },
+            "responses": [
+              {
+                "status": 200,
+                "json": {
+                  "version": {
+                    "version": "1.0.0",
+                    "files": [
+                      {
+                        "path": "SKILL.md",
+                        "size": 47,
+                        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+                      },
+                      {
+                        "path": "refs/a.md",
+                        "size": 3,
+                        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.ambiguous-without-owner",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "absent": [
+              "owner"
+            ],
+            "responses": [
+              {
+                "status": 409,
+                "json": {
+                  "code": "AMBIGUOUS_SKILL_SLUG",
+                  "matches": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.detail.ambiguous-retry-fails",
+      "requests": [
+        {
+          "path": "/marketplace/thirdparty/detail",
+          "query": {
+            "id": "clawhub-alpha"
+          }
+        }
+      ],
+      "stub": {
+        "routes": [
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "absent": [
+              "owner"
+            ],
+            "responses": [
+              {
+                "status": 409,
+                "json": {
+                  "code": "AMBIGUOUS_SKILL_SLUG",
+                  "matches": [
+                    {
+                      "ownerHandle": "alice"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "host": "clawhub.ai",
+            "path": "/api/v1/skills/alpha",
+            "params": {
+              "owner": "alice"
+            },
+            "responses": [
+              {
+                "status": 500,
+                "text": "boom"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

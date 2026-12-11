@@ -1,0 +1,27 @@
+{
+  "name": "apply.proven-but-tentative",
+  "steps": [
+    {
+      "op": "applyLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"applied\":[],\"rejected\":[{\"id\":\"project:skill:replacement\",\"reason\":\"replaces target \\\"helped\\\" has proven value; cannot retire it automatically\"}]}",
+      "error": null
+    },
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"name\":\"helped\",\"description\":\"帮过一次\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm helped --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\helped\\\\SKILL.md\"}]",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/ledger.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {\n    \"project:skill:helped\": {\n      \"helped\": 1,\n      \"hurt\": 0,\n      \"applied\": 1,\n      \"status\": \"tentative\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}"
+    },
+    "workspace/.meowcode/learning/skills/helped/SKILL.md": {
+      "utf8": "---\nname: helped\ndescription: 帮过一次\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm helped --flag\n"
+    }
+  }
+}

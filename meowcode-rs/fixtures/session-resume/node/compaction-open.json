@@ -1,0 +1,46 @@
+{
+  "name": "compaction-open",
+  "sessionId": "00000000-0000-4000-8000-000000000000",
+  "before": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"auto\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"hi\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hi\"}}\n{\"type\":\"message\",\"id\":\"0000000400004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"hello\"}}\n{\"type\":\"usage\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"inputTokens\":100,\"outputTokens\":5,\"source\":\"chat\",\"turnId\":\"t1\"}\n{\"type\":\"turn_end\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"compaction_started\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"compactionId\":\"c1\",\"reason\":\"manual\",\"messageIndex\":2}\n",
+  "after": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"auto\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"hi\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hi\"}}\n{\"type\":\"message\",\"id\":\"0000000400004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"hello\"}}\n{\"type\":\"usage\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"inputTokens\":100,\"outputTokens\":5,\"source\":\"chat\",\"turnId\":\"t1\"}\n{\"type\":\"turn_end\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"compaction_started\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"compactionId\":\"c1\",\"reason\":\"manual\",\"messageIndex\":2}\n{\"type\":\"compaction_end\",\"id\":\"0000000900004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"compactionId\":\"c1\",\"status\":\"interrupted\",\"error\":\"Compaction was interrupted by the app restart.\"}\n{\"type\":\"recovery\",\"id\":\"0000001000004000\",\"parentId\":\"0000000900004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"actions\":[\"marked interrupted compaction\"]}\n",
+  "partialBefore": null,
+  "expect": {
+    "actions": [
+      "marked interrupted compaction"
+    ],
+    "recovered": true,
+    "interrupted": false
+  },
+  "recovery": {
+    "recovered": true,
+    "interrupted": false,
+    "actions": [
+      "marked interrupted compaction"
+    ],
+    "approvalMode": "auto",
+    "mode": "default",
+    "agentProfile": "standard",
+    "harnessArchitecture": null,
+    "lastUsageInputTokens": 100,
+    "lastUsageAnchor": {
+      "inputTokens": 100,
+      "messageCount": 2
+    },
+    "lastError": null
+  },
+  "recoveryJson": "{\"recovered\":true,\"interrupted\":false,\"actions\":[\"marked interrupted compaction\"],\"approvalMode\":\"auto\",\"mode\":\"default\",\"agentProfile\":\"standard\",\"harnessArchitecture\":null,\"lastUsageInputTokens\":100,\"lastUsageAnchor\":{\"inputTokens\":100,\"messageCount\":2},\"lastError\":null}",
+  "recoveryIds": [
+    "00000009-0000-4000-8000-000000000000",
+    "00000010-0000-4000-8000-000000000000"
+  ],
+  "recoveryDates": [
+    "2026-01-01T00:00:08.000Z",
+    "2026-01-01T00:00:09.000Z"
+  ],
+  "tree": {
+    "dirs": [],
+    "files": [
+      "<sessionFile>"
+    ]
+  }
+}

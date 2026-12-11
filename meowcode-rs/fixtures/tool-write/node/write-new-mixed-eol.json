@@ -1,0 +1,14 @@
+{
+  "name": "write-new-mixed-eol",
+  "tool": "write_file",
+  "result": {
+    "output": "Created a.txt (8 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YQpiDQpjDWQ="
+    }
+  }
+}

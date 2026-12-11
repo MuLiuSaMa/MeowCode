@@ -1,0 +1,21 @@
+# 本机编译配置（单块 NVMe、16 核 / 16 GB），优先省盘。
+#
+# - `jobs`：并发编译单元。debug=0 后不写 PDB，8 路是吞吐与内存的折中；
+#   比默认按 16 核拉满更稳，也比 4 路更快。
+# - `debug = 0`：不生成调试符号、不写 PDB（测试靠断言定位）。
+# - `incremental = false`：不写增量缓存（曾涨到 14 GB）——省盘优先。
+#
+# 需要符号时临时覆盖：`CARGO_PROFILE_DEV_DEBUG=1 cargo test ...`。
+[build]
+jobs = 8
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false
+
+[profile.dev.build-override]
+debug = 0

@@ -1,0 +1,13 @@
+{
+  "result": "{\"ok\":true,\"id\":\"with-tools\",\"path\":\"<root>/.meowcode/plugins/with-tools\",\"toolNames\":[\"word_count\",\"second_tool\"]}",
+  "tree": {
+    ".meowcode/.marketplace/ai-plugin-with-tools.json": "{\"id\":\"with-tools\",\"createdAt\":\"<ts>\"}\n",
+    ".meowcode/.marketplace/manual-plugin-with-tools.json": "{\"id\":\"with-tools\",\"type\":\"plugin\",\"target\":\"plugins/with-tools\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/plugins/with-tools/index.ts": "// @meowcode name: 示例插件\n// @meowcode description: 演示用插件\nexport default (api) => {\n  api.registerTool({\n    name: \"word_count\",\n    description: \"统计字数\",\n    parameters: { type: \"object\", properties: {} },\n    execute: async () => ({ ok: true, output: \"1\" }),\n  });\n};\n",
+    ".meowcode/plugins/with-tools/plugin.json": "{\n  \"id\": \"with-tools\",\n  \"name\": \"示例插件\",\n  \"version\": \"0.0.1\",\n  \"apiVersion\": 2,\n  \"main\": \"index.ts\",\n  \"permissions\": [\n    \"tools\",\n    \"hooks\",\n    \"commands\",\n    \"storage\"\n  ]\n}\n"
+  },
+  "skillCalls": 0,
+  "reloadIds": [
+    "with-tools"
+  ]
+}

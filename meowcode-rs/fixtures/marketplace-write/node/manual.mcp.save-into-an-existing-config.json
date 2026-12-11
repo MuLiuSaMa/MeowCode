@@ -1,0 +1,18 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"id\":\"demo-manual\",\"overwritten\":false}",
+      "body": {
+        "id": "demo-manual",
+        "overwritten": false
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/manual-mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"target\":\"mcp.json\",\"addedAt\":\"<now>\"}",
+    ".meowcode/mcp.json": "{\"other\":\"保留\",\"mcpServers\":{\"other\":{\"url\":\"https://mcp.example.com/other\"},\"demo-manual\":{\"command\":\"node\",\"args\":[\"server.js\"]}}}"
+  }
+}

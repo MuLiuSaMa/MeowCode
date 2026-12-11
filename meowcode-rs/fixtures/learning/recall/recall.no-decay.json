@@ -1,0 +1,12 @@
+{
+  "name": "recall.no-decay",
+  "steps": [
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"old\",\"text\":\"旧经验\",\"trigger\":{\"keyword\":\"改\"},\"status\":\"active\",\"confidence\":0.9,\"created\":\"2020-01-01\"},{\"id\":\"new\",\"text\":\"新经验\",\"trigger\":{\"keyword\":\"改\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-12-01\"}]",
+      "error": null
+    }
+  ]
+}

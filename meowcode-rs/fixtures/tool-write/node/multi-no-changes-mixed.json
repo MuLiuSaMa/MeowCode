@@ -1,0 +1,15 @@
+{
+  "name": "multi-no-changes-mixed",
+  "tool": "multi_edit",
+  "result": {
+    "output": "Edited b.txt\n--- a/b.txt\n+++ b/b.txt\n- one\n+ ONE\n  two\n  three\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+      "b.txt": "T05FCnR3bwp0aHJlZQo="
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\",\"icon\":\"icons/demo-skill\",\"installed\":false}],\"icons\":{\"skill:demo-skill\":\"data:application/octet-stream;base64,cmF3IGJ5dGVz\"}}",
+      "body": {
+        "items": [
+          {
+            "id": "demo-skill",
+            "type": "skill",
+            "name": "Demo",
+            "description": "A demo skill",
+            "category": "效率提升",
+            "source": "builtin",
+            "tags": [],
+            "version": "1.0.0",
+            "entry": "skills/demo-skill",
+            "entryKind": "dir",
+            "icon": "icons/demo-skill",
+            "installed": false
+          }
+        ],
+        "icons": {
+          "skill:demo-skill": "data:application/octet-stream;base64,cmF3IGJ5dGVz"
+        }
+      },
+      "requests": []
+    }
+  ]
+}

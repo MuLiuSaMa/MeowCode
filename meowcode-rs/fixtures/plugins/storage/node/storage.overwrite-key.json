@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "op": "set"
+    },
+    {
+      "op": "set"
+    },
+    {
+      "op": "set"
+    }
+  ],
+  "tree": {
+    ".meowcode/plugin-data/demo.json": "{\n  \"a\": 3,\n  \"b\": 2\n}"
+  }
+}

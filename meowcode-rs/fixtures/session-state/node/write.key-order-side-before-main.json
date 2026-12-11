@@ -1,0 +1,84 @@
+{
+  "name": "write.key-order-side-before-main",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "seedState": null,
+  "steps": [
+    {
+      "label": "startup",
+      "ops": [],
+      "state": {
+        "raw": null,
+        "json": null
+      }
+    },
+    {
+      "label": "POST /side/session/new",
+      "ops": [
+        {
+          "op": "sideLast",
+          "file": "<root>/sessions/side/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+        }
+      ],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJzaWRlTGFzdFNlc3Npb25GaWxlIjoiPHJvb3Q+L3Nlc3Npb25zL3NpZGUvMjAyNi0wMS0wMVQwMC0wMC0wMC0wMDBaXzx3b3Jrc3BhY2U+Lmpzb25sIiwidXBkYXRlZEF0IjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIn0=",
+        "json": {
+          "version": 1,
+          "sideLastSessionFile": "<root>/sessions/side/2026-01-01T00-00-00-000Z_<workspace>.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      },
+      "observation": {
+        "status": 200,
+        "body": {
+          "cwd": "<root>/workspace",
+          "filePath": "<root>/sessions/side/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+        }
+      }
+    },
+    {
+      "label": "POST /session/new",
+      "ops": [
+        {
+          "op": "remember",
+          "file": "<root>/sessions/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+        }
+      ],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJzaWRlTGFzdFNlc3Npb25GaWxlIjoiPHJvb3Q+L3Nlc3Npb25zL3NpZGUvMjAyNi0wMS0wMVQwMC0wMC0wMC0wMDBaXzx3b3Jrc3BhY2U+Lmpzb25sIiwidXBkYXRlZEF0IjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwibGFzdFNlc3Npb25GaWxlIjoiPHJvb3Q+L3Nlc3Npb25zLzIwMjYtMDEtMDFUMDAtMDAtMDAtMDAwWl88d29ya3NwYWNlPi5qc29ubCJ9",
+        "json": {
+          "version": 1,
+          "sideLastSessionFile": "<root>/sessions/side/2026-01-01T00-00-00-000Z_<workspace>.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "lastSessionFile": "<root>/sessions/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+        }
+      },
+      "observation": {
+        "status": 200,
+        "body": {
+          "cwd": "<root>/workspace",
+          "filePath": "<root>/sessions/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+        }
+      }
+    },
+    {
+      "label": "GET /session",
+      "ops": [],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJzaWRlTGFzdFNlc3Npb25GaWxlIjoiPHJvb3Q+L3Nlc3Npb25zL3NpZGUvMjAyNi0wMS0wMVQwMC0wMC0wMC0wMDBaXzx3b3Jrc3BhY2U+Lmpzb25sIiwidXBkYXRlZEF0IjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwibGFzdFNlc3Npb25GaWxlIjoiPHJvb3Q+L3Nlc3Npb25zLzIwMjYtMDEtMDFUMDAtMDAtMDAtMDAwWl88d29ya3NwYWNlPi5qc29ubCJ9",
+        "json": {
+          "version": 1,
+          "sideLastSessionFile": "<root>/sessions/side/2026-01-01T00-00-00-000Z_<workspace>.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "lastSessionFile": "<root>/sessions/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+        }
+      },
+      "observation": {
+        "status": 200,
+        "body": {
+          "cwd": "<root>/workspace",
+          "filePath": "<root>/sessions/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "profile.write-overrides-header",
+  "steps": [
+    {
+      "op": "writeProfile",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:13.000Z"
+      ],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readProfile",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"traits\":[{\"dimension\":\"rigor\",\"statement\":\"写完要自测\",\"confidence\":0.4,\"evidence\":[],\"lastConfirmed\":\"2025-12-01\",\"status\":\"tentative\"}],\"updatedAt\":\"2026-01-01T00:00:13.000Z\"}",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/profile.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"updatedAt\": \"2026-01-01T00:00:13.000Z\",\n  \"traits\": [\n    {\n      \"dimension\": \"rigor\",\n      \"statement\": \"写完要自测\",\n      \"confidence\": 0.4,\n      \"evidence\": [],\n      \"lastConfirmed\": \"2025-12-01\",\n      \"status\": \"tentative\"\n    }\n  ],\n  \"extraTopLevel\": true\n}"
+    }
+  }
+}

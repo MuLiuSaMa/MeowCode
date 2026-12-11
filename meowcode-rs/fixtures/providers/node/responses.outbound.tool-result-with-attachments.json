@@ -1,0 +1,80 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    }
+  },
+  "request": {
+    "model": "contract-model",
+    "input": [
+      {
+        "type": "function_call_output",
+        "call_id": "c1",
+        "output": "结果"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "[Tool result attachments from read]"
+          },
+          {
+            "type": "input_image",
+            "image_url": "data:image/png;base64,BBBB"
+          },
+          {
+            "type": "input_file",
+            "filename": "spec.pdf",
+            "file_data": "data:application/pdf;base64,JVBERi0="
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "store": false
+  },
+  "requests": [
+    {
+      "model": "contract-model",
+      "input": [
+        {
+          "type": "function_call_output",
+          "call_id": "c1",
+          "output": "结果"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "[Tool result attachments from read]"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/png;base64,BBBB"
+            },
+            {
+              "type": "input_file",
+              "filename": "spec.pdf",
+              "file_data": "data:application/pdf;base64,JVBERi0="
+            }
+          ]
+        }
+      ],
+      "stream": true,
+      "store": false
+    }
+  ],
+  "urls": [
+    "https://api.example.com/v1/responses"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

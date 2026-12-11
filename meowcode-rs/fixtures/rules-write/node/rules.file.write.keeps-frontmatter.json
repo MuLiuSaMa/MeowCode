@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    "workspace/.meowcode/rules/meta.md": "---\npriority: 3\nenabled: true\n---\n# 带 frontmatter\n",
+    "workspace/.meowcode/rules/other.md": "# 别的\n"
+  }
+}

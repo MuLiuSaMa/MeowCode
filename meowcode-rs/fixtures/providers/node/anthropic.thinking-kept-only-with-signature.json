@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "reasoning": "想半截",
+      "anthropic_thinking": [
+        {
+          "type": "thinking",
+          "thinking": "想",
+          "signature": "sig"
+        }
+      ]
+    },
+    "usage": {}
+  }
+}

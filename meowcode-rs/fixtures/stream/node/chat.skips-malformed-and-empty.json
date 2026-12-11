@@ -1,0 +1,13 @@
+{
+  "chunks": [
+    "{\"type\":\"text\",\"delta\":\"ok\"}",
+    "{\"type\":\"finished\",\"reason\":\"stop\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "ok"
+    },
+    "finishReason": "stop"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": 400,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "error": {
+      "code": "invalid_name",
+      "message": "Rule names are lowercase kebab-case (letters, digits, hyphens)."
+    }
+  },
+  "tree": {
+    "workspace/.meowcode/rules/note.md": "# 不该动\n"
+  }
+}

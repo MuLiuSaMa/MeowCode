@@ -1,0 +1,28 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"k3\",\"name\":\"ok\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"k2\",\"name\":\"second\",\"description\":\"第二次\",\"source\":\"project\"},{\"id\":\"k1\",\"name\":\"upper\",\"description\":\"描述\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "k3",
+        "name": "ok",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "k2",
+        "name": "second",
+        "description": "第二次",
+        "source": "project"
+      },
+      {
+        "id": "k1",
+        "name": "upper",
+        "description": "描述",
+        "source": "project"
+      }
+    ]
+  }
+}

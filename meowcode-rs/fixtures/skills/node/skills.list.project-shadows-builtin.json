@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"maker\",\"name\":\"maker\",\"description\":\"project maker\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "maker",
+        "name": "maker",
+        "description": "project maker",
+        "source": "project"
+      }
+    ]
+  }
+}

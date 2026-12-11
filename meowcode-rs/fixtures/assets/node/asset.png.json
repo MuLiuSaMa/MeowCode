@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "headers": {
+    "cache-control": "private, max-age=86400",
+    "connection": "keep-alive",
+    "content-length": "14",
+    "content-type": "image/png",
+    "date": "Sat, 05 Dec 2026 08:16:20 GMT",
+    "keep-alive": "timeout=5"
+  },
+  "bodyBase64": "cG5nLWJ5dGVzLWhlcmU="
+}

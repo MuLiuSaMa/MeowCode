@@ -1,0 +1,204 @@
+[
+  {
+    "name": "health",
+    "method": "GET",
+    "path": "/global/health"
+  },
+  {
+    "name": "sessions",
+    "method": "GET",
+    "path": "/sessions"
+  },
+  {
+    "name": "search.parser",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "parser"
+    }
+  },
+  {
+    "name": "search.chinese",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "增量解析"
+    }
+  },
+  {
+    "name": "search.title",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "Parser planning"
+    }
+  },
+  {
+    "name": "search.upper",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "NEEDLE"
+    }
+  },
+  {
+    "name": "search.emoji",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "😀"
+    }
+  },
+  {
+    "name": "search.no-hits",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "zzzz-not-there"
+    }
+  },
+  {
+    "name": "search.blank",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "   "
+    }
+  },
+  {
+    "name": "search.too-long",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "name": "search.exactly-max",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "name": "search.limit-one",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "needle",
+      "limit": "1"
+    }
+  },
+  {
+    "name": "search.limit-junk",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "parser",
+      "limit": "abc"
+    }
+  },
+  {
+    "name": "search.limit-huge",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "needle",
+      "limit": "999"
+    }
+  },
+  {
+    "name": "search.limit-fraction",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "needle",
+      "limit": "0.9"
+    }
+  },
+  {
+    "name": "search.workspace-hit",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "parser",
+      "workspace": "D:/alpha"
+    }
+  },
+  {
+    "name": "search.workspace-case",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "增量",
+      "workspace": "d:\\BETA"
+    }
+  },
+  {
+    "name": "search.workspace-miss",
+    "method": "GET",
+    "path": "/sessions/search",
+    "query": {
+      "q": "parser",
+      "workspace": "D:/nowhere"
+    }
+  },
+  {
+    "name": "search.no-query",
+    "method": "GET",
+    "path": "/sessions/search"
+  },
+  {
+    "name": "messages.none",
+    "method": "GET",
+    "path": "/session/messages"
+  },
+  {
+    "name": "messages.echo",
+    "method": "GET",
+    "path": "/session/messages",
+    "switchTo": "2026-11-06T10-00-00-000Z_D-echo.jsonl"
+  },
+  {
+    "name": "messages.alpha",
+    "method": "GET",
+    "path": "/session/messages",
+    "switchTo": "2026-11-01T08-00-00-000Z_D-alpha.jsonl"
+  },
+  {
+    "name": "messages.blank-session-id",
+    "method": "GET",
+    "path": "/session/messages",
+    "query": {
+      "sessionId": "  "
+    },
+    "switchTo": "2026-11-06T10-00-00-000Z_D-echo.jsonl"
+  },
+  {
+    "name": "messages.by-session-id",
+    "method": "GET",
+    "path": "/session/messages",
+    "query": {
+      "sessionId": "sess-echo"
+    },
+    "switchTo": "2026-11-06T10-00-00-000Z_D-echo.jsonl",
+    "nodeOnly": true
+  },
+  {
+    "name": "unauthorized",
+    "method": "GET",
+    "path": "/global/health",
+    "auth": false
+  },
+  {
+    "name": "not-found",
+    "method": "GET",
+    "path": "/definitely/not/here"
+  },
+  {
+    "name": "wrong-method",
+    "method": "POST",
+    "path": "/sessions"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "sessionId": "00000247-0000-4000-8000-000000000000",
+  "systemMessages": [
+    {
+      "role": "system",
+      "content": "SYSTEM PROMPT"
+    }
+  ],
+  "steps": [
+    {
+      "op": "usage",
+      "sessionId": "00000247-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00000247-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00000247-0000-4000-8000-000000000000\",\"phase\":\"completed\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98195
+        }
+      ],
+      "notes": 0
+    }
+  ]
+}

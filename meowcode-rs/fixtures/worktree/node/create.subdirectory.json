@@ -1,0 +1,86 @@
+{
+  "steps": [
+    {
+      "result": {
+        "worktree": {
+          "sourceCwd": "<root>\\repo\\packages\\app",
+          "repoRoot": "<root>\\repo",
+          "path": "<root>\\worktrees\\<id:1>",
+          "branch": "meowcode/<id:1>",
+          "baseSha": "c3b20335e2a0860a2e9036b65795b66a5f1e3cdd",
+          "createdAt": "<createdAt>"
+        },
+        "cwd": "<root>\\worktrees\\<id:1>\\packages\\app",
+        "dirty": false
+      }
+    }
+  ],
+  "probes": [
+    {
+      "cwd": "repo",
+      "args": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "code": 0,
+      "stdout": "worktree <root>/repo\nHEAD c3b20335e2a0860a2e9036b65795b66a5f1e3cdd\nbranch refs/heads/main\n\nworktree <root>/worktrees/<id:1>\nHEAD c3b20335e2a0860a2e9036b65795b66a5f1e3cdd\nbranch refs/heads/meowcode/<id:1>\n\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "branch",
+        "--list",
+        "--format=%(refname:short)"
+      ],
+      "code": 0,
+      "stdout": "main\nmeowcode/<id:1>\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/meowcode-backup/"
+      ],
+      "code": 0,
+      "stdout": ""
+    }
+  ],
+  "tree": [
+    {
+      "path": "<id:1>",
+      "value": "dir"
+    },
+    {
+      "path": "<id:1>/.git",
+      "value": "file:gitdir: <root>/repo/.git/worktrees/<id:1>\n"
+    },
+    {
+      "path": "<id:1>/README.md",
+      "value": "file:# repo\n"
+    },
+    {
+      "path": "<id:1>/packages",
+      "value": "dir"
+    },
+    {
+      "path": "<id:1>/packages/app",
+      "value": "dir"
+    },
+    {
+      "path": "<id:1>/packages/app/index.ts",
+      "value": "file:export const a = 1;\n"
+    }
+  ]
+}

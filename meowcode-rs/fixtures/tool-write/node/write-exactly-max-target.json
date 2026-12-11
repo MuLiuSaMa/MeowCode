@@ -1,0 +1,14 @@
+{
+  "name": "write-exactly-max-target",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote big.txt (1 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "big.txt": "eA=="
+    }
+  }
+}

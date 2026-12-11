@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"credential_access\"],\"reasons\":[\"会读取本机凭据（SSH / 云平台 / 包管理器）\",\"会读取私钥或凭据文件\"]}",
+  "throws": false
+}

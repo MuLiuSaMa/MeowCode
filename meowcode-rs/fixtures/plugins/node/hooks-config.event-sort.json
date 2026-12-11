@@ -1,0 +1,91 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "enabled": true,
+    "runMode": "auto",
+    "scope": {
+      "user": true,
+      "workspace": false
+    },
+    "files": [
+      {
+        "layer": "user",
+        "path": "<home>/.claude/settings.json",
+        "exists": true,
+        "excluded": false,
+        "commands": 2
+      },
+      {
+        "layer": "project",
+        "path": "<workspace>/.claude/settings.json",
+        "exists": true,
+        "excluded": true,
+        "commands": 2
+      },
+      {
+        "layer": "local",
+        "path": "<workspace>/.claude/settings.local.json",
+        "exists": false,
+        "excluded": true,
+        "commands": 0
+      }
+    ],
+    "events": [
+      {
+        "event": "PreToolUse",
+        "commands": [
+          {
+            "event": "PreToolUse",
+            "layer": "project",
+            "source": "<workspace>/.claude/settings.json",
+            "command": "project-pre",
+            "timeout": 60,
+            "excluded": true
+          }
+        ]
+      },
+      {
+        "event": "Stop",
+        "commands": [
+          {
+            "event": "Stop",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "user-stop",
+            "timeout": 60,
+            "excluded": false
+          }
+        ]
+      },
+      {
+        "event": "SessionStart",
+        "commands": [
+          {
+            "event": "SessionStart",
+            "layer": "project",
+            "source": "<workspace>/.claude/settings.json",
+            "command": "project-start",
+            "timeout": 60,
+            "excluded": true
+          }
+        ]
+      },
+      {
+        "event": "PostCompact",
+        "commands": [
+          {
+            "event": "PostCompact",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "user-compact",
+            "timeout": 60,
+            "excluded": false
+          }
+        ]
+      }
+    ],
+    "totalCommands": 2,
+    "unsupportedEvents": []
+  }
+}

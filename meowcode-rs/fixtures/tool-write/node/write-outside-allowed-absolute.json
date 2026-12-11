@@ -1,0 +1,12 @@
+{
+  "name": "write-outside-allowed-absolute",
+  "tool": "write_file",
+  "result": {
+    "output": "Created outside2.txt (2 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

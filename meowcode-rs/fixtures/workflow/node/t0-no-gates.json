@@ -1,0 +1,144 @@
+{
+  "name": "t0-no-gates",
+  "harness": {
+    "kind": "default"
+  },
+  "maxRepairs": null,
+  "steps": [
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T0",
+        "task_shape": "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  "
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T0, no gates): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\nNo gates on this tier per the architecture graph — implement directly and verify before reporting done."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T0, no gates): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\\nNo gates on this tier per the architecture graph — implement directly and verify before reporting done.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T0",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "lanes": [],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T0",
+          "taskShape": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "completed": true,
+          "lanes": []
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T0\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"lanes\":[],\"completed\":true},\"snapshot\":{\"tier\":\"T0\",\"taskShape\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"completed\":true,\"lanes\":[]}}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T0",
+        "task_shape": "second"
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T0, no gates): second\nNo gates on this tier per the architecture graph — implement directly and verify before reporting done."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T0, no gates): second\\nNo gates on this tier per the architecture graph — implement directly and verify before reporting done.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T0",
+          "taskShape": "second",
+          "lanes": [],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T0",
+          "taskShape": "second",
+          "completed": true,
+          "lanes": []
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T0\",\"taskShape\":\"second\",\"lanes\":[],\"completed\":true},\"snapshot\":{\"tier\":\"T0\",\"taskShape\":\"second\",\"completed\":true,\"lanes\":[]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "implementer",
+        "agentId": "i1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": false,
+        "verdict": "none",
+        "message": "No active governed run; gate not recorded."
+      },
+      "expectJson": "{\"ok\":false,\"verdict\":\"none\",\"message\":\"No active governed run; gate not recorded.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T0",
+          "taskShape": "second",
+          "lanes": [],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T0",
+          "taskShape": "second",
+          "completed": true,
+          "lanes": []
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T0\",\"taskShape\":\"second\",\"lanes\":[],\"completed\":true},\"snapshot\":{\"tier\":\"T0\",\"taskShape\":\"second\",\"completed\":true,\"lanes\":[]}}"
+    },
+    {
+      "op": "reset",
+      "input": {},
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    }
+  ]
+}

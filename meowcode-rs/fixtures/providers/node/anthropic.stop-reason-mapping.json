@@ -1,0 +1,10 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "usage": {},
+    "finishReason": "length"
+  }
+}

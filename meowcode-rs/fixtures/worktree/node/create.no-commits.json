@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "error": {
+        "code": "git_failed",
+        "message": "This repository has no commits yet; create an initial commit before using a worktree.",
+        "detail": "fatal: Needed a single revision"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "cwd": "repo",
+      "args": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "code": 0,
+      "stdout": "worktree <root>/repo\nHEAD 0000000000000000000000000000000000000000\nbranch refs/heads/main\n\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "branch",
+        "--list",
+        "--format=%(refname:short)"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/meowcode-backup/"
+      ],
+      "code": 0,
+      "stdout": ""
+    }
+  ],
+  "tree": null
+}

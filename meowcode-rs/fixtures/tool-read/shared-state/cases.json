@@ -1,0 +1,102 @@
+{
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "read-then-external-change-then-edit",
+      "tree": {
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "steps": [
+        {
+          "op": "call",
+          "tool": "read_file",
+          "input": {
+            "path": "a.txt"
+          }
+        },
+        {
+          "op": "write",
+          "path": "a.txt",
+          "base64": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQovLyB0b3VjaGVkIGV4dGVybmFsbHkK"
+        },
+        {
+          "op": "call",
+          "tool": "edit_file",
+          "input": {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        }
+      ]
+    },
+    {
+      "name": "write-then-edit",
+      "tree": {
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "steps": [
+        {
+          "op": "call",
+          "tool": "write_file",
+          "input": {
+            "path": "a.txt",
+            "content": "alpha\nbeta\ngamma\n"
+          }
+        },
+        {
+          "op": "call",
+          "tool": "edit_file",
+          "input": {
+            "path": "a.txt",
+            "oldString": "beta",
+            "newString": "BETA"
+          }
+        }
+      ]
+    },
+    {
+      "name": "read-then-external-change-then-write-then-edit",
+      "tree": {
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "steps": [
+        {
+          "op": "call",
+          "tool": "read_file",
+          "input": {
+            "path": "a.txt"
+          }
+        },
+        {
+          "op": "write",
+          "path": "a.txt",
+          "base64": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQovLyB0b3VjaGVkIGV4dGVybmFsbHkK"
+        },
+        {
+          "op": "call",
+          "tool": "write_file",
+          "input": {
+            "path": "a.txt",
+            "content": "one\ntwo\nthree\n"
+          }
+        },
+        {
+          "op": "call",
+          "tool": "edit_file",
+          "input": {
+            "path": "a.txt",
+            "oldString": "two",
+            "newString": "TWO"
+          }
+        }
+      ]
+    }
+  ]
+}

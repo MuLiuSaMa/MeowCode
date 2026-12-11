@@ -1,0 +1,14 @@
+{
+  "name": "write-path-unicode",
+  "tool": "write_file",
+  "result": {
+    "output": "Created 文件.txt (2 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "文件.txt": "eAo="
+    }
+  }
+}

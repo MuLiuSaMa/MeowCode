@@ -1,0 +1,26 @@
+{
+  "plugins": [
+    {
+      "id": "p",
+      "path": "<root>/project/p.ts",
+      "source": "project"
+    },
+    {
+      "id": "u",
+      "path": "<root>/user/u.ts",
+      "source": "user"
+    },
+    {
+      "id": "dup",
+      "path": "<root>/builtin/dup.ts",
+      "source": "builtin"
+    }
+  ],
+  "shadowed": [
+    {
+      "id": "p",
+      "path": "<root>/user/p.ts",
+      "source": "user"
+    }
+  ]
+}

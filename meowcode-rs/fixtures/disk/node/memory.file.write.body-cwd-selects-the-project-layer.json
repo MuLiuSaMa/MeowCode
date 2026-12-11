@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    "other-workspace/.meowcode/memory/MEMORY.md": "\n- [via-body](via-body.md) — 通过 body 指定 cwd\n",
+    "other-workspace/.meowcode/memory/via-body.md": "---\ndescription: 通过 body 指定 cwd\n---\n"
+  }
+}

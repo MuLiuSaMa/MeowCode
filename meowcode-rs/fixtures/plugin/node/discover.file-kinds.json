@@ -1,0 +1,40 @@
+{
+  "plugins": [
+    {
+      "id": "alpha",
+      "path": "<root>/plugins/alpha.mts",
+      "source": "project"
+    },
+    {
+      "id": "beta",
+      "path": "<root>/plugins/beta.js",
+      "source": "project"
+    },
+    {
+      "id": "delta",
+      "path": "<root>/plugins/delta.cjs",
+      "source": "project"
+    },
+    {
+      "id": "gamma",
+      "path": "<root>/plugins/gamma.mjs",
+      "source": "project"
+    },
+    {
+      "id": "single",
+      "path": "<root>/plugins/single.ts",
+      "source": "project"
+    },
+    {
+      "id": "upper",
+      "path": "<root>/plugins/upper.TS",
+      "source": "project"
+    },
+    {
+      "id": "weird.test",
+      "path": "<root>/plugins/weird.test.mts",
+      "source": "project"
+    }
+  ],
+  "shadowed": []
+}

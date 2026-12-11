@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-not-match",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: a.txt: hunk 1 does not match the current file. Re-read the file and regenerate the patch.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "b25lCnR3bwp0aHJlZQo="
+    }
+  }
+}

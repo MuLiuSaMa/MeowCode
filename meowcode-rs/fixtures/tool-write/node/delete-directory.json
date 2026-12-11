@@ -1,0 +1,14 @@
+{
+  "name": "delete-directory",
+  "tool": "delete_file",
+  "result": {
+    "output": "delete_file only deletes files; directories are not supported.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [
+      "d"
+    ],
+    "files": {}
+  }
+}

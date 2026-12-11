@@ -1,0 +1,1031 @@
+{
+  "cases": [
+    {
+      "name": "constants",
+      "kind": "constants",
+      "input": {},
+      "output": {
+        "ALTERNATING_WINDOW": 12,
+        "CACHE_READ_WEIGHT": 0.1,
+        "ALTERNATING_REPEAT_REMIND": 3,
+        "TURN_TOKEN_LIMIT_NOTE": "[meowcode] Turn stopped: this turn exceeded its token budget (roughly three context windows of billed input plus output). Nothing further was executed. Report what is done and what remains, then continue in a new message.",
+        "LOOP_REMIND_AT": 3,
+        "LOOP_WARN_AT": 5,
+        "LOOP_STRONG_REMIND_AT": 8,
+        "RESULT_DEDUPE_TURNS": 6,
+        "MIN_PARTIAL_COVERAGE": 0.5
+      }
+    },
+    {
+      "name": "signature.key-order-does-not-matter",
+      "kind": "callSignature",
+      "input": {
+        "tool": "grep",
+        "raw": "{\"pattern\":\"x\",\"path\":\"src\"}"
+      },
+      "output": "grep:{\"path\":\"src\",\"pattern\":\"x\"}"
+    },
+    {
+      "name": "signature.reordered-keys",
+      "kind": "callSignature",
+      "input": {
+        "tool": "grep",
+        "raw": "{\"path\":\"src\",\"pattern\":\"x\"}"
+      },
+      "output": "grep:{\"path\":\"src\",\"pattern\":\"x\"}"
+    },
+    {
+      "name": "signature.empty-args",
+      "kind": "callSignature",
+      "input": {
+        "tool": "list_dir",
+        "raw": ""
+      },
+      "output": "list_dir:{}"
+    },
+    {
+      "name": "signature.invalid-json",
+      "kind": "callSignature",
+      "input": {
+        "tool": "bash",
+        "raw": "  {not json  "
+      },
+      "output": "bash:{not json"
+    },
+    {
+      "name": "signature.nested-and-unicode",
+      "kind": "callSignature",
+      "input": {
+        "tool": "read_many",
+        "raw": "{\"files\":[{\"path\":\"a.ts\",\"limit\":20},null,true,1.5,\"中文\"],\"name\":\"木 流\"}"
+      },
+      "output": "read_many:{\"files\":[{\"limit\":20,\"path\":\"a.ts\"},null,true,1.5,\"中文\"],\"name\":\"木 流\"}"
+    },
+    {
+      "name": "signature.no-colon-in-tool",
+      "kind": "callSignature",
+      "input": {
+        "tool": "",
+        "raw": "{}"
+      },
+      "output": ":{}"
+    },
+    {
+      "name": "remind.three",
+      "kind": "alternatingReminder",
+      "input": {
+        "tool": "grep",
+        "count": 3
+      },
+      "output": "[meowcode] Warning: grep has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on."
+    },
+    {
+      "name": "remind.seven",
+      "kind": "alternatingReminder",
+      "input": {
+        "tool": "read_file",
+        "count": 7
+      },
+      "output": "[meowcode] Warning: read_file has been called with identical arguments 7 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on."
+    },
+    {
+      "name": "block.read_file",
+      "kind": "loopBlockMessage",
+      "input": {
+        "tool": "read_file"
+      },
+      "output": "[meowcode] Blocked: read_file has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling."
+    },
+    {
+      "name": "budget.unlimited-never-stops",
+      "kind": "budgetScene",
+      "input": {
+        "maxTokens": null,
+        "ops": [
+          {
+            "op": "beginRound"
+          },
+          {
+            "op": "recordUsage",
+            "inputTokens": 900000,
+            "outputTokens": 50000
+          },
+          {
+            "op": "beginRound"
+          },
+          {
+            "op": "used"
+          }
+        ]
+      },
+      "output": [
+        null,
+        950000,
+        null,
+        950000
+      ]
+    },
+    {
+      "name": "budget.limit-stops-and-cache-weight",
+      "kind": "budgetScene",
+      "input": {
+        "maxTokens": 1000,
+        "ops": [
+          {
+            "op": "beginRound"
+          },
+          {
+            "op": "recordUsage",
+            "inputTokens": 800,
+            "outputTokens": 100,
+            "cacheReadTokens": 700
+          },
+          {
+            "op": "used"
+          },
+          {
+            "op": "beginRound"
+          },
+          {
+            "op": "recordUsage",
+            "inputTokens": 200,
+            "outputTokens": 0
+          },
+          {
+            "op": "used"
+          },
+          {
+            "op": "beginRound"
+          }
+        ]
+      },
+      "output": [
+        null,
+        270,
+        270,
+        null,
+        470,
+        470,
+        null
+      ]
+    },
+    {
+      "name": "budget.missing-usage-fields",
+      "kind": "budgetScene",
+      "input": {
+        "maxTokens": 10,
+        "ops": [
+          {
+            "op": "recordUsage",
+            "outputTokens": 3
+          },
+          {
+            "op": "used"
+          },
+          {
+            "op": "recordUsage",
+            "inputTokens": 0,
+            "outputTokens": 2
+          },
+          {
+            "op": "used"
+          },
+          {
+            "op": "beginRound"
+          }
+        ]
+      },
+      "output": [
+        3,
+        3,
+        5,
+        5,
+        null
+      ]
+    },
+    {
+      "name": "budget.rebase-only-lowers",
+      "kind": "budgetScene",
+      "input": {
+        "maxTokens": 100,
+        "ops": [
+          {
+            "op": "recordUsage",
+            "inputTokens": 60,
+            "outputTokens": 20
+          },
+          {
+            "op": "used"
+          },
+          {
+            "op": "rebase",
+            "used": 500
+          },
+          {
+            "op": "used"
+          },
+          {
+            "op": "rebase",
+            "used": 12.8
+          },
+          {
+            "op": "used"
+          },
+          {
+            "op": "rebase",
+            "used": -1
+          },
+          {
+            "op": "used"
+          },
+          {
+            "op": "beginRound"
+          }
+        ]
+      },
+      "output": [
+        80,
+        80,
+        80,
+        80,
+        12,
+        12,
+        12,
+        12,
+        null
+      ]
+    },
+    {
+      "name": "budget.alternating-a-b-a-b",
+      "kind": "budgetScene",
+      "input": {
+        "maxTokens": null,
+        "ops": [
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "read_file:{\"path\":\"x\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "read_file:{\"path\":\"x\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "read_file:{\"path\":\"x\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        "[meowcode] Warning: read_file has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        "[meowcode] Warning: grep has been called with identical arguments 4 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on."
+      ]
+    },
+    {
+      "name": "budget.mutating-clears-window",
+      "kind": "budgetScene",
+      "input": {
+        "maxTokens": null,
+        "ops": [
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "read_file:{\"path\":\"x\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "edit_file:{\"path\":\"x\"}",
+            "mutating": true
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "read_file:{\"path\":\"x\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "budget.consecutive-signature-is-not-alternating",
+      "kind": "budgetScene",
+      "input": {
+        "maxTokens": null,
+        "ops": [
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "budget.window-drops-old-signatures",
+      "kind": "budgetScene",
+      "input": {
+        "maxTokens": null,
+        "ops": [
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p1\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p3\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p5\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p7\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p9\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p11\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p13\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p15\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p17\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p19\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p21\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p23\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p25\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p27\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"a\"}",
+            "mutating": false
+          },
+          {
+            "op": "observe",
+            "sig": "grep:{\"pattern\":\"p29\"}",
+            "mutating": false
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 4 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 5 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null,
+        "[meowcode] Warning: grep has been called with identical arguments 6 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.",
+        null
+      ]
+    },
+    {
+      "name": "loop.three-then-five-then-eight",
+      "kind": "loopScene",
+      "input": {
+        "ops": [
+          {
+            "op": "reset",
+            "session": "s1"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts",
+              "offset": 1
+            },
+            "output": "1: alpha\n2: beta\n"
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        "[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.",
+        "[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.",
+        "[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.",
+        "[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.",
+        "[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.",
+        "[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.",
+        "[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have."
+      ]
+    },
+    {
+      "name": "loop.different-output-resets-count",
+      "kind": "loopScene",
+      "input": {
+        "ops": [
+          {
+            "op": "reset",
+            "session": "s1"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts"
+            },
+            "output": "v1"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts"
+            },
+            "output": "v1"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts"
+            },
+            "output": "v2"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts"
+            },
+            "output": "v2"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "read_file",
+            "input": {
+              "path": "a.ts"
+            },
+            "output": "v2"
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on."
+      ]
+    },
+    {
+      "name": "loop.block-after-eight",
+      "kind": "loopScene",
+      "input": {
+        "ops": [
+          {
+            "op": "reset",
+            "session": "s1"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "TODO",
+              "path": "."
+            },
+            "output": "src/a.ts:1:TODO\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "TODO",
+              "path": "."
+            },
+            "output": "src/a.ts:1:TODO\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "TODO",
+              "path": "."
+            },
+            "output": "src/a.ts:1:TODO\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "TODO",
+              "path": "."
+            },
+            "output": "src/a.ts:1:TODO\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "TODO",
+              "path": "."
+            },
+            "output": "src/a.ts:1:TODO\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "TODO",
+              "path": "."
+            },
+            "output": "src/a.ts:1:TODO\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "TODO",
+              "path": "."
+            },
+            "output": "src/a.ts:1:TODO\n"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "TODO",
+              "path": "."
+            },
+            "output": "src/a.ts:1:TODO\n"
+          },
+          {
+            "op": "block",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "path": ".",
+              "pattern": "TODO"
+            }
+          },
+          {
+            "op": "block",
+            "session": "s1",
+            "tool": "grep",
+            "input": {
+              "pattern": "FIXME",
+              "path": "."
+            }
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        "[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.",
+        "[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.",
+        "[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.",
+        "[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.",
+        "[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.",
+        "[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.",
+        "[meowcode] Blocked: grep has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling.",
+        null
+      ]
+    },
+    {
+      "name": "loop.reset-separates-turns",
+      "kind": "loopScene",
+      "input": {
+        "ops": [
+          {
+            "op": "reset",
+            "session": "s1"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "glob",
+            "input": {
+              "pattern": "*.ts"
+            },
+            "output": "a.ts"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "glob",
+            "input": {
+              "pattern": "*.ts"
+            },
+            "output": "a.ts"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "glob",
+            "input": {
+              "pattern": "*.ts"
+            },
+            "output": "a.ts"
+          },
+          {
+            "op": "reset",
+            "session": "s1"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "glob",
+            "input": {
+              "pattern": "*.ts"
+            },
+            "output": "a.ts"
+          },
+          {
+            "op": "block",
+            "session": "s1",
+            "tool": "glob",
+            "input": {
+              "pattern": "*.ts"
+            }
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        "[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "loop.sessions-are-independent",
+      "kind": "loopScene",
+      "input": {
+        "ops": [
+          {
+            "op": "reset",
+            "session": "s1"
+          },
+          {
+            "op": "reset",
+            "session": "s2"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "list_dir",
+            "input": {
+              "path": "."
+            },
+            "output": "x"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "list_dir",
+            "input": {
+              "path": "."
+            },
+            "output": "x"
+          },
+          {
+            "op": "note",
+            "session": "s1",
+            "tool": "list_dir",
+            "input": {
+              "path": "."
+            },
+            "output": "x"
+          },
+          {
+            "op": "note",
+            "session": "s2",
+            "tool": "list_dir",
+            "input": {
+              "path": "."
+            },
+            "output": "x"
+          },
+          {
+            "op": "block",
+            "session": "s2",
+            "tool": "list_dir",
+            "input": {
+              "path": "."
+            }
+          }
+        ]
+      },
+      "output": [
+        null,
+        null,
+        null,
+        null,
+        "[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.",
+        null,
+        null
+      ]
+    }
+  ]
+}

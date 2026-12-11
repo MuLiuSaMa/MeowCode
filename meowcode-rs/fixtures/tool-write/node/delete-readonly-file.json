@@ -1,0 +1,12 @@
+{
+  "name": "delete-readonly-file",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted ro.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

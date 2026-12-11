@@ -1,0 +1,11 @@
+{
+  "plan": {
+    "profile": "none",
+    "protocol": "openai-responses",
+    "ttl": "5m",
+    "enabled": false,
+    "breakpoints": [],
+    "dropped": 0,
+    "retention": "24h"
+  }
+}

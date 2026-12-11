@@ -1,0 +1,32 @@
+{
+  "name": "resume-complete",
+  "sessionId": "00000000-0000-4000-8000-000000000000",
+  "before": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"ask\",\"mode\":\"plan\",\"agentProfile\":\"minimal\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"hi\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"ask\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hi\"}}\n{\"type\":\"message\",\"id\":\"0000000400004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"hello\"}}\n{\"type\":\"usage\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"inputTokens\":1234,\"outputTokens\":5,\"source\":\"chat\",\"turnId\":\"t1\"}\n{\"type\":\"usage\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"inputTokens\":9999,\"outputTokens\":1,\"source\":\"keepalive\"}\n{\"type\":\"metrics\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"responseMs\":10,\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"turn_end\",\"id\":\"0000000800004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n",
+  "after": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"ask\",\"mode\":\"plan\",\"agentProfile\":\"minimal\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"hi\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"ask\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hi\"}}\n{\"type\":\"message\",\"id\":\"0000000400004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"hello\"}}\n{\"type\":\"usage\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"inputTokens\":1234,\"outputTokens\":5,\"source\":\"chat\",\"turnId\":\"t1\"}\n{\"type\":\"usage\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"inputTokens\":9999,\"outputTokens\":1,\"source\":\"keepalive\"}\n{\"type\":\"metrics\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"responseMs\":10,\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"turn_end\",\"id\":\"0000000800004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n",
+  "partialBefore": null,
+  "partialAfter": null,
+  "recovery": {
+    "recovered": false,
+    "interrupted": false,
+    "actions": [],
+    "approvalMode": "ask",
+    "mode": "plan",
+    "agentProfile": "minimal",
+    "harnessArchitecture": null,
+    "lastUsageInputTokens": 1234,
+    "lastUsageAnchor": {
+      "inputTokens": 1234,
+      "messageCount": 2
+    },
+    "lastError": null
+  },
+  "recoveryJson": "{\"recovered\":false,\"interrupted\":false,\"actions\":[],\"approvalMode\":\"ask\",\"mode\":\"plan\",\"agentProfile\":\"minimal\",\"harnessArchitecture\":null,\"lastUsageInputTokens\":1234,\"lastUsageAnchor\":{\"inputTokens\":1234,\"messageCount\":2},\"lastError\":null}",
+  "recoveryIds": [],
+  "recoveryDates": [],
+  "tree": {
+    "dirs": [],
+    "files": [
+      "<sessionFile>"
+    ]
+  }
+}

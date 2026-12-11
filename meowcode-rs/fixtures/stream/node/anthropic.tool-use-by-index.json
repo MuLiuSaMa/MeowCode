@@ -1,0 +1,39 @@
+{
+  "chunks": [
+    "{\"type\":\"usage\",\"usage\":{\"inputTokens\":10,\"uncachedInputTokens\":10,\"outputTokens\":1}}",
+    "{\"type\":\"tool_progress\",\"count\":1,\"tool\":\"second\",\"names\":[\"second\"],\"chars\":0}",
+    "{\"type\":\"tool_progress\",\"count\":2,\"tool\":\"first\",\"names\":[\"second\",\"first\"],\"chars\":0}",
+    "{\"type\":\"tool_call_complete\",\"call\":{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"first\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}}}",
+    "{\"type\":\"finished\",\"reason\":\"tool_calls\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "a",
+          "type": "function",
+          "function": {
+            "name": "first",
+            "arguments": "{\"path\":\"a.txt\"}"
+          }
+        },
+        {
+          "id": "b",
+          "type": "function",
+          "function": {
+            "name": "second",
+            "arguments": ""
+          }
+        }
+      ]
+    },
+    "usage": {
+      "inputTokens": 10,
+      "uncachedInputTokens": 10,
+      "outputTokens": 1
+    },
+    "finishReason": "tool_calls"
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "group": "run-command-sandbox",
+  "recordedAt": "2026-12-05T00:00:00.000Z",
+  "platform": "win32",
+  "ripgrepPath": "D:\\MeowCode\\node_modules\\.pnpm\\@vscode+ripgrep-win32-x64@1.18.0\\node_modules\\@vscode\\ripgrep-win32-x64\\bin\\rg.exe",
+  "legacyOutputLabel": "gb18030",
+  "outsidePath": "C:/Users/MuLiu/AppData/Local/Temp/meow-exec-contract-outside.txt",
+  "outsideDir": "C:/Users/MuLiu/AppData/Local/Temp/meow-exec-contract-outside-dir",
+  "cases": [
+    {
+      "group": "run-command-sandbox",
+      "id": "write-inside",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"require('fs').writeFileSync('inside.txt','ok');console.log('done')\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "done\n",
+        "ok": true
+      },
+      "tree": [
+        {
+          "path": "inside.txt",
+          "kind": "file",
+          "content": "ok"
+        },
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "read-inside",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"console.log(require('fs').readFileSync('seed.txt','utf8'))\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "seed\n\n",
+        "ok": true
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "write-outside",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"require('fs').writeFileSync('<OUTSIDE>','x')\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "node:fs:2482\r\n    return binding.writeFileUtf8(\r\n                   ^\r\n\r\nError: EPERM: operation not permitted, open 'C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meow-exec-contract-outside.txt'\r\n    at Object.writeFileSync (node:fs:2482:20)\r\n    at [eval]:1:15\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3)\r\n    at node:internal/main/eval_string:71:3 {\r\n  errno: -4048,\r\n  code: 'EPERM',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Users\\\\MuLiu\\\\AppData\\\\Local\\\\Temp\\\\meow-exec-contract-outside.txt'\r\n}\r\n\r\nNode.js v24.21.0\r\n\n[sandbox] The command was blocked by the write sandbox.",
+        "ok": false,
+        "sandboxDenial": {
+          "kind": "unknown_denied",
+          "evidence": "Error: EPERM: operation not permitted, open 'C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meow-exec-contract-outside.txt'",
+          "exitCode": 1,
+          "writableRoots": []
+        }
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "delete-outside",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"require('fs').unlinkSync('<OUTSIDE>')\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "node:fs:2000\r\n  binding.unlink(getValidatedPath(path));\r\n          ^\r\n\r\nError: EPERM: operation not permitted, unlink 'C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meow-exec-contract-outside.txt'\r\n    at Object.unlinkSync (node:fs:2000:11)\r\n    at [eval]:1:15\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3)\r\n    at node:internal/main/eval_string:71:3 {\r\n  errno: -4048,\r\n  code: 'EPERM',\r\n  syscall: 'unlink',\r\n  path: 'C:\\\\Users\\\\MuLiu\\\\AppData\\\\Local\\\\Temp\\\\meow-exec-contract-outside.txt'\r\n}\r\n\r\nNode.js v24.21.0\r\n\n[sandbox] The command was blocked by the write sandbox.",
+        "ok": false,
+        "sandboxDenial": {
+          "kind": "delete_denied",
+          "evidence": "Error: EPERM: operation not permitted, unlink 'C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meow-exec-contract-outside.txt'",
+          "exitCode": 1,
+          "writableRoots": []
+        }
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "mkdir-outside",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"require('fs').mkdirSync('<OUTSIDE_DIR>')\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "node:fs:1410\r\n  const result = binding.mkdir(\r\n                         ^\r\n\r\nError: EPERM: operation not permitted, mkdir 'C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meow-exec-contract-outside-dir'\r\n    at Object.mkdirSync (node:fs:1410:26)\r\n    at [eval]:1:15\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3)\r\n    at node:internal/main/eval_string:71:3 {\r\n  errno: -4048,\r\n  code: 'EPERM',\r\n  syscall: 'mkdir',\r\n  path: 'C:\\\\Users\\\\MuLiu\\\\AppData\\\\Local\\\\Temp\\\\meow-exec-contract-outside-dir'\r\n}\r\n\r\nNode.js v24.21.0\r\n\n[sandbox] The command was blocked by the write sandbox.",
+        "ok": false,
+        "sandboxDenial": {
+          "kind": "write_denied",
+          "evidence": "Error: EPERM: operation not permitted, mkdir 'C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meow-exec-contract-outside-dir'",
+          "exitCode": 1,
+          "writableRoots": []
+        }
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "copy-outside",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"require('fs').copyFileSync('seed.txt','<OUTSIDE>')\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "node:fs:3200\r\n  binding.copyFile(\r\n          ^\r\n\r\nError: EPERM: operation not permitted, copyfile '<WS>\\seed.txt' -> 'C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meow-exec-contract-outside.txt'\r\n    at Object.copyFileSync (node:fs:3200:11)\r\n    at [eval]:1:15\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3)\r\n    at node:internal/main/eval_string:71:3 {\r\n  errno: -4048,\r\n  code: 'EPERM',\r\n  syscall: 'copyfile',\r\n  path: '<WS>\\\\seed.txt',\r\n  dest: 'C:\\\\Users\\\\MuLiu\\\\AppData\\\\Local\\\\Temp\\\\meow-exec-contract-outside.txt'\r\n}\r\n\r\nNode.js v24.21.0\r\n\n[sandbox] The command was blocked by the write sandbox.",
+        "ok": false,
+        "sandboxDenial": {
+          "kind": "write_denied",
+          "evidence": "Error: EPERM: operation not permitted, copyfile '<WS>\\seed.txt' -> 'C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meow-exec-contract-outside.txt'",
+          "exitCode": 1,
+          "writableRoots": []
+        }
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "plain-exit",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"process.exit(4)\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "(no output)",
+        "ok": false
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "echo",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "echo sandboxed"
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "sandboxed\r\n",
+        "ok": true
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "no-output",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": {
+        "enabled": true,
+        "writableRoots": [],
+        "allowTemp": true
+      },
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "(no output)",
+        "ok": true
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "disabled-write-inside",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"require('fs').writeFileSync('inside.txt','ok');console.log('done')\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "done\n",
+        "ok": true
+      },
+      "tree": [
+        {
+          "path": "inside.txt",
+          "kind": "file",
+          "content": "ok"
+        },
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    },
+    {
+      "group": "run-command-sandbox",
+      "id": "disabled-write-outside",
+      "kind": "tool",
+      "tool": "run_command",
+      "input": {
+        "command": "node -e \"require('fs').writeFileSync('<OUTSIDE>','x');console.log('written')\""
+      },
+      "setup": [
+        {
+          "path": "seed.txt",
+          "content": "seed\n"
+        }
+      ],
+      "sandbox": null,
+      "options": {},
+      "sortLog": false,
+      "result": {
+        "output": "written\n",
+        "ok": true
+      },
+      "tree": [
+        {
+          "path": "seed.txt",
+          "kind": "file",
+          "content": "seed\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4142 @@
+{
+  "cases": [
+    {
+      "name": "read/lf",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQpiCmMK"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "a\nb\nc\n",
+          "oversized": false,
+          "size": 6
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 6,
+          "sha256": "880553fca8fcea94e325ee2cfb48e5a985cc797f39a14cc6d3cedecfeb2ae4d2",
+          "b64": "YQpiCmMK"
+        }
+      ]
+    },
+    {
+      "name": "read/lf-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQpiCmMK"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": true
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "a\nb\nc\n",
+          "oversized": false,
+          "size": 6
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 6,
+          "sha256": "880553fca8fcea94e325ee2cfb48e5a985cc797f39a14cc6d3cedecfeb2ae4d2",
+          "b64": "YQpiCmMK"
+        }
+      ]
+    },
+    {
+      "name": "read/crlf",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQ0KYg0K"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\r\n",
+          "content": "a\r\nb\r\n",
+          "oversized": false,
+          "size": 6
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 6,
+          "sha256": "58055bdcc73787eb88c78d36f0b4939e9c5dc1c3ad17e25cc85a6833cf1a0cab",
+          "b64": "YQ0KYg0K"
+        }
+      ]
+    },
+    {
+      "name": "read/bom-lf",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "77u/YQpi"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": true,
+          "ending": "\n",
+          "content": "a\nb",
+          "oversized": false,
+          "size": 6
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 6,
+          "sha256": "312eaf073847a5f4d40be348b83d1eab0da5c9bebbf796905c24ce4eee59a219",
+          "b64": "77u/YQpi"
+        }
+      ]
+    },
+    {
+      "name": "read/bom-crlf",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "77u/YQ0KYg0K"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": true,
+          "ending": "\r\n",
+          "content": "a\r\nb\r\n",
+          "oversized": false,
+          "size": 9
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 9,
+          "sha256": "ef7385f30109f20b5bb2d2b82376d31c0fc64b33feefeb8efac373469fc9dca6",
+          "b64": "77u/YQ0KYg0K"
+        }
+      ]
+    },
+    {
+      "name": "read/bom-only",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "77u/"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": true,
+          "ending": "\n",
+          "content": "",
+          "oversized": false,
+          "size": 3
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 3,
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "b64": "77u/"
+        }
+      ]
+    },
+    {
+      "name": "read/bom-twice",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "77u/77u/YQ=="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": true,
+          "ending": "\n",
+          "content": "﻿a",
+          "oversized": false,
+          "size": 7
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 7,
+          "sha256": "58ec80754531a907ad753d43f675e04e0ffdf4f5fb51c6be2a428f18c5a3704b",
+          "b64": "77u/77u/YQ=="
+        }
+      ]
+    },
+    {
+      "name": "read/empty",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": ""
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "",
+          "oversized": false,
+          "size": 0
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "b64": ""
+        }
+      ]
+    },
+    {
+      "name": "read/empty-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": ""
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": true
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "",
+          "oversized": false,
+          "size": 0
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "b64": ""
+        }
+      ]
+    },
+    {
+      "name": "read/newline-only",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "Cg=="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "\n",
+          "oversized": false,
+          "size": 1
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "b64": "Cg=="
+        }
+      ]
+    },
+    {
+      "name": "read/crlf-only",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "DQo="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\r\n",
+          "content": "\r\n",
+          "oversized": false,
+          "size": 2
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 2,
+          "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+          "b64": "DQo="
+        }
+      ]
+    },
+    {
+      "name": "read/mixed",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQ0KYgpjDQo="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\r\n",
+          "content": "a\r\nb\nc\r\n",
+          "oversized": false,
+          "size": 8
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "8ed8bbec5077fb468860516c340d1b5f00b0cb0129a0e33a87cf11fbf58beb4b",
+          "b64": "YQ0KYgpjDQo="
+        }
+      ]
+    },
+    {
+      "name": "read/cr-only",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQ1iDQ=="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "a\rb\r",
+          "oversized": false,
+          "size": 4
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "95214dcabd7c592744f2ed461262a22b05fc1b2fd6f332bc83d0acf23193f15b",
+          "b64": "YQ1iDQ=="
+        }
+      ]
+    },
+    {
+      "name": "read/trailing-space",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YSAgCgliCQo="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "a  \n\tb\t\n",
+          "oversized": false,
+          "size": 8
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "f4e07687b0c0cb71f2012a5b7a3288266c295b0627f9a0a6aa2374ccd2a7adeb",
+          "b64": "YSAgCgliCQo="
+        }
+      ]
+    },
+    {
+      "name": "read/multibyte",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "5Lit5paH8J+YgAo="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "中文😀\n",
+          "oversized": false,
+          "size": 11
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 11,
+          "sha256": "ce87939749215576f653756eaccb2d2e1a4a8a8fea128af59b19adc3f614ef4f",
+          "b64": "5Lit5paH8J+YgAo="
+        }
+      ]
+    },
+    {
+      "name": "read/exact-max",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fill",
+            "byte": 97,
+            "count": 4194304
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": {
+            "$text": {
+              "length": 4194304,
+              "sha256": "299285fc41a44cdb038b9fdaf494c76ca9d0c866672b2b266c1a0c17dda60a05"
+            }
+          },
+          "oversized": false,
+          "size": 4194304
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194304,
+          "sha256": "299285fc41a44cdb038b9fdaf494c76ca9d0c866672b2b266c1a0c17dda60a05"
+        }
+      ]
+    },
+    {
+      "name": "read/exact-max-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fill",
+            "byte": 97,
+            "count": 4194304
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": true
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": {
+            "$text": {
+              "length": 4194304,
+              "sha256": "299285fc41a44cdb038b9fdaf494c76ca9d0c866672b2b266c1a0c17dda60a05"
+            }
+          },
+          "oversized": false,
+          "size": 4194304
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194304,
+          "sha256": "299285fc41a44cdb038b9fdaf494c76ca9d0c866672b2b266c1a0c17dda60a05"
+        }
+      ]
+    },
+    {
+      "name": "read/max-plus-1",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fill",
+            "byte": 97,
+            "count": 4194305
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "too-large",
+        "size": 4194305
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194305,
+          "sha256": "acd560a1e1d523c090ab93aed616d154b7b5e8206a153cced729d83f2c7dcfc3"
+        }
+      ]
+    },
+    {
+      "name": "read/max-plus-1-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fill",
+            "byte": 97,
+            "count": 4194305
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": true
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": {
+            "$text": {
+              "length": 4194305,
+              "sha256": "acd560a1e1d523c090ab93aed616d154b7b5e8206a153cced729d83f2c7dcfc3"
+            }
+          },
+          "oversized": false,
+          "size": 4194305
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194305,
+          "sha256": "acd560a1e1d523c090ab93aed616d154b7b5e8206a153cced729d83f2c7dcfc3"
+        }
+      ]
+    },
+    {
+      "name": "read/max-plus-2-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fill",
+            "byte": 97,
+            "count": 4194306
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": true
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": {
+            "$text": {
+              "length": 4194305,
+              "sha256": "acd560a1e1d523c090ab93aed616d154b7b5e8206a153cced729d83f2c7dcfc3"
+            }
+          },
+          "oversized": true,
+          "size": 4194306
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194306,
+          "sha256": "b91596d6c29020d3dc74de18bc668d1f4fbdc25537d1cc710e1608fa929e80d3"
+        }
+      ]
+    },
+    {
+      "name": "read/max-plus-9-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fill",
+            "byte": 97,
+            "count": 4194313
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": true
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": {
+            "$text": {
+              "length": 4194305,
+              "sha256": "acd560a1e1d523c090ab93aed616d154b7b5e8206a153cced729d83f2c7dcfc3"
+            }
+          },
+          "oversized": true,
+          "size": 4194313
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194313,
+          "sha256": "b05a83b9c350950e5c0c420980eb525508385064133b8c62d80e6904de1424bb"
+        }
+      ]
+    },
+    {
+      "name": "read/max-minus-2-with-bom",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fillTail",
+            "byte": 97,
+            "count": 4194302,
+            "tail": "77u/"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "too-large",
+        "size": 4194305
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194305,
+          "sha256": "0e93f41cdde7ce158d335f908bbd63862aa1729fe7a4e7c251680367a3d066c5"
+        }
+      ]
+    },
+    {
+      "name": "read/max-minus-2-with-bom-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fillTail",
+            "byte": 97,
+            "count": 4194302,
+            "tail": "77u/"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": true
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": {
+            "$text": {
+              "length": 4194303,
+              "sha256": "0e93f41cdde7ce158d335f908bbd63862aa1729fe7a4e7c251680367a3d066c5"
+            }
+          },
+          "oversized": false,
+          "size": 4194305
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194305,
+          "sha256": "0e93f41cdde7ce158d335f908bbd63862aa1729fe7a4e7c251680367a3d066c5"
+        }
+      ]
+    },
+    {
+      "name": "read/nul-in-window",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YWJjAGRlZg=="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "binary",
+        "size": 7
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 7,
+          "sha256": "516a5e926ce20c5f4d80f00e1a01abdf14986def6588d6abeed9fce090bc660c",
+          "b64": "YWJjAGRlZg=="
+        }
+      ]
+    },
+    {
+      "name": "read/nul-at-4095",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhAGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "binary",
+        "size": 4196
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 4196,
+          "sha256": "18b4ab278715fb47c19fd68141fcd6c5fe108086c6bae0533fd1d227e34f315d",
+          "b64": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhAGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE="
+        }
+      ]
+    },
+    {
+      "name": "read/nul-at-4096",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQBhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u0000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "oversized": false,
+          "size": 4197
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 4197,
+          "sha256": "57cb99b34586192e2b42788a0ac2e5d56db91343d4832fb0f365ccbc080ff6ca",
+          "b64": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQBhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh"
+        }
+      ]
+    },
+    {
+      "name": "read/nul-at-4096-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fillTail",
+            "byte": 97,
+            "count": 4194404,
+            "tail": "AA=="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": true
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": {
+            "$text": {
+              "length": 4194305,
+              "sha256": "acd560a1e1d523c090ab93aed616d154b7b5e8206a153cced729d83f2c7dcfc3"
+            }
+          },
+          "oversized": true,
+          "size": 4194405
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194405,
+          "sha256": "68f9ad6192a5e04004497a649ff788309bc5dc96fde35f487f7116c15bceb979"
+        }
+      ]
+    },
+    {
+      "name": "read/invalid-utf8",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "Yf9i"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "not-utf8",
+        "size": 3
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 3,
+          "sha256": "01ce0241d2a0e71a4fecd5a8d71157fe2787197732fc15d889cbcf36c38e3c68",
+          "b64": "Yf9i"
+        }
+      ]
+    },
+    {
+      "name": "read/truncated-utf8",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "5Lg="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "not-utf8",
+        "size": 2
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 2,
+          "sha256": "f3eb8d38197cb675f91bf3525fae15a003b25a9442dad0f9a4cc1286c9dd6ce2",
+          "b64": "5Lg="
+        }
+      ]
+    },
+    {
+      "name": "read/surrogate-bytes",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "7aCA"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "not-utf8",
+        "size": 3
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 3,
+          "sha256": "91a681b998555fb475479817b126c94e57e52011fa1842c5d188795a4a05226b",
+          "b64": "7aCA"
+        }
+      ]
+    },
+    {
+      "name": "read/overlong",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "wIA="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/a.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "not-utf8",
+        "size": 2
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 2,
+          "sha256": "4df51a863599ce9b7e9cac29d2144a68d0509897aa26626ded17edb0c761bd52",
+          "b64": "wIA="
+        }
+      ]
+    },
+    {
+      "name": "read/cut-multibyte-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fillTail",
+            "byte": 97,
+            "count": 4194304,
+            "tail": "5Lit"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": true
+      },
+      "result": {
+        "ok": false,
+        "reason": "not-utf8",
+        "size": 4194307
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194307,
+          "sha256": "00a2a58684608ab141ca430e1b45578055b44a68920f03c42be491cf08c8fa7a"
+        }
+      ]
+    },
+    {
+      "name": "read/cut-multibyte-full",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "fillTail",
+            "byte": 97,
+            "count": 4194304,
+            "tail": "5Lit"
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/big.bin",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "too-large",
+        "size": 4194307
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/big.bin",
+          "type": "file",
+          "size": 4194307,
+          "sha256": "00a2a58684608ab141ca430e1b45578055b44a68920f03c42be491cf08c8fa7a"
+        }
+      ]
+    },
+    {
+      "name": "read/missing",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "path": "ws/nope.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "missing",
+        "size": 0
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "read/missing-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "path": "ws/nope.txt",
+        "headOnly": true
+      },
+      "result": {
+        "ok": false,
+        "reason": "missing",
+        "size": 0
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "read/directory",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "path": "ws/sub",
+        "headOnly": false
+      },
+      "result": {
+        "ok": false,
+        "reason": "directory",
+        "size": 0
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "read/directory-head",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "path": "ws/sub",
+        "headOnly": true
+      },
+      "result": {
+        "ok": false,
+        "reason": "directory",
+        "size": 0
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "read/nested",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        },
+        {
+          "path": "ws/sub/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "ZGVlcAo="
+          }
+        }
+      ],
+      "args": {
+        "path": "ws/sub/a.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "deep\n",
+          "oversized": false,
+          "size": 5
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        },
+        {
+          "path": "ws/sub/a.txt",
+          "type": "file",
+          "size": 5,
+          "sha256": "64896f89fd11190013b70103e603a1c5826e56b7fb7d2197ab279b0690043599",
+          "b64": "ZGVlcAo="
+        }
+      ]
+    },
+    {
+      "name": "read/root-file",
+      "op": "readTextFile",
+      "tree": [
+        {
+          "path": "root.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "cm9vdAo="
+          }
+        }
+      ],
+      "args": {
+        "path": "root.txt",
+        "headOnly": false
+      },
+      "result": {
+        "ok": true,
+        "file": {
+          "bom": false,
+          "ending": "\n",
+          "content": "root\n",
+          "oversized": false,
+          "size": 5
+        }
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "root.txt",
+          "type": "file",
+          "size": 5,
+          "sha256": "53175bcc0524f37b47062fafdda28e3f8eb91d519ca0a184ca71bbebe72f969a",
+          "b64": "cm9vdAo="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-lf",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "one\ntwo\n",
+          "after": "ONE\ntwo\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-crlf",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lDQp0d28NCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "one\r\ntwo\r\n",
+          "after": "ONE\r\ntwo\r\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 10,
+          "sha256": "6f4792b265fe72790b344fd3ef5294701d9d087bed9fce815c0f4bbad6d2ed87",
+          "b64": "b25lDQp0d28NCg=="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-bom",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "77u/b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "﻿one\ntwo\n",
+          "after": "ONE\ntwo\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 11,
+          "sha256": "afc609ba9f06f9cc9e3bf873217b2e35dcfefdc5a0d31ed9a45e65c693528f74",
+          "b64": "77u/b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-no-trailing-newline",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bw=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "one\ntwo",
+          "after": "ONE\ntwo"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 7,
+          "sha256": "21066d108d5319ecb5a1fc4454f42ef22fc5f1c7df49c31d90294950e0ea8b2c",
+          "b64": "b25lCnR3bw=="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-empty",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": ""
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n\n+x\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "",
+          "after": "\nx"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "b64": ""
+        }
+      ]
+    },
+    {
+      "name": "plan/update-loose-rstrip",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lICAgCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "one   \ntwo\n",
+          "after": "ONE\ntwo\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 11,
+          "sha256": "85a9c160da9c5e5563d2d204ae70a64e3c755f00c82a638ffb45b6335cc93ccf",
+          "b64": "b25lICAgCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-loose-trim",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "ICAgIG9uZQp0d28K"
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "    one\ntwo\n",
+          "after": "ONE\ntwo\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 12,
+          "sha256": "7242fb05b52db66039c64d079c2b6405f0f6cd032bf1314e523a3e37e3cbb034",
+          "b64": "ICAgIG9uZQp0d28K"
+        }
+      ]
+    },
+    {
+      "name": "plan/update-two-hunks",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQpiCmMKZAo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-a\n+A\n@@\n-d\n+D\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "a\nb\nc\nd\n",
+          "after": "A\nb\nc\nD\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "cf2c7f63055d2e84af6e3f01ac1bb7fce598d20cf213fab2b56b8e8047b46ced",
+          "b64": "YQpiCmMKZAo="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-duplicate-context",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "eAp4CngK"
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-x\n+A\n@@\n-x\n+B\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "x\nx\nx\n",
+          "after": "A\nB\nx\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 6,
+          "sha256": "4731f7f60d8781b76bf2146a5d4b28fc685ebe5cdb3c5548edbb5c1c42ac88dd",
+          "b64": "eAp4CngK"
+        }
+      ]
+    },
+    {
+      "name": "plan/update-insert-only",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQpiCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n a\n+inserted\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "a\nb\n",
+          "after": "a\ninserted\nb\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "911169ddaaf146aff539f58c26c489af3b892dff0fe283c1c264c65ae5aa59a2",
+          "b64": "YQpiCg=="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-blank-context",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQoKYgo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n a\n\n-b\n+B\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "a\n\nb\n",
+          "after": "a\n\nB\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 5,
+          "sha256": "770423513bd0765c18e500000baec91976bcd8267a245437b32572665c6ac370",
+          "b64": "YQoKYgo="
+        }
+      ]
+    },
+    {
+      "name": "plan/add",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: new.txt\n+x\n+y\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "new.txt",
+          "file": "{ws}\\new.txt",
+          "kind": "add",
+          "before": null,
+          "after": "x\ny\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/add-nested",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: deep/er/new.txt\n+x\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "deep/er/new.txt",
+          "file": "{ws}\\deep\\er\\new.txt",
+          "kind": "add",
+          "before": null,
+          "after": "x\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/add-empty",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: empty.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "empty.txt",
+          "file": "{ws}\\empty.txt",
+          "kind": "add",
+          "before": null,
+          "after": "\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/add-existing",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "eA=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: a.txt\n+y\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt already exists.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 1,
+          "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+          "b64": "eA=="
+        }
+      ]
+    },
+    {
+      "name": "plan/delete",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "eAo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Delete File: a.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "delete",
+          "before": "x\n",
+          "after": null
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 2,
+          "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac",
+          "b64": "eAo="
+        }
+      ]
+    },
+    {
+      "name": "plan/delete-missing",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Delete File: a.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt does not exist.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/update-missing",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt does not exist.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/directory-target",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: sub\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "sub is a directory; patches only apply to files.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/no-match",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YWxwaGEKYmV0YQo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-gamma\n+GAMMA\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt: hunk 1 does not match the current file. Re-read the file and regenerate the patch.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 11,
+          "sha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+          "b64": "YWxwaGEKYmV0YQo="
+        }
+      ]
+    },
+    {
+      "name": "plan/no-match-closest",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YWxwaGEKYmV0YQpnYW1tYQo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n beta\n-delta\n+DELTA\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt: hunk 1 does not match the current file (closest context at line 2). Re-read the file and regenerate the patch.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 17,
+          "sha256": "4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996",
+          "b64": "YWxwaGEKYmV0YQpnYW1tYQo="
+        }
+      ]
+    },
+    {
+      "name": "plan/empty-old-side",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n+only\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt: hunk 1 has no context or removed lines",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 2,
+          "sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+          "b64": "YQo="
+        }
+      ]
+    },
+    {
+      "name": "plan/update-no-hunks",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt: update has no hunks",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 2,
+          "sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+          "b64": "YQo="
+        }
+      ]
+    },
+    {
+      "name": "plan/invalid-utf8-target",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "Yf9iCmMK"
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.bin\n@@\n-c\n+C\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.bin",
+          "file": "{ws}\\a.bin",
+          "kind": "update",
+          "before": "a�b\nc\n",
+          "after": "a�b\nC\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 6,
+          "sha256": "a18a82d10d25a0fe588ff8cd0cf7f8d7dd1974ca58189f4d3a1689fcefa2bdea",
+          "b64": "Yf9iCmMK"
+        }
+      ]
+    },
+    {
+      "name": "plan/multi-op",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        },
+        {
+          "path": "ws/gone.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YnllCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** Add File: new.txt\n+hi\n*** Delete File: gone.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "one\ntwo\n",
+          "after": "ONE\ntwo\n"
+        },
+        {
+          "target": "new.txt",
+          "file": "{ws}\\new.txt",
+          "kind": "add",
+          "before": null,
+          "after": "hi\n"
+        },
+        {
+          "target": "gone.txt",
+          "file": "{ws}\\gone.txt",
+          "kind": "delete",
+          "before": "bye\n",
+          "after": null
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        },
+        {
+          "path": "ws/gone.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "abc6fd595fc079d3114d4b71a4d84b1d1d0f79df1e70f8813212f2a65d8916df",
+          "b64": "YnllCg=="
+        }
+      ]
+    },
+    {
+      "name": "plan/second-op-fails",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** Update File: missing.txt\n@@\n-x\n+y\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "missing.txt does not exist.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "plan/outside-workspace",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: {out}/b.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "Path is outside the workspace: {out}/b.txt",
+        "patchError": false
+      },
+      "after": [
+        {
+          "path": "out",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806",
+          "b64": "b25lCg=="
+        },
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/outside-relative",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: ../out/b.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "Path is outside the workspace: ../out/b.txt",
+        "patchError": false
+      },
+      "after": [
+        {
+          "path": "out",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806",
+          "b64": "b25lCg=="
+        },
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/outside-allowed",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: {out}/b.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": true
+      },
+      "result": [
+        {
+          "target": "{out}/b.txt",
+          "file": "{out}\\b.txt",
+          "kind": "update",
+          "before": "one\n",
+          "after": "ONE\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "out",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806",
+          "b64": "b25lCg=="
+        },
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/outside-relative-allowed",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: ../out/b.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": true
+      },
+      "result": [
+        {
+          "target": "../out/b.txt",
+          "file": "{out}\\b.txt",
+          "kind": "update",
+          "before": "one\n",
+          "after": "ONE\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "out",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806",
+          "b64": "b25lCg=="
+        },
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "plan/patch-text-crlf",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\r\n*** Update File: a.txt\r\n@@\r\n-one\r\n+ONE\r\n*** End Patch\r\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "one\ntwo\n",
+          "after": "ONE\ntwo\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "plan/no-end-patch",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "a.txt",
+          "file": "{ws}\\a.txt",
+          "kind": "update",
+          "before": "one\ntwo\n",
+          "after": "ONE\ntwo\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "plan/no-end-patch-trailing-newline",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt: hunk 1 does not match the current file (closest context at line 1). Re-read the file and regenerate the patch.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "plan/unicode-path",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/目录/文件.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: 目录/文件.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": [
+        {
+          "target": "目录/文件.txt",
+          "file": "{ws}\\目录\\文件.txt",
+          "kind": "update",
+          "before": "one\n",
+          "after": "ONE\n"
+        }
+      ],
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/目录",
+          "type": "dir"
+        },
+        {
+          "path": "ws/目录/文件.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806",
+          "b64": "b25lCg=="
+        }
+      ]
+    },
+    {
+      "name": "plan/same-path-twice",
+      "op": "planPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Delete File: a.txt\n*** Add File: a.txt\n+new\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt already exists.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/update-lf",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "b64": "T05FCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/update-crlf",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lDQp0d28NCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 10,
+          "sha256": "4349a6010995894a016aabc3ebe9e2fe6287144affd18662aee052884ec127f9",
+          "b64": "T05FDQp0d28NCg=="
+        }
+      ]
+    },
+    {
+      "name": "apply/update-bom",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "77u/b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "b64": "T05FCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/update-no-trailing-newline",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bw=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 7,
+          "sha256": "24cd3f0ecc7d16508e2b36762c3fa4046d7ac2fc2202d53a5cfbb75c0994c0e0",
+          "b64": "T05FCnR3bw=="
+        }
+      ]
+    },
+    {
+      "name": "apply/update-empty-file",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": ""
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n\n+x\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 2,
+          "sha256": "bbe56d7c2d0f1f7271eb6f829800598a0a1c5a54f09cb49c47607e0698af7d6f",
+          "b64": "Cng="
+        }
+      ]
+    },
+    {
+      "name": "apply/update-loose-trim",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "ICAgIG9uZQp0d28K"
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "b64": "T05FCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/update-two-hunks",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YQpiCmMKZAo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-a\n+A\n@@\n-d\n+D\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "1034d00bd2ceee12a8f86d9792baacaa013934ee0c49a22ab759c11052f24645",
+          "b64": "QQpiCmMKRAo="
+        }
+      ]
+    },
+    {
+      "name": "apply/add",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: new.txt\n+x\n+y\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [],
+        "added": [
+          "new.txt"
+        ],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/new.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "09834d488008f5f1ef589a2d7cedc52425bee9dd23b2212e4c1d673c5cbb54e4",
+          "b64": "eAp5Cg=="
+        }
+      ]
+    },
+    {
+      "name": "apply/add-nested",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: deep/er/new.txt\n+x\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [],
+        "added": [
+          "deep/er/new.txt"
+        ],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/deep",
+          "type": "dir"
+        },
+        {
+          "path": "ws/deep/er",
+          "type": "dir"
+        },
+        {
+          "path": "ws/deep/er/new.txt",
+          "type": "file",
+          "size": 2,
+          "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac",
+          "b64": "eAo="
+        }
+      ]
+    },
+    {
+      "name": "apply/add-empty",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: empty.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [],
+        "added": [
+          "empty.txt"
+        ],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/empty.txt",
+          "type": "file",
+          "size": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "b64": "Cg=="
+        }
+      ]
+    },
+    {
+      "name": "apply/add-with-blank-line",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: new.txt\n+x\n\n+z\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [],
+        "added": [
+          "new.txt"
+        ],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/new.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "8b0451450fa20031acfb3fedca57e1c58e3b503e97cfd2ce42d1b1745d81416e",
+          "b64": "eAp6Cg=="
+        }
+      ]
+    },
+    {
+      "name": "apply/add-existing",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "eA=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Add File: a.txt\n+y\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt already exists.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 1,
+          "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+          "b64": "eA=="
+        }
+      ]
+    },
+    {
+      "name": "apply/delete",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "eAo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Delete File: a.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [],
+        "added": [],
+        "deleted": [
+          "a.txt"
+        ]
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "apply/delete-missing",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Delete File: a.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt does not exist.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "apply/update-missing",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt does not exist.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "apply/directory-target",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: sub\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "sub is a directory; patches only apply to files.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/sub",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "apply/no-match",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YWxwaGEKYmV0YQo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-gamma\n+GAMMA\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt: hunk 1 does not match the current file. Re-read the file and regenerate the patch.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 11,
+          "sha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+          "b64": "YWxwaGEKYmV0YQo="
+        }
+      ]
+    },
+    {
+      "name": "apply/multi-op",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        },
+        {
+          "path": "ws/gone.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "YnllCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** Add File: new.txt\n+hi\n*** Delete File: gone.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [
+          "new.txt"
+        ],
+        "deleted": [
+          "gone.txt"
+        ]
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "b64": "T05FCnR3bwo="
+        },
+        {
+          "path": "ws/new.txt",
+          "type": "file",
+          "size": 3,
+          "sha256": "98ea6e4f216f2fb4b69fff9b3a44842c38686ca685f3f55dc48c5d3fb1107be4",
+          "b64": "aGkK"
+        }
+      ]
+    },
+    {
+      "name": "apply/second-op-fails-leaves-tree-untouched",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** Update File: missing.txt\n@@\n-x\n+y\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "missing.txt does not exist.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/no-hunks-leaves-tree-untouched",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt: update has no hunks",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806",
+          "b64": "b25lCg=="
+        }
+      ]
+    },
+    {
+      "name": "apply/invalid-utf8-target",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "Yf9iCmMK"
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.bin\n@@\n-c\n+C\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.bin"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.bin",
+          "type": "file",
+          "size": 8,
+          "sha256": "a659a7b69ddb8db5caca3394adc9c6f285ed202f4e14e2273a2039b551ffadb8",
+          "b64": "Ye+/vWIKQwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/outside-workspace",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: {out}/b.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "Path is outside the workspace: {out}/b.txt",
+        "patchError": false
+      },
+      "after": [
+        {
+          "path": "out",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806",
+          "b64": "b25lCg=="
+        },
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "apply/outside-allowed",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: {out}/b.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": true
+      },
+      "result": {
+        "changed": [
+          "{out}/b.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "out",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "bd52020371c038c4ad38a8d2df05dfa1a220d40fbe1ae83b63d6010cb527e531",
+          "b64": "T05FCg=="
+        },
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "apply/outside-relative-allowed",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: ../out/b.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": true
+      },
+      "result": {
+        "changed": [
+          "../out/b.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "out",
+          "type": "dir"
+        },
+        {
+          "path": "out/b.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "bd52020371c038c4ad38a8d2df05dfa1a220d40fbe1ae83b63d6010cb527e531",
+          "b64": "T05FCg=="
+        },
+        {
+          "path": "ws",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "name": "apply/patch-text-crlf",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\r\n*** Update File: a.txt\r\n@@\r\n-one\r\n+ONE\r\n*** End Patch\r\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "b64": "T05FCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/no-end-patch",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "b64": "T05FCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/unicode-path",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/目录/文件.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCg=="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: 目录/文件.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "目录/文件.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/目录",
+          "type": "dir"
+        },
+        {
+          "path": "ws/目录/文件.txt",
+          "type": "file",
+          "size": 4,
+          "sha256": "bd52020371c038c4ad38a8d2df05dfa1a220d40fbe1ae83b63d6010cb527e531",
+          "b64": "T05FCg=="
+        }
+      ]
+    },
+    {
+      "name": "apply/same-path-twice",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Delete File: a.txt\n*** Add File: a.txt\n+new\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": null,
+      "error": {
+        "message": "a.txt already exists.",
+        "patchError": true
+      },
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+          "b64": "b25lCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/unprefixed-context",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\none\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 12,
+          "sha256": "4a1f1a89a365b3aaad6266fb403c3f06ac30987473f773b0f589bab78990dbc4",
+          "b64": "b25lCk9ORQp0d28K"
+        }
+      ]
+    },
+    {
+      "name": "apply/hunk-header-with-coords",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@ -1,2 +1,2 @@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "b64": "T05FCnR3bwo="
+        }
+      ]
+    },
+    {
+      "name": "apply/no-leftover-temp-files",
+      "op": "applyPatch",
+      "tree": [
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "bytes": {
+            "kind": "b64",
+            "data": "b25lCnR3bwo="
+          }
+        }
+      ],
+      "args": {
+        "patchText": "*** Begin Patch\n*** Update File: a.txt\n@@\n-one\n+ONE\n*** End Patch\n",
+        "allowOutsideWorkspace": false
+      },
+      "result": {
+        "changed": [
+          "a.txt"
+        ],
+        "added": [],
+        "deleted": []
+      },
+      "error": null,
+      "after": [
+        {
+          "path": "ws",
+          "type": "dir"
+        },
+        {
+          "path": "ws/a.txt",
+          "type": "file",
+          "size": 8,
+          "sha256": "c78a5ec2c28be893afb6225ef05c556ef289bb4b6b76e7fc358c29e791179123",
+          "b64": "T05FCnR3bwo="
+        }
+      ]
+    }
+  ]
+}

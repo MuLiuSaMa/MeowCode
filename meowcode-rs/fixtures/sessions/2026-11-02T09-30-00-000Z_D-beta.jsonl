@@ -1,0 +1,6 @@
+{"type":"session","version":1,"id":"sess-beta","cwd":"D:\\beta","createdAt":"2026-11-02T09:30:00.000Z","worktree":{"sourceCwd":"D:\\beta","repoRoot":"D:\\repo","path":"D:\\wt\\beta-1","branch":"meowcode/beta-1","baseSha":"abc123def456","createdAt":"2026-11-02T09:30:00.000Z"}}
+{"type":"message","id":"b1","parentId":null,"timestamp":"2026-11-02T09:30:05.000Z","message":{"role":"user","content":"把会话索引改成增量解析，避免每 2 秒重解析整个文件"}}
+{"type":"message","id":"b2","parentId":"b1","timestamp":"2026-11-02T09:30:09.000Z","message":{"role":"assistant","content":"好的，索引增量化之后单次对账从 28ms 降到 1ms。"}}
+{"type":"title","id":"bt","parentId":"b2","timestamp":"2026-11-02T09:30:10.000Z","title":"增量索引"}
+{"type":"message","id":"b3","parentId":"b2","timestamp":"2026-11-02T09:30:12.000Z","message":{"role":"user","content":"继续"}}
+{"type":"message","id":"b4","parentId":"b3","timestamp":"2026-11-02T09:30:20.000Z","message":{"role":"assistant","content":[{"type":"text","text":"分块内容不进索引，但占一个 messageIndex"}]}}

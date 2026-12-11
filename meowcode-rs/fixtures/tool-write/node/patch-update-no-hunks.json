@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-no-hunks",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: a.txt: update has no hunks",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

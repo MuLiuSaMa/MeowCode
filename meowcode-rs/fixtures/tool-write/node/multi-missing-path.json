@@ -1,0 +1,12 @@
+{
+  "name": "multi-missing-path",
+  "tool": "multi_edit",
+  "result": {
+    "output": "edit #1 is missing \"path\" (give a top-level path or a path on every edit).",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

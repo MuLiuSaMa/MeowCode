@@ -1,0 +1,621 @@
+{
+  "name": "t1-note-root-mutation-edges",
+  "harness": {
+    "kind": "default"
+  },
+  "maxRepairs": null,
+  "steps": [
+    {
+      "op": "root-mutation",
+      "input": {
+        "path": "a.ts"
+      },
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "root evidence"
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T1, single lane \"main\"): root evidence\nRoute from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier).\nDispatch gates with task(agent_type=<role>, lane_id=\"main\"). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T1, single lane \\\"main\\\"): root evidence\\nRoute from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier).\\nDispatch gates with task(agent_type=<role>, lane_id=\\\"main\\\"). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: root evidence\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: root evidence\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "root-mutation",
+      "input": {
+        "path": "a.ts"
+      },
+      "expect": "Gate G4 passed (lane \"main\"): root implementation observed changing a.ts.",
+      "expectJson": "\"Gate G4 passed (lane \\\"main\\\"): root implementation observed changing a.ts.\"",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: root evidence\n- lane main [active] await G5 (独立评审, by reviewer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "root"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: root evidence\\n- lane main [active] await G5 (独立评审, by reviewer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"root\"},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "root-mutation",
+      "input": {
+        "path": "a.ts"
+      },
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: root evidence\n- lane main [active] await G5 (独立评审, by reviewer) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "root"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: root evidence\\n- lane main [active] await G5 (独立评审, by reviewer) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"root\"},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "reviewer",
+        "agentId": "r1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "main",
+        "gateId": "G5",
+        "message": "Gate G5 passed for lane \"main\". Next: G6 (验证, by verifier)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"main\",\"gateId\":\"G5\",\"message\":\"Gate G5 passed for lane \\\"main\\\". Next: G6 (验证, by verifier).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: root evidence\n- lane main [active] await G6 (验证, by verifier) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "root",
+                "G5": "r1"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: root evidence\\n- lane main [active] await G6 (验证, by verifier) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"root\",\"G5\":\"r1\"},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "root-mutation",
+      "input": {
+        "path": "a.ts"
+      },
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: root evidence\n- lane main [active] await G6 (验证, by verifier) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "root",
+                "G5": "r1"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: root evidence\\n- lane main [active] await G6 (验证, by verifier) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"root\",\"G5\":\"r1\"},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "verifier",
+        "agentId": "v1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [
+            {
+              "argv": "pnpm test",
+              "exitCode": 0
+            }
+          ],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "main",
+        "gateId": "G6",
+        "message": "Gate G6 passed for lane \"main\" — lane done."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"main\",\"gateId\":\"G6\",\"message\":\"Gate G6 passed for lane \\\"main\\\" — lane done.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "done",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "closers": {
+                "G4": "root",
+                "G5": "r1",
+                "G6": "v1"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "completed": true,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "status": "done",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"done\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"closers\":{\"G4\":\"root\",\"G5\":\"r1\",\"G6\":\"v1\"},\"repairCount\":0}],\"completed\":true},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"completed\":true,\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"status\":\"done\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "root-mutation",
+      "input": {
+        "path": "a.ts"
+      },
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "done",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "closers": {
+                "G4": "root",
+                "G5": "r1",
+                "G6": "v1"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "completed": true,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "status": "done",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"done\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"closers\":{\"G4\":\"root\",\"G5\":\"r1\",\"G6\":\"v1\"},\"repairCount\":0}],\"completed\":true},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"completed\":true,\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"status\":\"done\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "verifier",
+        "agentId": "v2",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": false,
+        "verdict": "none",
+        "message": "No active governed run; gate not recorded."
+      },
+      "expectJson": "{\"ok\":false,\"verdict\":\"none\",\"message\":\"No active governed run; gate not recorded.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "done",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "closers": {
+                "G4": "root",
+                "G5": "r1",
+                "G6": "v1"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": true
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "root evidence",
+          "completed": true,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "root evidence",
+              "status": "done",
+              "gates": {
+                "G4": "passed",
+                "G5": "passed",
+                "G6": "passed"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"done\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"closers\":{\"G4\":\"root\",\"G5\":\"r1\",\"G6\":\"v1\"},\"repairCount\":0}],\"completed\":true},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"root evidence\",\"completed\":true,\"lanes\":[{\"id\":\"main\",\"objective\":\"root evidence\",\"status\":\"done\",\"gates\":{\"G4\":\"passed\",\"G5\":\"passed\",\"G6\":\"passed\"},\"repairCount\":0}]}}"
+    }
+  ]
+}

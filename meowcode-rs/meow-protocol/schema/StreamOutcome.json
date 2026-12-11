@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StreamOutcome",
+  "description": "一次模型流的结果，与 `StreamCompletionResult` 的前三个字段同形。",
+  "type": "object",
+  "required": [
+    "message"
+  ],
+  "properties": {
+    "finishReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "message": {
+      "$ref": "#/definitions/AssistantMessage"
+    },
+    "responseId": {
+      "description": "只有 `openai-responses` 的增量链会有：本次响应被 `store:true` 留存时回传， 调用方据此决定是否续接 `previous_response_id`。",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "usage": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/TokenUsage"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "AnthropicThinkingBlock": {
+      "description": "一段思考块，只有 Anthropic 协议产出。与 `AnthropicThinkingBlock` 同形。\n\n两种形态：`thinking`（文本 + 签名）与 `redacted_thinking`（只有 data）。",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "data": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signature": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "thinking": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "AssistantMessage": {
+      "description": "助手消息：有工具调用时 `content` 是 `null`，`tool_calls` 只在有调用时出现。",
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "anthropic_thinking": {
+          "description": "只有 Anthropic 协议会有；缺省不出现（不是 `null`）。",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/AnthropicThinkingBlock"
+          }
+        },
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasoning": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "tool_calls": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/ToolCall"
+          }
+        }
+      }
+    },
+    "TokenUsage": {
+      "description": "一段 token 用量，与 `src/agent/types.ts` 的 `TokenUsage` 同形。\n\n五个字段都可缺省：Node 端用条件展开，`undefined` 的字段不出现在 JSON 里（与 `null` 不同）。\n\n数值按 JS 的 number 语义参与运算（`Math.max` / `Math.min` / 相等比较），所以推导过程用 f64； 落盘时用 `u32`——线上整数一律 u32（ts-rs 把 64 位整数映射成 `bigint`，Node 端是 `number`）。 token 数按定义是非负整数，负数只会是服务商报错：那时 Rust 夹到 0，Node 原样输出。",
+      "type": "object",
+      "properties": {
+        "cacheReadTokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "cacheWriteTokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "inputTokens": {
+          "description": "总输入（含缓存读写）",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "outputTokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "uncachedInputTokens": {
+          "description": "既没命中也没写入缓存的输入；命中率的分母靠它跨协议对齐",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "ToolCall": {
+      "description": "与 `src/agent/types.ts` 的 `ToolCall` 同形。\n\n`type` 恒为 `\"function\"`；Node 端的类型是字面量而不是 `string`，ts-rs 没法把 `String` 收窄成字面量，所以 `bindings/parity.ts` 不对 `ToolCall` 做同形检查——序列化的 `\"type\": \"function\"` 由 provider 的 replay 契约测试逐字节守住。",
+      "type": "object",
+      "required": [
+        "function",
+        "id",
+        "type"
+      ],
+      "properties": {
+        "function": {
+          "$ref": "#/definitions/ToolCallFunction"
+        },
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "ToolCallFunction": {
+      "type": "object",
+      "required": [
+        "arguments",
+        "name"
+      ],
+      "properties": {
+        "arguments": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

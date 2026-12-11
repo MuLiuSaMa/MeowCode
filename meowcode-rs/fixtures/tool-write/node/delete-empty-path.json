@@ -1,0 +1,12 @@
+{
+  "name": "delete-empty-path",
+  "tool": "delete_file",
+  "result": {
+    "output": "delete_file requires path.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

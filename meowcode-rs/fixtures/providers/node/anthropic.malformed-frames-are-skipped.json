@@ -1,0 +1,9 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "ok"
+    },
+    "usage": {}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "rules": [
+      {
+        "name": "inner",
+        "title": "A  B",
+        "size": 7,
+        "mtime": "<mtime>"
+      }
+    ]
+  },
+  "tree": {
+    "workspace/.meowcode/rules/inner.md": "## A  B"
+  }
+}

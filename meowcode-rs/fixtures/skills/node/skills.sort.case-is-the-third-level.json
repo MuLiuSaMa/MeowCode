@@ -1,0 +1,40 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"d-lower\",\"name\":\"alpha\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"d-mixed\",\"name\":\"aLpHa\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"d-upper\",\"name\":\"Alpha\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"d-caps\",\"name\":\"ALPHA\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"d-beta\",\"name\":\"beta\",\"description\":\"d\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "d-lower",
+        "name": "alpha",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "d-mixed",
+        "name": "aLpHa",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "d-upper",
+        "name": "Alpha",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "d-caps",
+        "name": "ALPHA",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "d-beta",
+        "name": "beta",
+        "description": "d",
+        "source": "project"
+      }
+    ]
+  }
+}

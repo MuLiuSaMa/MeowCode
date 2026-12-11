@@ -1,0 +1,30 @@
+{
+  "name": "create.default-id-and-created-at",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [
+        "00000003-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:02.000Z"
+      ],
+      "ret": "\"00000003-0000-4000-8000-000000000000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000004-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"00000003-0000-4000-8000-000000000000\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:02.000Z\"}\n"
+    }
+  }
+}

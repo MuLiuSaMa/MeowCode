@@ -1,0 +1,3167 @@
+{
+  "cases": [
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "C:"
+      ],
+      "result": "C:."
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "C:"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "C:"
+      ],
+      "result": "C:"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "C:"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "C:"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "C:\\"
+      ],
+      "result": "C:\\"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "C:\\"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "C:\\"
+      ],
+      "result": "C:\\"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "C:\\"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "C:\\"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "C:/a"
+      ],
+      "result": "C:\\a"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "C:/a"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "C:/a"
+      ],
+      "result": "C:/"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "C:/a"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "C:/a"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "a1/b"
+      ],
+      "result": "a1\\b"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "a1/b"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "a1/b"
+      ],
+      "result": "a1"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "a1/b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "a1/b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "C:foo"
+      ],
+      "result": "C:foo"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "C:foo"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "C:foo"
+      ],
+      "result": "C:"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "C:foo"
+      ],
+      "result": "foo"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "C:foo"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": "\\\\srv\\share\\x"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": "\\\\srv\\share\\"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": "x"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "/a/b"
+      ],
+      "result": "\\a\\b"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "/a/b"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "/a/b"
+      ],
+      "result": "/a"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "/a/b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "/a/b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "//a/b"
+      ],
+      "result": "\\\\a\\b\\"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "//a/b"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "//a/b"
+      ],
+      "result": "//a/b"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "//a/b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "//a/b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "//a"
+      ],
+      "result": "\\a"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "//a"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "//a"
+      ],
+      "result": "/"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "//a"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "//a"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "//a/"
+      ],
+      "result": "\\a\\"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "//a/"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "//a/"
+      ],
+      "result": "/"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "//a/"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "//a/"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "//a/b/"
+      ],
+      "result": "\\\\a\\b\\"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "//a/b/"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "//a/b/"
+      ],
+      "result": "//a/b/"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "//a/b/"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "//a/b/"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "//a//b"
+      ],
+      "result": "\\\\a\\b\\"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "//a//b"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "//a//b"
+      ],
+      "result": "//a//b"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "//a//b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "//a//b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "//"
+      ],
+      "result": "\\"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "//"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "//"
+      ],
+      "result": "/"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "//"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "//"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "a//b"
+      ],
+      "result": "a\\b"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "a//b"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "a//b"
+      ],
+      "result": "a/"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "a//b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "a//b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "a/"
+      ],
+      "result": "a\\"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "a/"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "a/"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "a/"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "a/"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": "D:\\a\\c"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": "D:\\a\\b\\.."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": "c"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        ""
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        ""
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        ""
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        ""
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        ""
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "."
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "."
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        ".."
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        ".."
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        ".."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        ".."
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        ".."
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "foo.ts"
+      ],
+      "result": "foo.ts"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "foo.ts"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "foo.ts"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "foo.ts"
+      ],
+      "result": "foo.ts"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "foo.ts"
+      ],
+      "result": ".ts"
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        ".foo"
+      ],
+      "result": ".foo"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        ".foo"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        ".foo"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        ".foo"
+      ],
+      "result": ".foo"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        ".foo"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "foo."
+      ],
+      "result": "foo."
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "foo."
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "foo."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "foo."
+      ],
+      "result": "foo."
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "foo."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "a.b.c"
+      ],
+      "result": "a.b.c"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "a.b.c"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "a.b.c"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "a.b.c"
+      ],
+      "result": "a.b.c"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "a.b.c"
+      ],
+      "result": ".c"
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "a..b"
+      ],
+      "result": "a..b"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "a..b"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "a..b"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "a..b"
+      ],
+      "result": "a..b"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "a..b"
+      ],
+      "result": ".b"
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        ".a.b"
+      ],
+      "result": ".a.b"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        ".a.b"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        ".a.b"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        ".a.b"
+      ],
+      "result": ".a.b"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        ".a.b"
+      ],
+      "result": ".b"
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "foo.."
+      ],
+      "result": "foo.."
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "foo.."
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "foo.."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "foo.."
+      ],
+      "result": "foo.."
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "foo.."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "x/y.z"
+      ],
+      "result": "x\\y.z"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "x/y.z"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "x/y.z"
+      ],
+      "result": "x"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "x/y.z"
+      ],
+      "result": "y.z"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "x/y.z"
+      ],
+      "result": ".z"
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "a/b."
+      ],
+      "result": "a\\b."
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "a/b."
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "a/b."
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "a/b."
+      ],
+      "result": "b."
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "a/b."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "..."
+      ],
+      "result": "..."
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "..."
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "..."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "..."
+      ],
+      "result": "..."
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "..."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": "src\\deep\\nested\\file.tsx"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": false
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": "src\\deep\\nested"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": "file.tsx"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": ".tsx"
+    },
+    {
+      "platform": "win32",
+      "op": "normalize",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": "D:\\中文\\文件.ts"
+    },
+    {
+      "platform": "win32",
+      "op": "isAbsolute",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": true
+    },
+    {
+      "platform": "win32",
+      "op": "dirname",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": "D:\\中文"
+    },
+    {
+      "platform": "win32",
+      "op": "basename",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": "文件.ts"
+    },
+    {
+      "platform": "win32",
+      "op": "extname",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": ".ts"
+    },
+    {
+      "platform": "win32",
+      "op": "join",
+      "args": [
+        ".meowcode",
+        "lsp.json"
+      ],
+      "result": ".meowcode\\lsp.json"
+    },
+    {
+      "platform": "win32",
+      "op": "join",
+      "args": [
+        "a",
+        "",
+        "b"
+      ],
+      "result": "a\\b"
+    },
+    {
+      "platform": "win32",
+      "op": "join",
+      "args": [
+        "//srv/share",
+        "x"
+      ],
+      "result": "\\\\srv\\share\\x"
+    },
+    {
+      "platform": "win32",
+      "op": "join",
+      "args": [
+        "//a",
+        "b"
+      ],
+      "result": "\\\\a\\b\\"
+    },
+    {
+      "platform": "win32",
+      "op": "join",
+      "args": [],
+      "result": "."
+    },
+    {
+      "platform": "win32",
+      "op": "join",
+      "args": [
+        "a",
+        "\\\\b",
+        "c"
+      ],
+      "result": "a\\b\\c"
+    },
+    {
+      "platform": "win32",
+      "op": "join",
+      "args": [
+        "/",
+        "a"
+      ],
+      "result": "\\a"
+    },
+    {
+      "platform": "win32",
+      "op": "join",
+      "args": [
+        "D:\\root",
+        "node_modules",
+        "typescript",
+        "lib",
+        "tsserver.js"
+      ],
+      "result": "D:\\root\\node_modules\\typescript\\lib\\tsserver.js"
+    },
+    {
+      "platform": "win32",
+      "op": "resolve",
+      "args": [
+        "D:\\a",
+        "b",
+        "c"
+      ],
+      "result": "D:\\a\\b\\c"
+    },
+    {
+      "platform": "win32",
+      "op": "resolve",
+      "args": [
+        "D:\\a\\b",
+        "..",
+        "c"
+      ],
+      "result": "D:\\a\\c"
+    },
+    {
+      "platform": "win32",
+      "op": "resolve",
+      "args": [
+        "D:\\a",
+        "/x"
+      ],
+      "result": "D:\\x"
+    },
+    {
+      "platform": "win32",
+      "op": "resolve",
+      "args": [
+        "D:\\a",
+        "D:b"
+      ],
+      "result": "D:\\a\\b"
+    },
+    {
+      "platform": "win32",
+      "op": "resolve",
+      "args": [
+        "\\\\srv\\share",
+        "x"
+      ],
+      "result": "\\\\srv\\share\\x"
+    },
+    {
+      "platform": "win32",
+      "op": "resolve",
+      "args": [
+        "a",
+        "\\\\srv\\share\\x"
+      ],
+      "result": "\\\\srv\\share\\x"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a\\b",
+        "D:\\a\\c"
+      ],
+      "result": "..\\c"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\b"
+      ],
+      "result": "..\\b"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "C:\\a"
+      ],
+      "result": "C:\\a"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a\\b",
+        "D:\\a"
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\a\\b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\a"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\ab",
+        "D:\\a"
+      ],
+      "result": "..\\a"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\ab"
+      ],
+      "result": "..\\ab"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\abc",
+        "D:\\abd"
+      ],
+      "result": "..\\abd"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a\\b\\c",
+        "D:\\a\\d"
+      ],
+      "result": "..\\..\\d"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\b\\c"
+      ],
+      "result": "..\\b\\c"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\",
+        "D:\\a"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\"
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "\\\\srv\\share\\a",
+        "\\\\srv\\share\\b"
+      ],
+      "result": "..\\b"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/a/b",
+        "/a/c"
+      ],
+      "result": "..\\c"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/b"
+      ],
+      "result": "..\\b"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/a/b",
+        "/a"
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/a/b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/ab",
+        "/a"
+      ],
+      "result": "..\\a"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/ab"
+      ],
+      "result": "..\\ab"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/a/b/c",
+        "/a/d"
+      ],
+      "result": "..\\..\\d"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/b/c"
+      ],
+      "result": "..\\b\\c"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/",
+        "/a"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "win32",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/"
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "C:"
+      ],
+      "result": "C:"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "C:"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "C:"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "C:"
+      ],
+      "result": "C:"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "C:"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "C:\\"
+      ],
+      "result": "C:\\"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "C:\\"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "C:\\"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "C:\\"
+      ],
+      "result": "C:\\"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "C:\\"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "C:/a"
+      ],
+      "result": "C:/a"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "C:/a"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "C:/a"
+      ],
+      "result": "C:"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "C:/a"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "C:/a"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "a1/b"
+      ],
+      "result": "a1/b"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "a1/b"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "a1/b"
+      ],
+      "result": "a1"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "a1/b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "a1/b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "C:foo"
+      ],
+      "result": "C:foo"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "C:foo"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "C:foo"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "C:foo"
+      ],
+      "result": "C:foo"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "C:foo"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": "\\\\srv\\share\\x"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": "\\\\srv\\share\\x"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "\\\\srv\\share\\x"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "/a/b"
+      ],
+      "result": "/a/b"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "/a/b"
+      ],
+      "result": true
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "/a/b"
+      ],
+      "result": "/a"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "/a/b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "/a/b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "//a/b"
+      ],
+      "result": "/a/b"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "//a/b"
+      ],
+      "result": true
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "//a/b"
+      ],
+      "result": "//a"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "//a/b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "//a/b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "//a"
+      ],
+      "result": "/a"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "//a"
+      ],
+      "result": true
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "//a"
+      ],
+      "result": "//"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "//a"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "//a"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "//a/"
+      ],
+      "result": "/a/"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "//a/"
+      ],
+      "result": true
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "//a/"
+      ],
+      "result": "//"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "//a/"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "//a/"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "//a/b/"
+      ],
+      "result": "/a/b/"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "//a/b/"
+      ],
+      "result": true
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "//a/b/"
+      ],
+      "result": "//a"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "//a/b/"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "//a/b/"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "//a//b"
+      ],
+      "result": "/a/b"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "//a//b"
+      ],
+      "result": true
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "//a//b"
+      ],
+      "result": "//a/"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "//a//b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "//a//b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "//"
+      ],
+      "result": "/"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "//"
+      ],
+      "result": true
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "//"
+      ],
+      "result": "/"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "//"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "//"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "a//b"
+      ],
+      "result": "a/b"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "a//b"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "a//b"
+      ],
+      "result": "a/"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "a//b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "a//b"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "a/"
+      ],
+      "result": "a/"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "a/"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "a/"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "a/"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "a/"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": "D:\\a\\b\\..\\c"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": "D:\\a\\b\\..\\c"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "D:\\a\\b\\..\\c"
+      ],
+      "result": ".\\c"
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        ""
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        ""
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        ""
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        ""
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        ""
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "."
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "."
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        ".."
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        ".."
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        ".."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        ".."
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        ".."
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "foo.ts"
+      ],
+      "result": "foo.ts"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "foo.ts"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "foo.ts"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "foo.ts"
+      ],
+      "result": "foo.ts"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "foo.ts"
+      ],
+      "result": ".ts"
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        ".foo"
+      ],
+      "result": ".foo"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        ".foo"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        ".foo"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        ".foo"
+      ],
+      "result": ".foo"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        ".foo"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "foo."
+      ],
+      "result": "foo."
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "foo."
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "foo."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "foo."
+      ],
+      "result": "foo."
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "foo."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "a.b.c"
+      ],
+      "result": "a.b.c"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "a.b.c"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "a.b.c"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "a.b.c"
+      ],
+      "result": "a.b.c"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "a.b.c"
+      ],
+      "result": ".c"
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "a..b"
+      ],
+      "result": "a..b"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "a..b"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "a..b"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "a..b"
+      ],
+      "result": "a..b"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "a..b"
+      ],
+      "result": ".b"
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        ".a.b"
+      ],
+      "result": ".a.b"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        ".a.b"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        ".a.b"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        ".a.b"
+      ],
+      "result": ".a.b"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        ".a.b"
+      ],
+      "result": ".b"
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "foo.."
+      ],
+      "result": "foo.."
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "foo.."
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "foo.."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "foo.."
+      ],
+      "result": "foo.."
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "foo.."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "x/y.z"
+      ],
+      "result": "x/y.z"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "x/y.z"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "x/y.z"
+      ],
+      "result": "x"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "x/y.z"
+      ],
+      "result": "y.z"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "x/y.z"
+      ],
+      "result": ".z"
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "a/b."
+      ],
+      "result": "a/b."
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "a/b."
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "a/b."
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "a/b."
+      ],
+      "result": "b."
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "a/b."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "..."
+      ],
+      "result": "..."
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "..."
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "..."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "..."
+      ],
+      "result": "..."
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "..."
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": "src\\deep\\nested\\file.tsx"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": "src\\deep\\nested\\file.tsx"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "src\\deep\\nested\\file.tsx"
+      ],
+      "result": ".tsx"
+    },
+    {
+      "platform": "posix",
+      "op": "normalize",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": "D:\\中文\\文件.ts"
+    },
+    {
+      "platform": "posix",
+      "op": "isAbsolute",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": false
+    },
+    {
+      "platform": "posix",
+      "op": "dirname",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "basename",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": "D:\\中文\\文件.ts"
+    },
+    {
+      "platform": "posix",
+      "op": "extname",
+      "args": [
+        "D:\\中文\\文件.ts"
+      ],
+      "result": ".ts"
+    },
+    {
+      "platform": "posix",
+      "op": "join",
+      "args": [
+        ".meowcode",
+        "lsp.json"
+      ],
+      "result": ".meowcode/lsp.json"
+    },
+    {
+      "platform": "posix",
+      "op": "join",
+      "args": [
+        "a",
+        "",
+        "b"
+      ],
+      "result": "a/b"
+    },
+    {
+      "platform": "posix",
+      "op": "join",
+      "args": [
+        "//srv/share",
+        "x"
+      ],
+      "result": "/srv/share/x"
+    },
+    {
+      "platform": "posix",
+      "op": "join",
+      "args": [
+        "//a",
+        "b"
+      ],
+      "result": "/a/b"
+    },
+    {
+      "platform": "posix",
+      "op": "join",
+      "args": [],
+      "result": "."
+    },
+    {
+      "platform": "posix",
+      "op": "join",
+      "args": [
+        "a",
+        "\\\\b",
+        "c"
+      ],
+      "result": "a/\\\\b/c"
+    },
+    {
+      "platform": "posix",
+      "op": "join",
+      "args": [
+        "/",
+        "a"
+      ],
+      "result": "/a"
+    },
+    {
+      "platform": "posix",
+      "op": "join",
+      "args": [
+        "D:\\root",
+        "node_modules",
+        "typescript",
+        "lib",
+        "tsserver.js"
+      ],
+      "result": "D:\\root/node_modules/typescript/lib/tsserver.js"
+    },
+    {
+      "platform": "posix",
+      "op": "resolve",
+      "args": [
+        "/a",
+        "b",
+        "c"
+      ],
+      "result": "/a/b/c"
+    },
+    {
+      "platform": "posix",
+      "op": "resolve",
+      "args": [
+        "/a/b",
+        "..",
+        "c"
+      ],
+      "result": "/a/c"
+    },
+    {
+      "platform": "posix",
+      "op": "resolve",
+      "args": [
+        "/x",
+        "y"
+      ],
+      "result": "/x/y"
+    },
+    {
+      "platform": "posix",
+      "op": "resolve",
+      "args": [
+        "/a",
+        "/x"
+      ],
+      "result": "/x"
+    },
+    {
+      "platform": "posix",
+      "op": "resolve",
+      "args": [
+        "/a",
+        ".."
+      ],
+      "result": "/"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a\\b",
+        "D:\\a\\c"
+      ],
+      "result": "../D:\\a\\c"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\b"
+      ],
+      "result": "../D:\\b"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "C:\\a"
+      ],
+      "result": "../C:\\a"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a\\b",
+        "D:\\a"
+      ],
+      "result": "../D:\\a"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\a\\b"
+      ],
+      "result": "../D:\\a\\b"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\a"
+      ],
+      "result": ""
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\ab",
+        "D:\\a"
+      ],
+      "result": "../D:\\a"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\ab"
+      ],
+      "result": "../D:\\ab"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\abc",
+        "D:\\abd"
+      ],
+      "result": "../D:\\abd"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a\\b\\c",
+        "D:\\a\\d"
+      ],
+      "result": "../D:\\a\\d"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\b\\c"
+      ],
+      "result": "../D:\\b\\c"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\",
+        "D:\\a"
+      ],
+      "result": "../D:\\a"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "D:\\a",
+        "D:\\"
+      ],
+      "result": "../D:\\"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "\\\\srv\\share\\a",
+        "\\\\srv\\share\\b"
+      ],
+      "result": "../\\\\srv\\share\\b"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/a/b",
+        "/a/c"
+      ],
+      "result": "../c"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/b"
+      ],
+      "result": "../b"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/a/b",
+        "/a"
+      ],
+      "result": ".."
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/a/b"
+      ],
+      "result": "b"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/ab",
+        "/a"
+      ],
+      "result": "../a"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/ab"
+      ],
+      "result": "../ab"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/a/b/c",
+        "/a/d"
+      ],
+      "result": "../../d"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/b/c"
+      ],
+      "result": "../b/c"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/",
+        "/a"
+      ],
+      "result": "a"
+    },
+    {
+      "platform": "posix",
+      "op": "relative",
+      "args": [
+        "/a",
+        "/"
+      ],
+      "result": ".."
+    }
+  ]
+}

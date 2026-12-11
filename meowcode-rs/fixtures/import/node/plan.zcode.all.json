@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "memory",
+        "name": "zcode-z-note.md"
+      },
+      {
+        "group": "skills",
+        "name": "z-skill"
+      },
+      {
+        "group": "tasks",
+        "name": "调研汽水音乐歌单",
+        "key": "zcode-chat:sess_z1"
+      }
+    ]
+  }
+}

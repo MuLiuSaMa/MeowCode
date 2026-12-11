@@ -1,0 +1,12 @@
+{
+  "name": "patch-whitespace-only",
+  "tool": "apply_patch",
+  "result": {
+    "output": "apply_patch requires patch.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

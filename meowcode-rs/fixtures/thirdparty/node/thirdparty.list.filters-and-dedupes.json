@@ -1,0 +1,83 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"clawhub-alpha\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"Alpha\",\"description\":\"long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long \",\"category\":\"第三方\",\"source\":\"clawhub\",\"upstream\":\"clawhub\",\"slug\":\"alpha\",\"tags\":[\"dev\",\"tools\"],\"version\":\"1.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":100,\"updatedAt\":1700000000,\"installed\":false},{\"id\":\"clawhub-gamma\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"gamma\",\"description\":\"\",\"category\":\"第三方\",\"source\":\"clawhub\",\"upstream\":\"clawhub\",\"slug\":\"gamma\",\"tags\":[],\"version\":\"\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":100,\"updatedAt\":1700000000,\"installed\":false},{\"id\":\"clawhub-beta\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"Beta\",\"description\":\"b\",\"category\":\"第三方\",\"source\":\"clawhub\",\"upstream\":\"clawhub\",\"slug\":\"beta\",\"tags\":[\"dev\",\"tools\"],\"version\":\"1.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":null,\"updatedAt\":null,\"installed\":false}],\"sources\":{\"clawhub\":\"ok\",\"skillhub\":\"ok\"},\"icons\":{},\"nextCursors\":{}}",
+      "body": {
+        "items": [
+          {
+            "id": "clawhub-alpha",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "Alpha",
+            "description": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long ",
+            "category": "第三方",
+            "source": "clawhub",
+            "upstream": "clawhub",
+            "slug": "alpha",
+            "tags": [
+              "dev",
+              "tools"
+            ],
+            "version": "1.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 100,
+            "updatedAt": 1700000000,
+            "installed": false
+          },
+          {
+            "id": "clawhub-gamma",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "gamma",
+            "description": "",
+            "category": "第三方",
+            "source": "clawhub",
+            "upstream": "clawhub",
+            "slug": "gamma",
+            "tags": [],
+            "version": "",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 100,
+            "updatedAt": 1700000000,
+            "installed": false
+          },
+          {
+            "id": "clawhub-beta",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "Beta",
+            "description": "b",
+            "category": "第三方",
+            "source": "clawhub",
+            "upstream": "clawhub",
+            "slug": "beta",
+            "tags": [
+              "dev",
+              "tools"
+            ],
+            "version": "1.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": null,
+            "updatedAt": null,
+            "installed": false
+          }
+        ],
+        "sources": {
+          "clawhub": "ok",
+          "skillhub": "ok"
+        },
+        "icons": {},
+        "nextCursors": {}
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://clawhub.ai/api/v1/skills?limit=50&sort=downloads"
+  ]
+}

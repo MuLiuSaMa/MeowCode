@@ -1,0 +1,6 @@
+{
+  "resultText": null,
+  "eventText": "{\"name\":\"read_file\",\"callId\":\"c1\",\"input\":{\"path\":\"a.ts\"}}",
+  "calls": [],
+  "errors": []
+}

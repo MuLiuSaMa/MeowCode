@@ -1,0 +1,6 @@
+{
+  "kind": "auth",
+  "headers": {
+    "authorization": "Bedrock-API-Key sk-test"
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "token": "subagents-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "messages.no-session",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"no_session\",\"message\":\"No active session.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "messages.invalid-agent-id",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/not-a-uuid/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"agentId must be a subagent session id.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "messages.parent-not-uuid",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"parent-without-uuid\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"agentId must be a subagent session id.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"parent-without-uuid\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "messages.missing-transcript",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_not_found\",\"message\":\"Subagent transcript not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "messages.foreign-parent",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/22222222-2222-4222-8222-222222222222/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_not_found\",\"message\":\"Subagent transcript not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/22222222-2222-4222-8222-222222222222/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.header-kind",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"main\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_not_found\",\"message\":\"Subagent transcript not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"main\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.header-parent",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"22222222-2222-4222-8222-222222222222\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_not_found\",\"message\":\"Subagent transcript not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"22222222-2222-4222-8222-222222222222\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.header-id",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_not_found\",\"message\":\"Subagent transcript not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.invalid-transcript",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"message\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_not_found\",\"message\":\"Subagent transcript not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"message\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.full-projection",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"title\",\"id\":\"t1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"title\":\"Repo map\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\",\"images\":[{\"data\":\"AAAA\",\"mimeType\":\"image/png\"}],\"documents\":[]}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"looking\",\"images\":[],\"documents\":[]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"tool output\",\"tool_call_id\":\"call-2\",\"name\":\"read_file\"}}\n{\"type\":\"compaction_started\",\"id\":\"c1s\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"messageIndex\":3}\n{\"type\":\"compaction_summary\",\"id\":\"c1m\",\"parentId\":\"c1s\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"summary\":\"early context\"}\n{\"type\":\"compaction_end\",\"id\":\"c1e\",\"parentId\":\"c1m\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"status\":\"completed\"}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"te1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"source\":\"chat\",\"roundId\":\"r1\",\"inputTokens\":100,\"uncachedInputTokens\":60,\"outputTokens\":10,\"cacheReadTokens\":40,\"cacheWriteTokens\":5}\n{\"type\":\"usage\",\"id\":\"u2\",\"parentId\":\"u1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"source\":\"chat\",\"roundId\":\"r1\",\"inputTokens\":120,\"uncachedInputTokens\":80,\"outputTokens\":12,\"cacheReadTokens\":40}\n{\"type\":\"usage\",\"id\":\"u3\",\"parentId\":\"u2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"source\":\"title\",\"inputTokens\":999,\"outputTokens\":999}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\",\"title\":\"Repo map\",\"status\":\"completed\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"map the parser\"},{\"role\":\"assistant\",\"content\":\"looking\",\"images\":[],\"documents\":[]},{\"role\":\"tool\",\"content\":\"tool output\",\"tool_call_id\":\"call-2\",\"name\":\"read_file\"}],\"compaction\":{\"messageIndex\":3,\"summary\":\"early context\"},\"compactions\":[{\"messageIndex\":3,\"status\":\"completed\",\"summary\":\"early context\"}],\"usage\":{\"inputTokens\":120,\"uncachedInputTokens\":80,\"outputTokens\":12,\"cacheReadTokens\":40,\"cacheWriteTokens\":0,\"cacheInputTokens\":120,\"cacheReported\":true,\"hasUsage\":true},\"lastTurn\":{\"status\":\"completed\"},\"openTurn\":false}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"title\",\"id\":\"t1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"title\":\"Repo map\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\",\"images\":[{\"data\":\"AAAA\",\"mimeType\":\"image/png\"}],\"documents\":[]}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"looking\",\"images\":[],\"documents\":[]}}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"tool output\",\"tool_call_id\":\"call-2\",\"name\":\"read_file\"}}\n{\"type\":\"compaction_started\",\"id\":\"c1s\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"messageIndex\":3}\n{\"type\":\"compaction_summary\",\"id\":\"c1m\",\"parentId\":\"c1s\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"summary\":\"early context\"}\n{\"type\":\"compaction_end\",\"id\":\"c1e\",\"parentId\":\"c1m\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"status\":\"completed\"}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"completed\"}\n{\"type\":\"usage\",\"id\":\"u1\",\"parentId\":\"te1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"source\":\"chat\",\"roundId\":\"r1\",\"inputTokens\":100,\"uncachedInputTokens\":60,\"outputTokens\":10,\"cacheReadTokens\":40,\"cacheWriteTokens\":5}\n{\"type\":\"usage\",\"id\":\"u2\",\"parentId\":\"u1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"source\":\"chat\",\"roundId\":\"r1\",\"inputTokens\":120,\"uncachedInputTokens\":80,\"outputTokens\":12,\"cacheReadTokens\":40}\n{\"type\":\"usage\",\"id\":\"u3\",\"parentId\":\"u2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"source\":\"title\",\"inputTokens\":999,\"outputTokens\":999}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.open-turn",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\",\"title\":null,\"status\":\"interrupted\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"map the parser\"}],\"compaction\":null,\"compactions\":[],\"usage\":null,\"lastTurn\":null,\"openTurn\":true}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.last-turn-error",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"error\",\"error\":\"boom\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\",\"title\":null,\"status\":\"failed\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"map the parser\"}],\"compaction\":null,\"compactions\":[],\"usage\":null,\"lastTurn\":{\"status\":\"error\",\"error\":\"boom\"},\"openTurn\":false}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"error\",\"error\":\"boom\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.last-turn-aborted",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"aborted\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\",\"title\":null,\"status\":\"aborted\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"map the parser\"}],\"compaction\":null,\"compactions\":[],\"usage\":null,\"lastTurn\":{\"status\":\"aborted\"},\"openTurn\":false}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"aborted\"}\n"
+        }
+      }
+    },
+    {
+      "name": "messages.no-turns",
+      "request": {
+        "method": "GET",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"callId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\",\"title\":null,\"status\":\"interrupted\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"messages\":[{\"role\":\"user\",\"content\":\"map the parser\"}],\"compaction\":null,\"compactions\":[],\"usage\":null,\"lastTurn\":null,\"openTurn\":false}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n"
+        }
+      }
+    },
+    {
+      "name": "abort.no-session",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/abort",
+        "body": {}
+      },
+      "seed": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"agentId must be a subagent session id.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "abort.invalid-agent-id",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/not-a-uuid/abort",
+        "body": {}
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"agentId must be a subagent session id.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "abort.not-running",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/abort",
+        "body": {}
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 409,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_running\",\"message\":\"Subagent is not running.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "prompt.no-session",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "continue"
+        }
+      },
+      "seed": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"agentId must be a subagent session id.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "prompt.invalid-agent-id",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/not-a-uuid/prompt",
+        "body": {
+          "message": "continue"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"agentId must be a subagent session id.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "prompt.empty-message",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "   "
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"message must not be empty.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "prompt.missing-transcript",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "continue"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_prompt_failed\",\"message\":\"Subagent not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "prompt.stopped",
+      "request": {
+        "method": "POST",
+        "path": "/session/subagents/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/prompt",
+        "body": {
+          "message": "continue"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"subagent\",\"id\":\"sa1\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\",\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+        "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"subagent_prompt_failed\",\"message\":\"Subagent was stopped and cannot be resumed; spawn a new subagent instead.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"subagent\",\"id\":\"sa1\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"agentId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"callId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\",\"status\":\"aborted\",\"startedAt\":\"2026-01-01T00:00:00.000Z\",\"endedAt\":\"2026-01-01T00:00:00.000Z\",\"stoppedAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "sessions/subagents/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"agentKind\":\"subagent\",\"parentSessionId\":\"11111111-1111-4111-8111-111111111111\",\"parentCallId\":\"call-1\",\"description\":\"Trace the parser\",\"agentType\":\"explore\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"map the parser\"}}\n"
+        }
+      }
+    },
+    {
+      "name": "steer.missing-id",
+      "request": {
+        "method": "POST",
+        "path": "/session/steer",
+        "body": {}
+      },
+      "seed": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"id must be a non-empty string\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "steer.empty-id",
+      "request": {
+        "method": "POST",
+        "path": "/session/steer",
+        "body": {
+          "id": "   "
+        }
+      },
+      "seed": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"id must be a non-empty string\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "steer.bad-session-id",
+      "request": {
+        "method": "POST",
+        "path": "/session/steer",
+        "body": {
+          "id": "q1",
+          "sessionId": 5
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"sessionId must be a non-empty string\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "steer.unknown-session",
+      "request": {
+        "method": "POST",
+        "path": "/session/steer",
+        "body": {
+          "id": "q1",
+          "sessionId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"session_not_found\",\"message\":\"That session is not running.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "steer.no-session",
+      "request": {
+        "method": "POST",
+        "path": "/session/steer",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {},
+      "expect": {
+        "status": 409,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_steerable\",\"message\":\"Queued prompt not found.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "steer.not-queued",
+      "request": {
+        "method": "POST",
+        "path": "/session/steer",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 409,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_steerable\",\"message\":\"Queued prompt not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "discard.missing-id",
+      "request": {
+        "method": "POST",
+        "path": "/session/recovered/discard",
+        "body": {}
+      },
+      "seed": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"id must be a non-empty string\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "discard.no-session",
+      "request": {
+        "method": "POST",
+        "path": "/session/recovered/discard",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_recovered\",\"message\":\"Recovered prompt not found.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "discard.success",
+      "request": {
+        "method": "POST",
+        "path": "/session/recovered/discard",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"discarded\":true}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"<id>\",\"parentId\":\"q2e\",\"timestamp\":\"<timestamp>\",\"queueId\":\"q1\",\"reason\":\"discarded\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "discard.unknown",
+      "request": {
+        "method": "POST",
+        "path": "/session/recovered/discard",
+        "body": {
+          "id": "nope"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_recovered\",\"message\":\"Recovered prompt not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "discard.already-removed",
+      "request": {
+        "method": "POST",
+        "path": "/session/recovered/discard",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"q1r\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"reason\":\"user\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1r\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_recovered\",\"message\":\"Recovered prompt not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"<id>\",\"parentId\":\"q1e\",\"timestamp\":\"<timestamp>\",\"queueId\":\"q1\",\"reason\":\"user\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1r\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "discard.delivered",
+      "request": {
+        "method": "POST",
+        "path": "/session/recovered/discard",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-9\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-9\",\"status\":\"completed\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_recovered\",\"message\":\"Recovered prompt not found.\"}}",
+        "tree": {
+          "sessions/parent.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"11111111-1111-4111-8111-111111111111\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"turn_start\",\"id\":\"ts1\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-9\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"turn_end\",\"id\":\"te1\",\"parentId\":\"ts1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-9\",\"status\":\"completed\"}\n",
+          "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/parent.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    }
+  ]
+}

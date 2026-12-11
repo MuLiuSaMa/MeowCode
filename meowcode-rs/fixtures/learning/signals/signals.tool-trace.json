@@ -1,0 +1,12 @@
+{
+  "name": "signals.tool-trace",
+  "steps": [
+    {
+      "op": "recordToolCalls",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"toolCalls\":5,\"toolErrors\":2,\"commandFingerprints\":[{\"command\":\"pnpm build\",\"exitCode\":1},{\"command\":\"pnpm install\",\"exitCode\":0}],\"errorSignatures\":[\"Error: Cannot find module 'x'\"],\"skillReads\":[\"release\",\"other\"],\"userTexts\":[\"不对，你改错文件了\"]}",
+      "error": null
+    }
+  ]
+}

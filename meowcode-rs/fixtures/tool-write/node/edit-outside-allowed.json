@@ -1,0 +1,14 @@
+{
+  "name": "edit-outside-allowed",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited outside.txt\n--- a/outside.txt\n+++ b/outside.txt\n- x\n+ y\n+ \nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "eAo="
+    }
+  }
+}

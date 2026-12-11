@@ -1,0 +1,4 @@
+{"type":"session","version":1,"id":"sess-crlf","cwd":"D:\\crlf","createdAt":"2026-11-03T00:00:00.000Z"}
+{"type":"message","id":"c1","parentId":null,"timestamp":"2026-11-03T00:00:01.000Z","message":{"role":"user","content":"A needle written with CRLF line endings"}}
+{"type":"title","id":"ct","parentId":"c1","timestamp":"2026-11-03T00:00:02.000Z","title":"CRLF session"}
+{"type":"message","id":"torn"

@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    "sessions/2026-10-24T23-31-41-109Z_<root>-workspace.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<id-0>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-10-24T23:31:41.109Z\",\"description\":\"qoder-chat:q-sess-1\"}\n{\"type\":\"title\",\"id\":\"<id-1>\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"实现 worktree\"}\n{\"type\":\"message\",\"id\":\"<id-2>\",\"parentId\":\"<id-1>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"现在修复主页\"}}\n{\"type\":\"message\",\"id\":\"<id-3>\",\"parentId\":\"<id-2>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"已定位。\"}}\n",
+    "sessions/index.json": "{\"version\":1,\"files\":{\"2026-10-24T23-31-41-109Z_<root>-workspace.jsonl\":{\"id\":\"<id-0>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-10-24T23:31:41.109Z\",\"updatedAt\":\"<updatedAt>\",\"title\":\"实现 worktree\",\"messageCount\":2,\"size\":693,\"mtimeMs\":<mtimeMs>}}}"
+  }
+}

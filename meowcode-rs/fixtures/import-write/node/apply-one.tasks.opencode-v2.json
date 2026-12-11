@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    "sessions/2026-10-17T13-55-00-000Z_<root>-workspace.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<id-0>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-10-17T13:55:00.000Z\",\"description\":\"opencode-chat:ses_oc1\"}\n{\"type\":\"title\",\"id\":\"<id-1>\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"接入音乐歌单接口\"}\n{\"type\":\"message\",\"id\":\"<id-2>\",\"parentId\":\"<id-1>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"接入歌单接口\"}}\n{\"type\":\"message\",\"id\":\"<id-3>\",\"parentId\":\"<id-2>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"已接入。\"}}\n",
+    "sessions/index.json": "{\"version\":1,\"files\":{\"2026-10-17T13-55-00-000Z_<root>-workspace.jsonl\":{\"id\":\"<id-0>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-10-17T13:55:00.000Z\",\"updatedAt\":\"<updatedAt>\",\"title\":\"接入音乐歌单接口\",\"messageCount\":2,\"size\":704,\"mtimeMs\":<mtimeMs>}}}"
+  }
+}

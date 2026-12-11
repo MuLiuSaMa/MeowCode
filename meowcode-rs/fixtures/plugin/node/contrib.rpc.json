@@ -1,0 +1,108 @@
+{
+  "steps": [
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addRpc",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addRpc",
+      "ok": false,
+      "error": "RPC method \"ping\" is already registered by this plugin"
+    },
+    {
+      "op": "addRpc",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addRpc",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addRpc",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "rpcMethodsOf",
+      "ok": true,
+      "value": [
+        "ping",
+        "pong",
+        "nope"
+      ]
+    },
+    {
+      "op": "rpcMethodsOf",
+      "ok": true,
+      "value": [
+        "ping"
+      ]
+    },
+    {
+      "op": "listDescriptors",
+      "ok": true,
+      "value": [
+        {
+          "id": "p1",
+          "path": "<root>/plugins/p1.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "rpc"
+            ]
+          }
+        },
+        {
+          "id": "p3",
+          "path": "<root>/plugins/p3.ts",
+          "source": "user",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "descriptors": [
+      {
+        "id": "p1",
+        "path": "<root>/plugins/p1.ts",
+        "source": "user",
+        "enabled": true,
+        "version": "1.0.0",
+        "manifest": {
+          "id": "p1",
+          "version": "1.0.0",
+          "apiVersion": 2,
+          "permissions": [
+            "rpc"
+          ]
+        }
+      },
+      {
+        "id": "p3",
+        "path": "<root>/plugins/p3.ts",
+        "source": "user",
+        "enabled": true
+      }
+    ],
+    "commands": []
+  }
+}

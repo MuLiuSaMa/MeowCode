@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    "other-workspace/.meowcode/rules/existing.md": "# 另一个工作区里已有的\n",
+    "other-workspace/.meowcode/rules/via-body.md": "# 通过 body 指定 cwd\n",
+    "workspace/.meowcode/rules/default.md": "# 默认工作区\n"
+  }
+}

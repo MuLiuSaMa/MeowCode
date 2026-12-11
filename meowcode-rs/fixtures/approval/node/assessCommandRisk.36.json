@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"recursive_delete\"],\"reasons\":[\"会递归删除工作区外的路径\"]}",
+  "throws": false
+}

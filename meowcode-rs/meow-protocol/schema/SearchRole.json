@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SearchRole",
+  "description": "可检索的消息角色：只有 user / assistant 的字符串正文进索引。",
+  "type": "string",
+  "enum": [
+    "user",
+    "assistant"
+  ]
+}

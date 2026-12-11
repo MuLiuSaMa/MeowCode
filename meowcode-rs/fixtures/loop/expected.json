@@ -1,0 +1,1068 @@
+{
+  "generatedBy": "scripts/rust-loop-contract.mjs",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "count": 265,
+  "results": [
+    {
+      "name": "constants.loop-guard",
+      "json": "{\"value\":{\"LOOP_REMIND_AT\":3,\"LOOP_STRONG_REMIND_AT\":8,\"LOOP_WARN_AT\":5,\"MAX_COVERAGE_FILES\":64,\"MAX_READ_RANGES_PER_FILE\":8,\"MIN_PARTIAL_COVERAGE\":0.5,\"RESULT_DEDUPE_TURNS\":6}}"
+    },
+    {
+      "name": "constants.thinking-budget",
+      "json": "{\"value\":{\"MAX_THINKING_BUDGET\":131072,\"MIN_THINKING_BUDGET\":1024,\"THINKING_BUDGET_BY_EFFORT\":{\"minimal\":1024,\"low\":1024,\"medium\":2048,\"high\":4096,\"xhigh\":8192,\"max\":16384}}}"
+    },
+    {
+      "name": "constants.turn-budget",
+      "json": "{\"value\":{\"ALTERNATING_REPEAT_REMIND\":3,\"ALTERNATING_WINDOW\":12,\"CACHE_READ_WEIGHT\":0.1,\"TURN_TOKEN_LIMIT_NOTE\":\"[meowcode] Turn stopped: this turn exceeded its token budget (roughly three context windows of billed input plus output). Nothing further was executed. Report what is done and what remains, then continue in a new message.\"}}"
+    },
+    {
+      "name": "constants.output-budget",
+      "json": "{\"value\":{\"CONTEXT_SAFETY_TOKENS\":1024,\"DEFAULT_MAX_OUTPUT_TOKENS\":8192,\"MIN_OUTPUT_TOKENS\":256}}"
+    },
+    {
+      "name": "thinking.resolve.none",
+      "json": "{}"
+    },
+    {
+      "name": "thinking.resolve.effort-minimal",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.effort-low",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.effort-medium",
+      "json": "{\"value\":2048}"
+    },
+    {
+      "name": "thinking.resolve.effort-high",
+      "json": "{\"value\":4096}"
+    },
+    {
+      "name": "thinking.resolve.effort-xhigh",
+      "json": "{\"value\":7168}"
+    },
+    {
+      "name": "thinking.resolve.effort-max-default-window",
+      "json": "{\"value\":7168}"
+    },
+    {
+      "name": "thinking.resolve.effort-max-tight-window",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.effort-high-half-window",
+      "json": "{\"value\":3072}"
+    },
+    {
+      "name": "thinking.resolve.effort-unknown",
+      "json": "{\"value\":2048}"
+    },
+    {
+      "name": "thinking.resolve.effort-unknown-case-sensitive",
+      "json": "{\"value\":2048}"
+    },
+    {
+      "name": "thinking.resolve.effort-empty-is-falsy",
+      "json": "{}"
+    },
+    {
+      "name": "thinking.resolve.effort-ultra-tight",
+      "json": "{}"
+    },
+    {
+      "name": "thinking.resolve.effort-exact-min-window",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.effort-window-floored",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.effort-window-too-small",
+      "json": "{}"
+    },
+    {
+      "name": "thinking.resolve.effort-window-zero-falls-back",
+      "json": "{\"value\":2048}"
+    },
+    {
+      "name": "thinking.resolve.effort-window-null-falls-back",
+      "json": "{\"value\":2048}"
+    },
+    {
+      "name": "thinking.resolve.effort-window-string-ignored",
+      "json": "{\"value\":2048}"
+    },
+    {
+      "name": "thinking.resolve.explicit-plain",
+      "json": "{\"value\":5000}"
+    },
+    {
+      "name": "thinking.resolve.explicit-tight-window",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.explicit-floored-up-to-min",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.explicit-just-below-min",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.explicit-exactly-min",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.explicit-zero-falls-back-to-effort",
+      "json": "{\"value\":4096}"
+    },
+    {
+      "name": "thinking.resolve.explicit-negative-falls-back",
+      "json": "{\"value\":4096}"
+    },
+    {
+      "name": "thinking.resolve.explicit-null-falls-back",
+      "json": "{\"value\":4096}"
+    },
+    {
+      "name": "thinking.resolve.explicit-string-is-not-a-number",
+      "json": "{\"value\":4096}"
+    },
+    {
+      "name": "thinking.resolve.explicit-bool-is-not-a-number",
+      "json": "{\"value\":4096}"
+    },
+    {
+      "name": "thinking.resolve.explicit-wins-over-effort",
+      "json": "{\"value\":2000}"
+    },
+    {
+      "name": "thinking.resolve.explicit-cap-at-max",
+      "json": "{\"value\":131072}"
+    },
+    {
+      "name": "thinking.resolve.explicit-just-above-cap",
+      "json": "{\"value\":7168}"
+    },
+    {
+      "name": "thinking.resolve.explicit-exactly-cap",
+      "json": "{\"value\":7168}"
+    },
+    {
+      "name": "thinking.resolve.explicit-fit-into-room",
+      "json": "{\"value\":3000}"
+    },
+    {
+      "name": "thinking.resolve.explicit-clamped-to-room",
+      "json": "{\"value\":1976}"
+    },
+    {
+      "name": "thinking.resolve.explicit-one-lifted-to-min",
+      "json": "{\"value\":1024}"
+    },
+    {
+      "name": "thinking.resolve.explicit-with-huge-window",
+      "json": "{\"value\":131072}"
+    },
+    {
+      "name": "thinking.resolve.explicit-with-null-window",
+      "json": "{\"value\":4000}"
+    },
+    {
+      "name": "thinking.boost.one-step",
+      "json": "{\"value\":\"medium\"}"
+    },
+    {
+      "name": "thinking.boost.two-steps",
+      "json": "{\"value\":\"high\"}"
+    },
+    {
+      "name": "thinking.boost.clamps-to-last",
+      "json": "{\"value\":\"max\"}"
+    },
+    {
+      "name": "thinking.boost.huge-steps-clamp",
+      "json": "{\"value\":\"high\"}"
+    },
+    {
+      "name": "thinking.boost.zero-steps",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.boost.negative-steps",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.boost.fractional-steps",
+      "json": "{}"
+    },
+    {
+      "name": "thinking.boost.nan-like-unknown-level",
+      "json": "{\"value\":\"ultra\"}"
+    },
+    {
+      "name": "thinking.boost.undefined-effort",
+      "json": "{}"
+    },
+    {
+      "name": "thinking.boost.empty-effort",
+      "json": "{\"value\":\"\"}"
+    },
+    {
+      "name": "thinking.boost.empty-levels",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.boost.undefined-levels",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.boost.huge-steps-finite",
+      "json": "{\"value\":\"high\"}"
+    },
+    {
+      "name": "thinking.boost.single-level",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.floor.lifts-to-medium",
+      "json": "{\"value\":\"medium\"}"
+    },
+    {
+      "name": "thinking.floor.keeps-higher",
+      "json": "{\"value\":\"high\"}"
+    },
+    {
+      "name": "thinking.floor.already-at-floor",
+      "json": "{\"value\":\"medium\"}"
+    },
+    {
+      "name": "thinking.floor.unknown-effort-untouched",
+      "json": "{\"value\":\"ultra\"}"
+    },
+    {
+      "name": "thinking.floor.floor-missing-from-levels",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.floor.no-levels",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.floor.undefined-effort",
+      "json": "{}"
+    },
+    {
+      "name": "thinking.floor.empty-effort",
+      "json": "{\"value\":\"\"}"
+    },
+    {
+      "name": "thinking.floor.above-short-levels",
+      "json": "{\"value\":\"max\"}"
+    },
+    {
+      "name": "thinking.floor.custom-floor-low",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.floor.custom-floor-high",
+      "json": "{\"value\":\"high\"}"
+    },
+    {
+      "name": "thinking.floor.floor-absent-from-levels",
+      "json": "{\"value\":\"low\"}"
+    },
+    {
+      "name": "thinking.complexity.undefined",
+      "json": "{\"value\":0}"
+    },
+    {
+      "name": "thinking.complexity.empty-object",
+      "json": "{\"value\":0}"
+    },
+    {
+      "name": "thinking.complexity.gates-at-threshold",
+      "json": "{\"value\":1}"
+    },
+    {
+      "name": "thinking.complexity.gates-below",
+      "json": "{\"value\":0}"
+    },
+    {
+      "name": "thinking.complexity.subagents-at-threshold",
+      "json": "{\"value\":1}"
+    },
+    {
+      "name": "thinking.complexity.tier-t2",
+      "json": "{\"value\":1}"
+    },
+    {
+      "name": "thinking.complexity.tier-t1",
+      "json": "{\"value\":0}"
+    },
+    {
+      "name": "thinking.complexity.failures-at-threshold",
+      "json": "{\"value\":1}"
+    },
+    {
+      "name": "thinking.complexity.all-four-capped",
+      "json": "{\"value\":2}"
+    },
+    {
+      "name": "thinking.complexity.way-over-thresholds",
+      "json": "{\"value\":2}"
+    },
+    {
+      "name": "thinking.complexity.numeric-strings-coerce",
+      "json": "{\"value\":1}"
+    },
+    {
+      "name": "thinking.complexity.nulls-count-as-zero",
+      "json": "{\"value\":0}"
+    },
+    {
+      "name": "thinking.complexity.fractional-thresholds",
+      "json": "{\"value\":2}"
+    },
+    {
+      "name": "thinking.complexity.non-object-input",
+      "json": "{\"value\":0}"
+    },
+    {
+      "name": "thinking.policy.empty",
+      "json": "{\"value\":{}}"
+    },
+    {
+      "name": "thinking.policy.effort-only",
+      "json": "{\"value\":{\"effort\":\"low\",\"budget\":1024}}"
+    },
+    {
+      "name": "thinking.policy.tight-window-drops-budget",
+      "json": "{\"value\":{\"effort\":\"low\"}}"
+    },
+    {
+      "name": "thinking.policy.max-effort",
+      "json": "{\"value\":{\"effort\":\"max\",\"budget\":7168}}"
+    },
+    {
+      "name": "thinking.policy.boost-one-step",
+      "json": "{\"value\":{\"effort\":\"medium\",\"budget\":2048}}"
+    },
+    {
+      "name": "thinking.policy.boost-keeps-high",
+      "json": "{\"value\":{\"effort\":\"high\",\"budget\":4096}}"
+    },
+    {
+      "name": "thinking.policy.boost-without-medium-level",
+      "json": "{\"value\":{\"effort\":\"low\",\"budget\":1024}}"
+    },
+    {
+      "name": "thinking.policy.explicit-suppresses-boost",
+      "json": "{\"value\":{\"effort\":\"low\",\"budget\":5000}}"
+    },
+    {
+      "name": "thinking.policy.explicit-null-still-suppresses",
+      "json": "{\"value\":{\"effort\":\"low\",\"budget\":1024}}"
+    },
+    {
+      "name": "thinking.policy.explicit-invalid-falls-back",
+      "json": "{\"value\":{\"effort\":\"low\",\"budget\":1024}}"
+    },
+    {
+      "name": "thinking.policy.complexity-one-step",
+      "json": "{\"value\":{\"effort\":\"medium\",\"budget\":2048}}"
+    },
+    {
+      "name": "thinking.policy.complexity-two-steps",
+      "json": "{\"value\":{\"effort\":\"high\",\"budget\":4096}}"
+    },
+    {
+      "name": "thinking.policy.complexity-capped-then-floor",
+      "json": "{\"value\":{\"effort\":\"high\",\"budget\":4096}}"
+    },
+    {
+      "name": "thinking.policy.boost-without-effort",
+      "json": "{\"value\":{}}"
+    },
+    {
+      "name": "thinking.policy.boost-with-budget-window",
+      "json": "{\"value\":{\"effort\":\"medium\",\"budget\":1024}}"
+    },
+    {
+      "name": "thinking.policy.unknown-effort-kept",
+      "json": "{\"value\":{\"effort\":\"ultra\",\"budget\":2048}}"
+    },
+    {
+      "name": "thinking.policy.tight-window-with-boost",
+      "json": "{\"value\":{\"effort\":\"medium\",\"budget\":1024}}"
+    },
+    {
+      "name": "turn.signature.key-order",
+      "json": "{\"value\":\"grep:{\\\"path\\\":\\\"src\\\",\\\"pattern\\\":\\\"x\\\"}\"}"
+    },
+    {
+      "name": "turn.signature.reordered-keys",
+      "json": "{\"value\":\"grep:{\\\"path\\\":\\\"src\\\",\\\"pattern\\\":\\\"x\\\"}\"}"
+    },
+    {
+      "name": "turn.signature.empty-args",
+      "json": "{\"value\":\"list_dir:{}\"}"
+    },
+    {
+      "name": "turn.signature.blank-args",
+      "json": "{\"value\":\"list_dir:\"}"
+    },
+    {
+      "name": "turn.signature.invalid-json",
+      "json": "{\"value\":\"bash:{not json\"}"
+    },
+    {
+      "name": "turn.signature.nested-and-unicode",
+      "json": "{\"value\":\"read_many:{\\\"files\\\":[{\\\"limit\\\":20,\\\"path\\\":\\\"a.ts\\\"},null,true,1.5,\\\"中文\\\"],\\\"name\\\":\\\"木 流\\\"}\"}"
+    },
+    {
+      "name": "turn.signature.null-json",
+      "json": "{\"value\":\"x:null\"}"
+    },
+    {
+      "name": "turn.signature.number-json",
+      "json": "{\"value\":\"x:1.5\"}"
+    },
+    {
+      "name": "turn.signature.exponent-number",
+      "json": "{\"value\":\"x:{\\\"offset\\\":1e+21,\\\"path\\\":\\\"a.ts\\\"}\"}"
+    },
+    {
+      "name": "turn.signature.string-json",
+      "json": "{\"value\":\"x:\\\"str\\\"\"}"
+    },
+    {
+      "name": "turn.signature.array-json",
+      "json": "{\"value\":\"x:[1,2,3]\"}"
+    },
+    {
+      "name": "turn.signature.key-order-nested",
+      "json": "{\"value\":\"x:{\\\"a\\\":1,\\\"b\\\":2,\\\"c\\\":{\\\"y\\\":null,\\\"z\\\":true}}\"}"
+    },
+    {
+      "name": "turn.signature.emoji-vs-bmp-key-order",
+      "json": "{\"value\":\"x:{\\\"😀\\\":1,\\\"￿\\\":2}\"}"
+    },
+    {
+      "name": "turn.signature.control-characters",
+      "json": "{\"value\":\"x:{\\\"ctrl\\\":\\\"a\\\\u0001\\\",\\\"t\\\":\\\"a\\\\tb\\\"}\"}"
+    },
+    {
+      "name": "turn.signature.tool-with-colon",
+      "json": "{\"value\":\"mcp__x__y:{\\\"a\\\":1}\"}"
+    },
+    {
+      "name": "turn.signature.empty-tool",
+      "json": "{\"value\":\":{}\"}"
+    },
+    {
+      "name": "turn.reminder.count-1",
+      "json": "{\"value\":\"[meowcode] Warning: grep has been called with identical arguments 1 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}"
+    },
+    {
+      "name": "turn.reminder.count-3",
+      "json": "{\"value\":\"[meowcode] Warning: grep has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}"
+    },
+    {
+      "name": "turn.reminder.count-4",
+      "json": "{\"value\":\"[meowcode] Warning: read_file has been called with identical arguments 4 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}"
+    },
+    {
+      "name": "turn.reminder.count-7",
+      "json": "{\"value\":\"[meowcode] Warning: read_file has been called with identical arguments 7 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}"
+    },
+    {
+      "name": "turn.reminder.count-12",
+      "json": "{\"value\":\"[meowcode] Warning: mcp__x__y has been called with identical arguments 12 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}"
+    },
+    {
+      "name": "turn.reminder.fractional-count",
+      "json": "{\"value\":\"[meowcode] Warning: grep has been called with identical arguments 3.5 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}"
+    },
+    {
+      "name": "turn.scene.unlimited",
+      "json": "[{\"value\":{}},{},{\"value\":{}},{\"value\":950000}]"
+    },
+    {
+      "name": "turn.scene.limit-reached",
+      "json": "[{},{\"value\":{\"stop\":\"[meowcode] Turn stopped: this turn exceeded its token budget (roughly three context windows of billed input plus output). Nothing further was executed. Report what is done and what remains, then continue in a new message.\"}},{\"value\":1100}]"
+    },
+    {
+      "name": "turn.scene.limit-exact-boundary",
+      "json": "[{},{\"value\":{\"stop\":\"[meowcode] Turn stopped: this turn exceeded its token budget (roughly three context windows of billed input plus output). Nothing further was executed. Report what is done and what remains, then continue in a new message.\"}}]"
+    },
+    {
+      "name": "turn.scene.limit-one-token-short",
+      "json": "[{},{\"value\":{}}]"
+    },
+    {
+      "name": "turn.scene.max-tokens-zero-is-unlimited",
+      "json": "[{},{\"value\":{}}]"
+    },
+    {
+      "name": "turn.scene.max-tokens-null-is-unlimited",
+      "json": "[{},{\"value\":{}}]"
+    },
+    {
+      "name": "turn.scene.max-tokens-fractional-is-floored",
+      "json": "[{},{\"value\":{\"stop\":\"[meowcode] Turn stopped: this turn exceeded its token budget (roughly three context windows of billed input plus output). Nothing further was executed. Report what is done and what remains, then continue in a new message.\"}},{\"value\":1000}]"
+    },
+    {
+      "name": "turn.scene.cache-weight",
+      "json": "[{},{\"value\":1900}]"
+    },
+    {
+      "name": "turn.scene.cache-over-total-clamped",
+      "json": "[{},{\"value\":100}]"
+    },
+    {
+      "name": "turn.scene.cache-negative",
+      "json": "[{},{\"value\":1000}]"
+    },
+    {
+      "name": "turn.scene.output-negative-clamped",
+      "json": "[{},{\"value\":0}]"
+    },
+    {
+      "name": "turn.scene.usage-missing-fields",
+      "json": "[{},{},{},{\"value\":0}]"
+    },
+    {
+      "name": "turn.scene.usage-fractional",
+      "json": "[{},{\"value\":100.75}]"
+    },
+    {
+      "name": "turn.scene.usage-numeric-strings",
+      "json": "[{},{\"value\":1005}]"
+    },
+    {
+      "name": "turn.scene.cache-only-no-input",
+      "json": "[{},{\"value\":0}]"
+    },
+    {
+      "name": "turn.scene.rebase-down",
+      "json": "[{},{},{\"value\":2000}]"
+    },
+    {
+      "name": "turn.scene.rebase-up-ignored",
+      "json": "[{},{},{\"value\":1000}]"
+    },
+    {
+      "name": "turn.scene.rebase-negative-ignored",
+      "json": "[{},{},{\"value\":1000}]"
+    },
+    {
+      "name": "turn.scene.rebase-null-is-zero",
+      "json": "[{},{},{\"value\":0}]"
+    },
+    {
+      "name": "turn.scene.rebase-fractional-floored",
+      "json": "[{},{},{\"value\":999}]"
+    },
+    {
+      "name": "turn.scene.observe-adjacent-duplicate",
+      "json": "[{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}}]"
+    },
+    {
+      "name": "turn.scene.observe-alternating",
+      "json": "[{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{\"reminder\":\"[meowcode] Warning: grep has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}},{\"value\":{\"reminder\":\"[meowcode] Warning: read_file has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}}]"
+    },
+    {
+      "name": "turn.scene.observe-mutating-clears",
+      "json": "[{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}}]"
+    },
+    {
+      "name": "turn.scene.observe-window-cap",
+      "json": "[{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}}]"
+    },
+    {
+      "name": "turn.scene.observe-no-colon",
+      "json": "[{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{\"reminder\":\"[meowcode] Warning:  has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}}]"
+    },
+    {
+      "name": "turn.scene.observe-colon-in-tool",
+      "json": "[{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{\"reminder\":\"[meowcode] Warning: mcp__x__y has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}}]"
+    },
+    {
+      "name": "turn.scene.observe-empty-signature",
+      "json": "[{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{}},{\"value\":{\"reminder\":\"[meowcode] Warning:  has been called with identical arguments 3 times this turn, with no file change in between. The output cannot have changed. Use different arguments, or summarize what you have and move on.\"}}]"
+    },
+    {
+      "name": "turn.scene.limit-after-rebase",
+      "json": "[{},{\"value\":{\"stop\":\"[meowcode] Turn stopped: this turn exceeded its token budget (roughly three context windows of billed input plus output). Nothing further was executed. Report what is done and what remains, then continue in a new message.\"}},{},{\"value\":{}},{\"value\":10}]"
+    },
+    {
+      "name": "loop.block-message.read_file",
+      "json": "{\"value\":\"[meowcode] Blocked: read_file has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling.\"}"
+    },
+    {
+      "name": "loop.block-message.unicode",
+      "json": "{\"value\":\"[meowcode] Blocked: 读 文件 has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling.\"}"
+    },
+    {
+      "name": "loop.block-message.empty",
+      "json": "{\"value\":\"[meowcode] Blocked:  has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling.\"}"
+    },
+    {
+      "name": "loop.repeat.reminder-ladder",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.\"},{\"value\":\"[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.\"},{\"value\":\"[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.\"},{\"value\":\"[meowcode] Blocked: grep has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling.\"},{\"value\":\"[meowcode] Blocked: grep has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling.\"}]"
+    },
+    {
+      "name": "loop.repeat.block-before-threshold",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":null}]"
+    },
+    {
+      "name": "loop.repeat.block-no-notes",
+      "json": "[{\"value\":null}]"
+    },
+    {
+      "name": "loop.repeat.key-order-does-not-reset",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"}]"
+    },
+    {
+      "name": "loop.repeat.arg-micro-change-breaks-the-chain",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"\"}]"
+    },
+    {
+      "name": "loop.repeat.different-tool-resets",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":null}]"
+    },
+    {
+      "name": "loop.repeat.different-output-resets",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.\"},{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":null}]"
+    },
+    {
+      "name": "loop.repeat.empty-output-counts",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"}]"
+    },
+    {
+      "name": "loop.repeat.null-input",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"}]"
+    },
+    {
+      "name": "loop.repeat.unicode-output-fingerprint",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"\"}]"
+    },
+    {
+      "name": "loop.repeat.number-format-equality",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"}]"
+    },
+    {
+      "name": "loop.repeat.big-number-equality",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"}]"
+    },
+    {
+      "name": "loop.repeat.nested-key-order",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"}]"
+    },
+    {
+      "name": "loop.repeat.array-input",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":null}]"
+    },
+    {
+      "name": "loop.repeat.sessions-isolated",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":null}]"
+    },
+    {
+      "name": "loop.repeat.reset-clears-and-advances-turn",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.\"},{},{\"value\":null},{\"value\":\"\"}]"
+    },
+    {
+      "name": "loop.repeat.reset-other-session-keeps-state",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.\"},{},{\"value\":\"[meowcode] Blocked: grep has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling.\"}]"
+    },
+    {
+      "name": "loop.repeat.block-tool-unicode",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.\"},{\"value\":\"[meowcode] Blocked: 读 文件 has been called with these exact arguments 8 times in a row, each returning an identical result. Executing it again adds nothing. Change the arguments, use a different tool, or report the wait in your reply instead of re-calling.\"}]"
+    },
+    {
+      "name": "loop.repeat.block-args-prefix-tool",
+      "json": "[{\"value\":\"\"},{\"value\":\"\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Note: this exact call (same tool and arguments) has already returned an identical result 3 times in a row. The output is deterministic — repeating it adds nothing. Change the arguments or move on.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: 5th identical call in a row with identical output. You are in a loop. Use a different tool, different arguments, or summarize what you have and continue the task.\"},{\"value\":\"[meowcode] Warning: this exact call has returned identical output 8+ times in a row. Nothing new can come from repeating it. Change the arguments (different offset/pattern/path), take a different approach, or summarize what you have.\"},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.hit",
+      "json": "[{},{\"value\":null},{},{},{\"value\":\"Identical to your glob result from an earlier turn (same arguments, 17 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.hit-twice-same-turn",
+      "json": "[{},{\"value\":null},{},{},{\"value\":\"Identical to your glob result from an earlier turn (same arguments, 17 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"},{\"value\":\"Identical to your glob result from an earlier turn (same arguments, 17 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.utf16-length",
+      "json": "[{\"value\":null},{},{},{\"value\":\"Identical to your grep result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.tool-list_dir",
+      "json": "[{},{\"value\":null},{},{},{\"value\":\"Identical to your list_dir result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.tool-glob",
+      "json": "[{},{\"value\":null},{},{},{\"value\":\"Identical to your glob result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.tool-grep",
+      "json": "[{},{\"value\":null},{},{},{\"value\":\"Identical to your grep result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.tool-read_many",
+      "json": "[{},{\"value\":null},{},{},{\"value\":\"Identical to your read_many result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.tool-run_command-excluded",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.tool-run_code-excluded",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.tool-write_file-excluded",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.tool-edit_file-excluded",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.tool-task-excluded",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.tool-mcp__x__y-excluded",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.tool-read_file-excluded",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.expiry-boundary",
+      "json": "[{},{\"value\":null},{},{},{},{},{},{},{},{\"value\":\"Identical to your grep result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.expiry-past-window",
+      "json": "[{},{\"value\":null},{},{},{},{},{},{},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.no-refresh-on-hit",
+      "json": "[{},{\"value\":null},{},{},{},{},{},{},{},{\"value\":\"Identical to your grep result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.needs-visible-result",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.needs-visible-elided",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.needs-visible-empty-content",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.needs-visible-tool-role",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.changed-output",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.changed-args",
+      "json": "[{},{\"value\":null},{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.dedupe.reordered-args-hit",
+      "json": "[{},{\"value\":null},{},{},{\"value\":\"Identical to your grep result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.lru-eviction",
+      "json": "[{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":null},{},{},{\"value\":null},{\"value\":\"Identical to your grep result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"}]"
+    },
+    {
+      "name": "loop.dedupe.clear-read-versions",
+      "json": "[{},{\"value\":null},{},{},{\"value\":\"Identical to your grep result from an earlier turn (same arguments, 4 chars, byte-for-byte identical). Nothing changed — reuse that result instead of repeating the call.\"},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.stub.full-cover",
+      "json": "[{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-200). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":\"Unchanged since your earlier read of a.ts (lines 100-149). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":null},{\"value\":null},{\"value\":null},{\"value\":1}]"
+    },
+    {
+      "name": "loop.coverage.stub.request-converges-at-eof",
+      "json": "[{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 550-600). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.stub.not-read-file",
+      "json": "[{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.stub.invisible-elided",
+      "json": "[{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.stub.invisible-summarized",
+      "json": "[{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.stub.invisible-blank",
+      "json": "[{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.stub.missing-contributor",
+      "json": "[{},{},{},{\"value\":null},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-100). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":[{\"file\":\"a.ts\",\"total\":600,\"ranges\":[{\"start\":1,\"end\":100},{\"start\":300,\"end\":400}]}]}]"
+    },
+    {
+      "name": "loop.coverage.stub.after-file-change",
+      "json": "[{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-200). Refer to that result instead; use a different offset/limit if you need another part.\"},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.ranges.reset-on-new-version",
+      "json": "[{},{},{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-100). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":null},{\"value\":[{\"file\":\"a.ts\",\"total\":601,\"ranges\":[{\"start\":1,\"end\":100}]}]}]"
+    },
+    {
+      "name": "loop.coverage.ranges.merge-adjacent",
+      "json": "[{},{},{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-200). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":[{\"file\":\"a.ts\",\"total\":2000,\"ranges\":[{\"start\":1,\"end\":200}]}]}]"
+    },
+    {
+      "name": "loop.coverage.ranges.overlap-keeps-both-call-ids",
+      "json": "[{},{},{},{\"value\":null},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 120-169). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":[{\"file\":\"a.ts\",\"total\":600,\"ranges\":[{\"start\":1,\"end\":200}]}]}]"
+    },
+    {
+      "name": "loop.coverage.ranges.cap-evicts-oldest",
+      "json": "[{},{},{},{},{},{},{},{},{},{},{},{},{\"value\":null},{\"value\":\"Unchanged since your earlier read of a.ts (lines 181-190). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":[{\"file\":\"a.ts\",\"total\":2000,\"ranges\":[{\"start\":41,\"end\":50},{\"start\":61,\"end\":70},{\"start\":81,\"end\":90},{\"start\":101,\"end\":110},{\"start\":121,\"end\":130},{\"start\":141,\"end\":150},{\"start\":161,\"end\":170},{\"start\":181,\"end\":190}]}]}]"
+    },
+    {
+      "name": "loop.coverage.remember.ignores-reversed-range",
+      "json": "[{},{\"value\":0},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.remember.ignores-empty-path",
+      "json": "[{},{},{\"value\":0}]"
+    },
+    {
+      "name": "loop.coverage.remember.ignores-missing-file",
+      "json": "[{},{\"value\":0}]"
+    },
+    {
+      "name": "loop.coverage.remember.trims-path",
+      "json": "[{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-100). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-100). Refer to that result instead; use a different offset/limit if you need another part.\"}]"
+    },
+    {
+      "name": "loop.coverage.remember.total-floored",
+      "json": "[{},{},{\"value\":true},{\"value\":[{\"file\":\"a.ts\",\"total\":1,\"ranges\":[{\"start\":1,\"end\":5}]}]}]"
+    },
+    {
+      "name": "loop.coverage.remember-at-direct-path",
+      "json": "[{},{},{\"value\":true}]"
+    },
+    {
+      "name": "loop.coverage.window.offset-and-limit-coercion",
+      "json": "[{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-50). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-50). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-50). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-50). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.trim.covered-head",
+      "json": "[{},{},{\"value\":\"[Lines 1-200 unchanged since your earlier read — omitted here.]\\n201: line 201\\n202: line 202\\n203: line 203\\n204: line 204\\n205: line 205\\n206: line 206\\n207: line 207\\n208: line 208\\n209: line 209\\n210: line 210\\n211: line 211\\n212: line 212\\n213: line 213\\n214: line 214\\n215: line 215\\n216: line 216\\n217: line 217\\n218: line 218\\n219: line 219\\n220: line 220\\n221: line 221\\n222: line 222\\n223: line 223\\n224: line 224\\n225: line 225\\n226: line 226\\n227: line 227\\n228: line 228\\n229: line 229\\n230: line 230\\n231: line 231\\n232: line 232\\n233: line 233\\n234: line 234\\n235: line 235\\n236: line 236\\n237: line 237\\n238: line 238\\n239: line 239\\n240: line 240\\n241: line 241\\n242: line 242\\n243: line 243\\n244: line 244\\n245: line 245\\n246: line 246\\n247: line 247\\n248: line 248\\n249: line 249\\n250: line 250\\n251: line 251\\n252: line 252\\n253: line 253\\n254: line 254\\n255: line 255\\n256: line 256\\n257: line 257\\n258: line 258\\n259: line 259\\n260: line 260\\n261: line 261\\n262: line 262\\n263: line 263\\n264: line 264\\n265: line 265\\n266: line 266\\n267: line 267\\n268: line 268\\n269: line 269\\n270: line 270\\n271: line 271\\n272: line 272\\n273: line 273\\n274: line 274\\n275: line 275\\n276: line 276\\n277: line 277\\n278: line 278\\n279: line 279\\n280: line 280\\n281: line 281\\n282: line 282\\n283: line 283\\n284: line 284\\n285: line 285\\n286: line 286\\n287: line 287\\n288: line 288\\n289: line 289\\n290: line 290\\n291: line 291\\n292: line 292\\n293: line 293\\n294: line 294\\n295: line 295\\n296: line 296\\n297: line 297\\n298: line 298\\n299: line 299\\n300: line 300\\n301: line 301\\n302: line 302\\n303: line 303\\n304: line 304\\n305: line 305\\n306: line 306\\n307: line 307\\n308: line 308\\n309: line 309\\n310: line 310\\n311: line 311\\n312: line 312\\n313: line 313\\n314: line 314\\n315: line 315\\n316: line 316\\n317: line 317\\n318: line 318\\n319: line 319\\n320: line 320\\n321: line 321\\n322: line 322\\n323: line 323\\n324: line 324\\n325: line 325\\n326: line 326\\n327: line 327\\n328: line 328\\n329: line 329\\n330: line 330\\n331: line 331\\n332: line 332\\n333: line 333\\n334: line 334\\n335: line 335\\n336: line 336\\n337: line 337\\n338: line 338\\n339: line 339\\n340: line 340\\n341: line 341\\n342: line 342\\n343: line 343\\n344: line 344\\n345: line 345\\n346: line 346\\n347: line 347\\n348: line 348\\n349: line 349\\n350: line 350\\n351: line 351\\n352: line 352\\n353: line 353\\n354: line 354\\n355: line 355\\n356: line 356\\n357: line 357\\n358: line 358\\n359: line 359\\n360: line 360\\n361: line 361\\n362: line 362\\n363: line 363\\n364: line 364\\n365: line 365\\n366: line 366\\n367: line 367\\n368: line 368\\n369: line 369\\n370: line 370\\n371: line 371\\n372: line 372\\n373: line 373\\n374: line 374\\n375: line 375\\n376: line 376\\n377: line 377\\n378: line 378\\n379: line 379\\n380: line 380\\n381: line 381\\n382: line 382\\n383: line 383\\n384: line 384\\n385: line 385\\n386: line 386\\n387: line 387\\n388: line 388\\n389: line 389\\n390: line 390\\n391: line 391\\n392: line 392\\n393: line 393\\n394: line 394\\n395: line 395\\n396: line 396\\n397: line 397\\n398: line 398\\n399: line 399\\n400: line 400\"}]"
+    },
+    {
+      "name": "loop.coverage.trim.below-half",
+      "json": "[{},{},{\"value\":null},{\"value\":null},{\"value\":\"[Lines 1-50 unchanged since your earlier read — omitted here.]\\n51: line 51\\n52: line 52\\n53: line 53\\n54: line 54\\n55: line 55\\n56: line 56\\n57: line 57\\n58: line 58\\n59: line 59\\n60: line 60\\n61: line 61\\n62: line 62\\n63: line 63\\n64: line 64\\n65: line 65\\n66: line 66\\n67: line 67\\n68: line 68\\n69: line 69\\n70: line 70\\n71: line 71\\n72: line 72\\n73: line 73\\n74: line 74\\n75: line 75\\n76: line 76\\n77: line 77\\n78: line 78\\n79: line 79\\n80: line 80\\n81: line 81\\n82: line 82\\n83: line 83\\n84: line 84\\n85: line 85\\n86: line 86\\n87: line 87\\n88: line 88\\n89: line 89\\n90: line 90\\n91: line 91\\n92: line 92\\n93: line 93\\n94: line 94\\n95: line 95\\n96: line 96\\n97: line 97\\n98: line 98\\n99: line 99\\n100: line 100\"}]"
+    },
+    {
+      "name": "loop.coverage.trim.no-line-shape",
+      "json": "[{},{},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.trim.mid-file-request",
+      "json": "[{},{},{\"value\":\"[Lines 100-198 unchanged since your earlier read — omitted here.]\\n199: line 199\"},{\"value\":\"[Lines 50-88 unchanged since your earlier read — omitted here.]\\n89: line 89\"}]"
+    },
+    {
+      "name": "loop.coverage.trim.request-past-eof",
+      "json": "[{},{},{\"value\":\"[Lines 1-19 unchanged since your earlier read — omitted here.]\\n20: line 20\"}]"
+    },
+    {
+      "name": "loop.coverage.fully.complete",
+      "json": "[{},{},{\"value\":true}]"
+    },
+    {
+      "name": "loop.coverage.fully.stopped-short",
+      "json": "[{},{},{\"value\":false}]"
+    },
+    {
+      "name": "loop.coverage.fully.after-file-change",
+      "json": "[{},{},{},{\"value\":false}]"
+    },
+    {
+      "name": "loop.coverage.fully.invisible-contributor",
+      "json": "[{},{},{\"value\":false}]"
+    },
+    {
+      "name": "loop.coverage.fully.adjacent-ranges",
+      "json": "[{},{},{},{},{\"value\":true}]"
+    },
+    {
+      "name": "loop.coverage.fully.no-messages",
+      "json": "[{},{\"value\":false}]"
+    },
+    {
+      "name": "loop.coverage.fully.unknown-file",
+      "json": "[{\"value\":false}]"
+    },
+    {
+      "name": "loop.coverage.lru.file-limit",
+      "json": "[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{\"value\":64},{\"value\":null},{\"value\":\"Unchanged since your earlier read of f64.ts (lines 1-5). Refer to that result instead; use a different offset/limit if you need another part.\"}]"
+    },
+    {
+      "name": "loop.coverage.restore.roundtrip",
+      "json": "[{},{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-200). Refer to that result instead; use a different offset/limit if you need another part.\"},{\"value\":false},{\"value\":[{\"file\":\"a.ts\",\"total\":600,\"ranges\":[{\"start\":1,\"end\":200}]}]}]"
+    },
+    {
+      "name": "loop.coverage.restore.version-mismatch",
+      "json": "[{},{\"value\":0},{\"value\":null}]"
+    },
+    {
+      "name": "loop.coverage.restore.skips-incomplete-entries",
+      "json": "[{},{\"value\":0}]"
+    },
+    {
+      "name": "loop.coverage.clear-read-versions-drops-windows",
+      "json": "[{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-200). Refer to that result instead; use a different offset/limit if you need another part.\"},{},{\"value\":null},{\"value\":0}]"
+    },
+    {
+      "name": "loop.coverage.allow-outside-workspace",
+      "json": "[{},{},{\"value\":\"Unchanged since your earlier read of a.ts (lines 1-100). Refer to that result instead; use a different offset/limit if you need another part.\"}]"
+    },
+    {
+      "name": "output.resolve.unknown-window",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":null,\"inputTokens\":1000,\"source\":\"configured\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.unknown-window-default",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":null,\"inputTokens\":0,\"source\":\"configured\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.window-clamps",
+      "json": "{\"value\":{\"tokens\":3976,\"clamped\":true,\"available\":3976,\"inputTokens\":15000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.window-available-exact-min",
+      "json": "{\"value\":{\"tokens\":256,\"clamped\":true,\"available\":256,\"inputTokens\":18720,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.window-overflow",
+      "json": "{\"value\":{\"tokens\":256,\"clamped\":true,\"available\":-524,\"inputTokens\":19500,\"source\":\"estimate\",\"overflow\":true}}"
+    },
+    {
+      "name": "output.resolve.window-overflow-boundary",
+      "json": "{\"value\":{\"tokens\":256,\"clamped\":true,\"available\":255,\"inputTokens\":18721,\"source\":\"estimate\",\"overflow\":true}}"
+    },
+    {
+      "name": "output.resolve.available-above-configured",
+      "json": "{\"value\":{\"tokens\":4096,\"clamped\":false,\"available\":197976,\"inputTokens\":1000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.measured-anchor",
+      "json": "{\"value\":{\"tokens\":3976,\"clamped\":true,\"available\":3976,\"inputTokens\":15000,\"source\":\"measured\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.measured-zero-falls-back",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":17976,\"inputTokens\":1000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.measured-negative-falls-back",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":17976,\"inputTokens\":1000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.measured-string-ignored",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":17976,\"inputTokens\":1000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.measured-fractional-floored",
+      "json": "{\"value\":{\"tokens\":3976,\"clamped\":true,\"available\":3976,\"inputTokens\":15000,\"source\":\"measured\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.measured-overflow-source",
+      "json": "{\"value\":{\"tokens\":256,\"clamped\":true,\"available\":-524,\"inputTokens\":19500,\"source\":\"measured\",\"overflow\":true}}"
+    },
+    {
+      "name": "output.resolve.configured-below-min",
+      "json": "{\"value\":{\"tokens\":256,\"clamped\":false,\"available\":198976,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.configured-zero",
+      "json": "{\"value\":{\"tokens\":256,\"clamped\":false,\"available\":198976,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.configured-negative",
+      "json": "{\"value\":{\"tokens\":256,\"clamped\":false,\"available\":198976,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.configured-null",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":198976,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.configured-string-coerces",
+      "json": "{\"value\":{\"tokens\":3976,\"clamped\":true,\"available\":3976,\"inputTokens\":15000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.configured-fractional-floored",
+      "json": "{\"value\":{\"tokens\":4096,\"clamped\":false,\"available\":198976,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.window-zero",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":null,\"inputTokens\":1000,\"source\":\"configured\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.window-negative",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":null,\"inputTokens\":1000,\"source\":\"configured\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.window-null",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":null,\"inputTokens\":1000,\"source\":\"configured\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.window-string-coerces",
+      "json": "{\"value\":{\"tokens\":3976,\"clamped\":true,\"available\":3976,\"inputTokens\":15000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.input-zero",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":18976,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.input-negative",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":18976,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.input-fractional-floored",
+      "json": "{\"value\":{\"tokens\":3976,\"clamped\":true,\"available\":3976,\"inputTokens\":15000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.input-string-coerces",
+      "json": "{\"value\":{\"tokens\":3976,\"clamped\":true,\"available\":3976,\"inputTokens\":15000,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.input-null",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":18976,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.huge-window",
+      "json": "{\"value\":{\"tokens\":32768,\"clamped\":false,\"available\":1998876,\"inputTokens\":100,\"source\":\"estimate\",\"overflow\":false}}"
+    },
+    {
+      "name": "output.resolve.tiny-window",
+      "json": "{\"value\":{\"tokens\":256,\"clamped\":true,\"available\":-24,\"inputTokens\":0,\"source\":\"estimate\",\"overflow\":true}}"
+    },
+    {
+      "name": "output.resolve.no-fields-at-all",
+      "json": "{\"value\":{\"tokens\":8192,\"clamped\":false,\"available\":null,\"inputTokens\":0,\"source\":\"configured\",\"overflow\":false}}"
+    }
+  ]
+}

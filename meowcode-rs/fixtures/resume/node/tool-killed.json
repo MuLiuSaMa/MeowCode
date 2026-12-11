@@ -1,0 +1,43 @@
+{
+  "name": "tool-killed",
+  "sessionId": "00000000-0000-4000-8000-000000000000",
+  "before": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"auto\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"edit things\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"edit things\"}}\n{\"type\":\"message\",\"id\":\"0000000400004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"write_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\",\\\"content\\\":\\\"x\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"b.txt\\\"}\"}}]}}\n{\"type\":\"usage\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"inputTokens\":321,\"outputTokens\":42,\"source\":\"chat\",\"turnId\":\"t1\"}\n{\"type\":\"tool_call_started\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t1\",\"callId\":\"call-1\",\"tool\":\"write_file\",\"input\":{\"path\":\"a.txt\",\"content\":\"x\"}}\n{\"type\":\"message\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"wrote a.txt\",\"tool_call_id\":\"call-1\",\"name\":\"write_file\"}}\n{\"type\":\"tool_call_started\",\"id\":\"0000000800004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"turnId\":\"t1\",\"callId\":\"call-2\",\"tool\":\"read_file\",\"input\":{\"path\":\"b.txt\"}}\n",
+  "after": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"approvalMode\":\"auto\"}\n{\"type\":\"turn_start\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"turnId\":\"t1\",\"text\":\"edit things\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"user\",\"content\":\"edit things\"}}\n{\"type\":\"message\",\"id\":\"0000000400004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"write_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\",\\\"content\\\":\\\"x\\\"}\"}},{\"id\":\"call-2\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"b.txt\\\"}\"}}]}}\n{\"type\":\"usage\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"inputTokens\":321,\"outputTokens\":42,\"source\":\"chat\",\"turnId\":\"t1\"}\n{\"type\":\"tool_call_started\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"turnId\":\"t1\",\"callId\":\"call-1\",\"tool\":\"write_file\",\"input\":{\"path\":\"a.txt\",\"content\":\"x\"}}\n{\"type\":\"message\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"wrote a.txt\",\"tool_call_id\":\"call-1\",\"name\":\"write_file\"}}\n{\"type\":\"tool_call_started\",\"id\":\"0000000800004000\",\"parentId\":\"0000000700004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"turnId\":\"t1\",\"callId\":\"call-2\",\"tool\":\"read_file\",\"input\":{\"path\":\"b.txt\"}}\n{\"type\":\"message\",\"id\":\"0000001000004000\",\"parentId\":\"0000000800004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"Tool call not executed: the app was restarted before it completed.\",\"tool_call_id\":\"call-2\",\"name\":\"read_file\"}}\n{\"type\":\"turn_end\",\"id\":\"0000001100004000\",\"parentId\":\"0000001000004000\",\"timestamp\":\"2026-01-01T00:00:10.000Z\",\"turnId\":\"t1\",\"status\":\"interrupted\",\"error\":\"The app was restarted before this turn completed.\"}\n{\"type\":\"recovery\",\"id\":\"0000001200004000\",\"parentId\":\"0000001100004000\",\"timestamp\":\"2026-01-01T00:00:11.000Z\",\"actions\":[\"repaired 1 tool call(s)\",\"closed interrupted turn\"]}\n",
+  "partialBefore": null,
+  "partialAfter": null,
+  "recovery": {
+    "recovered": true,
+    "interrupted": true,
+    "actions": [
+      "repaired 1 tool call(s)",
+      "closed interrupted turn"
+    ],
+    "approvalMode": "auto",
+    "mode": "default",
+    "agentProfile": "standard",
+    "harnessArchitecture": null,
+    "lastUsageInputTokens": 321,
+    "lastUsageAnchor": {
+      "inputTokens": 321,
+      "messageCount": 2
+    },
+    "lastError": null
+  },
+  "recoveryJson": "{\"recovered\":true,\"interrupted\":true,\"actions\":[\"repaired 1 tool call(s)\",\"closed interrupted turn\"],\"approvalMode\":\"auto\",\"mode\":\"default\",\"agentProfile\":\"standard\",\"harnessArchitecture\":null,\"lastUsageInputTokens\":321,\"lastUsageAnchor\":{\"inputTokens\":321,\"messageCount\":2},\"lastError\":null}",
+  "recoveryIds": [
+    "00000010-0000-4000-8000-000000000000",
+    "00000011-0000-4000-8000-000000000000",
+    "00000012-0000-4000-8000-000000000000"
+  ],
+  "recoveryDates": [
+    "2026-01-01T00:00:09.000Z",
+    "2026-01-01T00:00:10.000Z",
+    "2026-01-01T00:00:11.000Z"
+  ],
+  "tree": {
+    "dirs": [],
+    "files": [
+      "<sessionFile>"
+    ]
+  }
+}

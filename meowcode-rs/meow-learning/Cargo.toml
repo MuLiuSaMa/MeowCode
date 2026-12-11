@@ -1,0 +1,23 @@
+[package]
+name = "meow-learning"
+description = "MeowCode 的学习产物存储层（对齐 src/agent/learning/store.ts 与 types.ts）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# 同目录 tmp + fsync + rename（↔ `src/agent/atomic-json.ts` 的写盘策略）。
+meow-fs = { path = "../meow-fs" }
+# `JSON.stringify` / `JSON.parse` 与 UTF-16 字符串、可注入的时钟 / id。
+# 学习存储的每个 JSON 文件都是 Node 写出来的，直接复用这份逐字节实现，避免再造一把尺子。
+meow-session = { path = "../meow-session" }
+# `parseMarkdownFrontmatter`（↔ `src/plugins/frontmatter.ts`）与记忆名规则。
+meow-store = { path = "../meow-store" }
+# guard.ts 的三张禁用词表由 JS 正则逐条翻译；`\b` 与 `\s` 必须钉成 JS 的 ASCII / 空白集。
+regex = "1"
+# `a.name.localeCompare(b.name, "en")`：技能列表排序（与 meow-store 的技能发现同一套配置）。
+icu_collator = "2.4"
+# `locale!("en")`
+icu_locale_core = "2.4"

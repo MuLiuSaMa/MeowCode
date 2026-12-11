@@ -1,0 +1,14 @@
+{
+  "name": "patch-add-empty",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nadded new.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "new.txt": "Cg=="
+    }
+  }
+}

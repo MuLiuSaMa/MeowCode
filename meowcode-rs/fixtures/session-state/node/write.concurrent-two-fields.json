@@ -1,0 +1,70 @@
+{
+  "name": "write.concurrent-two-fields",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "seedState": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"sideLastSessionFile\":\"<root>/sessions/side/old.jsonl\"}",
+  "steps": [
+    {
+      "label": "startup",
+      "ops": [
+        {
+          "op": "remember",
+          "file": "<root>/sessions/a.jsonl"
+        }
+      ],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYS5qc29ubCIsInNpZGVMYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvc2lkZS9vbGQuanNvbmwiLCJ1cGRhdGVkQXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoifQ==",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/a.jsonl",
+          "sideLastSessionFile": "<root>/sessions/side/old.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "label": "concurrent",
+      "ops": [
+        {
+          "op": "concurrent",
+          "ops": [
+            {
+              "op": "remember",
+              "file": "<root>/sessions/b.jsonl"
+            },
+            {
+              "op": "sideLast",
+              "file": "<root>/sessions/side/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+            }
+          ]
+        }
+      ],
+      "state": {
+        "raw": "eyJ2ZXJzaW9uIjoxLCJsYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvYi5qc29ubCIsInNpZGVMYXN0U2Vzc2lvbkZpbGUiOiI8cm9vdD4vc2Vzc2lvbnMvc2lkZS8yMDI2LTAxLTAxVDAwLTAwLTAwLTAwMFpfPHdvcmtzcGFjZT4uanNvbmwiLCJ1cGRhdGVkQXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoifQ==",
+        "json": {
+          "version": 1,
+          "lastSessionFile": "<root>/sessions/b.jsonl",
+          "sideLastSessionFile": "<root>/sessions/side/2026-01-01T00-00-00-000Z_<workspace>.jsonl",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      },
+      "observations": [
+        {
+          "request": "POST /session/switch",
+          "status": 200,
+          "body": {
+            "cwd": "<root>/other-workspace",
+            "filePath": "<root>/sessions/b.jsonl"
+          }
+        },
+        {
+          "request": "POST /side/session/new",
+          "status": 200,
+          "body": {
+            "cwd": "<root>/workspace",
+            "filePath": "<root>/sessions/side/2026-01-01T00-00-00-000Z_<workspace>.jsonl"
+          }
+        }
+      ]
+    }
+  ]
+}

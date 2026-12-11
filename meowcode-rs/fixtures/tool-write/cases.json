@@ -1,0 +1,4969 @@
+{
+  "rootPlaceholder": "<root>",
+  "fillThreshold": 65536,
+  "cases": [
+    {
+      "name": "write-new-basic",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "hello\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-no-trailing-newline",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "hello"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-empty",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": ""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-nested-dirs",
+      "tool": "write_file",
+      "input": {
+        "path": "deep/er/a.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-in-existing-dir",
+      "tool": "write_file",
+      "input": {
+        "path": "sub/a.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "sub"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-crlf-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "a\r\nb\r\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-lone-cr",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "a\rb\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-only-cr",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "\r"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-bom-in-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "﻿hi\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-cjk",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "中文内容\n第二行\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-emoji",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "a😀b\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-nul-byte",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "a\u0000b\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-new-mixed-eol",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "a\nb\r\nc\rd"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-lf-with-lf",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "one\ntwo\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-lf-with-crlf",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "one\r\ntwo\r\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-crlf-with-lf",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "one\ntwo\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-crlf-with-crlf",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "one\r\ntwo\r\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-crlf-with-mixed",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "a\nb\r\nc\r"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-bom-preserved",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "x\ny\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "77u/YWxwaGEKYmV0YQpnYW1tYQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-bom-crlf",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "x\ny\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "77u/YWxwaGENCmJldGENCmdhbW1hDQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-no-bom-with-bom-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "﻿x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-bom-with-bom-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "﻿x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "77u/YWxwaGEKYmV0YQpnYW1tYQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-empty-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": ""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-same-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "alpha\nbeta\ngamma\ndelta\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-empty-file",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": ""
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-crlf-only-file",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "DQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-overwrite-bom-only-file",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "77u/"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-directory-target",
+      "tool": "write_file",
+      "input": {
+        "path": "d",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-binary-target",
+      "tool": "write_file",
+      "input": {
+        "path": "a.bin",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.bin": "QQBCQw=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-not-utf8-target",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "wyhh"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-too-large-target",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": {
+            "$fill": {
+              "byte": 97,
+              "size": 4194305
+            }
+          }
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-exactly-max-target",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": {
+            "$fill": {
+              "byte": 97,
+              "size": 4194304
+            }
+          }
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-outside-relative",
+      "tool": "write_file",
+      "input": {
+        "path": "../x.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-outside-absolute",
+      "tool": "write_file",
+      "input": {
+        "path": "<root>/../x.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-outside-allowed-relative",
+      "tool": "write_file",
+      "input": {
+        "path": "../outside.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": true,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-outside-allowed-absolute",
+      "tool": "write_file",
+      "input": {
+        "path": "<root>/../outside2.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": true,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-absolute-inside",
+      "tool": "write_file",
+      "input": {
+        "path": "<root>/sub/a.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "sub"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-inside-via-dotdot",
+      "tool": "write_file",
+      "input": {
+        "path": "sub/../a.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "sub"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-inside-via-dot",
+      "tool": "write_file",
+      "input": {
+        "path": "./a.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-empty-path",
+      "tool": "write_file",
+      "input": {
+        "path": "",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-missing-path-arg",
+      "tool": "write_file",
+      "input": {
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-numeric-path",
+      "tool": "write_file",
+      "input": {
+        "path": 5,
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-null-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": null
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-numeric-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": 42
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-bool-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-array-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": [
+          "a",
+          "b"
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-object-content",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": {
+          "a": 1
+        }
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-path-with-spaces",
+      "tool": "write_file",
+      "input": {
+        "path": "my file.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-path-unicode",
+      "tool": "write_file",
+      "input": {
+        "path": "文件.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-path-dots",
+      "tool": "write_file",
+      "input": {
+        "path": "sub/./a.txt",
+        "content": "x\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "sub"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-readonly-target",
+      "tool": "write_file",
+      "input": {
+        "path": "ro.txt",
+        "content": "new\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "ro.txt": "b2xkCg=="
+        }
+      },
+      "setup": [
+        {
+          "op": "chmod",
+          "path": "ro.txt",
+          "mode": 292
+        }
+      ]
+    },
+    {
+      "name": "write-parent-is-file",
+      "tool": "write_file",
+      "input": {
+        "path": "f.txt/sub.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "f.txt": "eA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-under-file-deep",
+      "tool": "write_file",
+      "input": {
+        "path": "f.txt/a/b.txt",
+        "content": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "f.txt": "eA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-refuses",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "line 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline ten\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5CmxpbmUgNDAKbGluZSA0MQpsaW5lIDQyCmxpbmUgNDMKbGluZSA0NApsaW5lIDQ1CmxpbmUgNDYKbGluZSA0NwpsaW5lIDQ4CmxpbmUgNDk="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-allows-with-force",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "line 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline ten\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49",
+        "force": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5CmxpbmUgNDAKbGluZSA0MQpsaW5lIDQyCmxpbmUgNDMKbGluZSA0NApsaW5lIDQ1CmxpbmUgNDYKbGluZSA0NwpsaW5lIDQ4CmxpbmUgNDk="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-allows-big-change",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "other 0\nother 1\nother 2\nother 3\nother 4\nother 5\nother 6\nother 7\nother 8\nother 9\nother 10\nother 11\nother 12\nother 13\nother 14\nother 15\nother 16\nother 17\nother 18\nother 19\nother 20\nother 21\nother 22\nother 23\nother 24\nother 25\nother 26\nother 27\nother 28\nother 29\nother 30\nother 31\nother 32\nother 33\nother 34\nother 35\nother 36\nother 37\nother 38\nother 39\nother 40\nother 41\nother 42\nother 43\nother 44\nother 45\nother 46\nother 47\nother 48\nother 49"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5CmxpbmUgNDAKbGluZSA0MQpsaW5lIDQyCmxpbmUgNDMKbGluZSA0NApsaW5lIDQ1CmxpbmUgNDYKbGluZSA0NwpsaW5lIDQ4CmxpbmUgNDk="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-ignores-small-file",
+      "tool": "write_file",
+      "input": {
+        "path": "small.txt",
+        "content": "line 0\nline 1\nline 2\nline three\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "small.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-boundary-40",
+      "tool": "write_file",
+      "input": {
+        "path": "b40.txt",
+        "content": "line 0\nline 1\nline 2\nline three\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "b40.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-crlf-before",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "line 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline ten\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": "bGluZSAwDQpsaW5lIDENCmxpbmUgMg0KbGluZSAzDQpsaW5lIDQNCmxpbmUgNQ0KbGluZSA2DQpsaW5lIDcNCmxpbmUgOA0KbGluZSA5DQpsaW5lIDEwDQpsaW5lIDExDQpsaW5lIDEyDQpsaW5lIDEzDQpsaW5lIDE0DQpsaW5lIDE1DQpsaW5lIDE2DQpsaW5lIDE3DQpsaW5lIDE4DQpsaW5lIDE5DQpsaW5lIDIwDQpsaW5lIDIxDQpsaW5lIDIyDQpsaW5lIDIzDQpsaW5lIDI0DQpsaW5lIDI1DQpsaW5lIDI2DQpsaW5lIDI3DQpsaW5lIDI4DQpsaW5lIDI5DQpsaW5lIDMwDQpsaW5lIDMxDQpsaW5lIDMyDQpsaW5lIDMzDQpsaW5lIDM0DQpsaW5lIDM1DQpsaW5lIDM2DQpsaW5lIDM3DQpsaW5lIDM4DQpsaW5lIDM5DQpsaW5lIDQwDQpsaW5lIDQxDQpsaW5lIDQyDQpsaW5lIDQzDQpsaW5lIDQ0DQpsaW5lIDQ1DQpsaW5lIDQ2DQpsaW5lIDQ3DQpsaW5lIDQ4DQpsaW5lIDQ5"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-duplicate-lines",
+      "tool": "write_file",
+      "input": {
+        "path": "dup.txt",
+        "content": "other\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "dup.txt": "c2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1lCnNhbWUKc2FtZQpzYW1l"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-trailing-blank",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "line 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline ten\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5CmxpbmUgNDAKbGluZSA0MQpsaW5lIDQyCmxpbmUgNDMKbGluZSA0NApsaW5lIDQ1CmxpbmUgNDYKbGluZSA0NwpsaW5lIDQ4CmxpbmUgNDkK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-force-truthy-string",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "line 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline ten\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49",
+        "force": "yes"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5CmxpbmUgNDAKbGluZSA0MQpsaW5lIDQyCmxpbmUgNDMKbGluZSA0NApsaW5lIDQ1CmxpbmUgNDYKbGluZSA0NwpsaW5lIDQ4CmxpbmUgNDk="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-guard-force-zero",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": "line 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline ten\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49",
+        "force": 0
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5CmxpbmUgNDAKbGluZSA0MQpsaW5lIDQyCmxpbmUgNDMKbGluZSA0NApsaW5lIDQ1CmxpbmUgNDYKbGluZSA0NwpsaW5lIDQ4CmxpbmUgNDk="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-huge-new-content",
+      "tool": "write_file",
+      "input": {
+        "path": "huge.txt",
+        "content": {
+          "$repeat": {
+            "unit": "a",
+            "times": 5000000
+          }
+        }
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "write-huge-overwrite",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": {
+          "$repeat": {
+            "unit": "a",
+            "times": 5000000
+          }
+        }
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "c21hbGwK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-huge-crlf-target",
+      "tool": "write_file",
+      "input": {
+        "path": "a.txt",
+        "content": {
+          "$repeat": {
+            "unit": "a",
+            "times": 5000000
+          }
+        }
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "write-huge-content-guard",
+      "tool": "write_file",
+      "input": {
+        "path": "big.txt",
+        "content": {
+          "$repeat": {
+            "unit": "a",
+            "times": 5000000
+          }
+        }
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": "bGluZSAwCmxpbmUgMQpsaW5lIDIKbGluZSAzCmxpbmUgNApsaW5lIDUKbGluZSA2CmxpbmUgNwpsaW5lIDgKbGluZSA5CmxpbmUgMTAKbGluZSAxMQpsaW5lIDEyCmxpbmUgMTMKbGluZSAxNApsaW5lIDE1CmxpbmUgMTYKbGluZSAxNwpsaW5lIDE4CmxpbmUgMTkKbGluZSAyMApsaW5lIDIxCmxpbmUgMjIKbGluZSAyMwpsaW5lIDI0CmxpbmUgMjUKbGluZSAyNgpsaW5lIDI3CmxpbmUgMjgKbGluZSAyOQpsaW5lIDMwCmxpbmUgMzEKbGluZSAzMgpsaW5lIDMzCmxpbmUgMzQKbGluZSAzNQpsaW5lIDM2CmxpbmUgMzcKbGluZSAzOApsaW5lIDM5CmxpbmUgNDAKbGluZSA0MQpsaW5lIDQyCmxpbmUgNDMKbGluZSA0NApsaW5lIDQ1CmxpbmUgNDYKbGluZSA0NwpsaW5lIDQ4CmxpbmUgNDk="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-unique-exact",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-unique-multiline-exact",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "function a() {\n  return 1;\n}",
+        "newString": "function a() {\n  return 11;\n}"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-simple",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "zzz",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-with-line-numbers",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "1: alpha",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-closest-lines",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "Beta",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-large-file",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "zzz",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "cm93IDAKcm93IDEKcm93IDIKcm93IDMKcm93IDQKcm93IDUKcm93IDYKcm93IDcKcm93IDgKcm93IDkKcm93IDEwCnJvdyAxMQpyb3cgMTIKcm93IDEzCnJvdyAxNApyb3cgMTUKcm93IDE2CnJvdyAxNwpyb3cgMTgKcm93IDE5CnJvdyAyMApyb3cgMjEKcm93IDIyCnJvdyAyMwpyb3cgMjQKcm93IDI1CnJvdyAyNgpyb3cgMjcKcm93IDI4CnJvdyAyOQpyb3cgMzAKcm93IDMxCnJvdyAzMgpyb3cgMzMKcm93IDM0CnJvdyAzNQpyb3cgMzYKcm93IDM3CnJvdyAzOApyb3cgMzkKcm93IDQwCnJvdyA0MQpyb3cgNDIKcm93IDQzCnJvdyA0NApyb3cgNDUKcm93IDQ2CnJvdyA0Nwpyb3cgNDgKcm93IDQ5CnJvdyA1MApyb3cgNTEKcm93IDUyCnJvdyA1Mwpyb3cgNTQKcm93IDU1CnJvdyA1Ngpyb3cgNTcKcm93IDU4CnJvdyA1OQpyb3cgNjAKcm93IDYxCnJvdyA2Mgpyb3cgNjMKcm93IDY0CnJvdyA2NQpyb3cgNjYKcm93IDY3CnJvdyA2OApyb3cgNjkKcm93IDcwCnJvdyA3MQpyb3cgNzIKcm93IDczCnJvdyA3NApyb3cgNzUKcm93IDc2CnJvdyA3Nwpyb3cgNzgKcm93IDc5CnJvdyA4MApyb3cgODEKcm93IDgyCnJvdyA4Mwpyb3cgODQKcm93IDg1CnJvdyA4Ngpyb3cgODcKcm93IDg4CnJvdyA4OQpyb3cgOTAKcm93IDkxCnJvdyA5Mgpyb3cgOTMKcm93IDk0CnJvdyA5NQpyb3cgOTYKcm93IDk3CnJvdyA5OApyb3cgOTk="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-empty-old",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-whitespace-old",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "   \n  ",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-80-lines",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "zzz",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "cm93IDAKcm93IDEKcm93IDIKcm93IDMKcm93IDQKcm93IDUKcm93IDYKcm93IDcKcm93IDgKcm93IDkKcm93IDEwCnJvdyAxMQpyb3cgMTIKcm93IDEzCnJvdyAxNApyb3cgMTUKcm93IDE2CnJvdyAxNwpyb3cgMTgKcm93IDE5CnJvdyAyMApyb3cgMjEKcm93IDIyCnJvdyAyMwpyb3cgMjQKcm93IDI1CnJvdyAyNgpyb3cgMjcKcm93IDI4CnJvdyAyOQpyb3cgMzAKcm93IDMxCnJvdyAzMgpyb3cgMzMKcm93IDM0CnJvdyAzNQpyb3cgMzYKcm93IDM3CnJvdyAzOApyb3cgMzkKcm93IDQwCnJvdyA0MQpyb3cgNDIKcm93IDQzCnJvdyA0NApyb3cgNDUKcm93IDQ2CnJvdyA0Nwpyb3cgNDgKcm93IDQ5CnJvdyA1MApyb3cgNTEKcm93IDUyCnJvdyA1Mwpyb3cgNTQKcm93IDU1CnJvdyA1Ngpyb3cgNTcKcm93IDU4CnJvdyA1OQpyb3cgNjAKcm93IDYxCnJvdyA2Mgpyb3cgNjMKcm93IDY0CnJvdyA2NQpyb3cgNjYKcm93IDY3CnJvdyA2OApyb3cgNjkKcm93IDcwCnJvdyA3MQpyb3cgNzIKcm93IDczCnJvdyA3NApyb3cgNzUKcm93IDc2CnJvdyA3Nwpyb3cgNzgKcm93IDc5"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-81-lines",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "zzz",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "cm93IDAKcm93IDEKcm93IDIKcm93IDMKcm93IDQKcm93IDUKcm93IDYKcm93IDcKcm93IDgKcm93IDkKcm93IDEwCnJvdyAxMQpyb3cgMTIKcm93IDEzCnJvdyAxNApyb3cgMTUKcm93IDE2CnJvdyAxNwpyb3cgMTgKcm93IDE5CnJvdyAyMApyb3cgMjEKcm93IDIyCnJvdyAyMwpyb3cgMjQKcm93IDI1CnJvdyAyNgpyb3cgMjcKcm93IDI4CnJvdyAyOQpyb3cgMzAKcm93IDMxCnJvdyAzMgpyb3cgMzMKcm93IDM0CnJvdyAzNQpyb3cgMzYKcm93IDM3CnJvdyAzOApyb3cgMzkKcm93IDQwCnJvdyA0MQpyb3cgNDIKcm93IDQzCnJvdyA0NApyb3cgNDUKcm93IDQ2CnJvdyA0Nwpyb3cgNDgKcm93IDQ5CnJvdyA1MApyb3cgNTEKcm93IDUyCnJvdyA1Mwpyb3cgNTQKcm93IDU1CnJvdyA1Ngpyb3cgNTcKcm93IDU4CnJvdyA1OQpyb3cgNjAKcm93IDYxCnJvdyA2Mgpyb3cgNjMKcm93IDY0CnJvdyA2NQpyb3cgNjYKcm93IDY3CnJvdyA2OApyb3cgNjkKcm93IDcwCnJvdyA3MQpyb3cgNzIKcm93IDczCnJvdyA3NApyb3cgNzUKcm93IDc2CnJvdyA3Nwpyb3cgNzgKcm93IDc5CnJvdyA4MA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-long-line-match",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "needle",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eCBuZWVkbGUgeXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eQpvdGhlcgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-closest-slice-200",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "NEEDLE",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eCBuZWVkbGUgeXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eQpvdGhlcgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-needle-slice-60",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "nope-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "cm93IDAKcm93IDEKcm93IDIKcm93IDMKcm93IDQKcm93IDUKcm93IDYKcm93IDcKcm93IDgKcm93IDkKcm93IDEwCnJvdyAxMQpyb3cgMTIKcm93IDEzCnJvdyAxNApyb3cgMTUKcm93IDE2CnJvdyAxNwpyb3cgMTgKcm93IDE5CnJvdyAyMApyb3cgMjEKcm93IDIyCnJvdyAyMwpyb3cgMjQKcm93IDI1CnJvdyAyNgpyb3cgMjcKcm93IDI4CnJvdyAyOQpyb3cgMzAKcm93IDMxCnJvdyAzMgpyb3cgMzMKcm93IDM0CnJvdyAzNQpyb3cgMzYKcm93IDM3CnJvdyAzOApyb3cgMzkKcm93IDQwCnJvdyA0MQpyb3cgNDIKcm93IDQzCnJvdyA0NApyb3cgNDUKcm93IDQ2CnJvdyA0Nwpyb3cgNDgKcm93IDQ5CnJvdyA1MApyb3cgNTEKcm93IDUyCnJvdyA1Mwpyb3cgNTQKcm93IDU1CnJvdyA1Ngpyb3cgNTcKcm93IDU4CnJvdyA1OQpyb3cgNjAKcm93IDYxCnJvdyA2Mgpyb3cgNjMKcm93IDY0CnJvdyA2NQpyb3cgNjYKcm93IDY3CnJvdyA2OApyb3cgNjkKcm93IDcwCnJvdyA3MQpyb3cgNzIKcm93IDczCnJvdyA3NApyb3cgNzUKcm93IDc2CnJvdyA3Nwpyb3cgNzgKcm93IDc5CnJvdyA4MApyb3cgODEKcm93IDgyCnJvdyA4Mwpyb3cgODQKcm93IDg1CnJvdyA4Ngpyb3cgODcKcm93IDg4CnJvdyA4OQpyb3cgOTAKcm93IDkxCnJvdyA5Mgpyb3cgOTMKcm93IDk0CnJvdyA5NQpyb3cgOTYKcm93IDk3CnJvdyA5OApyb3cgOTk="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-found-body-slice-4000",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "zzz",
+        "newString": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "cm93IDAgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDEgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDIgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDMgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDQgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDUgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDYgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDcgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDggcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDkgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDEwIHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAxMSBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMTIgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDEzIHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAxNCBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMTUgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDE2IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAxNyBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMTggcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDE5IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAyMCBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMjEgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDIyIHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAyMyBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMjQgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDI1IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAyNiBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMjcgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDI4IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAyOSBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMzAgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDMxIHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAzMiBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMzMgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDM0IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAzNSBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMzYgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDM3IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyAzOCBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgMzkgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDQwIHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA0MSBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNDIgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDQzIHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA0NCBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNDUgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDQ2IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA0NyBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNDggcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDQ5IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA1MCBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNTEgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDUyIHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA1MyBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNTQgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDU1IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA1NiBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNTcgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDU4IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA1OSBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNjAgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDYxIHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA2MiBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNjMgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDY0IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA2NSBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNjYgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAKcm93IDY3IHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwCnJvdyA2OCBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcApyb3cgNjkgcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHA="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-unique-two",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return",
+        "newString": "yield"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-unique-many",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eAp4CngKeAp4CngKeAp4CngKeAp4CngK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-unique-multiline",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "a\nb",
+        "newString": "c"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YQpiCmEKYgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-unique-emoji-offsets",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "8J+YgHgK8J+YgPCfmIB4Cg=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-unique-cjk",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "中文",
+        "newString": "汉字"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "5Lit5paHCuesrOS6jOihjArkuK3mlocK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-replace-all-two",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return",
+        "newString": "yield",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-replace-all-many",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eAp4CngKeAp4CngKeAp4CngKeAp4CngK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-replace-all-single",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return 11;",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-replace-all-not-found",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "zzz",
+        "newString": "y",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-replace-all-overlapping",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "a\na",
+        "newString": "b",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YQphCmEKYQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-replace-all-expanding",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "xx",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eC14LXgK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-line-ending",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "function a() {\n  return 1;\n}",
+        "newString": "function a() {\n  return 11;\n}"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsNCiAgcmV0dXJuIDE7DQp9DQoNCmZ1bmN0aW9uIGIoKSB7DQogIHJldHVybiAyOw0KfQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-line-ending-single-line",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsNCiAgcmV0dXJuIDE7DQp9DQoNCmZ1bmN0aW9uIGIoKSB7DQogIHJldHVybiAyOw0KfQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-line-number-prefix",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "2:   return 1;",
+        "newString": "  return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-line-number-prefix-multiline",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "1: function a() {\n2:   return 1;\n3: }",
+        "newString": "function a() {\n  return 11;\n}"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-rstrip",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;   ",
+        "newString": "return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-rstrip-tabs",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;\t\t",
+        "newString": "return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-rstrip-multiline",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "function a() {  \n  return 1;  \n}",
+        "newString": "function a() {\n  return 11;\n}"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-trim",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICAgICAgICByZXR1cm4gMTsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-trim-multiline",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "function a() {\nreturn 1;\n}",
+        "newString": "function a() {\n  return 11;\n}"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-unicode-quotes",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "say \"hi\"",
+        "newString": "say \"bye\""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "c2F5IOKAnGhp4oCdCg=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-unicode-single-quotes",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "it's",
+        "newString": "it is"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "aXTigJlzCg=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-unicode-dash",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "a-b",
+        "newString": "a+b"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YeKAlGIK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-unicode-nbsp",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "a b",
+        "newString": "a_b"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YcKgYgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-unicode-ellipsis-not-matched",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "wait...",
+        "newString": "wait!"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "d2FpdOKApgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-level-unicode-multiline",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "say \"hi\"\nsay \"bye\"",
+        "newString": "say \"yo\"\nsay \"yo\""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "c2F5IOKAnGhp4oCdCnNheSDigJxieWXigJ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-exact-match-not-unique",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "a",
+        "newString": "b"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "ICBhCmEK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-newstring-line-ending",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return\n11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsNCiAgcmV0dXJuIDE7DQp9DQoNCmZ1bmN0aW9uIGIoKSB7DQogIHJldHVybiAyOw0KfQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-newstring-empty",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "  return 1;\n",
+        "newString": ""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-newstring-same-as-old",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return 1;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-count-multiple",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eAp4CngK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-snippet-hidden-lines",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "row 0\nrow 1\nrow 2\nrow 3\nrow 4\nrow 5\nrow 6\nrow 7\nrow 8\nrow 9\nrow 10\nrow 11\nrow 12\nrow 13\nrow 14\nrow 15\nrow 16\nrow 17\nrow 18\nrow 19\nrow 20\nrow 21\nrow 22\nrow 23\nrow 24\nrow 25\nrow 26\nrow 27\nrow 28\nrow 29\nrow 30\nrow 31\nrow 32\nrow 33\nrow 34\nrow 35\nrow 36\nrow 37\nrow 38\nrow 39",
+        "newString": "ROW 0\nROW 1\nROW 2\nROW 3\nROW 4\nROW 5\nROW 6\nROW 7\nROW 8\nROW 9\nROW 10\nROW 11\nROW 12\nROW 13\nROW 14\nROW 15\nROW 16\nROW 17\nROW 18\nROW 19\nROW 20\nROW 21\nROW 22\nROW 23\nROW 24\nROW 25\nROW 26\nROW 27\nROW 28\nROW 29\nROW 30\nROW 31\nROW 32\nROW 33\nROW 34\nROW 35\nROW 36\nROW 37\nROW 38\nROW 39"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "cm93IDAKcm93IDEKcm93IDIKcm93IDMKcm93IDQKcm93IDUKcm93IDYKcm93IDcKcm93IDgKcm93IDkKcm93IDEwCnJvdyAxMQpyb3cgMTIKcm93IDEzCnJvdyAxNApyb3cgMTUKcm93IDE2CnJvdyAxNwpyb3cgMTgKcm93IDE5CnJvdyAyMApyb3cgMjEKcm93IDIyCnJvdyAyMwpyb3cgMjQKcm93IDI1CnJvdyAyNgpyb3cgMjcKcm93IDI4CnJvdyAyOQpyb3cgMzAKcm93IDMxCnJvdyAzMgpyb3cgMzMKcm93IDM0CnJvdyAzNQpyb3cgMzYKcm93IDM3CnJvdyAzOApyb3cgMzkKcm93IDQwCnJvdyA0MQpyb3cgNDIKcm93IDQzCnJvdyA0NApyb3cgNDUKcm93IDQ2CnJvdyA0Nwpyb3cgNDgKcm93IDQ5CnJvdyA1MApyb3cgNTEKcm93IDUyCnJvdyA1Mwpyb3cgNTQKcm93IDU1CnJvdyA1Ngpyb3cgNTcKcm93IDU4CnJvdyA1OQpyb3cgNjAKcm93IDYxCnJvdyA2Mgpyb3cgNjMKcm93IDY0CnJvdyA2NQpyb3cgNjYKcm93IDY3CnJvdyA2OApyb3cgNjkKcm93IDcwCnJvdyA3MQpyb3cgNzIKcm93IDczCnJvdyA3NApyb3cgNzUKcm93IDc2CnJvdyA3Nwpyb3cgNzgKcm93IDc5CnJvdyA4MApyb3cgODEKcm93IDgyCnJvdyA4Mwpyb3cgODQKcm93IDg1CnJvdyA4Ngpyb3cgODcKcm93IDg4CnJvdyA4OQpyb3cgOTAKcm93IDkxCnJvdyA5Mgpyb3cgOTMKcm93IDk0CnJvdyA5NQpyb3cgOTYKcm93IDk3CnJvdyA5OApyb3cgOTkK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-snippet-present",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-multiline-trailing-newline",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "function a() {\n  return 1;\n}\n",
+        "newString": "function a() {\n  return 11;\n}\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-multiline-no-trailing-newline",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "function a() {\n  return 1;\n}",
+        "newString": "function a() {\n  return 11;\n}"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-stale",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": [
+        {
+          "op": "recordRead",
+          "path": "a.ts"
+        },
+        {
+          "op": "write",
+          "path": "a.ts",
+          "base64": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQovLyB0b3VjaGVkCg=="
+        }
+      ]
+    },
+    {
+      "name": "edit-stale-replace-all",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return",
+        "newString": "yield",
+        "replaceAll": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": [
+        {
+          "op": "recordRead",
+          "path": "a.ts"
+        },
+        {
+          "op": "write",
+          "path": "a.ts",
+          "base64": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQovLyB0b3VjaGVkCg=="
+        }
+      ]
+    },
+    {
+      "name": "edit-stale-not-unique",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return",
+        "newString": "yield"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": [
+        {
+          "op": "recordRead",
+          "path": "a.ts"
+        },
+        {
+          "op": "write",
+          "path": "a.ts",
+          "base64": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQovLyB0b3VjaGVkCg=="
+        }
+      ]
+    },
+    {
+      "name": "edit-not-stale-after-read",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "return 1;",
+        "newString": "return 11;"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+        }
+      },
+      "setup": [
+        {
+          "op": "recordRead",
+          "path": "a.ts"
+        }
+      ]
+    },
+    {
+      "name": "edit-binary",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.bin",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.bin": "QQBCQw=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-not-utf8",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "wyhh"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-too-large",
+      "tool": "edit_file",
+      "input": {
+        "path": "big.txt",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": {
+            "$fill": {
+              "byte": 97,
+              "size": 4194305
+            }
+          }
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-directory",
+      "tool": "edit_file",
+      "input": {
+        "path": "d",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-missing-file",
+      "tool": "edit_file",
+      "input": {
+        "path": "nope.txt",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-outside",
+      "tool": "edit_file",
+      "input": {
+        "path": "../x.txt",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-outside-allowed",
+      "tool": "edit_file",
+      "input": {
+        "path": "<root>/../outside.txt",
+        "oldString": "x",
+        "newString": "y\n"
+      },
+      "allowOutsideWorkspace": true,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eAo="
+        }
+      },
+      "setup": [
+        {
+          "op": "write",
+          "path": "../outside.txt",
+          "base64": "eAo="
+        }
+      ]
+    },
+    {
+      "name": "edit-readonly-target",
+      "tool": "edit_file",
+      "input": {
+        "path": "ro.txt",
+        "oldString": "old",
+        "newString": "new"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "ro.txt": "b2xkCg=="
+        }
+      },
+      "setup": [
+        {
+          "op": "chmod",
+          "path": "ro.txt",
+          "mode": 292
+        }
+      ]
+    },
+    {
+      "name": "edit-empty-path",
+      "tool": "edit_file",
+      "input": {
+        "path": "",
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-missing-path-arg",
+      "tool": "edit_file",
+      "input": {
+        "oldString": "x",
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-numeric-old",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": 5,
+        "newString": "y"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "NQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-null-new",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "alpha",
+        "newString": null
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-replace-all-truthy-string",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y",
+        "replaceAll": "false"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eAp4Cg=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-replace-all-zero",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "x",
+        "newString": "y",
+        "replaceAll": 0
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eAp4Cg=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-bom-preserved",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "alpha",
+        "newString": "ALPHA"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "77u/YWxwaGEKYmV0YQpnYW1tYQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-bom-crlf",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.txt",
+        "oldString": "alpha",
+        "newString": "ALPHA"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "77u/YWxwaGENCmJldGENCmdhbW1hDQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "edit-crlf-multiline-newline",
+      "tool": "edit_file",
+      "input": {
+        "path": "a.ts",
+        "oldString": "function a() {\n  return 1;\n}",
+        "newString": "function a() {\n  return 11;\n}"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.ts": "ZnVuY3Rpb24gYSgpIHsNCiAgcmV0dXJuIDE7DQp9DQoNCmZ1bmN0aW9uIGIoKSB7DQogIHJldHVybiAyOw0KfQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-single-file-single-edit",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-single-file-two-edits",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "oldString": "beta",
+            "newString": "BETA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-single-file-three-edits",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "oldString": "beta",
+            "newString": "BETA"
+          },
+          {
+            "oldString": "gamma",
+            "newString": "GAMMA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-two-files",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "one",
+            "newString": "ONE"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-three-files",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "one",
+            "newString": "ONE"
+          },
+          {
+            "path": "c.txt",
+            "oldString": "x",
+            "newString": "X"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo=",
+          "c.txt": "eAp5Cg=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-group-order",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "b.txt",
+            "oldString": "one",
+            "newString": "ONE"
+          },
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-duplicate-path-grouping",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "a.txt",
+            "oldString": "beta",
+            "newString": "BETA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-duplicate-path-different-spelling",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "./a.txt",
+            "oldString": "beta",
+            "newString": "BETA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-nested-path",
+      "tool": "multi_edit",
+      "input": {
+        "path": "sub/a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "sub/a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-not-found",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "zzz",
+            "newString": "x"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-not-found-group2",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "zzz",
+            "newString": "x"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-not-unique",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "a",
+            "newString": "x"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YQphCg=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-not-unique-group2",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "o",
+            "newString": "0"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-at-edit-2-of-3",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "oldString": "zzz",
+            "newString": "x"
+          },
+          {
+            "oldString": "beta",
+            "newString": "BETA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-at-edit-1-of-1",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "zzz",
+            "newString": "x"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-missing-file",
+      "tool": "multi_edit",
+      "input": {
+        "path": "nope.txt",
+        "edits": [
+          {
+            "oldString": "x",
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-directory",
+      "tool": "multi_edit",
+      "input": {
+        "path": "d",
+        "edits": [
+          {
+            "oldString": "x",
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-binary",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.bin",
+        "edits": [
+          {
+            "oldString": "x",
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.bin": "QQBCQw=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-outside",
+      "tool": "multi_edit",
+      "input": {
+        "path": "../x.txt",
+        "edits": [
+          {
+            "oldString": "x",
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-abort-outside-group2",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "../x.txt",
+            "oldString": "x",
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-no-changes",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "alpha"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-no-changes-mixed",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "alpha"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "one",
+            "newString": "ONE"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-empty-edits",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": []
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-edits-not-array",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": "x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-missing-path",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "oldString": "x",
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-missing-oldstring",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-top-level-path-fallback",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-per-edit-path-overrides",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "path": "b.txt",
+            "oldString": "one",
+            "newString": "ONE"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-path-trimming",
+      "tool": "multi_edit",
+      "input": {
+        "path": "  a.txt  ",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-replace-all",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "a",
+            "newString": "A",
+            "replaceAll": true
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YQphCmEK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-replace-all-mixed",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "a",
+            "newString": "A",
+            "replaceAll": true
+          },
+          {
+            "oldString": "b",
+            "newString": "B"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YQpiCmEK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-level-aggregation",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "oldString": "  beta  ",
+            "newString": "BETA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-level-all-exact",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "  beta  ",
+            "newString": "BETA"
+          },
+          {
+            "oldString": "gam—ma",
+            "newString": "GAMMA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKICBiZXRhICAKZ2Ft4oCUbWEK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-count-aggregation",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "a",
+            "newString": "A",
+            "replaceAll": true
+          },
+          {
+            "oldString": "b",
+            "newString": "B",
+            "replaceAll": true
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YQpiCmEKYgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-crlf",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-bom",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "77u/YWxwaGEKYmV0YQpnYW1tYQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-cross-file-same-content",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "A"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "alpha",
+            "newString": "B"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-stale-single",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": [
+        {
+          "op": "recordRead",
+          "path": "a.txt"
+        },
+        {
+          "op": "write",
+          "path": "a.txt",
+          "base64": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQovLyB0b3VjaGVkCg=="
+        }
+      ]
+    },
+    {
+      "name": "multi-stale-multi",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "one",
+            "newString": "ONE"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": [
+        {
+          "op": "recordRead",
+          "path": "a.txt"
+        },
+        {
+          "op": "write",
+          "path": "a.txt",
+          "base64": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQovLyB0b3VjaGVkCg=="
+        }
+      ]
+    },
+    {
+      "name": "multi-rollback-second-fails",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "one",
+            "newString": "ONE"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": [
+        {
+          "op": "chmod",
+          "path": "b.txt",
+          "mode": 292
+        }
+      ]
+    },
+    {
+      "name": "multi-rollback-first-fails",
+      "tool": "multi_edit",
+      "input": {
+        "edits": [
+          {
+            "path": "a.txt",
+            "oldString": "alpha",
+            "newString": "ALPHA"
+          },
+          {
+            "path": "b.txt",
+            "oldString": "one",
+            "newString": "ONE"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": [
+        {
+          "op": "chmod",
+          "path": "a.txt",
+          "mode": 292
+        }
+      ]
+    },
+    {
+      "name": "multi-input-null",
+      "tool": "multi_edit",
+      "input": null,
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-input-not-object",
+      "tool": "multi_edit",
+      "input": "nope",
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-edit-entry-null",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          null
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-oldstring-number",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": 5,
+            "newString": "y"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "NQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-replace-all-truthy",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "a",
+            "newString": "A",
+            "replaceAll": "no"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YQphCg=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "multi-newstring-missing",
+      "tool": "multi_edit",
+      "input": {
+        "path": "a.txt",
+        "edits": [
+          {
+            "oldString": "alpha"
+          }
+        ]
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-basic",
+      "tool": "delete_file",
+      "input": {
+        "path": "a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-empty-file",
+      "tool": "delete_file",
+      "input": {
+        "path": "a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": ""
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-crlf-file",
+      "tool": "delete_file",
+      "input": {
+        "path": "a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-binary",
+      "tool": "delete_file",
+      "input": {
+        "path": "a.bin"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.bin": "QQBCQw=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-large-file",
+      "tool": "delete_file",
+      "input": {
+        "path": "big.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "big.txt": {
+            "$fill": {
+              "byte": 97,
+              "size": 4194304
+            }
+          }
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-nested-file",
+      "tool": "delete_file",
+      "input": {
+        "path": "sub/a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "sub"
+        ],
+        "files": {
+          "sub/a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-unicode-name",
+      "tool": "delete_file",
+      "input": {
+        "path": "文件.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "文件.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-readonly-file",
+      "tool": "delete_file",
+      "input": {
+        "path": "ro.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "ro.txt": "eAo="
+        }
+      },
+      "setup": [
+        {
+          "op": "chmod",
+          "path": "ro.txt",
+          "mode": 292
+        }
+      ]
+    },
+    {
+      "name": "delete-missing",
+      "tool": "delete_file",
+      "input": {
+        "path": "nope.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-directory",
+      "tool": "delete_file",
+      "input": {
+        "path": "d"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-non-empty-directory",
+      "tool": "delete_file",
+      "input": {
+        "path": "d"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {
+          "d/a.txt": "eA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-under-file",
+      "tool": "delete_file",
+      "input": {
+        "path": "f.txt/x"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "f.txt": "eA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-outside",
+      "tool": "delete_file",
+      "input": {
+        "path": "../x.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-outside-allowed",
+      "tool": "delete_file",
+      "input": {
+        "path": "<root>/../outside.txt"
+      },
+      "allowOutsideWorkspace": true,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": [
+        {
+          "op": "write",
+          "path": "../outside.txt",
+          "base64": "eAo="
+        }
+      ]
+    },
+    {
+      "name": "delete-empty-path",
+      "tool": "delete_file",
+      "input": {
+        "path": ""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-whitespace-path",
+      "tool": "delete_file",
+      "input": {
+        "path": "   "
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-missing-arg",
+      "tool": "delete_file",
+      "input": {},
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-numeric-path",
+      "tool": "delete_file",
+      "input": {
+        "path": 5
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "5": "eA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-dotdot-inside",
+      "tool": "delete_file",
+      "input": {
+        "path": "sub/../a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "sub"
+        ],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-absolute-inside",
+      "tool": "delete_file",
+      "input": {
+        "path": "<root>/a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "delete-path-trimmed",
+      "tool": "delete_file",
+      "input": {
+        "path": "  a.txt  "
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "eA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-rename-same-dir",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-into-new-dir",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "deep/er/b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-into-existing-dir",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "sub/b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "sub"
+        ],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-crlf-content",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-preserves-bytes",
+      "tool": "move_file",
+      "input": {
+        "from": "a.bin",
+        "to": "b.bin"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.bin": "QQBCQw=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-unicode-names",
+      "tool": "move_file",
+      "input": {
+        "from": "文件.txt",
+        "to": "新文件.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "文件.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-nested-deep",
+      "tool": "move_file",
+      "input": {
+        "from": "sub/a.txt",
+        "to": "other/deep/b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "sub"
+        ],
+        "files": {
+          "sub/a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-readonly-source",
+      "tool": "move_file",
+      "input": {
+        "from": "ro.txt",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "ro.txt": "eAo="
+        }
+      },
+      "setup": [
+        {
+          "op": "chmod",
+          "path": "ro.txt",
+          "mode": 292
+        }
+      ]
+    },
+    {
+      "name": "move-overwrite-false-existing",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo=",
+          "b.txt": "Qgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-overwrite-true-existing",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "b.txt",
+        "overwrite": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo=",
+          "b.txt": "Qgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-overwrite-string-true",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "b.txt",
+        "overwrite": "true"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo=",
+          "b.txt": "Qgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-overwrite-number-one",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "b.txt",
+        "overwrite": 1
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo=",
+          "b.txt": "Qgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-readonly-dest-overwrite",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "ro.txt",
+        "overwrite": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo=",
+          "ro.txt": "Qgo="
+        }
+      },
+      "setup": [
+        {
+          "op": "chmod",
+          "path": "ro.txt",
+          "mode": 292
+        }
+      ]
+    },
+    {
+      "name": "move-source-missing",
+      "tool": "move_file",
+      "input": {
+        "from": "nope.txt",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "move-source-directory",
+      "tool": "move_file",
+      "input": {
+        "from": "d",
+        "to": "e"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "move-dest-directory-no-overwrite",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "d"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {
+          "a.txt": "QQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-dest-directory-overwrite",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "d",
+        "overwrite": true
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {
+          "a.txt": "QQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-outside-from",
+      "tool": "move_file",
+      "input": {
+        "from": "../x.txt",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "move-outside-to",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "../b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-outside-allowed",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "<root>/../outside.txt"
+      },
+      "allowOutsideWorkspace": true,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-same-path",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-same-path-different-spelling",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "./a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-empty-from",
+      "tool": "move_file",
+      "input": {
+        "from": "",
+        "to": "b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "move-empty-to",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": ""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "move-missing-args",
+      "tool": "move_file",
+      "input": {},
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "move-under-file-dest",
+      "tool": "move_file",
+      "input": {
+        "from": "a.txt",
+        "to": "f.txt/b.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo=",
+          "f.txt": "Rgo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "move-path-trimmed",
+      "tool": "move_file",
+      "input": {
+        "from": "  a.txt  ",
+        "to": "  b.txt  "
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "QQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-add-simple",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: new.txt\n+hello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-add-multiple-lines",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: new.txt\n+one\n+two\n+three\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-add-empty",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: new.txt\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-add-blank-lines",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: new.txt\n+one\n\n+two\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-add-into-new-dir",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: deep/er/new.txt\n+hello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-add-existing",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: a.txt\n+hello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-add-under-file",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: f.txt/sub.txt\n+hello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "f.txt": "eA=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-two-adds",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: one.txt\n+1\n*** Add File: two.txt\n+2\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-add-bad-prefix",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: new.txt\nhello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-simple",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-with-context",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n alpha\n-beta\n+BETA\n gamma\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-two-hunks",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n@@\n-gamma\n+GAMMA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-three-hunks",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n@@\n-beta\n+BETA\n@@\n-gamma\n+GAMMA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-rstrip-context",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n alpha   \n-beta\n+BETA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-trim-context",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n   alpha   \n-beta\n+BETA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-not-match",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-not-match-no-closest",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-zzz\n+ZZZ\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "b25lCnR3bwp0aHJlZQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-hunk-no-context",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n+only-added\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-no-hunks",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-crlf-preserved",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-no-trailing-newline",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQ=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-cursor-advance",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-same\n+first\n@@\n-same\n+second\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "c2FtZQpzYW1lCnNhbWUK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-no-prefix-context",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\nalpha\n-beta\n+BETA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-blank-context",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n alpha\n\n-beta\n+BETA\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKCmJldGEK"
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-binary",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.bin\n@@\n-A\n+Z\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.bin": "QQBCQw=="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-unicode-content",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-中文\n+汉字\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "5Lit5paHCuesrOS6jOihjAo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-update-at-end-of-file",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n gamma\n delta\n+epsilon\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-delete-simple",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Delete File: a.txt\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-delete-missing",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Delete File: nope.txt\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-delete-with-hunk-lines",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Delete File: a.txt\n@@\n-alpha\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-two-deletes",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Delete File: a.txt\n*** Delete File: b.txt\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "eAo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-multi-update-add-delete",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n*** Add File: new.txt\n+created\n*** Delete File: b.txt\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "eAo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-multi-second-fails-nothing-written",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n*** Update File: b.txt\n@@\n-zzz\n+ZZZ\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "eAo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-multi-add-then-update-same-file",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: new.txt\n+created\n*** Update File: new.txt\n@@\n-created\n+changed\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-two-updates",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n*** Update File: b.txt\n@@\n-one\n+ONE\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+          "b.txt": "b25lCnR3bwo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-missing-begin",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-nested-begin",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Begin Patch\n*** Add File: new.txt\n+x\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-unexpected-line",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\nstray line\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-hunk-before-header",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: a.txt\n-alpha\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {
+          "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+        }
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-no-operations",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-empty",
+      "tool": "apply_patch",
+      "input": {
+        "patch": ""
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-whitespace-only",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "   \n\t\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-missing-arg",
+      "tool": "apply_patch",
+      "input": {},
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-null-arg",
+      "tool": "apply_patch",
+      "input": {
+        "patch": null
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-numeric-arg",
+      "tool": "apply_patch",
+      "input": {
+        "patch": 5
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-crlf-text",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\r\n*** Add File: new.txt\r\n+hello\r\n*** End Patch\r\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-header-trailing-spaces",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch   \n*** Add File:  new.txt  \n+hello\n*** End Patch  \n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-path-with-spaces",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: my file.txt\n+hello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-unicode-path",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: 文件.txt\n+hello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-no-end-marker",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: new.txt\n+hello"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-content-after-end",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: new.txt\n+hello\n*** End Patch\n*** Add File: ignored.txt\n+nope\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-outside",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: ../x.txt\n+hello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-outside-allowed",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Add File: ../outside.txt\n+hello\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": true,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-directory-target",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Update File: d\n@@\n-x\n+y\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "patch-delete-directory",
+      "tool": "apply_patch",
+      "input": {
+        "patch": "*** Begin Patch\n*** Delete File: d\n*** End Patch\n"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [
+          "d"
+        ],
+        "files": {}
+      },
+      "setup": []
+    },
+    {
+      "name": "unknown-tool",
+      "tool": "nope",
+      "input": {
+        "path": "a.txt"
+      },
+      "allowOutsideWorkspace": false,
+      "tree": {
+        "dirs": [],
+        "files": {}
+      },
+      "setup": []
+    }
+  ]
+}

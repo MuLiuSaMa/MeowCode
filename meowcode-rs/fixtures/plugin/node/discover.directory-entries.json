@@ -1,0 +1,70 @@
+{
+  "plugins": [
+    {
+      "id": "evil",
+      "path": "<root>/plugins/evil.js",
+      "source": "project"
+    },
+    {
+      "id": "index-cjs",
+      "path": "<root>/plugins/index-cjs/index.cjs",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "index-js",
+      "path": "<root>/plugins/index-js/index.js",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "index-mjs",
+      "path": "<root>/plugins/index-mjs/index.mjs",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "index-ts",
+      "path": "<root>/plugins/index-ts/index.ts",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "manifest-broken",
+      "path": "<root>/plugins/manifest-broken/index.ts",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "manifest-main",
+      "path": "<root>/plugins/manifest-main/src/entry.js",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "manifest-main-empty",
+      "path": "<root>/plugins/manifest-main-empty/index.ts",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "manifest-main-missing",
+      "path": "<root>/plugins/manifest-main-missing/index.ts",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "manifest-outside",
+      "path": "<root>/plugins/manifest-outside/index.ts",
+      "source": "project",
+      "directory": true
+    },
+    {
+      "id": "pkg-main",
+      "path": "<root>/plugins/pkg-main/lib/entry.js",
+      "source": "project",
+      "directory": true
+    }
+  ],
+  "shadowed": []
+}

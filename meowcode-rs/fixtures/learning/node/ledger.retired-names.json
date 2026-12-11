@@ -1,0 +1,29 @@
+{
+  "name": "ledger.retired-names",
+  "steps": [
+    {
+      "op": "listRetiredSkillNames",
+      "uuids": [],
+      "dates": [],
+      "ret": "[\"user-retired\",\"ledger-only\",\"a:b\",\"shared\",\"another\"]",
+      "error": null
+    }
+  ],
+  "files": {
+    "home/.meowcode/learning/ledger.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {\n    \"user:skill:ledger-only\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"user:guideline:x\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"user:skill:\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"user:skill:a:b\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"user:skill:user-active\": {\n      \"helped\": 3,\n      \"hurt\": 0,\n      \"applied\": 3,\n      \"status\": \"active\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}"
+    },
+    "home/.meowcode/learning/skills/user-active/SKILL.md": {
+      "utf8": "---\nname: user-active\ndescription: 技能描述\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "home/.meowcode/learning/skills/user-retired/SKILL.md": {
+      "utf8": "---\nname: user-retired\ndescription: 技能描述\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    },
+    "workspace/.meowcode/learning/ledger.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {\n    \"project:skill:shared\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"project:skill:another\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}"
+    },
+    "workspace/.meowcode/learning/skills/shared/SKILL.md": {
+      "utf8": "---\nname: shared\ndescription: 技能描述\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+    }
+  }
+}

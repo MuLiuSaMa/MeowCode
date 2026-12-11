@@ -1,0 +1,14 @@
+{
+  "name": "edit-not-unique-two",
+  "tool": "edit_file",
+  "result": {
+    "output": "oldString is not unique in a.ts.\nFound 2 matches at L2, L6. Add surrounding lines to make it unique, or pass replaceAll: true to change every occurrence.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.ts": "ZnVuY3Rpb24gYSgpIHsKICByZXR1cm4gMTsKfQoKZnVuY3Rpb24gYigpIHsKICByZXR1cm4gMjsKfQo="
+    }
+  }
+}

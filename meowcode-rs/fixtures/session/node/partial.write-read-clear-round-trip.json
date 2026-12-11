@@ -1,0 +1,110 @@
+{
+  "name": "partial.write-read-clear-round-trip",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:01:36.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "readPartial",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "clearPartial",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "writePartial",
+      "uuids": [
+        "00000100-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:37.000Z"
+      ],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readPartial",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"turnId\":\"t1\",\"round\":1,\"content\":\"半截文本\",\"updatedAt\":\"2026-01-01T00:01:37.000Z\"}",
+      "error": null
+    },
+    {
+      "op": "writePartial",
+      "uuids": [
+        "00000101-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:38.000Z"
+      ],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readPartial",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"turnId\":\"t1\",\"round\":2,\"content\":\"第二段\",\"reasoning\":\"思考中\",\"updatedAt\":\"2026-01-01T00:01:38.000Z\"}",
+      "error": null
+    },
+    {
+      "op": "writePartial",
+      "uuids": [
+        "00000102-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:39.000Z"
+      ],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readPartial",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"turnId\":\"t1\",\"round\":3,\"content\":\"第三段\",\"updatedAt\":\"2026-01-01T00:01:39.000Z\"}",
+      "error": null
+    },
+    {
+      "op": "clearPartial",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readPartial",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000103-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:01:36.000Z\"}\n"
+    }
+  }
+}

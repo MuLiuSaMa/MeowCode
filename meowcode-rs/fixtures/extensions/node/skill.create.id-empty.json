@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"id 只能用小写字母、数字和连字符，长度 1-64，且不能以连字符开头\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

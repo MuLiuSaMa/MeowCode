@@ -1,0 +1,12 @@
+{
+  "name": "write-outside-relative",
+  "tool": "write_file",
+  "result": {
+    "output": "Path is outside the workspace: ../x.txt",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

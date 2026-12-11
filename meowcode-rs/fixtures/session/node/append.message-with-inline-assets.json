@@ -1,0 +1,48 @@
+{
+  "name": "append.message-with-inline-assets",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:18.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000022-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:19.000Z"
+      ],
+      "ret": "\"0000002200004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000023-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/assets/contract-session/0000002200004000-0.png": {
+      "utf8": "abc"
+    },
+    "sessions/assets/contract-session/0000002200004000-1.jpg": {
+      "utf8": "ABC"
+    },
+    "sessions/assets/contract-session/0000002200004000-doc0.pdf": {
+      "utf8": "DEF"
+    },
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:18.000Z\"}\n{\"type\":\"message\",\"id\":\"0000002200004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:19.000Z\",\"message\":{\"role\":\"user\",\"content\":\"看图\"},\"imageRefs\":[{\"file\":\"contract-session/0000002200004000-0.png\",\"mimeType\":\"image/png\",\"name\":\"shot.png\"},{\"file\":\"contract-session/0000002200004000-1.jpg\",\"mimeType\":\"image/jpeg\"}],\"documentRefs\":[{\"file\":\"contract-session/0000002200004000-doc0.pdf\",\"mimeType\":\"application/pdf\",\"name\":\"doc.pdf\"}]}\n"
+    }
+  }
+}

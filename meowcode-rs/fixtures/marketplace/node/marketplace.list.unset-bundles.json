@@ -1,0 +1,15 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[],\"icons\":{}}",
+      "body": {
+        "items": [],
+        "icons": {}
+      },
+      "requests": []
+    }
+  ]
+}

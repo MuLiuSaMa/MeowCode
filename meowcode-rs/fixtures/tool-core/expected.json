@@ -1,0 +1,731 @@
+{
+  "constants": {
+    "toolOutputDir": ".meowcode/tool-output",
+    "retentionMs": 604800000,
+    "readManyMaxPaths": 12
+  },
+  "contractsText": "{\"list_dir\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\"},\"read_file\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\",\"args\":{\"required\":[\"path\"],\"nonEmpty\":[\"path\"]}},\"read_many\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\"},\"read_video\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\"},\"show_video\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\",\"args\":{\"required\":[\"path\"],\"nonEmpty\":[\"path\"]}},\"glob\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\",\"args\":{\"required\":[\"pattern\"],\"nonEmpty\":[\"pattern\"]}},\"grep\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\",\"args\":{\"required\":[\"pattern\"],\"nonEmpty\":[\"pattern\"]}},\"tool_search\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\"},\"context_status\":{\"readOnly\":true,\"parallelSafe\":false,\"sideEffects\":\"none\"},\"diagnostics\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\"},\"memory_read\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\"},\"session_search\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"none\"},\"web_search\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"network\",\"args\":{\"required\":[\"query\"],\"nonEmpty\":[\"query\"]}},\"web_fetch\":{\"readOnly\":true,\"parallelSafe\":true,\"sideEffects\":\"network\",\"args\":{\"required\":[\"url\"],\"nonEmpty\":[\"url\"]}},\"run_code\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\",\"args\":{\"required\":[\"code\"],\"nonEmpty\":[\"code\"]}},\"write_file\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\",\"args\":{\"required\":[\"path\",\"content\"],\"nonEmpty\":[\"path\"]}},\"edit_file\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\",\"args\":{\"required\":[\"path\",\"oldString\",\"newString\"],\"nonEmpty\":[\"path\",\"oldString\"]}},\"multi_edit\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\"},\"delete_file\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\",\"args\":{\"required\":[\"path\"],\"nonEmpty\":[\"path\"]}},\"move_file\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\",\"args\":{\"required\":[\"from\",\"to\"],\"nonEmpty\":[\"from\",\"to\"]}},\"apply_patch\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\",\"args\":{\"required\":[\"patch\"],\"nonEmpty\":[\"patch\"]}},\"task\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\"},\"run_command\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\",\"args\":{\"required\":[\"command\"],\"nonEmpty\":[\"command\"]}},\"job\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\",\"args\":{\"required\":[\"action\"],\"nonEmpty\":[\"action\"]}},\"git\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"workspace\",\"args\":{\"required\":[\"action\"],\"nonEmpty\":[\"action\"]}},\"memory_write\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\"},\"memory_delete\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\"},\"update_plan\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"none\"},\"ask_user\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"none\"},\"admit\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"none\",\"args\":{\"required\":[\"tier\",\"task_shape\"],\"nonEmpty\":[\"tier\",\"task_shape\"]}},\"browser_navigate\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\",\"args\":{\"required\":[\"url\"],\"nonEmpty\":[\"url\"]}},\"browser_snapshot\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\"},\"browser_click\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\",\"args\":{\"required\":[\"ref\"],\"nonEmpty\":[\"ref\"]}},\"browser_type\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\",\"args\":{\"required\":[\"text\"],\"nonEmpty\":[\"text\"]}},\"browser_screenshot\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\"},\"browser_back\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\"},\"browser_reload\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\"},\"browser_preview\":{\"readOnly\":false,\"parallelSafe\":false,\"sideEffects\":\"system\"}}",
+  "contracts": [
+    {
+      "name": "list_dir",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": true
+    },
+    {
+      "name": "read_file",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none",
+        "args": {
+          "required": [
+            "path"
+          ],
+          "nonEmpty": [
+            "path"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "path"
+        ],
+        "nonEmpty": [
+          "path"
+        ]
+      },
+      "parallelSafe": true
+    },
+    {
+      "name": "read_many",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": true
+    },
+    {
+      "name": "read_video",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": true
+    },
+    {
+      "name": "show_video",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none",
+        "args": {
+          "required": [
+            "path"
+          ],
+          "nonEmpty": [
+            "path"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "path"
+        ],
+        "nonEmpty": [
+          "path"
+        ]
+      },
+      "parallelSafe": true
+    },
+    {
+      "name": "glob",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none",
+        "args": {
+          "required": [
+            "pattern"
+          ],
+          "nonEmpty": [
+            "pattern"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "pattern"
+        ],
+        "nonEmpty": [
+          "pattern"
+        ]
+      },
+      "parallelSafe": true
+    },
+    {
+      "name": "grep",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none",
+        "args": {
+          "required": [
+            "pattern"
+          ],
+          "nonEmpty": [
+            "pattern"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "pattern"
+        ],
+        "nonEmpty": [
+          "pattern"
+        ]
+      },
+      "parallelSafe": true
+    },
+    {
+      "name": "tool_search",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": true
+    },
+    {
+      "name": "context_status",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": false,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "diagnostics",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": true
+    },
+    {
+      "name": "memory_read",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": true
+    },
+    {
+      "name": "session_search",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": true
+    },
+    {
+      "name": "web_search",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "network",
+        "args": {
+          "required": [
+            "query"
+          ],
+          "nonEmpty": [
+            "query"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "query"
+        ],
+        "nonEmpty": [
+          "query"
+        ]
+      },
+      "parallelSafe": true
+    },
+    {
+      "name": "web_fetch",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "network",
+        "args": {
+          "required": [
+            "url"
+          ],
+          "nonEmpty": [
+            "url"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "url"
+        ],
+        "nonEmpty": [
+          "url"
+        ]
+      },
+      "parallelSafe": true
+    },
+    {
+      "name": "run_code",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace",
+        "args": {
+          "required": [
+            "code"
+          ],
+          "nonEmpty": [
+            "code"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "code"
+        ],
+        "nonEmpty": [
+          "code"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "write_file",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace",
+        "args": {
+          "required": [
+            "path",
+            "content"
+          ],
+          "nonEmpty": [
+            "path"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "path",
+          "content"
+        ],
+        "nonEmpty": [
+          "path"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "edit_file",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace",
+        "args": {
+          "required": [
+            "path",
+            "oldString",
+            "newString"
+          ],
+          "nonEmpty": [
+            "path",
+            "oldString"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "path",
+          "oldString",
+          "newString"
+        ],
+        "nonEmpty": [
+          "path",
+          "oldString"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "multi_edit",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "delete_file",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace",
+        "args": {
+          "required": [
+            "path"
+          ],
+          "nonEmpty": [
+            "path"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "path"
+        ],
+        "nonEmpty": [
+          "path"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "move_file",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace",
+        "args": {
+          "required": [
+            "from",
+            "to"
+          ],
+          "nonEmpty": [
+            "from",
+            "to"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "nonEmpty": [
+          "from",
+          "to"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "apply_patch",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace",
+        "args": {
+          "required": [
+            "patch"
+          ],
+          "nonEmpty": [
+            "patch"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "patch"
+        ],
+        "nonEmpty": [
+          "patch"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "task",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "run_command",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system",
+        "args": {
+          "required": [
+            "command"
+          ],
+          "nonEmpty": [
+            "command"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "command"
+        ],
+        "nonEmpty": [
+          "command"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "job",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system",
+        "args": {
+          "required": [
+            "action"
+          ],
+          "nonEmpty": [
+            "action"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "action"
+        ],
+        "nonEmpty": [
+          "action"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "git",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "workspace",
+        "args": {
+          "required": [
+            "action"
+          ],
+          "nonEmpty": [
+            "action"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "action"
+        ],
+        "nonEmpty": [
+          "action"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "memory_write",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "memory_delete",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "update_plan",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "ask_user",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "none"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "admit",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "none",
+        "args": {
+          "required": [
+            "tier",
+            "task_shape"
+          ],
+          "nonEmpty": [
+            "tier",
+            "task_shape"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "tier",
+          "task_shape"
+        ],
+        "nonEmpty": [
+          "tier",
+          "task_shape"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "browser_navigate",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system",
+        "args": {
+          "required": [
+            "url"
+          ],
+          "nonEmpty": [
+            "url"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "url"
+        ],
+        "nonEmpty": [
+          "url"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "browser_snapshot",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "browser_click",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system",
+        "args": {
+          "required": [
+            "ref"
+          ],
+          "nonEmpty": [
+            "ref"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "ref"
+        ],
+        "nonEmpty": [
+          "ref"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "browser_type",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system",
+        "args": {
+          "required": [
+            "text"
+          ],
+          "nonEmpty": [
+            "text"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "text"
+        ],
+        "nonEmpty": [
+          "text"
+        ]
+      },
+      "parallelSafe": false
+    },
+    {
+      "name": "browser_screenshot",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "browser_back",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "browser_reload",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "browser_preview",
+      "contract": {
+        "readOnly": false,
+        "parallelSafe": false,
+        "sideEffects": "system"
+      },
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "unknown_tool",
+      "contract": null,
+      "args": null,
+      "parallelSafe": false
+    },
+    {
+      "name": "read_file",
+      "contract": {
+        "readOnly": true,
+        "parallelSafe": true,
+        "sideEffects": "none",
+        "args": {
+          "required": [
+            "path"
+          ],
+          "nonEmpty": [
+            "path"
+          ]
+        }
+      },
+      "args": {
+        "required": [
+          "path"
+        ],
+        "nonEmpty": [
+          "path"
+        ]
+      },
+      "parallelSafe": true
+    }
+  ],
+  "parallelSafeUndefined": false,
+  "persist": {
+    "textPath": ".meowcode/tool-output/grep-<stamp>-<id>.log",
+    "textContent": "hello\n",
+    "binaryPath": ".meowcode/tool-output/mcp-<stamp>-<id>.log",
+    "binaryContent": "AJ+Slg==",
+    "oldGone": true,
+    "freshKept": true
+  }
+}

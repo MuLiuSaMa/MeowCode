@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"description 必填：用一句话说明何时该用这个技能\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

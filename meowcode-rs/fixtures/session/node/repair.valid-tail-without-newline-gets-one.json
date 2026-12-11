@@ -1,0 +1,37 @@
+{
+  "name": "repair.valid-tail-without-newline-gets-one",
+  "steps": [
+    {
+      "op": "load",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendTitle",
+      "uuids": [
+        "00000016-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:13.000Z"
+      ],
+      "ret": "\"0000001600004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000017-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"D:\\\\w\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"title\",\"id\":\"a\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"title\":\"完整\"}\n{\"type\":\"title\",\"id\":\"0000001600004000\",\"parentId\":\"a\",\"timestamp\":\"2026-01-01T00:00:13.000Z\",\"title\":\"接上\"}\n"
+    }
+  }
+}

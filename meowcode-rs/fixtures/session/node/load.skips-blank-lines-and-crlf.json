@@ -1,0 +1,37 @@
+{
+  "name": "load.skips-blank-lines-and-crlf",
+  "steps": [
+    {
+      "op": "load",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendTitle",
+      "uuids": [
+        "00000012-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:00:10.000Z"
+      ],
+      "ret": "\"0000001200004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000013-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"D:\\\\w\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\r\n\r\n{\"type\":\"title\",\"id\":\"a\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"title\":\"旧\"}\r\n   \n{\"type\":\"title\",\"id\":\"0000001200004000\",\"parentId\":\"a\",\"timestamp\":\"2026-01-01T00:00:10.000Z\",\"title\":\"新\"}\n"
+    }
+  }
+}

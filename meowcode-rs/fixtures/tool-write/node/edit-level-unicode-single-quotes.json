@@ -1,0 +1,14 @@
+{
+  "name": "edit-level-unicode-single-quotes",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.txt\nNote: quotes/dashes normalized.\n--- a/a.txt\n+++ b/a.txt\n- it’s\n+ it is\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "aXQgaXMK"
+    }
+  }
+}

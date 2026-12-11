@@ -1,0 +1,39 @@
+{
+  "name": "partial-already-persisted",
+  "sessionId": "00000000-0000-4000-8000-000000000000",
+  "before": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"turn_start\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"turnId\":\"t1\",\"text\":\"go\"}\n{\"type\":\"message\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"go\"}}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"half an answer\",\"reasoning\":\"think\"}}\n",
+  "after": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"turn_start\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:01.000Z\",\"turnId\":\"t1\",\"text\":\"go\"}\n{\"type\":\"message\",\"id\":\"0000000200004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"message\":{\"role\":\"user\",\"content\":\"go\"}}\n{\"type\":\"message\",\"id\":\"0000000300004000\",\"parentId\":\"0000000200004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"half an answer\",\"reasoning\":\"think\"}}\n{\"type\":\"turn_end\",\"id\":\"0000000600004000\",\"parentId\":\"0000000300004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"turnId\":\"t1\",\"status\":\"interrupted\",\"error\":\"The app was restarted before this turn completed.\"}\n{\"type\":\"recovery\",\"id\":\"0000000700004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"actions\":[\"closed interrupted turn\"]}\n",
+  "partialBefore": "{\"turnId\":\"t1\",\"round\":1,\"content\":\"half an answer\",\"reasoning\":\"think\",\"updatedAt\":\"2026-01-01T00:00:04.000Z\"}",
+  "partialAfter": null,
+  "recovery": {
+    "recovered": true,
+    "interrupted": true,
+    "actions": [
+      "closed interrupted turn"
+    ],
+    "approvalMode": "auto",
+    "mode": "default",
+    "agentProfile": "standard",
+    "harnessArchitecture": null,
+    "lastUsageInputTokens": null,
+    "lastUsageAnchor": null,
+    "lastError": null
+  },
+  "recoveryJson": "{\"recovered\":true,\"interrupted\":true,\"actions\":[\"closed interrupted turn\"],\"approvalMode\":\"auto\",\"mode\":\"default\",\"agentProfile\":\"standard\",\"harnessArchitecture\":null,\"lastUsageInputTokens\":null,\"lastUsageAnchor\":null,\"lastError\":null}",
+  "recoveryIds": [
+    "00000006-0000-4000-8000-000000000000",
+    "00000007-0000-4000-8000-000000000000"
+  ],
+  "recoveryDates": [
+    "2026-01-01T00:00:05.000Z",
+    "2026-01-01T00:00:06.000Z"
+  ],
+  "tree": {
+    "dirs": [
+      ".partial"
+    ],
+    "files": [
+      "<sessionFile>"
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "provider": {
+    "id": "p",
+    "name": "P",
+    "protocol": "openai-chat-completions",
+    "baseUrl": "http://localhost/v1",
+    "apiKey": "contract-key",
+    "model": "m",
+    "contextWindow": 128000,
+    "maxTokens": 4096
+  },
+  "cases": [
+    {
+      "name": "mcp-call",
+      "kind": "turn",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "tool_search",
+        "mcp__fake__echo"
+      ],
+      "promote": [
+        "mcp__fake__echo"
+      ],
+      "prompt": "echo hello over mcp",
+      "workspaceFiles": {},
+      "tool": {
+        "id": "call_mcp",
+        "name": "mcp__fake__echo",
+        "args": {
+          "msg": "hello"
+        }
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_mcp",
+                      "type": "function",
+                      "function": {
+                        "name": "mcp__fake__echo",
+                        "arguments": "{\"msg\":\"hello\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 90,
+              "completion_tokens": 14,
+              "total_tokens": 104
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Done."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 180,
+              "completion_tokens": 3,
+              "total_tokens": 183
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "mcp-deferred",
+      "kind": "turn",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "tool_search",
+        "mcp__fake__echo"
+      ],
+      "promote": [],
+      "prompt": "find the echo tool",
+      "workspaceFiles": {},
+      "tool": {
+        "id": "call_search",
+        "name": "tool_search",
+        "args": {
+          "query": "echo"
+        }
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_search",
+                      "type": "function",
+                      "function": {
+                        "name": "tool_search",
+                        "arguments": "{\"query\":\"echo\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 90,
+              "completion_tokens": 12,
+              "total_tokens": 102
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Found it."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 190,
+              "completion_tokens": 3,
+              "total_tokens": 193
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "mcp-disconnected",
+      "kind": "disconnected",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "tool_search",
+        "mcp__fake__echo"
+      ],
+      "promote": [
+        "mcp__fake__echo"
+      ],
+      "workspaceFiles": {}
+    }
+  ]
+}

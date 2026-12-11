@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"inline_exec\"],\"reasons\":[\"会在当前 shell 内动态执行代码\"]}",
+  "throws": false
+}

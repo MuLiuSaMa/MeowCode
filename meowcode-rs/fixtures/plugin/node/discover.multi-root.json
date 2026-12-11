@@ -1,0 +1,46 @@
+{
+  "plugins": [
+    {
+      "id": "dup",
+      "path": "<root>/project/dup.ts",
+      "source": "project"
+    },
+    {
+      "id": "project-only",
+      "path": "<root>/project/project-only.ts",
+      "source": "project"
+    },
+    {
+      "id": "project-wins",
+      "path": "<root>/project/project-wins.ts",
+      "source": "project"
+    },
+    {
+      "id": "user-only",
+      "path": "<root>/user/user-only.ts",
+      "source": "user"
+    },
+    {
+      "id": "builtin-only",
+      "path": "<root>/builtin/builtin-only.ts",
+      "source": "builtin"
+    }
+  ],
+  "shadowed": [
+    {
+      "id": "dup",
+      "path": "<root>/user/dup.ts",
+      "source": "user"
+    },
+    {
+      "id": "project-wins",
+      "path": "<root>/user/project-wins.ts",
+      "source": "user"
+    },
+    {
+      "id": "dup",
+      "path": "<root>/builtin/dup.ts",
+      "source": "builtin"
+    }
+  ]
+}

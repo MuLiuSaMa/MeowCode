@@ -1,0 +1,68 @@
+{
+  "name": "consolidate.clean-ops",
+  "steps": [
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"communication\",\"statement\":\"用户偏好中文\"}]",
+      "error": null
+    },
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"communication\",\"statement\":\"用户偏好中文\"}]",
+      "error": null
+    },
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"ok\",\"description\":\"d\",\"content\":\"pnpm build --flag\"},{\"op\":\"guideline\",\"scope\":\"project\",\"text\":\"提交前跑测试\",\"trigger\":{\"command\":\"git commit\"}},{\"op\":\"proposal\",\"scope\":\"project\",\"name\":\"workflow\",\"content\":\"改流程\"}]",
+      "error": null
+    },
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"deploy\",\"description\":\"部署流程\",\"content\":\"export TOKEN= [redacted] && pnpm deploy --prod\"}]",
+      "error": null
+    },
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 0\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 1\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 2\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 3\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 4\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 5\"}]",
+      "error": null
+    },
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"用户偏好先跑测试\",\"userStated\":true,\"reason\":\"用户明说\"},{\"op\":\"guideline\",\"scope\":\"project\",\"id\":\"abc12345\",\"text\":\"提交前跑测试\",\"trigger\":{\"command\":\"git commit\"},\"reason\":\"多次踩坑\"},{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"new\",\"description\":\"d\",\"content\":\"c\",\"replaces\":\"old\",\"reason\":\"流程稳定\"},{\"op\":\"proposal\",\"scope\":\"project\",\"name\":\"workflow\",\"content\":\"改流程\",\"reason\":\"值得试试\"}]",
+      "error": null
+    },
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    },
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    },
+    {
+      "op": "cleanLearningOps",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"new\",\"description\":\"d\",\"content\":\"c\",\"replaces\":\"old\"},{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"bad\",\"description\":\"d\",\"content\":\"c\"}]",
+      "error": null
+    }
+  ]
+}

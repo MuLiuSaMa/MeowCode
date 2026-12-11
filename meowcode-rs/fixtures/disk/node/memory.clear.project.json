@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "scope": "project",
+    "cleared": 1
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "- [u](u.md) — user 层不该被动",
+    ".meowcode/memory/u.md": "x"
+  }
+}

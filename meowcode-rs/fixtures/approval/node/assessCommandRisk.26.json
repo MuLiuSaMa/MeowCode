@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"remote_exec\"],\"reasons\":[\"会下载并直接执行远程脚本\"]}",
+  "throws": false
+}

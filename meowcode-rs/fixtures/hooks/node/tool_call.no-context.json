@@ -1,0 +1,18 @@
+{
+  "resultText": "{\"input\":{\"path\":\"b.ts\"}}",
+  "eventText": "{\"name\":\"read_file\",\"callId\":\"c1\",\"input\":{\"path\":\"b.ts\"}}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": null
+    }
+  ],
+  "errors": []
+}

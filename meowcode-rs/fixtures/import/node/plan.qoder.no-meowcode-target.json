@@ -1,0 +1,30 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "mcp",
+        "name": "github"
+      },
+      {
+        "group": "memory",
+        "name": "feedback-precision.md"
+      },
+      {
+        "group": "memory",
+        "name": "user-profile.md"
+      },
+      {
+        "group": "skills",
+        "name": "present-skill"
+      },
+      {
+        "group": "tasks",
+        "name": "实现 worktree",
+        "key": "qoder-chat:q-sess-1"
+      }
+    ]
+  }
+}

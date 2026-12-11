@@ -1,0 +1,12 @@
+{
+  "name": "multi-input-null",
+  "tool": "multi_edit",
+  "result": {
+    "output": "edits must be a non-empty array of { oldString, newString } (optionally path per edit).",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "messages": [],
+    "compaction": null,
+    "compactions": [],
+    "checkpoints": [],
+    "turnChanges": [],
+    "turnDurations": [],
+    "usageSamples": [],
+    "compactionQuality": null
+  }
+}

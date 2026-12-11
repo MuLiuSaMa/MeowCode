@@ -1,0 +1,20 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"id\":\"skillhub-demo-skill\",\"type\":\"skill\",\"overwritten\":false}",
+      "body": {
+        "id": "skillhub-demo-skill",
+        "type": "skill",
+        "overwritten": false
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/skill-skillhub-demo-skill.json": "{\"id\":\"skillhub-demo-skill\",\"type\":\"skill\",\"source\":\"skillhub\",\"installedAt\":\"<now>\"}",
+    ".meowcode/skills/skillhub-demo-skill/SKILL.md": "---\nname: demo-skill\n---\n第三方正文\n",
+    ".meowcode/skills/skillhub-demo-skill/reference.md": "第三方参考\n"
+  }
+}

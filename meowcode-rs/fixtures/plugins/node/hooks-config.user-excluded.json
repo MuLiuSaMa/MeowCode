@@ -1,0 +1,66 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "enabled": true,
+    "runMode": "auto",
+    "scope": {
+      "user": false,
+      "workspace": true
+    },
+    "files": [
+      {
+        "layer": "user",
+        "path": "<home>/.claude/settings.json",
+        "exists": true,
+        "excluded": true,
+        "commands": 1
+      },
+      {
+        "layer": "project",
+        "path": "<workspace>/.claude/settings.json",
+        "exists": false,
+        "excluded": false,
+        "commands": 0
+      },
+      {
+        "layer": "local",
+        "path": "<workspace>/.claude/settings.local.json",
+        "exists": true,
+        "excluded": false,
+        "commands": 1
+      }
+    ],
+    "events": [
+      {
+        "event": "PreToolUse",
+        "commands": [
+          {
+            "event": "PreToolUse",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "matcher": "Bash",
+            "command": "user-pre",
+            "timeout": 60,
+            "excluded": true
+          }
+        ]
+      },
+      {
+        "event": "PostToolUse",
+        "commands": [
+          {
+            "event": "PostToolUse",
+            "layer": "local",
+            "source": "<workspace>/.claude/settings.local.json",
+            "command": "local-post",
+            "timeout": 60,
+            "excluded": false
+          }
+        ]
+      }
+    ],
+    "totalCommands": 1,
+    "unsupportedEvents": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "multi-level-aggregation",
+  "tool": "multi_edit",
+  "result": {
+    "output": "Edited a.txt (2 replacements)\nNote: indentation ignored.\n--- a/a.txt\n+++ b/a.txt\n- alpha\n- beta\n+ ALPHA\n+ BETA\n  gamma\n  delta\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QUxQSEEKQkVUQQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

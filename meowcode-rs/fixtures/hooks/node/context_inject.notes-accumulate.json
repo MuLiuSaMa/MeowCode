@@ -1,0 +1,27 @@
+{
+  "resultText": "{\"notes\":[\"a\",\"b\",\"c\"]}",
+  "eventText": "{\"prompt\":\"p\"}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    },
+    {
+      "pluginId": "p2",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

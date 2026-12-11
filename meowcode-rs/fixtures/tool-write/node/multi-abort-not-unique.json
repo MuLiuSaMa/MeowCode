@@ -1,0 +1,14 @@
+{
+  "name": "multi-abort-not-unique",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit aborted at edit #1 of 1; nothing was written. oldString is not unique.\nFound 2 matches at L1, L2. Add surrounding lines to make it unique, or pass replaceAll: true to change every occurrence.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YQphCg=="
+    }
+  }
+}

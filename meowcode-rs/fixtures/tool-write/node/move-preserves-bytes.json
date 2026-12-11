@@ -1,0 +1,14 @@
+{
+  "name": "move-preserves-bytes",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved a.bin → b.bin.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "b.bin": "QQBCQw=="
+    }
+  }
+}

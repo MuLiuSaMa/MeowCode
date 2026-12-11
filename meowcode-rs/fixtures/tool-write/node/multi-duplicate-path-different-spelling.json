@@ -1,0 +1,14 @@
+{
+  "name": "multi-duplicate-path-different-spelling",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit: 2 files updated\n- a.txt (1 replacement)\n- ./a.txt (1 replacement)\nFiles are up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKQkVUQQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

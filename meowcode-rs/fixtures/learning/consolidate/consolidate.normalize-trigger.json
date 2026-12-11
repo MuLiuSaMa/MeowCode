@@ -1,0 +1,54 @@
+{
+  "name": "consolidate.normalize-trigger",
+  "steps": [
+    {
+      "op": "normalizeTrigger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"command\":\"pnpm test\",\"error\":\"E1\",\"keyword\":\"改\",\"filePattern\":\"**/*.ts\",\"regex\":\"^src/\"}",
+      "error": null
+    },
+    {
+      "op": "normalizeTrigger",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "normalizeTrigger",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "normalizeTrigger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"command\":\"pnpm test\"}",
+      "error": null
+    },
+    {
+      "op": "normalizeTrigger",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "normalizeTrigger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"command\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\"}",
+      "error": null
+    },
+    {
+      "op": "normalizeTrigger",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    }
+  ]
+}

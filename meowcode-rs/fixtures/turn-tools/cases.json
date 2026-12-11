@@ -1,0 +1,174 @@
+{
+  "provider": {
+    "id": "p",
+    "name": "P",
+    "protocol": "openai-chat-completions",
+    "baseUrl": "http://localhost/v1",
+    "apiKey": "contract-key",
+    "model": "m",
+    "contextWindow": 128000,
+    "maxTokens": 4096
+  },
+  "cases": [
+    {
+      "name": "run-command",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "run_command"
+      ],
+      "prompt": "run echo hello",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "tool": {
+        "id": "call_cmd",
+        "name": "run_command",
+        "args": {
+          "command": "echo hello"
+        }
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_cmd",
+                      "type": "function",
+                      "function": {
+                        "name": "run_command",
+                        "arguments": "{\"command\":\"echo hello\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 90,
+              "completion_tokens": 14,
+              "total_tokens": 104
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Done."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 180,
+              "completion_tokens": 3,
+              "total_tokens": 183
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "run-command-exit",
+      "title": "Contract turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "run_command"
+      ],
+      "prompt": "run a command that fails",
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "tool": {
+        "id": "call_cmd",
+        "name": "run_command",
+        "args": {
+          "command": "node -e \"process.exit(3)\""
+        }
+      },
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_cmd",
+                      "type": "function",
+                      "function": {
+                        "name": "run_command",
+                        "arguments": "{\"command\":\"node -e \\\"process.exit(3)\\\"\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 90,
+              "completion_tokens": 16,
+              "total_tokens": 106
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Exit code 3."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 190,
+              "completion_tokens": 4,
+              "total_tokens": 194
+            }
+          }
+        ]
+      ]
+    }
+  ]
+}

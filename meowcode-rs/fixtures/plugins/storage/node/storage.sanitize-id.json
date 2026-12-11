@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "op": "set"
+    }
+  ],
+  "tree": {
+    ".meowcode/plugin-data/a_b_c.json": "{\n  \"k\": \"v\"\n}"
+  }
+}

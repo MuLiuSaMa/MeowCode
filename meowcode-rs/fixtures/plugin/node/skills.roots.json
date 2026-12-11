@@ -1,0 +1,48 @@
+{
+  "skills": [
+    {
+      "name": "builtin-skill",
+      "description": "Builtin skill",
+      "always": false,
+      "source": "builtin",
+      "path": "<root>/builtin/builtin-skill/SKILL.md"
+    },
+    {
+      "name": "learned-project",
+      "description": "Learned project",
+      "always": true,
+      "source": "project",
+      "origin": "learned",
+      "path": "<root>/workspace/.meowcode/learning/skills/learned-project/SKILL.md"
+    },
+    {
+      "name": "learned-user",
+      "description": "Learned user",
+      "always": false,
+      "source": "user",
+      "origin": "learned",
+      "path": "<root>/home/.meowcode/learning/skills/learned-user/SKILL.md"
+    },
+    {
+      "name": "project-skill",
+      "description": "Project skill",
+      "always": false,
+      "source": "project",
+      "path": "<root>/workspace/.meowcode/skills/project-skill/SKILL.md"
+    },
+    {
+      "name": "shared",
+      "description": "Project shared",
+      "always": false,
+      "source": "project",
+      "path": "<root>/workspace/.meowcode/skills/shared/SKILL.md"
+    },
+    {
+      "name": "user-skill",
+      "description": "User skill",
+      "always": false,
+      "source": "user",
+      "path": "<root>/home/.meowcode/skills/user-skill/SKILL.md"
+    }
+  ]
+}

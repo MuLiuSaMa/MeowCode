@@ -1,0 +1,12 @@
+{
+  "name": "delete-large-file",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted big.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

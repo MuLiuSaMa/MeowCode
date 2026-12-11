@@ -1,0 +1,157 @@
+{
+  "steps": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp1.json",
+        "count": 4,
+        "bytes": 8,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "a.txt": null,
+        "b.txt": "__skipped",
+        "d.txt": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5",
+        "e.txt": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5"
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "a.txt": null,
+        "b.txt": "__skipped",
+        "d.txt": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5",
+        "e.txt": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5"
+      }
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "a.txt": null,
+        "b.txt": "__skipped",
+        "d.txt": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5",
+        "e.txt": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp2.json",
+        "count": 4,
+        "bytes": 13,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true,
+      "json": null
+    },
+    {
+      "ok": true,
+      "json": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5"
+    },
+    {
+      "ok": true,
+      "json": "9d6f965ac832e40a5df6c06afe983e3b449c07b843ff51ce76204de05c690d11"
+    },
+    {
+      "ok": true,
+      "json": "<root>\\sessions\\snapshots\\owner-1\\journal\\rw-abc_123.json"
+    },
+    {
+      "ok": false,
+      "code": "Error",
+      "message": "Invalid journal id."
+    },
+    {
+      "ok": true,
+      "json": {
+        "sha": "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f",
+        "bytes": 5
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "x.txt": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "y.txt": null,
+        "z.txt": null
+      }
+    },
+    {
+      "ok": true,
+      "json": true
+    },
+    {
+      "ok": true,
+      "json": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "write-outside-absolute",
+  "tool": "write_file",
+  "result": {
+    "output": "Path is outside the workspace: <root>/../x.txt",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

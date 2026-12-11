@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "query": "zzzz-not-there",
+    "hits": [],
+    "scanned": 8,
+    "skipped": 1,
+    "reindexed": 8,
+    "truncated": true
+  }
+}

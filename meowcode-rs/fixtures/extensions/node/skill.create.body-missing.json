@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"body 必填：技能正文（Markdown）\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

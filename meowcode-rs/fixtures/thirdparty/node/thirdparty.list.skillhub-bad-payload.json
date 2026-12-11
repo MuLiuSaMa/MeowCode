@@ -1,0 +1,45 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"clawhub-alpha\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"Alpha\",\"description\":\"Alpha skill summary\",\"category\":\"第三方\",\"source\":\"clawhub\",\"upstream\":\"clawhub\",\"slug\":\"alpha\",\"tags\":[\"dev\",\"tools\"],\"version\":\"1.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":100,\"updatedAt\":1700000000,\"installed\":false}],\"sources\":{\"clawhub\":\"ok\",\"skillhub\":\"failed\"},\"icons\":{},\"nextCursors\":{}}",
+      "body": {
+        "items": [
+          {
+            "id": "clawhub-alpha",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "Alpha",
+            "description": "Alpha skill summary",
+            "category": "第三方",
+            "source": "clawhub",
+            "upstream": "clawhub",
+            "slug": "alpha",
+            "tags": [
+              "dev",
+              "tools"
+            ],
+            "version": "1.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 100,
+            "updatedAt": 1700000000,
+            "installed": false
+          }
+        ],
+        "sources": {
+          "clawhub": "ok",
+          "skillhub": "failed"
+        },
+        "icons": {},
+        "nextCursors": {}
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://clawhub.ai/api/v1/skills?limit=50&sort=downloads",
+    "https://api.skillhub.cn/api/skills?page=1&pageSize=50"
+  ]
+}

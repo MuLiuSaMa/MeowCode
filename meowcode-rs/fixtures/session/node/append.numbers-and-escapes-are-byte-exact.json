@@ -1,0 +1,94 @@
+{
+  "name": "append.numbers-and-escapes-are-byte-exact",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:01:29.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendUsage",
+      "uuids": [
+        "00000093-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:30.000Z"
+      ],
+      "ret": "\"0000009300004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMetrics",
+      "uuids": [
+        "00000094-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:31.000Z"
+      ],
+      "ret": "\"0000009400004000\"",
+      "error": null
+    },
+    {
+      "op": "appendTitle",
+      "uuids": [
+        "00000095-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:32.000Z"
+      ],
+      "ret": "\"0000009500004000\"",
+      "error": null
+    },
+    {
+      "op": "appendTitle",
+      "uuids": [
+        "00000096-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:33.000Z"
+      ],
+      "ret": "\"0000009600004000\"",
+      "error": null
+    },
+    {
+      "op": "appendUsage",
+      "uuids": [
+        "00000097-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:34.000Z"
+      ],
+      "ret": "\"0000009700004000\"",
+      "error": null
+    },
+    {
+      "op": "appendMetrics",
+      "uuids": [
+        "00000098-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:35.000Z"
+      ],
+      "ret": "\"0000009800004000\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000099-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:01:29.000Z\"}\n{\"type\":\"usage\",\"id\":\"0000009300004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:01:30.000Z\",\"inputTokens\":1,\"outputTokens\":1e+21,\"cacheReadTokens\":1e-7,\"cacheWriteTokens\":0.30000000000000004,\"tokensPerSecond\":0.000001,\"uncachedInputTokens\":100000000000000000000,\"source\":\"chat\"}\n{\"type\":\"metrics\",\"id\":\"0000009400004000\",\"parentId\":\"0000009300004000\",\"timestamp\":\"2026-01-01T00:01:31.000Z\",\"responseMs\":1,\"firstTokenMs\":100,\"tokensPerSecond\":5e-324}\n{\"type\":\"title\",\"id\":\"0000009500004000\",\"parentId\":\"0000009400004000\",\"timestamp\":\"2026-01-01T00:01:32.000Z\",\"title\":\"引号\\\" 反斜杠\\\\ \\u0000\\u0001\\b\\f\\n\\r\\t\\u001f   \\ud83d 尾巴\"}\n{\"type\":\"title\",\"id\":\"0000009600004000\",\"parentId\":\"0000009500004000\",\"timestamp\":\"2026-01-01T00:01:33.000Z\",\"title\":\"表情 😀 与中文\"}\n{\"type\":\"usage\",\"id\":\"0000009700004000\",\"parentId\":\"0000009600004000\",\"timestamp\":\"2026-01-01T00:01:34.000Z\"}\n{\"type\":\"覆盖 type\",\"id\":\"0000009800004000\",\"parentId\":\"0000009700004000\",\"timestamp\":\"2026-02-02T00:00:00.000Z\",\"responseMs\":1}\n"
+    }
+  }
+}

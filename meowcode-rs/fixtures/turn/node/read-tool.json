@@ -1,0 +1,158 @@
+{
+  "name": "read-tool",
+  "traceId": "trace-contract",
+  "events": [
+    "{\"type\":\"message_start\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"read a.txt and tell me\"}",
+    "{\"type\":\"checkpoint_created\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"checkpointId\":\"0000000400004000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"hasSnapshot\":false,\"label\":\"read a.txt and tell me\"}",
+    "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"I will read it.\"}",
+    "{\"type\":\"tool_call_progress\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"count\":1,\"tool\":\"read_file\",\"names\":[\"read_file\"],\"path\":\"a.txt\",\"chars\":16}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":100,\"uncachedInputTokens\":100,\"outputTokens\":20}",
+    "{\"type\":\"tool_started\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"tool\":\"read_file\",\"input\":{\"path\":\"a.txt\"}}",
+    "{\"type\":\"tool_output\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"output\":\"1: hello\\n2: \",\"truncated\":false}",
+    "{\"type\":\"tool_finished\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"ok\":true}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":100,\"outputTokens\":20,\"cacheState\":\"unknown\",\"cacheReason\":\"not_reported\"}",
+    "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"Done.\"}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":200,\"uncachedInputTokens\":200,\"outputTokens\":5}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":200,\"outputTokens\":5,\"cacheState\":\"unknown\"}",
+    "{\"type\":\"message_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"Done.\"}",
+    "{\"type\":\"turn_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"status\":\"completed\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"durationMs\":13000,\"endedAt\":\"2026-01-01T00:00:16.000Z\",\"turnUsage\":{\"inputTokens\":300,\"outputTokens\":25,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalTokens\":325},\"checkpointId\":\"0000000400004000\",\"canRewind\":false}"
+  ],
+  "frames": [
+    {
+      "traceId": "trace-contract",
+      "seq": 1,
+      "json": "{\"type\":\"message_start\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"read a.txt and tell me\",\"traceId\":\"trace-contract\",\"seq\":1}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 2,
+      "json": "{\"type\":\"checkpoint_created\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"checkpointId\":\"0000000400004000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"hasSnapshot\":false,\"label\":\"read a.txt and tell me\",\"traceId\":\"trace-contract\",\"seq\":2}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 3,
+      "json": "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"I will read it.\",\"traceId\":\"trace-contract\",\"seq\":3}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 4,
+      "json": "{\"type\":\"tool_call_progress\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"count\":1,\"tool\":\"read_file\",\"names\":[\"read_file\"],\"path\":\"a.txt\",\"chars\":16,\"traceId\":\"trace-contract\",\"seq\":4}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 5,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":100,\"uncachedInputTokens\":100,\"outputTokens\":20,\"traceId\":\"trace-contract\",\"seq\":5}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 6,
+      "json": "{\"type\":\"tool_started\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"tool\":\"read_file\",\"input\":{\"path\":\"a.txt\"},\"traceId\":\"trace-contract\",\"seq\":6}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 7,
+      "json": "{\"type\":\"tool_output\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"output\":\"1: hello\\n2: \",\"truncated\":false,\"traceId\":\"trace-contract\",\"seq\":7}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 8,
+      "json": "{\"type\":\"tool_finished\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"ok\":true,\"traceId\":\"trace-contract\",\"seq\":8}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 9,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":100,\"outputTokens\":20,\"cacheState\":\"unknown\",\"cacheReason\":\"not_reported\",\"traceId\":\"trace-contract\",\"seq\":9}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 10,
+      "json": "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"Done.\",\"traceId\":\"trace-contract\",\"seq\":10}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 11,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":200,\"uncachedInputTokens\":200,\"outputTokens\":5,\"traceId\":\"trace-contract\",\"seq\":11}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 12,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":200,\"outputTokens\":5,\"cacheState\":\"unknown\",\"traceId\":\"trace-contract\",\"seq\":12}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 13,
+      "json": "{\"type\":\"message_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"Done.\",\"traceId\":\"trace-contract\",\"seq\":13}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 14,
+      "json": "{\"type\":\"turn_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"status\":\"completed\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"durationMs\":13000,\"endedAt\":\"2026-01-01T00:00:16.000Z\",\"turnUsage\":{\"inputTokens\":300,\"outputTokens\":25,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalTokens\":325},\"checkpointId\":\"0000000400004000\",\"canRewind\":false,\"traceId\":\"trace-contract\",\"seq\":14}"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://localhost/v1/chat/completions",
+      "body": "{\"model\":\"m\",\"messages\":[{\"role\":\"system\",\"content\":\"SYSTEM PROMPT\"},{\"role\":\"user\",\"content\":\"read a.txt and tell me\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"description\":\"Read a UTF-8 text file (default 400 lines; result reports the next offset). Images (png/jpg/webp/gif, max 4 MB) are attached when the model accepts them. PDFs: text layer, 20 pages per call — page with pages=\\\"1-5\\\". Oversized files and truncated tool output are saved to .meowcode/tool-output/ and can be re-read by path.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\",\"description\":\"Workspace-relative path (full-access mode allows absolute).\"},\"offset\":{\"type\":\"integer\",\"description\":\"1-based start line.\"},\"limit\":{\"type\":\"integer\",\"description\":\"Max lines to read.\"},\"pages\":{\"type\":\"string\",\"description\":\"PDF only: page range, e.g. \\\"1-5\\\" or \\\"1-3,7\\\".\"}},\"required\":[\"path\"],\"additionalProperties\":false}}}],\"stream\":true,\"parallel_tool_calls\":true,\"stream_options\":{\"include_usage\":true},\"max_tokens\":4096}"
+    },
+    {
+      "url": "http://localhost/v1/chat/completions",
+      "body": "{\"model\":\"m\",\"messages\":[{\"role\":\"system\",\"content\":\"SYSTEM PROMPT\"},{\"role\":\"user\",\"content\":\"read a.txt and tell me\"},{\"role\":\"assistant\",\"content\":\"I will read it.\",\"tool_calls\":[{\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}}]},{\"role\":\"tool\",\"content\":\"1: hello\\n2: \",\"tool_call_id\":\"call_1\",\"name\":\"read_file\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"description\":\"Read a UTF-8 text file (default 400 lines; result reports the next offset). Images (png/jpg/webp/gif, max 4 MB) are attached when the model accepts them. PDFs: text layer, 20 pages per call — page with pages=\\\"1-5\\\". Oversized files and truncated tool output are saved to .meowcode/tool-output/ and can be re-read by path.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\",\"description\":\"Workspace-relative path (full-access mode allows absolute).\"},\"offset\":{\"type\":\"integer\",\"description\":\"1-based start line.\"},\"limit\":{\"type\":\"integer\",\"description\":\"Max lines to read.\"},\"pages\":{\"type\":\"string\",\"description\":\"PDF only: page range, e.g. \\\"1-5\\\" or \\\"1-3,7\\\".\"}},\"required\":[\"path\"],\"additionalProperties\":false}}}],\"stream\":true,\"parallel_tool_calls\":true,\"stream_options\":{\"include_usage\":true},\"max_tokens\":4096}"
+    }
+  ],
+  "sessionFile": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n{\"type\":\"title\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"title\":\"Contract turn\"}\n{\"type\":\"checkpoint\",\"id\":\"0000000400004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"auto\":true,\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"label\":\"read a.txt and tell me\",\"fileChanges\":[]}\n{\"type\":\"turn_start\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"text\":\"read a.txt and tell me\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"message\":{\"role\":\"user\",\"content\":\"read a.txt and tell me\"}}\n{\"type\":\"tool_call_started\",\"id\":\"0000001200004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"callId\":\"call_1\",\"tool\":\"read_file\",\"input\":{\"path\":\"a.txt\"}}\n{\"type\":\"message\",\"id\":\"0000001300004000\",\"parentId\":\"0000001200004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"I will read it.\",\"tool_calls\":[{\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"a.txt\\\"}\"}}]}}\n{\"type\":\"usage\",\"id\":\"0000001500004000\",\"parentId\":\"0000001300004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"inputTokens\":100,\"uncachedInputTokens\":100,\"outputTokens\":20,\"source\":\"chat\",\"tokensPerSecond\":6.666666666666667,\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"message\",\"id\":\"0000001600004000\",\"parentId\":\"0000001500004000\",\"timestamp\":\"2026-01-01T00:00:10.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"1: hello\\n2: \",\"tool_call_id\":\"call_1\",\"name\":\"read_file\"}}\n{\"type\":\"message\",\"id\":\"0000002100004000\",\"parentId\":\"0000001600004000\",\"timestamp\":\"2026-01-01T00:00:12.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"Done.\"}}\n{\"type\":\"usage\",\"id\":\"0000002300004000\",\"parentId\":\"0000002100004000\",\"timestamp\":\"2026-01-01T00:00:13.000Z\",\"inputTokens\":200,\"uncachedInputTokens\":200,\"outputTokens\":5,\"source\":\"chat\",\"tokensPerSecond\":2.5,\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"metrics\",\"id\":\"0000002400004000\",\"parentId\":\"0000002300004000\",\"timestamp\":\"2026-01-01T00:00:14.000Z\",\"responseMs\":8000,\"firstTokenMs\":0,\"tokensPerSecond\":2.5,\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"status\":\"completed\"}\n{\"type\":\"turn_end\",\"id\":\"0000002500004000\",\"parentId\":\"0000002400004000\",\"timestamp\":\"2026-01-01T00:00:15.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"status\":\"completed\"}\n",
+  "workspace": {
+    "a.txt": "hello\n"
+  },
+  "uuids": [
+    "00000000-0000-4000-8000-000000000000",
+    "00000001-0000-4000-8000-000000000000",
+    "00000002-0000-4000-8000-000000000000",
+    "00000003-0000-4000-8000-000000000000",
+    "00000004-0000-4000-8000-000000000000",
+    "00000005-0000-4000-8000-000000000000",
+    "00000006-0000-4000-8000-000000000000",
+    "00000007-0000-4000-8000-000000000000",
+    "00000008-0000-4000-8000-000000000000",
+    "00000009-0000-4000-8000-000000000000",
+    "00000010-0000-4000-8000-000000000000",
+    "00000011-0000-4000-8000-000000000000",
+    "00000012-0000-4000-8000-000000000000",
+    "00000013-0000-4000-8000-000000000000",
+    "00000014-0000-4000-8000-000000000000",
+    "00000015-0000-4000-8000-000000000000",
+    "00000016-0000-4000-8000-000000000000",
+    "00000017-0000-4000-8000-000000000000",
+    "00000018-0000-4000-8000-000000000000",
+    "00000019-0000-4000-8000-000000000000",
+    "00000020-0000-4000-8000-000000000000",
+    "00000021-0000-4000-8000-000000000000",
+    "00000022-0000-4000-8000-000000000000",
+    "00000023-0000-4000-8000-000000000000",
+    "00000024-0000-4000-8000-000000000000",
+    "00000025-0000-4000-8000-000000000000",
+    "00000026-0000-4000-8000-000000000000"
+  ],
+  "dates": [
+    "2026-01-01T00:00:00.000Z",
+    "2026-01-01T00:00:01.000Z",
+    "2026-01-01T00:00:02.000Z",
+    "2026-01-01T00:00:03.000Z",
+    "2026-01-01T00:00:04.000Z",
+    "2026-01-01T00:00:05.000Z",
+    "2026-01-01T00:00:06.000Z",
+    "2026-01-01T00:00:07.000Z",
+    "2026-01-01T00:00:08.000Z",
+    "2026-01-01T00:00:09.000Z",
+    "2026-01-01T00:00:10.000Z",
+    "2026-01-01T00:00:11.000Z",
+    "2026-01-01T00:00:12.000Z",
+    "2026-01-01T00:00:13.000Z",
+    "2026-01-01T00:00:14.000Z",
+    "2026-01-01T00:00:15.000Z",
+    "2026-01-01T00:00:16.000Z"
+  ],
+  "consumed": {
+    "uuids": 27,
+    "dates": 17
+  }
+}

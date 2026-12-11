@@ -1,0 +1,380 @@
+{
+  "generatedBy": "scripts/rust-governance-workflow-contract.mjs",
+  "cases": [
+    {
+      "name": "gated-turn",
+      "title": "Governance turn",
+      "systemPrompt": "SYSTEM PROMPT",
+      "tools": [
+        "task",
+        "admit"
+      ],
+      "governance": "always",
+      "prompt": "audit the widget",
+      "approvalMode": "auto",
+      "contextWindow": 128000,
+      "maxTokens": 1024,
+      "harness": {
+        "version": 1,
+        "nodes": [
+          {
+            "id": "main",
+            "type": "agent",
+            "data": {
+              "id": "main",
+              "name": "Main"
+            }
+          },
+          {
+            "id": "T1",
+            "type": "tier",
+            "data": {
+              "id": "T1",
+              "name": "单车道",
+              "description": "一个聚焦任务"
+            }
+          },
+          {
+            "id": "G5",
+            "type": "gate",
+            "data": {
+              "id": "G5",
+              "name": "独立评审"
+            }
+          },
+          {
+            "id": "G7",
+            "type": "gate",
+            "data": {
+              "id": "G7",
+              "name": "终审",
+              "onFail": "loop-to:G5"
+            }
+          },
+          {
+            "id": "reviewer",
+            "type": "role",
+            "data": {
+              "id": "reviewer",
+              "name": "评审",
+              "role": "reviewer"
+            }
+          },
+          {
+            "id": "signoff",
+            "type": "role",
+            "data": {
+              "id": "signoff",
+              "name": "终审",
+              "role": "reviewer"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "main-T1",
+            "source": "main",
+            "target": "T1",
+            "type": "agent-tier"
+          },
+          {
+            "id": "T1-G5",
+            "source": "T1",
+            "target": "G5",
+            "type": "tier-gate",
+            "order": 1
+          },
+          {
+            "id": "T1-G7",
+            "source": "T1",
+            "target": "G7",
+            "type": "tier-gate",
+            "order": 2
+          },
+          {
+            "id": "G5-reviewer",
+            "source": "G5",
+            "target": "reviewer",
+            "type": "gate-role"
+          },
+          {
+            "id": "G7-signoff",
+            "source": "G7",
+            "target": "signoff",
+            "type": "gate-role"
+          }
+        ],
+        "metadata": {
+          "description": "契约用例架构图：T1 = 独立评审 → 终审"
+        }
+      },
+      "workspaceFiles": {
+        "a.txt": "hello\n"
+      },
+      "expectBlockedTool": "task",
+      "rounds": [
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Let me dispatch a reviewer."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_blocked",
+                      "type": "function",
+                      "function": {
+                        "name": "task",
+                        "arguments": "{\"description\":\"Review the widget\",\"prompt\":\"Review the widget.\",\"agent_type\":\"reviewer\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 1200,
+              "completion_tokens": 12,
+              "total_tokens": 1212
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Admitting the task."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_admit",
+                      "type": "function",
+                      "function": {
+                        "name": "admit",
+                        "arguments": "{\"tier\":\"T1\",\"task_shape\":\"audit the widget\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 1400,
+              "completion_tokens": 14,
+              "total_tokens": 1414
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Dispatching the reviewer."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_review",
+                      "type": "function",
+                      "function": {
+                        "name": "task",
+                        "arguments": "{\"description\":\"Review the widget\",\"prompt\":\"Review the widget.\",\"agent_type\":\"reviewer\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 1600,
+              "completion_tokens": 18,
+              "total_tokens": 1618
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Reviewed the widget.\n\n```json\n{\"status\":\"completed\",\"summary\":\"The widget matches a.txt; no issues found.\",\"checked\":[\"a.txt:1\"],\"findings\":[]}\n```"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 900,
+              "completion_tokens": 60,
+              "total_tokens": 960
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Dispatching the sign-off reviewer."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_signoff",
+                      "type": "function",
+                      "function": {
+                        "name": "task",
+                        "arguments": "{\"description\":\"Sign off the widget\",\"prompt\":\"Sign off the widget.\",\"agent_type\":\"reviewer\"}"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 1800,
+              "completion_tokens": 18,
+              "total_tokens": 1818
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Signed off.\n\n```json\n{\"status\":\"completed\",\"summary\":\"Second independent review of a.txt found no issues.\",\"checked\":[\"a.txt:1\"],\"findings\":[]}\n```"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 950,
+              "completion_tokens": 60,
+              "total_tokens": 1010
+            }
+          }
+        ],
+        [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant",
+                  "content": "Done."
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 2400,
+              "completion_tokens": 5,
+              "total_tokens": 2405
+            }
+          }
+        ]
+      ],
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://localhost/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 128000,
+        "maxTokens": 1024
+      }
+    }
+  ]
+}

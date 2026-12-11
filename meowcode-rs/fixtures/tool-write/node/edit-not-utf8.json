@@ -1,0 +1,14 @@
+{
+  "name": "edit-not-utf8",
+  "tool": "edit_file",
+  "result": {
+    "output": "a.txt is not valid UTF-8 (possibly GBK/ANSI). Reading it would produce mojibake and writing it back would destroy the original bytes. Convert the file to UTF-8 first.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "wyhh"
+    }
+  }
+}

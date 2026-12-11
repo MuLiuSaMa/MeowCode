@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_input\",\"message\":\"plugin directory needs index.* or package.json\"}}",
+      "body": {
+        "error": {
+          "code": "invalid_input",
+          "message": "plugin directory needs index.* or package.json"
+        }
+      }
+    }
+  ],
+  "tree": {
+    "sources/no-index/readme.md": "x\n"
+  }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "meow-edit"
+description = "MeowCode 的读文件切片与 diff 渲染（对齐 src/agent/read-slice.ts / diff.ts）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-store = { path = "../meow-store" }
+
+[dev-dependencies]
+meow-context = { path = "../meow-context" }

@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "op": "set"
+    },
+    {
+      "op": "get",
+      "found": true,
+      "value": "dark"
+    }
+  ],
+  "tree": {
+    ".meowcode/plugin-data/demo.json": "{\n  \"theme\": \"dark\"\n}"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "consolidate.gate-trigger",
+  "steps": [
+    {
+      "op": "consolidateGate",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:02.000Z",
+        "2026-01-01T00:00:03.000Z",
+        "2026-01-01T00:00:04.000Z"
+      ],
+      "ret": "{\"ran\":true,\"dailyCount\":1}",
+      "error": null
+    }
+  ]
+}

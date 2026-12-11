@@ -1,0 +1,32 @@
+[
+  {
+    "path": "sessions/snapshots/owner-1/blobs/88/88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7",
+    "bytes": 6,
+    "sha256": "88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/index/cp1.json",
+    "bytes": 81,
+    "sha256": "45ddb157c4e9ee5668f3846def88cf0ce4990a502cdb889ba5157771013ae099"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/index/cp2.json",
+    "bytes": 2,
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/index/cp3.json",
+    "bytes": 2,
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "path": "sessions/snapshots/owner-1/state.json",
+    "bytes": 81,
+    "sha256": "45ddb157c4e9ee5668f3846def88cf0ce4990a502cdb889ba5157771013ae099"
+  },
+  {
+    "path": "ws/orphan.txt",
+    "bytes": 6,
+    "sha256": "88f6811ab5d8fc6d3177f9b7609ae0fcebfda187e5046b62d38bb539e88b74d7"
+  }
+]

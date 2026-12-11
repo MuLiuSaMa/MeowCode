@@ -1,0 +1,20 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_managed\",\"message\":\"mcp/demo-mcp is managed by the marketplace\"}}",
+      "body": {
+        "error": {
+          "code": "not_managed",
+          "message": "mcp/demo-mcp is managed by the marketplace"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/mcp-demo-mcp.json": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"source\":\"trae\",\"installedAt\":\"<now>\"}",
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-mcp\":{\"url\":\"https://mcp.example.com/sse\"}}}"
+  }
+}

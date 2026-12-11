@@ -1,0 +1,14 @@
+{
+  "name": "move-readonly-dest-overwrite",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved a.txt → ro.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "ro.txt": "QQo="
+    }
+  }
+}

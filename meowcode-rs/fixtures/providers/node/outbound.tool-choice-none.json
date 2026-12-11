@@ -1,0 +1,69 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "finishReason": "stop"
+  },
+  "request": {
+    "model": "contract-model",
+    "messages": [
+      {
+        "role": "user",
+        "content": "hi"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "f",
+          "parameters": {}
+        }
+      }
+    ],
+    "stream": true,
+    "parallel_tool_calls": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "tool_choice": "none"
+  },
+  "requests": [
+    {
+      "model": "contract-model",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "f",
+            "parameters": {}
+          }
+        }
+      ],
+      "stream": true,
+      "parallel_tool_calls": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "tool_choice": "none"
+    }
+  ],
+  "urls": [
+    "https://api.example.com/v1/chat/completions"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "enabled": true,
+    "runMode": "auto",
+    "scope": {
+      "user": true,
+      "workspace": false
+    },
+    "files": [
+      {
+        "layer": "user",
+        "path": "<home>/.claude/settings.json",
+        "exists": true,
+        "excluded": false,
+        "commands": 4
+      },
+      {
+        "layer": "project",
+        "path": "<workspace>/.claude/settings.json",
+        "exists": false,
+        "excluded": true,
+        "commands": 0
+      },
+      {
+        "layer": "local",
+        "path": "<workspace>/.claude/settings.local.json",
+        "exists": false,
+        "excluded": true,
+        "commands": 0
+      }
+    ],
+    "events": [
+      {
+        "event": "Stop",
+        "commands": [
+          {
+            "event": "Stop",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "a",
+            "timeout": 0,
+            "excluded": false
+          },
+          {
+            "event": "Stop",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "b",
+            "timeout": 60,
+            "excluded": false
+          },
+          {
+            "event": "Stop",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "c",
+            "timeout": 12.5,
+            "excluded": false
+          },
+          {
+            "event": "Stop",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "d",
+            "timeout": "30",
+            "excluded": false
+          }
+        ]
+      }
+    ],
+    "totalCommands": 4,
+    "unsupportedEvents": []
+  }
+}

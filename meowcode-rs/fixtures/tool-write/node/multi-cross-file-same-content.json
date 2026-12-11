@@ -1,0 +1,15 @@
+{
+  "name": "multi-cross-file-same-content",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit: 2 files updated\n- a.txt (1 replacement)\n- b.txt (1 replacement)\nFiles are up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QQpiZXRhCmdhbW1hCmRlbHRhCg==",
+      "b.txt": "QgpiZXRhCmdhbW1hCmRlbHRhCg=="
+    }
+  }
+}

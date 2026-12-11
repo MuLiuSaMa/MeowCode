@@ -1,0 +1,54 @@
+{
+  "name": "signals.corrections",
+  "steps": [
+    {
+      "op": "isUserCorrection",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "isUserCorrection",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "isUserCorrection",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "isUserCorrection",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "isUserCorrection",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "isUserCorrection",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "isUserCorrection",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    }
+  ]
+}

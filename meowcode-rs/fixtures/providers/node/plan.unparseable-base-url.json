@@ -1,0 +1,10 @@
+{
+  "plan": {
+    "profile": "none",
+    "protocol": "anthropic-messages",
+    "ttl": "5m",
+    "enabled": false,
+    "breakpoints": [],
+    "dropped": 0
+  }
+}

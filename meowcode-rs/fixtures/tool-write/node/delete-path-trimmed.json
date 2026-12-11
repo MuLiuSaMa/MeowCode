@@ -1,0 +1,12 @@
+{
+  "name": "delete-path-trimmed",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted a.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

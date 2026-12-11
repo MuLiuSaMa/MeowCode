@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"id\":\"c1\",\"tool\":\"run_command\",\"match\":{\"kind\":\"command-exact\",\"value\":\"pnpm test\"},\"createdAt\":\"2026-01-01T00:00:00.000Z\"}",
+  "throws": false
+}

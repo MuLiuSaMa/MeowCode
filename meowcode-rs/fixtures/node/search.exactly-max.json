@@ -1,0 +1,42 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "query": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hits": [
+      {
+        "sessionId": "sess-gamma",
+        "filePath": "<sessions>\\2026-11-04T12-00-00-000Z_D-gamma.jsonl",
+        "title": null,
+        "cwd": "D:\\gamma",
+        "createdAt": "2026-11-04T12:00:00.000Z",
+        "titleMatch": false,
+        "totalMatches": 40,
+        "snippets": [
+          {
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ranges": [
+              {
+                "start": 0,
+                "end": 200
+              },
+              {
+                "start": 200,
+                "end": 400
+              }
+            ],
+            "prefix": false,
+            "suffix": true,
+            "messageIndex": 0,
+            "role": "user"
+          }
+        ]
+      }
+    ],
+    "scanned": 8,
+    "skipped": 1,
+    "reindexed": 8,
+    "truncated": true
+  }
+}

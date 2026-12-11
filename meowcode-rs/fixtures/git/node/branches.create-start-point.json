@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"branch\":\"topic\"}"
+    },
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"current\":\"topic\",\"detached\":false,\"branches\":[{\"name\":\"main\",\"sha\":\"5af7587\",\"current\":false},{\"name\":\"topic\",\"sha\":\"b0e8c27\",\"current\":true}]}"
+    }
+  ],
+  "shas": {}
+}

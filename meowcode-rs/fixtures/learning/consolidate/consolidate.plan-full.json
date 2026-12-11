@@ -1,0 +1,12 @@
+{
+  "name": "consolidate.plan-full",
+  "steps": [
+    {
+      "op": "buildLearningUserPrompt",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"Today's date: 2026-10-31\\n\\nExisting profile traits (update these instead of duplicating):\\n- [communication] 用户偏好中文回复 (active, 0.95)\\n\\nExisting guidelines (reuse the id to update):\\n- abc12345 — 提交前跑测试 [command=git commit]\\n\\nExisting learned skills (1/20):\\n- release (tentative) — 发版流程\\n\\nTurn signals:\\n[\\n  {\\n    \\\"type\\\": \\\"explicit_save\\\",\\n    \\\"detail\\\": \\\"记住发布流程\\\"\\n  }\\n]\\n\\nConversation:\\n\\nUSER: 发布一下\\nASSISTANT: 好\"",
+      "error": null
+    }
+  ]
+}

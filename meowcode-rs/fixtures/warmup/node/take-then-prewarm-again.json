@@ -1,0 +1,68 @@
+{
+  "sessionId": "00002027-0000-4000-8000-000000000000",
+  "systemMessages": [
+    {
+      "role": "system",
+      "content": "SYSTEM PROMPT"
+    }
+  ],
+  "steps": [
+    {
+      "op": "usage",
+      "sessionId": "00002027-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00002027-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00002027-0000-4000-8000-000000000000\",\"phase\":\"completed\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98195
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "take",
+      "sessionId": "00002027-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": {
+        "summary": "FIRST",
+        "prefixLength": 1
+      }
+    },
+    {
+      "op": "take",
+      "sessionId": "00002027-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": null
+    },
+    {
+      "op": "usage",
+      "sessionId": "00002027-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00002027-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00002027-0000-4000-8000-000000000000\",\"phase\":\"completed\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98265
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "take",
+      "sessionId": "00002027-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": {
+        "summary": "SECOND",
+        "prefixLength": 1
+      }
+    }
+  ]
+}

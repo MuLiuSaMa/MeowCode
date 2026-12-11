@@ -1,0 +1,33 @@
+[package]
+name = "meow-tool-misc"
+description = "MeowCode 工具执行器（meow-tool-misc）：git / memory_* / session_search / web_search / web_fetch / update_plan / context_status / diagnostics / ask_user / task"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-tool-core = { path = "../meow-tool-core" }
+meow-context = { path = "../meow-context" }
+meow-store = { path = "../meow-store" }
+# 会话检索的命中结构（SessionSearchHit / SearchRole）由 meow-protocol 定义，
+# meow-store 的 SessionCatalog::search 直接返回它们。
+meow-protocol = { path = "../meow-protocol" }
+meow-edit = { path = "../meow-edit" }
+meow-patch = { path = "../meow-patch" }
+meow-fs = { path = "../meow-fs" }
+# git 工具不自己 spawn：全部走 meow-git 的服务与子进程执行器，
+# 否则同一套 `--no-pager -c core.quotepath=false` / 凭据剥离 / 超时杀进程树会出现第二份实现。
+meow-git = { path = "../meow-git" }
+# 网页后端的请求头（buildAuthHeaders / mergeExtraHeaders / User-Agent / anthropic-version）
+# 复用 meow-providers::net —— 那是唯一的一套 HTTP 客户端，不引第二套。
+meow-providers = { path = "../meow-providers" }
+# ask_user 的题目归一化（normalize_ask_questions / ask_option_label）。
+meow-tools = { path = "../meow-tools" }
+
+[dev-dependencies]
+# 契约回放要在归一化里复刻录制脚本的三条正则（落盘文件名、V8 的 JSON.parse 报错、memory 的 created）。
+regex = "1"

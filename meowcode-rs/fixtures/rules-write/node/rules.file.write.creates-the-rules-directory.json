@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    "workspace/.meowcode/other/keep.txt": "x",
+    "workspace/.meowcode/rules/first.md": "# 第一条\n"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "query": "Parser planning",
+    "hits": [
+      {
+        "sessionId": "sess-alpha",
+        "filePath": "<sessions>\\2026-11-01T08-00-00-000Z_D-alpha.jsonl",
+        "title": "Parser planning",
+        "cwd": "D:\\alpha",
+        "createdAt": "2026-11-01T08:00:00.000Z",
+        "titleMatch": true,
+        "totalMatches": 0,
+        "snippets": []
+      }
+    ],
+    "scanned": 8,
+    "skipped": 1,
+    "reindexed": 8,
+    "truncated": true
+  }
+}

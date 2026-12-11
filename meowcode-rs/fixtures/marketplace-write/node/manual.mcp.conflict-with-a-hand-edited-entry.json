@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "status": 409,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"conflict\",\"message\":\"mcp/demo-manual already exists in mcp.json (hand-edited)\"}}",
+      "body": {
+        "error": {
+          "code": "conflict",
+          "message": "mcp/demo-manual already exists in mcp.json (hand-edited)"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/hand\"}}}"
+  }
+}

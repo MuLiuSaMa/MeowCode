@@ -1,0 +1,14 @@
+{
+  "name": "patch-add-existing",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: a.txt already exists.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

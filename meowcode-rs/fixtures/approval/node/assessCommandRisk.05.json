@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"disk_system\"],\"reasons\":[\"清除或初始化磁盘会破坏数据\"]}",
+  "throws": false
+}

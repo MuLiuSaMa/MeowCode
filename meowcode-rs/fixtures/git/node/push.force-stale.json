@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"git_failed\",\"message\":\"To <root>/remote.git\\n ! [rejected]        main -> main (stale info)\\nerror: failed to push some refs to '<root>/remote.git'\"}}"
+    }
+  ],
+  "shas": {}
+}

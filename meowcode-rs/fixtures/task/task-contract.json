@@ -1,0 +1,1220 @@
+{
+  "source": {
+    "module": "dist/agent/runtime.js",
+    "functions": [
+      "validateToolInput (dist/agent/tool-input.js)",
+      "formatToolRejection (dist/agent/tool-feedback.js)",
+      "AgentRuntime.runSubagentTask",
+      "AgentRuntime.subagentStartsLeftNote",
+      "AgentRuntime.completeSubagent"
+    ],
+    "stub": "SessionStore.create + AgentRuntime.createSubagentRuntime (模型与会话落盘)",
+    "normalization": {
+      "agentId": "00000000-0000-4000-8000-000000000000",
+      "startedAt": "2026-01-01T00:00:00.000Z",
+      "endedAt": "2026-01-01T00:00:01.000Z",
+      "durationMs": 1000
+    }
+  },
+  "cases": [
+    {
+      "op": "validate",
+      "name": "spawn-minimal",
+      "raw": "{\"description\":\"Look\"}",
+      "result": "{\"ok\":true,\"mode\":\"spawn\"}"
+    },
+    {
+      "op": "validate",
+      "name": "spawn-null-mode",
+      "raw": "{\"mode\":null,\"description\":\"Look\"}",
+      "result": "{\"ok\":true,\"mode\":\"spawn\"}"
+    },
+    {
+      "op": "validate",
+      "name": "spawn-numeric-mode",
+      "raw": "{\"mode\":1,\"description\":\"Look\"}",
+      "result": "{\"ok\":false,\"error\":\"argument \\\"mode\\\" must be one of: spawn, resume, fork, wait, list, interrupt, stop.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "mode-unknown",
+      "raw": "{\"mode\":\"explore\",\"description\":\"Look\"}",
+      "result": "{\"ok\":false,\"error\":\"argument \\\"mode\\\" must be one of: spawn, resume, fork, wait, list, interrupt, stop.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "mode-case-sensitive",
+      "raw": "{\"mode\":\"Spawn\",\"description\":\"Look\"}",
+      "result": "{\"ok\":false,\"error\":\"argument \\\"mode\\\" must be one of: spawn, resume, fork, wait, list, interrupt, stop.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "missing-description",
+      "raw": "{}",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"description\\\" (required: description).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "description-not-string",
+      "raw": "{\"description\":1}",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"description\\\" (required: description).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "description-null",
+      "raw": "{\"description\":null}",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"description\\\" (required: description).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "description-empty",
+      "raw": "{\"description\":\"\"}",
+      "result": "{\"ok\":false,\"error\":\"argument \\\"description\\\" must not be empty.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "description-spaces",
+      "raw": "{\"description\":\"   \"}",
+      "result": "{\"ok\":false,\"error\":\"argument \\\"description\\\" must not be empty.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "fork-ok",
+      "raw": "{\"mode\":\"fork\",\"description\":\"Fork it\"}",
+      "result": "{\"ok\":true,\"mode\":\"fork\"}"
+    },
+    {
+      "op": "validate",
+      "name": "resume-ok",
+      "raw": "{\"mode\":\"resume\",\"description\":\"Again\",\"agent_id\":\"abc\"}",
+      "result": "{\"ok\":true,\"mode\":\"resume\"}"
+    },
+    {
+      "op": "validate",
+      "name": "resume-missing-description",
+      "raw": "{\"mode\":\"resume\",\"agent_id\":\"abc\"}",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"description\\\" (required: description, agent_id).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "resume-missing-agent",
+      "raw": "{\"mode\":\"resume\",\"description\":\"Again\"}",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"agent_id\\\" (required: description, agent_id).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "resume-empty-agent",
+      "raw": "{\"mode\":\"resume\",\"description\":\"Again\",\"agent_id\":\"  \"}",
+      "result": "{\"ok\":false,\"error\":\"argument \\\"agent_id\\\" must not be empty.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "resume-agent-not-string",
+      "raw": "{\"mode\":\"resume\",\"description\":\"Again\",\"agent_id\":7}",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"agent_id\\\" (required: description, agent_id).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "wait-ok",
+      "raw": "{\"mode\":\"wait\",\"agent_id\":\"abc\"}",
+      "result": "{\"ok\":true,\"mode\":\"wait\"}"
+    },
+    {
+      "op": "validate",
+      "name": "wait-missing-agent",
+      "raw": "{\"mode\":\"wait\"}",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"agent_id\\\" (required: agent_id).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "list-ok",
+      "raw": "{\"mode\":\"list\"}",
+      "result": "{\"ok\":true,\"mode\":\"list\"}"
+    },
+    {
+      "op": "validate",
+      "name": "interrupt-ok",
+      "raw": "{\"mode\":\"interrupt\",\"agent_id\":\"abc\"}",
+      "result": "{\"ok\":true,\"mode\":\"interrupt\"}"
+    },
+    {
+      "op": "validate",
+      "name": "interrupt-missing-agent",
+      "raw": "{\"mode\":\"interrupt\"}",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"agent_id\\\" (required: agent_id).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "stop-ok",
+      "raw": "{\"mode\":\"stop\",\"agent_id\":\"abc\"}",
+      "result": "{\"ok\":true,\"mode\":\"stop\"}"
+    },
+    {
+      "op": "validate",
+      "name": "stop-empty-agent",
+      "raw": "{\"mode\":\"stop\",\"agent_id\":\"\"}",
+      "result": "{\"ok\":false,\"error\":\"argument \\\"agent_id\\\" must not be empty.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "array-root",
+      "raw": "[]",
+      "result": "{\"ok\":false,\"error\":\"tool arguments must be a JSON object.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "string-root",
+      "raw": "\"task\"",
+      "result": "{\"ok\":false,\"error\":\"tool arguments must be a JSON object.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "null-root",
+      "raw": "null",
+      "result": "{\"ok\":false,\"error\":\"tool arguments must be a JSON object.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "number-root",
+      "raw": "3",
+      "result": "{\"ok\":false,\"error\":\"tool arguments must be a JSON object.\"}"
+    },
+    {
+      "op": "validate",
+      "name": "empty-arguments",
+      "raw": "",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"description\\\" (required: description).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "whitespace-arguments",
+      "raw": "  \n\t ",
+      "result": "{\"ok\":false,\"error\":\"missing required string argument \\\"description\\\" (required: description).\"}"
+    },
+    {
+      "op": "validate",
+      "name": "unknown-fields-ok",
+      "raw": "{\"description\":\"Look\",\"whatever\":{\"deep\":[1,2]}}",
+      "result": "{\"ok\":true,\"mode\":\"spawn\"}"
+    },
+    {
+      "op": "validate",
+      "name": "malformed-truncated",
+      "raw": "{\"description\":",
+      "result": "{\"ok\":false}"
+    },
+    {
+      "op": "validate",
+      "name": "malformed-token",
+      "raw": "{bad}",
+      "result": "{\"ok\":false}"
+    },
+    {
+      "op": "validate",
+      "name": "malformed-trailing-comma",
+      "raw": "{\"description\":\"x\",}",
+      "result": "{\"ok\":false}"
+    },
+    {
+      "op": "reject",
+      "name": "short",
+      "raw": "{\"description\":1}",
+      "reason": "missing required string argument \"description\" (required: description).",
+      "result": "Tool call rejected (invalid_arguments).\nTool: task\nReason: missing required string argument \"description\" (required: description).\nArguments received: {\"description\":1}\nFix: send one JSON object with double-quoted keys, no trailing commas, and every required field present; then call task again."
+    },
+    {
+      "op": "reject",
+      "name": "multiline",
+      "raw": "{\n  \"description\": 1,\n  \"x\": 2\n}",
+      "reason": "argument \"description\" must not be empty.",
+      "result": "Tool call rejected (invalid_arguments).\nTool: task\nReason: argument \"description\" must not be empty.\nArguments received: { \"description\": 1, \"x\": 2 }\nFix: send one JSON object with double-quoted keys, no trailing commas, and every required field present; then call task again."
+    },
+    {
+      "op": "reject",
+      "name": "long",
+      "raw": "{\"description\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+      "reason": "argument \"mode\" must be one of: spawn, resume, fork, wait, list, interrupt, stop.",
+      "result": "Tool call rejected (invalid_arguments).\nTool: task\nReason: argument \"mode\" must be one of: spawn, resume, fork, wait, list, interrupt, stop.\nArguments received: {\"description\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\nFix: send one JSON object with double-quoted keys, no trailing commas, and every required field present; then call task again."
+    },
+    {
+      "op": "reject",
+      "name": "long-emoji",
+      "raw": "{\"description\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"}",
+      "reason": "tool arguments must be a JSON object.",
+      "result": "Tool call rejected (invalid_arguments).\nTool: task\nReason: tool arguments must be a JSON object.\nArguments received: {\"description\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…\nFix: send one JSON object with double-quoted keys, no trailing commas, and every required field present; then call task again."
+    },
+    {
+      "op": "reject",
+      "name": "exactly-240",
+      "raw": "{\"description\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"}",
+      "reason": "tool arguments must be a JSON object.",
+      "result": "Tool call rejected (invalid_arguments).\nTool: task\nReason: tool arguments must be a JSON object.\nArguments received: {\"description\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"}\nFix: send one JSON object with double-quoted keys, no trailing commas, and every required field present; then call task again."
+    },
+    {
+      "op": "reject",
+      "name": "whitespace-only",
+      "raw": "   \n\t ",
+      "reason": "tool arguments must be a JSON object.",
+      "result": "Tool call rejected (invalid_arguments).\nTool: task\nReason: tool arguments must be a JSON object.\nFix: send one JSON object with double-quoted keys, no trailing commas, and every required field present; then call task again."
+    },
+    {
+      "op": "reject",
+      "name": "empty",
+      "raw": "",
+      "reason": "tool arguments must be a JSON object.",
+      "result": "Tool call rejected (invalid_arguments).\nTool: task\nReason: tool arguments must be a JSON object.\nFix: send one JSON object with double-quoted keys, no trailing commas, and every required field present; then call task again."
+    },
+    {
+      "op": "reject",
+      "name": "no-raw-line",
+      "raw": "{}",
+      "reason": "tool arguments must be a JSON object.",
+      "result": "Tool call rejected (invalid_arguments).\nTool: task\nReason: tool arguments must be a JSON object.\nArguments received: {}\nFix: send one JSON object with double-quoted keys, no trailing commas, and every required field present; then call task again."
+    },
+    {
+      "op": "note",
+      "name": "idle",
+      "profile": "standard",
+      "live": 0,
+      "started": 0,
+      "max": 3,
+      "result": "Foreground subagents running: 0/3 (0 started this turn). This is a concurrency cap only — start more as slots free up."
+    },
+    {
+      "op": "note",
+      "name": "one-running",
+      "profile": "standard",
+      "live": 1,
+      "started": 2,
+      "max": 3,
+      "result": "Foreground subagents running: 1/3 (2 started this turn). This is a concurrency cap only — start more as slots free up."
+    },
+    {
+      "op": "note",
+      "name": "full",
+      "profile": "standard",
+      "live": 3,
+      "started": 7,
+      "max": 3,
+      "result": "Foreground subagents running: 3/3 (7 started this turn). This is a concurrency cap only — start more as slots free up."
+    },
+    {
+      "op": "note",
+      "name": "minimal",
+      "profile": "minimal",
+      "live": 1,
+      "started": 1,
+      "max": 1,
+      "result": "Foreground subagents running: 1/1 (1 started this turn). This is a concurrency cap only — start more as slots free up."
+    },
+    {
+      "op": "note",
+      "name": "complex",
+      "profile": "complex",
+      "live": 4,
+      "started": 5,
+      "max": 5,
+      "result": "Foreground subagents running: 4/5 (5 started this turn). This is a concurrency cap only — start more as slots free up."
+    },
+    {
+      "op": "spawn",
+      "name": "completed-derived",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Look around\"}",
+      "session": {
+        "parentGoal": "Ship the task module",
+        "plan": {
+          "steps": [
+            {
+              "title": "Read Node",
+              "status": "in_progress"
+            },
+            {
+              "title": "Write Rust",
+              "status": "pending"
+            }
+          ],
+          "explanation": "ignored"
+        }
+      },
+      "begin": {
+        "kind": "completed",
+        "report": "  Real report  "
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nReal report\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\\n\\nForeground subagents running: 0/3 (1 started this turn). This is a concurrency cap only — start more as slots free up.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_started\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look around\",\"agentType\":\"general\",\"background\":false,\"prompt\":\"Current user request:\\nShip the task module\\n\\nCurrent plan:\\n1. [in_progress] Read Node\\n2. [pending] Write Rust\\n\\nYour assigned task:\\nLook around\\n\\nOnly handle this assigned part; other agents may cover the rest.\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look around\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"Real report\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "next": {
+          "budget": 7,
+          "startedThisTurn": 1,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "completed-explicit-prompt",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Look around\",\"prompt\":\"  do it  \"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "done"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\ndone\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\\n\\nForeground subagents running: 0/3 (1 started this turn). This is a concurrency cap only — start more as slots free up.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_started\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look around\",\"agentType\":\"general\",\"background\":false,\"prompt\":\"do it\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look around\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"done\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "next": {
+          "budget": 7,
+          "startedThisTurn": 1,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "completed-whitespace-prompt",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Look around\",\"prompt\":\"   \"}",
+      "session": {
+        "parentGoal": "  Parent goal  "
+      },
+      "begin": {
+        "kind": "completed",
+        "report": ""
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent finished without a final report.\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\\n\\nForeground subagents running: 0/3 (1 started this turn). This is a concurrency cap only — start more as slots free up.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_started\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look around\",\"agentType\":\"general\",\"background\":false,\"prompt\":\"Current user request:\\nParent goal\\n\\nYour assigned task:\\nLook around\\n\\nOnly handle this assigned part; other agents may cover the rest.\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look around\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "next": {
+          "budget": 7,
+          "startedThisTurn": 1,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "fork-general",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"mode\":\"fork\",\"description\":\"Forked task\"}",
+      "session": {
+        "parentGoal": "Parent goal",
+        "plan": {
+          "steps": [
+            {
+              "title": "One",
+              "status": "pending"
+            }
+          ]
+        }
+      },
+      "begin": {
+        "kind": "completed",
+        "report": "fork report"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nfork report\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\\n\\nForeground subagents running: 0/3 (1 started this turn). This is a concurrency cap only — start more as slots free up.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_started\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Forked task\",\"agentType\":\"general\",\"background\":false,\"prompt\":\"Forked task\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Forked task\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"fork report\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "next": {
+          "budget": 7,
+          "startedThisTurn": 1,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "fork-reviewer",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"mode\":\"fork\",\"description\":\"Forked task\",\"agent_type\":\"reviewer\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "never"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent failed to start: mode \\\"fork\\\" only supports agent_type \\\"general\\\".\",\"ok\":false,\"status\":\"failed\",\"error\":\"mode \\\"fork\\\" only supports agent_type \\\"general\\\".\"}",
+        "events": [],
+        "next": {
+          "budget": 8,
+          "startedThisTurn": 0,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "role-not-allowed",
+      "state": {
+        "profile": "minimal",
+        "profileName": "极简 Agent",
+        "maxForeground": 1,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore"
+        ]
+      },
+      "args": "{\"description\":\"Review\",\"agent_type\":\"reviewer\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "never"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent failed to start: 极简 Agent cannot dispatch agent_type \\\"reviewer\\\". Allowed roles: general, explore.\",\"ok\":false,\"status\":\"failed\",\"error\":\"极简 Agent cannot dispatch agent_type \\\"reviewer\\\". Allowed roles: general, explore.\"}",
+        "events": [],
+        "next": {
+          "budget": 8,
+          "startedThisTurn": 0,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "role-unknown",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Review\",\"agent_type\":\"bogus\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "never"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent failed to start: 标准 Agent cannot dispatch agent_type \\\"bogus\\\". Allowed roles: general, explore, planner, implementer, reviewer, verifier, custom.\",\"ok\":false,\"status\":\"failed\",\"error\":\"标准 Agent cannot dispatch agent_type \\\"bogus\\\". Allowed roles: general, explore, planner, implementer, reviewer, verifier, custom.\"}",
+        "events": [],
+        "next": {
+          "budget": 8,
+          "startedThisTurn": 0,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "background",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Long job\",\"background\":true}",
+      "session": {},
+      "begin": {
+        "kind": "background"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent \\\"Long job\\\" started in background. [agent id: 00000000-0000-4000-8000-000000000000] Continue with other work; its completion will be reported separately. When its result is needed, call task mode \\\"wait\\\" with this agent_id. Foreground subagents running: 0/3 (1 started this turn). This is a concurrency cap only — start more as slots free up.\",\"ok\":true,\"status\":\"running\"}",
+        "events": [
+          "{\"type\":\"subagent_started\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Long job\",\"agentType\":\"general\",\"background\":true,\"prompt\":\"Your assigned task:\\nLong job\\n\\nOnly handle this assigned part; other agents may cover the rest.\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        ],
+        "next": {
+          "budget": 7,
+          "startedThisTurn": 1,
+          "liveForeground": 0,
+          "liveBackground": 1
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "foreground-limit",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 3,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 3,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Blocked\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "never"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent failed to start: Subagent concurrency limit reached: at most 3 foreground agents may run at once (标准 Agent).\",\"ok\":false,\"status\":\"failed\",\"error\":\"Subagent concurrency limit reached: at most 3 foreground agents may run at once (标准 Agent).\"}",
+        "events": [],
+        "next": {
+          "budget": 8,
+          "startedThisTurn": 3,
+          "liveForeground": 3,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "foreground-limit-with-starting",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 2,
+        "liveBackground": 0,
+        "starting": 1,
+        "startedThisTurn": 2,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Blocked\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "never"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent failed to start: Subagent concurrency limit reached: at most 3 foreground agents may run at once (标准 Agent).\",\"ok\":false,\"status\":\"failed\",\"error\":\"Subagent concurrency limit reached: at most 3 foreground agents may run at once (标准 Agent).\"}",
+        "events": [],
+        "next": {
+          "budget": 8,
+          "startedThisTurn": 2,
+          "liveForeground": 2,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "background-limit",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 4,
+        "starting": 0,
+        "startedThisTurn": 4,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Blocked\",\"background\":true}",
+      "session": {},
+      "begin": {
+        "kind": "background"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent failed to start: Background subagent limit reached: at most 4 background agents may run at once. Wait for one to finish, or run this one in the foreground.\",\"ok\":false,\"status\":\"failed\",\"error\":\"Background subagent limit reached: at most 4 background agents may run at once. Wait for one to finish, or run this one in the foreground.\"}",
+        "events": [],
+        "next": {
+          "budget": 8,
+          "startedThisTurn": 4,
+          "liveForeground": 0,
+          "liveBackground": 4
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "budget-exhausted",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 0,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"No budget\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "never"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent budget for this turn is exhausted (8 starts including nested ones). Handle the remaining work yourself, or continue in the next turn.\",\"ok\":false,\"status\":\"failed\",\"error\":\"subagent budget exhausted\"}",
+        "events": [],
+        "next": {
+          "budget": 0,
+          "startedThisTurn": 0,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "nesting-disabled",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": false,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Nested\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "never"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent nesting depth reached for 标准 Agent. Finish the remaining work in the current agent.\",\"ok\":false,\"status\":\"failed\",\"error\":\"nested subagent rejected\"}",
+        "events": [],
+        "next": {
+          "budget": 8,
+          "startedThisTurn": 0,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "start-error",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Boom\"}",
+      "session": {},
+      "begin": {
+        "kind": "start_error",
+        "error": "disk full"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent failed to start: disk full\",\"ok\":false,\"status\":\"failed\",\"error\":\"disk full\"}",
+        "events": [],
+        "next": {
+          "budget": 8,
+          "startedThisTurn": 0,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "description-100",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "ok"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nok\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\\n\\nForeground subagents running: 0/3 (1 started this turn). This is a concurrency cap only — start more as slots free up.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_started\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"agentType\":\"general\",\"background\":false,\"prompt\":\"Your assigned task:\\ndddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\\n\\nOnly handle this assigned part; other agents may cover the rest.\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"ok\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "next": {
+          "budget": 7,
+          "startedThisTurn": 1,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "description-emoji",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "ok"
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nok\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\\n\\nForeground subagents running: 0/3 (1 started this turn). This is a concurrency cap only — start more as slots free up.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_started\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"agentType\":\"general\",\"background\":false,\"prompt\":\"Your assigned task:\\n😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\\n\\nOnly handle this assigned part; other agents may cover the rest.\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"ok\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "next": {
+          "budget": 7,
+          "startedThisTurn": 1,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "spawn",
+      "name": "completed-usage",
+      "state": {
+        "profile": "standard",
+        "profileName": "标准 Agent",
+        "maxForeground": 3,
+        "liveForeground": 0,
+        "liveBackground": 0,
+        "starting": 0,
+        "startedThisTurn": 0,
+        "budget": 8,
+        "taskToolEnabled": true,
+        "allowedRoles": [
+          "general",
+          "explore",
+          "planner",
+          "implementer",
+          "reviewer",
+          "verifier",
+          "custom"
+        ]
+      },
+      "args": "{\"description\":\"Usage\"}",
+      "session": {},
+      "begin": {
+        "kind": "completed",
+        "report": "usage report",
+        "usage": {
+          "inputTokens": 10,
+          "outputTokens": 20,
+          "cacheReadTokens": 3,
+          "cacheWriteTokens": 4
+        }
+      },
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nusage report\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\\n\\nForeground subagents running: 0/3 (1 started this turn). This is a concurrency cap only — start more as slots free up.\",\"ok\":true,\"status\":\"completed\",\"usage\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}}",
+        "events": [
+          "{\"type\":\"subagent_started\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Usage\",\"agentType\":\"general\",\"background\":false,\"prompt\":\"Your assigned task:\\nUsage\\n\\nOnly handle this assigned part; other agents may cover the rest.\",\"startedAt\":\"2026-01-01T00:00:00.000Z\"}",
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Usage\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"usage report\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000,\"usage\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadTokens\":3,\"cacheWriteTokens\":4}}"
+        ],
+        "next": {
+          "budget": 7,
+          "startedThisTurn": 1,
+          "liveForeground": 0,
+          "liveBackground": 0
+        }
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "completed",
+      "status": "completed",
+      "report": "  All done.  ",
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nAll done.\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"All done.\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "completed-empty",
+      "status": "completed",
+      "report": "",
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent finished without a final report.\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "completed-whitespace",
+      "status": "completed",
+      "report": "  \n\t ",
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent finished without a final report.\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "completed-long",
+      "status": "completed",
+      "report": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxTAIL",
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "completed-long-emoji",
+      "status": "completed",
+      "report": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\n😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀…\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "completed-usage",
+      "status": "completed",
+      "report": "usage",
+      "usage": {
+        "inputTokens": 1,
+        "outputTokens": 2
+      },
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nusage\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\",\"ok\":true,\"status\":\"completed\",\"usage\":{\"inputTokens\":1,\"outputTokens\":2}}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"completed\",\"report\":\"usage\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000,\"usage\":{\"inputTokens\":1,\"outputTokens\":2}}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "aborted",
+      "status": "aborted",
+      "report": "",
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent aborted before completing the task.\",\"ok\":false,\"status\":\"aborted\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"aborted\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "failed",
+      "status": "failed",
+      "report": "",
+      "error": "boom",
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent failed: boom\",\"ok\":false,\"status\":\"failed\",\"error\":\"boom\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"failed\",\"error\":\"boom\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "failed-no-error",
+      "status": "failed",
+      "report": "",
+      "background": false,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent failed: \",\"ok\":false,\"status\":\"failed\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":false,\"status\":\"failed\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": null
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "background-completed",
+      "status": "completed",
+      "report": "bg body",
+      "background": true,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent report:\\nbg body\\n\\n[agent id: 00000000-0000-4000-8000-000000000000] Use this id with task mode \\\"resume\\\" to continue this subagent later.\",\"ok\":true,\"status\":\"completed\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":true,\"status\":\"completed\",\"report\":\"bg body\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": "Background subagent \"Look\" completed:\nbg body\n[agent id: 00000000-0000-4000-8000-000000000000]"
+      }
+    },
+    {
+      "op": "receipt",
+      "name": "background-failed",
+      "status": "failed",
+      "report": "",
+      "error": "nope",
+      "background": true,
+      "description": "Look",
+      "result": {
+        "result": "{\"output\":\"Subagent failed: nope\",\"ok\":false,\"status\":\"failed\",\"error\":\"nope\"}",
+        "events": [
+          "{\"type\":\"subagent_completed\",\"sessionId\":\"sess-task\",\"parentSessionId\":\"sess-task\",\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call-task\",\"description\":\"Look\",\"agentType\":\"general\",\"background\":true,\"status\":\"failed\",\"error\":\"nope\",\"endedAt\":\"2026-01-01T00:00:01.000Z\",\"durationMs\":1000}"
+        ],
+        "note": "Background subagent \"Look\" failed: nope [agent id: 00000000-0000-4000-8000-000000000000]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-simple",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QUxQSEEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

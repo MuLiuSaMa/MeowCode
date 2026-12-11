@@ -1,0 +1,9 @@
+{
+  "result": "{\"ok\":true,\"id\":\"quick-note\",\"path\":\"<root>/.meowcode/skills/quick-note/SKILL.md\"}",
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-quick-note.json": "{\"id\":\"quick-note\",\"type\":\"skill\",\"target\":\"skills/quick-note\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/skills/quick-note/SKILL.md": "---\nname: quick-note\ndescription: 随手记一条\nalways: \"true\"\n---\n\n正文\n"
+  },
+  "skillCalls": 1,
+  "reloadIds": []
+}

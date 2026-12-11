@@ -1,0 +1,61 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\",\"icon\":\"icons/demo-skill.svg\",\"installed\":false},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\",\"icon\":\"icons/demo-plugin.PNG\",\"installed\":false},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\",\"icon\":\"icons/missing.svg\",\"installed\":false}],\"icons\":{\"skill:demo-skill\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz4=\",\"plugin:demo-plugin\":\"data:image/png;base64,iVBORw0KGgo=\"}}",
+      "body": {
+        "items": [
+          {
+            "id": "demo-skill",
+            "type": "skill",
+            "name": "Demo",
+            "description": "A demo skill",
+            "category": "效率提升",
+            "source": "builtin",
+            "tags": [],
+            "version": "1.0.0",
+            "entry": "skills/demo-skill",
+            "entryKind": "dir",
+            "icon": "icons/demo-skill.svg",
+            "installed": false
+          },
+          {
+            "id": "demo-plugin",
+            "type": "plugin",
+            "name": "Demo Plugin",
+            "description": "A demo plugin",
+            "category": "开发工具",
+            "source": "metis",
+            "tags": [],
+            "version": "1.0.0",
+            "entry": "plugins/demo-plugin.ts",
+            "entryKind": "file",
+            "icon": "icons/demo-plugin.PNG",
+            "installed": false
+          },
+          {
+            "id": "demo-mcp",
+            "type": "mcp",
+            "name": "Demo MCP",
+            "description": "A demo mcp",
+            "category": "开发工具",
+            "source": "trae",
+            "tags": [],
+            "version": "1.0.0",
+            "entry": "mcp/demo-mcp.json",
+            "entryKind": "file",
+            "icon": "icons/missing.svg",
+            "installed": false
+          }
+        ],
+        "icons": {
+          "skill:demo-skill": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz4=",
+          "plugin:demo-plugin": "data:image/png;base64,iVBORw0KGgo="
+        }
+      },
+      "requests": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    "{\"type\":\"finished\",\"reason\":\"length\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "finishReason": "length"
+  }
+}

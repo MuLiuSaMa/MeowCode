@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"ok\":true,\"summary\":\"branch 'main' set up to track 'origin/main'.\\nTo <root>/remote.git\\n * [new branch]      main -> main\"}"
+    },
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"isRepo\":true,\"root\":\"<root>\\\\repo\",\"name\":\"repo\",\"branch\":\"main\",\"detached\":false,\"upstream\":\"origin/main\",\"ahead\":0,\"behind\":0,\"staged\":[],\"unstaged\":[],\"conflicted\":[],\"stagedCount\":0,\"unstagedCount\":0,\"conflictedCount\":0,\"addedTotal\":0,\"removedTotal\":0}"
+    }
+  ],
+  "shas": {}
+}

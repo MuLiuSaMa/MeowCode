@@ -1,0 +1,84 @@
+{
+  "name": "signals.holdout-outcome",
+  "steps": [
+    {
+      "op": "hashSessionTurn",
+      "uuids": [],
+      "dates": [],
+      "ret": "3474903",
+      "error": null
+    },
+    {
+      "op": "isControlGroupHoldout",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "isControlGroupHoldout",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "buildOutcomeRecord",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:00.000Z"
+      ],
+      "ret": "{\"id\":\"s1-2-1767225600000\",\"sessionId\":\"s1\",\"turnIndex\":2,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"scope\":\"project\",\"status\":\"completed\",\"toolCalls\":2,\"toolErrors\":1,\"commandFingerprints\":[{\"command\":\"pnpm build\",\"exitCode\":1},{\"command\":\"pnpm build\",\"exitCode\":0}],\"recoveryPairs\":[{\"failed\":\"pnpm build\",\"recovered\":\"pnpm build\"}],\"errorSignatures\":[\"TS2345\"],\"recalledIds\":[\"project:skill:release\"],\"skillReads\":[\"release\"],\"userCorrected\":false,\"implicitScore\":0.5,\"holdout\":false}",
+      "error": null
+    },
+    {
+      "op": "skillNameFromPath",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"release\"",
+      "error": null
+    },
+    {
+      "op": "skillNameFromPath",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"release\"",
+      "error": null
+    },
+    {
+      "op": "skillNameFromPath",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "looksLikeLearnedSkillPath",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "looksLikeLearnedSkillPath",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "shortPath",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"workspace\\\\skills\\\\a\\\\SKILL.md\"",
+      "error": null
+    },
+    {
+      "op": "shortPath",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"<root>\"",
+      "error": null
+    }
+  ]
+}

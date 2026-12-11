@@ -1,0 +1,83 @@
+{
+  "name": "append.checkpoint-with-and-without-snapshot",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:01:19.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000083-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:20.000Z"
+      ],
+      "ret": "\"0000008300004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCheckpoint",
+      "uuids": [
+        "00000084-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:21.000Z"
+      ],
+      "ret": "{\"id\":\"0000008400004000\",\"timestamp\":\"2026-01-01T00:01:21.000Z\",\"auto\":true,\"turnId\":\"t1\",\"fileChanges\":[\"a.ts\"],\"messageIndex\":1,\"hasSnapshot\":false,\"fileCount\":0}",
+      "error": null
+    },
+    {
+      "op": "appendMessage",
+      "uuids": [
+        "00000085-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:22.000Z"
+      ],
+      "ret": "\"0000008500004000\"",
+      "error": null
+    },
+    {
+      "op": "appendCheckpoint",
+      "uuids": [
+        "00000086-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:23.000Z"
+      ],
+      "ret": "{\"id\":\"0000008600004000\",\"timestamp\":\"2026-01-01T00:01:23.000Z\",\"label\":\"手动检查点\",\"auto\":false,\"fileChanges\":[\"b.ts\",\"c.ts\"],\"messageIndex\":2,\"snapshot\":{\"id\":\"snap-1\",\"count\":2,\"createdAt\":\"2026-01-01T00:00:00.000Z\"},\"hasSnapshot\":true,\"fileCount\":2}",
+      "error": null
+    },
+    {
+      "op": "appendCheckpoint",
+      "uuids": [
+        "00000087-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:24.000Z"
+      ],
+      "ret": "{\"id\":\"0000008700004000\",\"timestamp\":\"2026-01-01T00:01:24.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[],\"messageIndex\":2,\"hasSnapshot\":false,\"fileCount\":0}",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000088-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:01:19.000Z\"}\n{\"type\":\"message\",\"id\":\"0000008300004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:01:20.000Z\",\"message\":{\"role\":\"user\",\"content\":\"一\"}}\n{\"type\":\"checkpoint\",\"id\":\"0000008400004000\",\"parentId\":\"0000008300004000\",\"timestamp\":\"2026-01-01T00:01:21.000Z\",\"auto\":true,\"turnId\":\"t1\",\"fileChanges\":[\"a.ts\"]}\n{\"type\":\"message\",\"id\":\"0000008500004000\",\"parentId\":\"0000008400004000\",\"timestamp\":\"2026-01-01T00:01:22.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"二\"}}\n{\"type\":\"checkpoint\",\"id\":\"0000008600004000\",\"parentId\":\"0000008500004000\",\"timestamp\":\"2026-01-01T00:01:23.000Z\",\"label\":\"手动检查点\",\"auto\":false,\"fileChanges\":[\"b.ts\",\"c.ts\"],\"snapshot\":{\"id\":\"snap-1\",\"count\":2,\"createdAt\":\"2026-01-01T00:00:00.000Z\"}}\n{\"type\":\"checkpoint\",\"id\":\"0000008700004000\",\"parentId\":\"0000008600004000\",\"timestamp\":\"2026-01-01T00:01:24.000Z\",\"auto\":true,\"turnId\":\"t2\",\"fileChanges\":[]}\n"
+    }
+  }
+}

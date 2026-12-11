@@ -1,0 +1,15 @@
+{
+  "name": "patch-multi-second-fails-nothing-written",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: b.txt: hunk 1 does not match the current file. Re-read the file and regenerate the patch.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo=",
+      "b.txt": "eAo="
+    }
+  }
+}

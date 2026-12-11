@@ -1,0 +1,24 @@
+[package]
+name = "meow-store"
+description = "MeowCode 会话落盘数据的只读取口：会话列表与全文检索"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+meow-protocol = { path = "../meow-protocol" }
+# state.json 的原子写（同目录 tmp → datasync → rename，Windows rename 退避重试）：
+# 与 `src/agent/atomic-json.ts` 的逐条对齐已经在 meow-fs 里做过，不再抄一份。
+meow-fs = { path = "../meow-fs" }
+# 技能名的三级 Unicode 排序（↔ `name.localeCompare(b.name, "en")`）：字节序 ≠ ICU "en" 序，
+# 标点 `_` < `-` < 数字 < 字母、大小写第三级、重音第二级、CJK 在拉丁之后。
+icu_collator = "2.4"
+# `locale!("en")`：排序的 locale 必须钉死成 en（技能索引进 system[1]，换语言重启会让
+# system 前缀字节变化、缓存失效）。`icu_collator` 自己不导出 locale 宏。
+icu_locale_core = "2.4"
+# 技能图标 icon.svg / icon.png → data URL（↔ `buf.toString("base64")`）。
+base64 = { workspace = true }

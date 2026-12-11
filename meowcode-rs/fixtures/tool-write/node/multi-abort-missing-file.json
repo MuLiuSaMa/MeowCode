@@ -1,0 +1,12 @@
+{
+  "name": "multi-abort-missing-file",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit aborted; nothing was written. nope.txt not found.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

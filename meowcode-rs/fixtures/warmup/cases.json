@@ -1,0 +1,5066 @@
+{
+  "generatedBy": "scripts/rust-warmup-contract.mjs",
+  "cases": [
+    {
+      "name": "threshold-w200k-below-159999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000000-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 159999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w200k-at-160000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000020-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 160000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w200k-above-160001",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000041-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 160001,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w200k-above-170000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000062-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 170000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w200k-above-189999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000083-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 189999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w200k-above-190000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000104-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 190000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w200k-above-200000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000124-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 200000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w200k-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000144-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w100k-below-78999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000164-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 78999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w100k-at-79000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000184-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 79000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w100k-above-79001",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000205-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 79001,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w100k-above-85000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000226-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 85000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w100k-above-94999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000247-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 94999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w100k-above-95000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000268-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 95000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w100k-above-100000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000288-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 100000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w100k-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 100000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000308-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w64k-below-42999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 30720
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 30720
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000328-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 42999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w64k-at-43000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 30720
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 30720
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000348-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 43000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w64k-above-43001",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 30720
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 30720
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000369-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 43001,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w64k-above-54400",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 30720
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 30720
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000390-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 54400,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w64k-above-60799",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 30720
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 30720
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000411-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 60799,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w64k-above-60800",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 30720
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 30720
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000432-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 60800,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w64k-above-64000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 30720
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 30720
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000452-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 64000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w64k-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 64000,
+        "maxTokens": 32000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 30720
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 30720
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000472-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w48k-below-31999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 23040
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 23040
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000492-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 31999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w48k-at-32000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 23040
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 23040
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000512-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 32000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w48k-above-32001",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 23040
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 23040
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000533-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 32001,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w48k-above-40800",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 23040
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 23040
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000554-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 40800,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w48k-above-45599",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 23040
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 23040
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000575-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 45599,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w48k-above-45600",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 23040
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 23040
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000596-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 45600,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w48k-above-48000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 23040
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 23040
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000616-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 48000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w48k-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 48000,
+        "maxTokens": 12000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 23040
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 23040
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000636-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32k-below-10999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15360
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15360
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000656-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 10999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32k-at-11000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15360
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15360
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000676-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 11000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32k-above-11001",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15360
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15360
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000697-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 11001,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32k-above-27200",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15360
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15360
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000718-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 27200,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32k-above-30399",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15360
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15360
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000739-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 30399,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32k-above-30400",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15360
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15360
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000760-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 30400,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32k-above-32000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15360
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15360
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000780-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 32000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32k-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32000,
+        "maxTokens": 21000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15360
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15360
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000800-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32768-below-16767",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32768
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32768
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15727
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15727
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000820-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 16767,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32768-at-16768",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32768
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32768
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15727
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15727
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000840-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 16768,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32768-above-16769",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32768
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32768
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15727
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15727
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000861-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 16769,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32768-above-27852",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32768
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32768
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15727
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15727
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000882-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 27852,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32768-above-31129",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32768
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32768
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15727
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15727
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000903-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 31129,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32768-above-31130",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32768
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32768
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15727
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15727
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000924-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 31130,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32768-above-32768",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32768
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32768
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15727
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15727
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000944-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 32768,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w32768-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 32768
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 32768
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 15727
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 15727
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000964-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w16k-below-11903",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00000984-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 11903,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w16k-at-11904",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001004-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 11904,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w16k-above-11905",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001025-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 11905,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w16k-above-13600",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001046-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 13600,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w16k-above-15199",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001067-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 15199,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w16k-above-15200",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001088-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 15200,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w16k-above-16000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001108-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 16000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w16k-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001128-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w8k-below-5951",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 4800
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 4800
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001148-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 5951,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w8k-at-5952",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 4800
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 4800
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001168-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 5952,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w8k-above-5953",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 4800
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 4800
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001189-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 5953,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w8k-above-6800",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 4800
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 4800
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001210-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 6800,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w8k-above-7599",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 4800
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 4800
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001231-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 7599,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w8k-above-7600",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 4800
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 4800
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001252-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 7600,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w8k-above-8000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 4800
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 4800
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001272-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 8000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w8k-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 8000,
+        "maxTokens": 2048
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 4800
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 4800
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001292-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w1m-below-799999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 1000000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 1000000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001312-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 799999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w1m-at-800000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 1000000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 1000000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001332-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 800000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w1m-above-800001",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 1000000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 1000000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001353-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 800001,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w1m-above-850000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 1000000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 1000000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001374-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 850000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w1m-above-949999",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 1000000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 1000000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001395-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 949999,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w1m-above-950000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 1000000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 1000000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001416-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 950000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w1m-above-1000000",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 1000000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 1000000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001436-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 1000000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "threshold-w1m-zero-0",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 1000000
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 1000000
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001456-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 0,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "window-missing",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001476-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 150000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "window-zero",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 0,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 0,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001496-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 150000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "no-summarizable-history",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "tiny-u",
+          "chars": 64
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001516-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "slot-ready-blocks-next-start",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001535-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          },
+          "prompt": "do it",
+          "response": "r1"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "SECOND"
+          },
+          "prompt": "again",
+          "response": "r2"
+        },
+        {
+          "op": "take"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "slot-failed-blocks-until-cancel",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001570-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "error",
+            "status": 401,
+            "body": "no aux key"
+          },
+          "prompt": "do it",
+          "response": "r1"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "BLOCKED"
+          },
+          "prompt": "again",
+          "response": "r2"
+        },
+        {
+          "op": "cancel",
+          "via": "abort"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM-AFTER-CANCEL"
+          },
+          "prompt": "third",
+          "response": "r3"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "failure-cooldown-and-probe-recovery",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001620-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "error",
+            "status": 401,
+            "body": "down-1"
+          },
+          "prompt": "a",
+          "response": "a1"
+        },
+        {
+          "op": "cancel",
+          "via": "abort"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "error",
+            "status": 401,
+            "body": "down-2"
+          },
+          "prompt": "b",
+          "response": "b1"
+        },
+        {
+          "op": "cancel",
+          "via": "abort"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "COOLDOWN"
+          },
+          "prompt": "c",
+          "response": "c1"
+        },
+        {
+          "op": "advance",
+          "ms": 599999
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "COOLDOWN"
+          },
+          "prompt": "d",
+          "response": "d1"
+        },
+        {
+          "op": "advance",
+          "ms": 1
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "error",
+            "status": 401,
+            "body": "probe-fail"
+          },
+          "prompt": "e",
+          "response": "e1"
+        },
+        {
+          "op": "cancel",
+          "via": "abort"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "COOLDOWN"
+          },
+          "prompt": "f",
+          "response": "f1"
+        },
+        {
+          "op": "advance",
+          "ms": 600000
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "PROBE-OK"
+          },
+          "prompt": "g",
+          "response": "g1"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "cancel-on-abort-with-ready-slot",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001728-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          },
+          "prompt": "do it",
+          "response": "r1"
+        },
+        {
+          "op": "cancel",
+          "via": "abort"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "AFTER-ABORT"
+          },
+          "prompt": "again",
+          "response": "r2"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "abort-during-warmup-request",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001764-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "hang"
+          },
+          "prompt": "do it",
+          "response": "r1",
+          "abortAfterStart": true
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "NEXT-TURN"
+          },
+          "prompt": "again",
+          "response": "r2"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "cancel-on-set-model",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m2",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001800-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          },
+          "prompt": "do it",
+          "response": "r1"
+        },
+        {
+          "op": "cancel",
+          "via": "set-model"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "AFTER-SET-MODEL"
+          },
+          "prompt": "again",
+          "response": "r2"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "cancel-on-compaction-start",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": null,
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001837-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "WARM"
+          },
+          "prompt": "do it",
+          "response": "r1"
+        },
+        {
+          "op": "compact",
+          "summary": "MANUAL-SUMMARY"
+        },
+        {
+          "op": "take"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "AFTER-COMPACT"
+          },
+          "prompt": "again",
+          "response": "r2"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "cancel-on-new-session-resets-cooldown",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001878-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "error",
+            "status": 401,
+            "body": "down-1"
+          },
+          "prompt": "a",
+          "response": "a1"
+        },
+        {
+          "op": "cancel",
+          "via": "abort"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "error",
+            "status": 401,
+            "body": "down-2"
+          },
+          "prompt": "b",
+          "response": "b1"
+        },
+        {
+          "op": "cancel",
+          "via": "abort"
+        },
+        {
+          "op": "new-session"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "NEW-SESSION-WARM"
+          },
+          "prompt": "c",
+          "response": "c1"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "rapid-refill-notes-then-recovers",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": null,
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        },
+        {
+          "raw": {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call-seed",
+                "type": "function",
+                "function": {
+                  "name": "write_file",
+                  "arguments": "{\"path\":\"a.txt\",\"content\":\"hello\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "role": "tool",
+            "content": "written",
+            "tool_call_id": "call-seed",
+            "name": "write_file"
+          }
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00001937-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "compact",
+          "summary": "MANUAL-SUMMARY"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "REFILL-1"
+          },
+          "prompt": "a",
+          "response": "a1"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "REFILL-2"
+          },
+          "prompt": "b",
+          "response": "b1"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "REFILL-3"
+          },
+          "prompt": "c",
+          "response": "c1"
+        },
+        {
+          "op": "advance",
+          "ms": 179999
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "REFILL-4"
+          },
+          "prompt": "d",
+          "response": "d1"
+        },
+        {
+          "op": "advance",
+          "ms": 1
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "AFTER-WINDOW"
+          },
+          "prompt": "e",
+          "response": "e1"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "take-then-prewarm-again",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 200000,
+        "maxTokens": 8192
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 48000
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 48000
+        }
+      ],
+      "recordBody": false,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00002027-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "FIRST"
+          },
+          "prompt": "do it",
+          "response": "r1"
+        },
+        {
+          "op": "take"
+        },
+        {
+          "op": "take"
+        },
+        {
+          "op": "usage",
+          "input": 165000,
+          "warmup": {
+            "kind": "summary",
+            "text": "SECOND"
+          },
+          "prompt": "again",
+          "response": "r2"
+        },
+        {
+          "op": "take"
+        }
+      ]
+    },
+    {
+      "name": "aux-provider-used",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": true,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00002063-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 13000,
+          "warmup": {
+            "kind": "summary",
+            "text": "AUX-WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "aux-fallback-main",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": null,
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": true,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00002084-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 13000,
+          "warmup": {
+            "kind": "summary",
+            "text": "MAIN-WARM"
+          }
+        }
+      ]
+    },
+    {
+      "name": "reuse-reject-falls-back",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": true,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00002105-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 13000,
+          "warmup": {
+            "kind": "reuse-reject",
+            "text": "FALLBACK-WARM",
+            "status": 400,
+            "body": "{\"error\":{\"message\":\"unknown parameter: cache_control\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty-summary-fails",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": true,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00002127-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 13000,
+          "warmup": {
+            "kind": "empty"
+          }
+        }
+      ]
+    },
+    {
+      "name": "request-error-fails",
+      "provider": {
+        "id": "p",
+        "name": "P",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://main.local/v1",
+        "apiKey": "contract-key",
+        "model": "m",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "auxProvider": {
+        "id": "aux",
+        "name": "AUX",
+        "protocol": "openai-chat-completions",
+        "baseUrl": "http://aux.local/v1",
+        "apiKey": "aux-key",
+        "model": "am",
+        "contextWindow": 16000,
+        "maxTokens": 4096
+      },
+      "historySpec": [
+        {
+          "role": "user",
+          "label": "seed-u",
+          "chars": 7680
+        },
+        {
+          "role": "assistant",
+          "label": "seed-a",
+          "chars": 7680
+        }
+      ],
+      "recordBody": true,
+      "systemMessages": [
+        {
+          "role": "system",
+          "content": "SYSTEM PROMPT"
+        }
+      ],
+      "initialSessionId": "00002148-0000-4000-8000-000000000000",
+      "steps": [
+        {
+          "op": "usage",
+          "input": 13000,
+          "warmup": {
+            "kind": "error",
+            "status": 400,
+            "body": "{\"error\":{\"message\":\"bad request\"}}"
+          }
+        }
+      ]
+    }
+  ]
+}

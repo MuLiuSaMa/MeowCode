@@ -1,0 +1,178 @@
+{
+  "name": "run-command",
+  "traceId": "trace-contract",
+  "platform": "win32",
+  "events": [
+    "{\"type\":\"message_start\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"run echo hello\"}",
+    "{\"type\":\"checkpoint_created\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"checkpointId\":\"0000000400004000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"hasSnapshot\":false,\"label\":\"run echo hello\"}",
+    "{\"type\":\"tool_call_progress\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"count\":1,\"tool\":\"run_command\",\"names\":[\"run_command\"],\"chars\":24}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":90,\"uncachedInputTokens\":90,\"outputTokens\":14}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":90,\"outputTokens\":14,\"cacheState\":\"unknown\",\"cacheReason\":\"not_reported\"}",
+    "{\"type\":\"tool_started\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_cmd\",\"tool\":\"run_command\",\"input\":{\"command\":\"echo hello\"}}",
+    "{\"type\":\"tool_output\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_cmd\",\"output\":\"hello\\r\\n\",\"truncated\":false}",
+    "{\"type\":\"tool_finished\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_cmd\",\"ok\":true}",
+    "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"Done.\"}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":180,\"uncachedInputTokens\":180,\"outputTokens\":3}",
+    "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":180,\"outputTokens\":3,\"cacheState\":\"unknown\"}",
+    "{\"type\":\"message_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"Done.\"}",
+    "{\"type\":\"turn_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"status\":\"completed\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"durationMs\":13000,\"endedAt\":\"2026-01-01T00:00:16.000Z\",\"turnUsage\":{\"inputTokens\":270,\"outputTokens\":17,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalTokens\":287},\"checkpointId\":\"0000000400004000\",\"canRewind\":false}"
+  ],
+  "frames": [
+    {
+      "traceId": "trace-contract",
+      "seq": 1,
+      "json": "{\"type\":\"message_start\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"run echo hello\",\"traceId\":\"trace-contract\",\"seq\":1}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 2,
+      "json": "{\"type\":\"checkpoint_created\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"checkpointId\":\"0000000400004000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"hasSnapshot\":false,\"label\":\"run echo hello\",\"traceId\":\"trace-contract\",\"seq\":2}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 3,
+      "json": "{\"type\":\"tool_call_progress\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"count\":1,\"tool\":\"run_command\",\"names\":[\"run_command\"],\"chars\":24,\"traceId\":\"trace-contract\",\"seq\":3}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 4,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":90,\"uncachedInputTokens\":90,\"outputTokens\":14,\"traceId\":\"trace-contract\",\"seq\":4}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 5,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":90,\"outputTokens\":14,\"cacheState\":\"unknown\",\"cacheReason\":\"not_reported\",\"traceId\":\"trace-contract\",\"seq\":5}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 6,
+      "json": "{\"type\":\"tool_started\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_cmd\",\"tool\":\"run_command\",\"input\":{\"command\":\"echo hello\"},\"traceId\":\"trace-contract\",\"seq\":6}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 7,
+      "json": "{\"type\":\"tool_output\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_cmd\",\"output\":\"hello\\r\\n\",\"truncated\":false,\"traceId\":\"trace-contract\",\"seq\":7}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 8,
+      "json": "{\"type\":\"tool_finished\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"callId\":\"call_cmd\",\"ok\":true,\"traceId\":\"trace-contract\",\"seq\":8}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 9,
+      "json": "{\"type\":\"assistant_delta\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"delta\":\"Done.\",\"traceId\":\"trace-contract\",\"seq\":9}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 10,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"source\":\"chat\",\"inputTokens\":180,\"uncachedInputTokens\":180,\"outputTokens\":3,\"traceId\":\"trace-contract\",\"seq\":10}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 11,
+      "json": "{\"type\":\"usage\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"final\":true,\"source\":\"chat\",\"model\":\"m\",\"inputTokens\":180,\"outputTokens\":3,\"cacheState\":\"unknown\",\"traceId\":\"trace-contract\",\"seq\":11}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 12,
+      "json": "{\"type\":\"message_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"text\":\"Done.\",\"traceId\":\"trace-contract\",\"seq\":12}"
+    },
+    {
+      "traceId": "trace-contract",
+      "seq": 13,
+      "json": "{\"type\":\"turn_complete\",\"sessionId\":\"00000000-0000-4000-8000-000000000000\",\"status\":\"completed\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"durationMs\":13000,\"endedAt\":\"2026-01-01T00:00:16.000Z\",\"turnUsage\":{\"inputTokens\":270,\"outputTokens\":17,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalTokens\":287},\"checkpointId\":\"0000000400004000\",\"canRewind\":false,\"traceId\":\"trace-contract\",\"seq\":13}"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://localhost/v1/chat/completions",
+      "body": "{\"model\":\"m\",\"messages\":[{\"role\":\"system\",\"content\":\"SYSTEM PROMPT\"},{\"role\":\"user\",\"content\":\"run echo hello\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"description\":\"Run a PowerShell command in the workspace. Routine commands run automatically; only destructive ones (disk, registry, shutdown) ask first. Long output keeps head and tail; full log is saved under .meowcode/tool-output/. When the command sandbox is enabled, writes outside the workspace and configured extra roots are blocked; a blocked command may ask once to retry outside the sandbox. A command that is still running at its timeout is not killed: it becomes a background job and you get its id, so long builds and test suites can be waited on with job wait. background=true starts a long-running job (dev server, watcher) in a terminal and returns immediately. This is PowerShell, not bash: no rm -rf / export / cat / grep -r — use Remove-Item -Recurse -Force, $env:NAME='value', Get-Content, Select-String. Windows PowerShell 5.1 has no && or ||: chain with ';'. There is no stdin, so interactive prompts (Read-Host, pause, git commit without -m) hang until the timeout; for an interactive program (REPL, TUI, password-style prompt) restart it with background=true and drive it with job input instead. Edit files with edit_file/multi_edit, never by piping through PowerShell (Get-Content | Set-Content, Out-File and '>' rewrite every byte and can truncate the target). For many files at once use run_code or the project's own formatter. The shell is for build/test/run and for projecting large output (Select-Object, Select-String).\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"PowerShell command.\"},\"background\":{\"type\":\"boolean\",\"description\":\"Start as a background job in a terminal and return immediately (default false). Use job wait to block for output. The user can take over in the terminal tab.\"},\"timeout_ms\":{\"type\":\"number\",\"description\":\"How long to wait before handing the command to a background job: 1000-600000 (default 120000). On timeout nothing is killed — you get a job id and keep waiting with job wait. Raise it for long builds instead of guessing.\"}},\"required\":[\"command\"],\"additionalProperties\":false}}}],\"stream\":true,\"parallel_tool_calls\":true,\"stream_options\":{\"include_usage\":true},\"max_tokens\":4096}"
+    },
+    {
+      "url": "http://localhost/v1/chat/completions",
+      "body": "{\"model\":\"m\",\"messages\":[{\"role\":\"system\",\"content\":\"SYSTEM PROMPT\"},{\"role\":\"user\",\"content\":\"run echo hello\"},{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_cmd\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"{\\\"command\\\":\\\"echo hello\\\"}\"}}]},{\"role\":\"tool\",\"content\":\"hello\\r\\n\",\"tool_call_id\":\"call_cmd\",\"name\":\"run_command\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"description\":\"Run a PowerShell command in the workspace. Routine commands run automatically; only destructive ones (disk, registry, shutdown) ask first. Long output keeps head and tail; full log is saved under .meowcode/tool-output/. When the command sandbox is enabled, writes outside the workspace and configured extra roots are blocked; a blocked command may ask once to retry outside the sandbox. A command that is still running at its timeout is not killed: it becomes a background job and you get its id, so long builds and test suites can be waited on with job wait. background=true starts a long-running job (dev server, watcher) in a terminal and returns immediately. This is PowerShell, not bash: no rm -rf / export / cat / grep -r — use Remove-Item -Recurse -Force, $env:NAME='value', Get-Content, Select-String. Windows PowerShell 5.1 has no && or ||: chain with ';'. There is no stdin, so interactive prompts (Read-Host, pause, git commit without -m) hang until the timeout; for an interactive program (REPL, TUI, password-style prompt) restart it with background=true and drive it with job input instead. Edit files with edit_file/multi_edit, never by piping through PowerShell (Get-Content | Set-Content, Out-File and '>' rewrite every byte and can truncate the target). For many files at once use run_code or the project's own formatter. The shell is for build/test/run and for projecting large output (Select-Object, Select-String).\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"PowerShell command.\"},\"background\":{\"type\":\"boolean\",\"description\":\"Start as a background job in a terminal and return immediately (default false). Use job wait to block for output. The user can take over in the terminal tab.\"},\"timeout_ms\":{\"type\":\"number\",\"description\":\"How long to wait before handing the command to a background job: 1000-600000 (default 120000). On timeout nothing is killed — you get a job id and keep waiting with job wait. Raise it for long builds instead of guessing.\"}},\"required\":[\"command\"],\"additionalProperties\":false}}}],\"stream\":true,\"parallel_tool_calls\":true,\"stream_options\":{\"include_usage\":true},\"max_tokens\":4096}"
+    }
+  ],
+  "sessionFile": "{\"type\":\"session\",\"version\":2,\"id\":\"00000000-0000-4000-8000-000000000000\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\"}\n{\"type\":\"title\",\"id\":\"0000000100004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:02.000Z\",\"title\":\"Contract turn\"}\n{\"type\":\"checkpoint\",\"id\":\"0000000400004000\",\"parentId\":\"0000000100004000\",\"timestamp\":\"2026-01-01T00:00:03.000Z\",\"auto\":true,\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"label\":\"run echo hello\",\"fileChanges\":[]}\n{\"type\":\"turn_start\",\"id\":\"0000000500004000\",\"parentId\":\"0000000400004000\",\"timestamp\":\"2026-01-01T00:00:04.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"text\":\"run echo hello\",\"providerId\":\"p\",\"model\":\"m\",\"approvalMode\":\"auto\"}\n{\"type\":\"message\",\"id\":\"0000000600004000\",\"parentId\":\"0000000500004000\",\"timestamp\":\"2026-01-01T00:00:05.000Z\",\"message\":{\"role\":\"user\",\"content\":\"run echo hello\"}}\n{\"type\":\"message\",\"id\":\"0000001100004000\",\"parentId\":\"0000000600004000\",\"timestamp\":\"2026-01-01T00:00:06.000Z\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_cmd\",\"type\":\"function\",\"function\":{\"name\":\"run_command\",\"arguments\":\"{\\\"command\\\":\\\"echo hello\\\"}\"}}]}}\n{\"type\":\"usage\",\"id\":\"0000001200004000\",\"parentId\":\"0000001100004000\",\"timestamp\":\"2026-01-01T00:00:07.000Z\",\"inputTokens\":90,\"uncachedInputTokens\":90,\"outputTokens\":14,\"source\":\"chat\",\"roundId\":\"00000007-0000-4000-8000-000000000000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"tool_call_started\",\"id\":\"0000001400004000\",\"parentId\":\"0000001200004000\",\"timestamp\":\"2026-01-01T00:00:08.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"callId\":\"call_cmd\",\"tool\":\"run_command\",\"input\":{\"command\":\"echo hello\"}}\n{\"type\":\"approval\",\"id\":\"0000001500004000\",\"parentId\":\"0000001400004000\",\"timestamp\":\"2026-01-01T00:00:09.000Z\",\"callId\":\"call_cmd\",\"tool\":\"run_command\",\"input\":{\"command\":\"echo hello\"},\"approved\":true,\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"reason\":\"low_risk_command\"}\n{\"type\":\"message\",\"id\":\"0000001600004000\",\"parentId\":\"0000001500004000\",\"timestamp\":\"2026-01-01T00:00:10.000Z\",\"message\":{\"role\":\"tool\",\"content\":\"hello\\r\\n\",\"tool_call_id\":\"call_cmd\",\"name\":\"run_command\"}}\n{\"type\":\"message\",\"id\":\"0000002100004000\",\"parentId\":\"0000001600004000\",\"timestamp\":\"2026-01-01T00:00:12.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"Done.\"}}\n{\"type\":\"usage\",\"id\":\"0000002200004000\",\"parentId\":\"0000002100004000\",\"timestamp\":\"2026-01-01T00:00:13.000Z\",\"inputTokens\":180,\"uncachedInputTokens\":180,\"outputTokens\":3,\"source\":\"chat\",\"tokensPerSecond\":1.5,\"roundId\":\"00000017-0000-4000-8000-000000000000\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"providerId\":\"p\",\"model\":\"m\"}\n{\"type\":\"metrics\",\"id\":\"0000002300004000\",\"parentId\":\"0000002200004000\",\"timestamp\":\"2026-01-01T00:00:14.000Z\",\"responseMs\":8000,\"firstTokenMs\":5000,\"tokensPerSecond\":1.5,\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"status\":\"completed\"}\n{\"type\":\"turn_end\",\"id\":\"0000002400004000\",\"parentId\":\"0000002300004000\",\"timestamp\":\"2026-01-01T00:00:15.000Z\",\"turnId\":\"00000002-0000-4000-8000-000000000000\",\"status\":\"completed\"}\n",
+  "workspace": {
+    "a.txt": "hello\n"
+  },
+  "uuids": [
+    "00000000-0000-4000-8000-000000000000",
+    "00000001-0000-4000-8000-000000000000",
+    "00000002-0000-4000-8000-000000000000",
+    "00000003-0000-4000-8000-000000000000",
+    "00000004-0000-4000-8000-000000000000",
+    "00000005-0000-4000-8000-000000000000",
+    "00000006-0000-4000-8000-000000000000",
+    "00000007-0000-4000-8000-000000000000",
+    "00000008-0000-4000-8000-000000000000",
+    "00000009-0000-4000-8000-000000000000",
+    "00000010-0000-4000-8000-000000000000",
+    "00000011-0000-4000-8000-000000000000",
+    "00000012-0000-4000-8000-000000000000",
+    "00000013-0000-4000-8000-000000000000",
+    "00000014-0000-4000-8000-000000000000",
+    "00000015-0000-4000-8000-000000000000",
+    "00000016-0000-4000-8000-000000000000",
+    "00000017-0000-4000-8000-000000000000",
+    "00000018-0000-4000-8000-000000000000",
+    "00000019-0000-4000-8000-000000000000",
+    "00000020-0000-4000-8000-000000000000",
+    "00000021-0000-4000-8000-000000000000",
+    "00000022-0000-4000-8000-000000000000",
+    "00000023-0000-4000-8000-000000000000",
+    "00000024-0000-4000-8000-000000000000"
+  ],
+  "dates": [
+    "2026-01-01T00:00:00.000Z",
+    "2026-01-01T00:00:01.000Z",
+    "2026-01-01T00:00:02.000Z",
+    "2026-01-01T00:00:03.000Z",
+    "2026-01-01T00:00:04.000Z",
+    "2026-01-01T00:00:05.000Z",
+    "2026-01-01T00:00:06.000Z",
+    "2026-01-01T00:00:07.000Z",
+    "2026-01-01T00:00:08.000Z",
+    "2026-01-01T00:00:09.000Z",
+    "2026-01-01T00:00:10.000Z",
+    "2026-01-01T00:00:11.000Z",
+    "2026-01-01T00:00:12.000Z",
+    "2026-01-01T00:00:13.000Z",
+    "2026-01-01T00:00:14.000Z",
+    "2026-01-01T00:00:15.000Z",
+    "2026-01-01T00:00:16.000Z"
+  ],
+  "nowMs": [
+    1767225603000,
+    1767225603000,
+    1767225606000,
+    1767225606000,
+    1767225606000,
+    1767225606000,
+    1767225606000,
+    1767225606000,
+    1767225608000,
+    1767225610000,
+    1767225610000,
+    1767225610000,
+    1767225610000,
+    1767225611000,
+    1767225611000,
+    1767225611000,
+    1767225611000,
+    1767225611000,
+    1767225611000,
+    1767225612000,
+    1767225613000,
+    1767225614000,
+    1767225616000,
+    1767225617000
+  ],
+  "consumed": {
+    "uuids": 25,
+    "dates": 17,
+    "nowMs": 24
+  }
+}

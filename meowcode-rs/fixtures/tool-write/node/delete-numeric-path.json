@@ -1,0 +1,12 @@
+{
+  "name": "delete-numeric-path",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted 5.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

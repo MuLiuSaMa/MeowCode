@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"action\":\"ask\",\"rule\":{\"id\":\"exact-spaced\",\"action\":\"ask\",\"match\":{\"kind\":\"command-exact\",\"value\":\"pnpm   test\"}}}",
+  "throws": false
+}

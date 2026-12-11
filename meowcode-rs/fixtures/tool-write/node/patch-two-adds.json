@@ -1,0 +1,15 @@
+{
+  "name": "patch-two-adds",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nadded one.txt\nadded two.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "one.txt": "MQo=",
+      "two.txt": "Mgo="
+    }
+  }
+}

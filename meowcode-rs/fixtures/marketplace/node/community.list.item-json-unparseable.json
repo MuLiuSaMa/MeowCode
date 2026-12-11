@@ -1,0 +1,34 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"ok\",\"type\":\"skill\",\"name\":\"好的\",\"description\":\"ok（社区条目）\",\"category\":\"效率提升\",\"source\":\"community\",\"tags\":[],\"version\":\"0.0.0\",\"entry\":\"skills/ok\",\"entryKind\":\"dir\",\"channel\":\"community\",\"installed\":false}],\"icons\":{}}",
+      "body": {
+        "items": [
+          {
+            "id": "ok",
+            "type": "skill",
+            "name": "好的",
+            "description": "ok（社区条目）",
+            "category": "效率提升",
+            "source": "community",
+            "tags": [],
+            "version": "0.0.0",
+            "entry": "skills/ok",
+            "entryKind": "dir",
+            "channel": "community",
+            "installed": false
+          }
+        ],
+        "icons": {}
+      },
+      "requests": [
+        "https://api.gitcode.com/api/v5/repos/MuLiuSaMa/MeowCode-Plugins/git/trees/main?recursive=1",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-0/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/item.json"
+      ]
+    }
+  ]
+}

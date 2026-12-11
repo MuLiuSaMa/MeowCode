@@ -1,0 +1,41 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"message must be a string.\"}}"
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"message must be a string.\"}}"
+    },
+    {
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"git_failed\",\"message\":\"Commit message must not be empty.\"}}"
+    },
+    {
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"git_failed\",\"message\":\"Commit message must not be empty.\"}}"
+    },
+    {
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"git_failed\",\"message\":\"Commit message is too long.\"}}"
+    },
+    {
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"git_failed\",\"message\":\"git commit failed (exit 1)\"}}"
+    }
+  ],
+  "shas": {}
+}

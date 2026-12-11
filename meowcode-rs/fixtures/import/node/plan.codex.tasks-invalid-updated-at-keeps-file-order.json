@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "tasks",
+        "name": "坏时间",
+        "key": "codex:01a10f2d-f382-73e3-8743-14fe151203fa"
+      },
+      {
+        "group": "tasks",
+        "name": "好时间",
+        "key": "codex:01a10f32-a629-7053-8743-14fe151203fa"
+      }
+    ]
+  }
+}

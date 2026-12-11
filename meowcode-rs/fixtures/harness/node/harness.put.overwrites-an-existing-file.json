@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "workspace": "<root>/workspace",
+        "profile": "standard",
+        "saved": true
+      },
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\n  \"version\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"main\",\n      \"type\": \"agent\",\n      \"data\": {\n        \"id\": \"main\",\n        \"name\": \"新名字\"\n      },\n      \"position\": {\n        \"x\": 40,\n        \"y\": 100\n      }\n    },\n    {\n      \"id\": \"general\",\n      \"type\": \"role\",\n      \"data\": {\n        \"id\": \"general\",\n        \"name\": \"名字-general\",\n        \"role\": \"general\"\n      },\n      \"position\": {\n        \"x\": 400,\n        \"y\": 100\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"main-general\",\n      \"source\": \"main\",\n      \"target\": \"general\",\n      \"type\": \"agent-role\"\n    }\n  ],\n  \"metadata\": {\n    \"name\": \"新名字\",\n    \"updatedAt\": \"<ts>\"\n  }\n}\n"
+      }
+    }
+  ]
+}

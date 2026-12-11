@@ -1,0 +1,29 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"path is required.\"}}"
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"path is required.\"}}"
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_path\",\"message\":\"side must be ours / theirs / mark.\"}}"
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_path\",\"message\":\"path must not traverse outside the repository.\"}}"
+    }
+  ],
+  "shas": {}
+}

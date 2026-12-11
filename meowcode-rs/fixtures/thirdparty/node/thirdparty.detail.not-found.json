@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_found\",\"message\":\"clawhub skill not found: alpha\"}}",
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "clawhub skill not found: alpha"
+        }
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://clawhub.ai/api/v1/skills/alpha"
+  ]
+}

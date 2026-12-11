@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "error": {
+      "code": "invalid_request",
+      "message": "Path is outside the workspace: .meowcode\\rules\\leaked.md"
+    }
+  },
+  "tree": {
+    "outside-rules/leaked.md": "# 不该被读到",
+    "workspace/.meowcode/rules/leaked.md": "# 不该被读到"
+  }
+}

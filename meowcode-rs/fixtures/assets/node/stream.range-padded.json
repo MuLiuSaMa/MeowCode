@@ -1,0 +1,15 @@
+{
+  "status": 206,
+  "headers": {
+    "accept-ranges": "bytes",
+    "access-control-allow-origin": "*",
+    "cache-control": "private, max-age=3600",
+    "connection": "keep-alive",
+    "content-length": "4",
+    "content-range": "bytes 0-3/13",
+    "content-type": "video/mp4",
+    "date": "Sat, 05 Dec 2026 08:17:16 GMT",
+    "keep-alive": "timeout=5"
+  },
+  "bodyBase64": "QUFBQQ=="
+}

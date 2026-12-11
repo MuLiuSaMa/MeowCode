@@ -1,0 +1,52 @@
+{
+  "name": "skills.description-and-body-normalization",
+  "steps": [
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:24.000Z"
+      ],
+      "ret": "{\"written\":true,\"revision\":1}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"desc-norm\",\"description\":\"多行 描述 带 空白\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm run --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\desc-norm\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:25.000Z"
+      ],
+      "ret": "{\"written\":true,\"revision\":1}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"desc-split\",\"description\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa�…\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm run --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\desc-split\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"name\":\"desc-norm\",\"description\":\"多行 描述 带 空白\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm run --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\desc-norm\\\\SKILL.md\"},{\"name\":\"desc-split\",\"description\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa�…\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm run --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\desc-split\\\\SKILL.md\"}]",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/skills/desc-norm/SKILL.md": {
+      "utf8": "---\nname: desc-norm\ndescription: 多行 描述 带 空白\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n  pnpm run --flag\n"
+    },
+    "workspace/.meowcode/learning/skills/desc-split/SKILL.md": {
+      "utf8": "---\nname: desc-split\ndescription: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa�…\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm run --flag\n"
+    }
+  }
+}

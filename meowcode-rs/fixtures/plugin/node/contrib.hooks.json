@@ -1,0 +1,180 @@
+{
+  "steps": [
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addHook",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addHook",
+      "ok": false,
+      "error": "plugin \"p2\" did not declare the \"hooks\" permission"
+    },
+    {
+      "op": "addHook",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addHook",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addHook",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "hookEventsOf",
+      "ok": true,
+      "value": [
+        "tool_call",
+        "session_start"
+      ]
+    },
+    {
+      "op": "hookEventsOf",
+      "ok": true,
+      "value": []
+    },
+    {
+      "op": "hookEventsOf",
+      "ok": true,
+      "value": [
+        "tool_call",
+        "turn_end"
+      ]
+    },
+    {
+      "op": "hookHandlers",
+      "ok": true,
+      "value": [
+        "p1",
+        "p3"
+      ]
+    },
+    {
+      "op": "hookHandlers",
+      "ok": true,
+      "value": [
+        "p3"
+      ]
+    },
+    {
+      "op": "hookHandlers",
+      "ok": true,
+      "value": []
+    },
+    {
+      "op": "listDescriptors",
+      "ok": true,
+      "value": [
+        {
+          "id": "p1",
+          "path": "<root>/plugins/p1.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "hooks"
+            ]
+          },
+          "hookEvents": [
+            "tool_call",
+            "session_start"
+          ]
+        },
+        {
+          "id": "p2",
+          "path": "<root>/plugins/p2.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p2",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": []
+          }
+        },
+        {
+          "id": "p3",
+          "path": "<root>/plugins/p3.ts",
+          "source": "user",
+          "enabled": true,
+          "hookEvents": [
+            "tool_call",
+            "turn_end"
+          ]
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "descriptors": [
+      {
+        "id": "p1",
+        "path": "<root>/plugins/p1.ts",
+        "source": "user",
+        "enabled": true,
+        "version": "1.0.0",
+        "manifest": {
+          "id": "p1",
+          "version": "1.0.0",
+          "apiVersion": 2,
+          "permissions": [
+            "hooks"
+          ]
+        },
+        "hookEvents": [
+          "tool_call",
+          "session_start"
+        ]
+      },
+      {
+        "id": "p2",
+        "path": "<root>/plugins/p2.ts",
+        "source": "user",
+        "enabled": true,
+        "version": "1.0.0",
+        "manifest": {
+          "id": "p2",
+          "version": "1.0.0",
+          "apiVersion": 2,
+          "permissions": []
+        }
+      },
+      {
+        "id": "p3",
+        "path": "<root>/plugins/p3.ts",
+        "source": "user",
+        "enabled": true,
+        "hookEvents": [
+          "tool_call",
+          "turn_end"
+        ]
+      }
+    ],
+    "commands": []
+  }
+}

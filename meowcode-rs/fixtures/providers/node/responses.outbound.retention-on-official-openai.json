@@ -1,0 +1,67 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    }
+  },
+  "request": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": "hi"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "a",
+        "description": "a 的说明",
+        "parameters": {
+          "type": "object"
+        }
+      }
+    ],
+    "stream": true,
+    "store": false,
+    "prompt_cache_key": "affinity-1",
+    "prompt_cache_retention": "24h"
+  },
+  "requests": [
+    {
+      "model": "gpt-5",
+      "input": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "name": "a",
+          "description": "a 的说明",
+          "parameters": {
+            "type": "object"
+          }
+        }
+      ],
+      "stream": true,
+      "store": false,
+      "prompt_cache_key": "affinity-1",
+      "prompt_cache_retention": "24h"
+    }
+  ],
+  "urls": [
+    "https://api.openai.com/v1/responses"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "x-session-id": "affinity-1",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

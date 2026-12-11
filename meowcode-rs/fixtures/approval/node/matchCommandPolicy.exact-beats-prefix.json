@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"action\":\"allow\",\"rule\":{\"id\":\"allow-exact\",\"action\":\"allow\",\"match\":{\"kind\":\"command-exact\",\"value\":\"npm test\"}}}",
+  "throws": false
+}

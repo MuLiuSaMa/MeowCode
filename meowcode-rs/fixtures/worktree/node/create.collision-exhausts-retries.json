@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "error": {
+        "code": "git_failed",
+        "message": "Could not create a git worktree (path or branch kept colliding).",
+        "detail": "Preparing worktree (new branch 'meowcode/<id>')\nfatal: could not create leading directories of '.git/worktrees/<id>': Not a directory"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "cwd": "repo",
+      "args": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "code": 0,
+      "stdout": "worktree <root>/repo\nHEAD 6120bb8a83769f6d6358794148f4d3b1159b4d11\nbranch refs/heads/main\n\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "branch",
+        "--list",
+        "--format=%(refname:short)"
+      ],
+      "code": 0,
+      "stdout": "main\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "code": 0,
+      "stdout": ""
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/meowcode-backup/"
+      ],
+      "code": 0,
+      "stdout": ""
+    }
+  ],
+  "tree": []
+}

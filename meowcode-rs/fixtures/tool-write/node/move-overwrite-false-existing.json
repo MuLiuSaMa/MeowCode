@@ -1,0 +1,15 @@
+{
+  "name": "move-overwrite-false-existing",
+  "tool": "move_file",
+  "result": {
+    "output": "b.txt already exists; pass overwrite=true to replace it.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QQo=",
+      "b.txt": "Qgo="
+    }
+  }
+}

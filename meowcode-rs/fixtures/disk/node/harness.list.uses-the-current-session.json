@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "workspace": "<root>/session-workspace",
+    "architectures": [
+      {
+        "id": "standard",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "minimal",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "complex",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "custom-1",
+        "name": "来自会话",
+        "builtin": false
+      }
+    ]
+  },
+  "tree": {
+    "session-workspace/.meowcode/harness/custom-1.json": "{\"metadata\":{\"name\":\"来自会话\"}}"
+  }
+}

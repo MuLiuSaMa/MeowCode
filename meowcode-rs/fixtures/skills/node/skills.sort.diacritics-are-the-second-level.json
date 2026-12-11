@@ -1,0 +1,52 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"s1\",\"name\":\"resume\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"s5\",\"name\":\"RESUME\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"s4\",\"name\":\"Resumé\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"s3\",\"name\":\"reśume\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"s2\",\"name\":\"résumé\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"s7\",\"name\":\"uber\",\"description\":\"d\",\"source\":\"project\"},{\"id\":\"s6\",\"name\":\"über\",\"description\":\"d\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "s1",
+        "name": "resume",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "s5",
+        "name": "RESUME",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "s4",
+        "name": "Resumé",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "s3",
+        "name": "reśume",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "s2",
+        "name": "résumé",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "s7",
+        "name": "uber",
+        "description": "d",
+        "source": "project"
+      },
+      {
+        "id": "s6",
+        "name": "über",
+        "description": "d",
+        "source": "project"
+      }
+    ]
+  }
+}

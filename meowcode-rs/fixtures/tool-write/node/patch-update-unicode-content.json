@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-unicode-content",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "5rGJ5a2XCuesrOS6jOihjAo="
+    }
+  }
+}

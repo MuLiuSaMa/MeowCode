@@ -1,0 +1,6 @@
+{
+  "kind": "auth",
+  "headers": {
+    "api-key": "sk-test"
+  }
+}

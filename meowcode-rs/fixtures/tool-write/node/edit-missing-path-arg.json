@@ -1,0 +1,12 @@
+{
+  "name": "edit-missing-path-arg",
+  "tool": "edit_file",
+  "result": {
+    "output": "undefined not found.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

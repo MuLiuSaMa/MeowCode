@@ -1,0 +1,925 @@
+{
+  "standard": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "main",
+        "type": "agent",
+        "data": {
+          "id": "main",
+          "name": "标准 Agent",
+          "description": "根 AgentRuntime（标准档）：薄循环 + 厚宿主；负责会话、审批、工具调度与子 Agent 编排"
+        },
+        "position": {
+          "x": 40,
+          "y": 480
+        }
+      },
+      {
+        "id": "general",
+        "type": "role",
+        "data": {
+          "id": "general",
+          "name": "通用",
+          "description": "自包含任务全权处理：可编辑文件、运行命令，也承载 MCP / 浏览器工具",
+          "role": "general"
+        },
+        "position": {
+          "x": 400,
+          "y": 20
+        }
+      },
+      {
+        "id": "explore",
+        "type": "role",
+        "data": {
+          "id": "explore",
+          "name": "探索",
+          "description": "只读检索与探索，成本最低；批量搜索、读文件后只回传结论与路径",
+          "role": "explore"
+        },
+        "position": {
+          "x": 400,
+          "y": 130
+        }
+      },
+      {
+        "id": "planner",
+        "type": "role",
+        "data": {
+          "id": "planner",
+          "name": "规划",
+          "description": "只读调研后产出带文件路径的排序工作项，并列出风险与验证方式",
+          "role": "planner"
+        },
+        "position": {
+          "x": 400,
+          "y": 240
+        }
+      },
+      {
+        "id": "T0",
+        "type": "tier",
+        "data": {
+          "id": "T0",
+          "name": "琐碎任务",
+          "description": "无门禁：疑问、机械修改或单条命令；admit 后直接完成并留审计"
+        },
+        "position": {
+          "x": 400,
+          "y": 480
+        }
+      },
+      {
+        "id": "T1",
+        "type": "tier",
+        "data": {
+          "id": "T1",
+          "name": "单车道",
+          "description": "一个聚焦的功能或修复；主 Agent 实现后，独立评审与验证再关门"
+        },
+        "position": {
+          "x": 400,
+          "y": 650
+        }
+      },
+      {
+        "id": "T2",
+        "type": "tier",
+        "data": {
+          "id": "T2",
+          "name": "并行车道",
+          "description": "多个不相交 lane + 依赖 DAG；每条 lane 走完整 G4→G5→G6"
+        },
+        "position": {
+          "x": 400,
+          "y": 820
+        }
+      },
+      {
+        "id": "G4",
+        "type": "gate",
+        "data": {
+          "id": "G4",
+          "name": "实现",
+          "invariant": "宿主观测到真实文件改动；模型自述完成不算通过"
+        },
+        "position": {
+          "x": 760,
+          "y": 480
+        }
+      },
+      {
+        "id": "G5",
+        "type": "gate",
+        "data": {
+          "id": "G5",
+          "name": "独立评审",
+          "invariant": "评审完成且无 critical findings；关账者必须独立于实现者",
+          "onFail": "loop-to:G4"
+        },
+        "position": {
+          "x": 760,
+          "y": 650
+        }
+      },
+      {
+        "id": "G6",
+        "type": "gate",
+        "data": {
+          "id": "G6",
+          "name": "验证",
+          "invariant": "验证命令真实执行且全部退出码 0；未运行或失败即不通过",
+          "onFail": "loop-to:G4"
+        },
+        "position": {
+          "x": 760,
+          "y": 820
+        }
+      },
+      {
+        "id": "implementer",
+        "type": "role",
+        "data": {
+          "id": "implementer",
+          "name": "实现",
+          "description": "按 TDD 实现一个 lane：先写失败测试，再改代码通过；报告前必须真实运行验证，只改所属路径",
+          "role": "implementer"
+        },
+        "position": {
+          "x": 1120,
+          "y": 480
+        }
+      },
+      {
+        "id": "reviewer",
+        "type": "role",
+        "data": {
+          "id": "reviewer",
+          "name": "评审",
+          "description": "独立评审改动的正确性、边界、安全与一致性；输出 severity + file:line 的 findings，有关键问题必须打回",
+          "role": "reviewer"
+        },
+        "position": {
+          "x": 1120,
+          "y": 650
+        }
+      },
+      {
+        "id": "verifier",
+        "type": "role",
+        "data": {
+          "id": "verifier",
+          "name": "验证",
+          "description": "真实执行验证命令，逐条报告退出码与决定性输出；不能改文件或弱化测试，失败即门禁失败",
+          "role": "verifier"
+        },
+        "position": {
+          "x": 1120,
+          "y": 820
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "main-general",
+        "source": "main",
+        "target": "general",
+        "type": "agent-role"
+      },
+      {
+        "id": "main-explore",
+        "source": "main",
+        "target": "explore",
+        "type": "agent-role"
+      },
+      {
+        "id": "main-planner",
+        "source": "main",
+        "target": "planner",
+        "type": "agent-role"
+      },
+      {
+        "id": "main-T0",
+        "source": "main",
+        "target": "T0",
+        "type": "agent-tier"
+      },
+      {
+        "id": "main-T1",
+        "source": "main",
+        "target": "T1",
+        "type": "agent-tier"
+      },
+      {
+        "id": "main-T2",
+        "source": "main",
+        "target": "T2",
+        "type": "agent-tier"
+      },
+      {
+        "id": "T1-G4",
+        "source": "T1",
+        "target": "G4",
+        "type": "tier-gate",
+        "order": 1
+      },
+      {
+        "id": "T1-G5",
+        "source": "T1",
+        "target": "G5",
+        "type": "tier-gate",
+        "order": 2
+      },
+      {
+        "id": "T1-G6",
+        "source": "T1",
+        "target": "G6",
+        "type": "tier-gate",
+        "order": 3
+      },
+      {
+        "id": "T2-G4",
+        "source": "T2",
+        "target": "G4",
+        "type": "tier-gate",
+        "order": 1
+      },
+      {
+        "id": "T2-G5",
+        "source": "T2",
+        "target": "G5",
+        "type": "tier-gate",
+        "order": 2
+      },
+      {
+        "id": "T2-G6",
+        "source": "T2",
+        "target": "G6",
+        "type": "tier-gate",
+        "order": 3
+      },
+      {
+        "id": "G4-implementer",
+        "source": "G4",
+        "target": "implementer",
+        "type": "gate-role"
+      },
+      {
+        "id": "G5-reviewer",
+        "source": "G5",
+        "target": "reviewer",
+        "type": "gate-role"
+      },
+      {
+        "id": "G6-verifier",
+        "source": "G6",
+        "target": "verifier",
+        "type": "gate-role"
+      }
+    ],
+    "metadata": {
+      "description": "MeowCode 内置标准 Agent 架构：完整拓扑（子 Agent + T0/T1/T2 门禁；T1/T2 经 G4→G5→G6）"
+    }
+  },
+  "minimal": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "main",
+        "type": "agent",
+        "data": {
+          "id": "main",
+          "name": "极简 Agent",
+          "description": "根 AgentRuntime（极简档）：只有 read_file / run_command；子 Agent 仅通用 / Explore，无门禁"
+        },
+        "position": {
+          "x": 40,
+          "y": 180
+        }
+      },
+      {
+        "id": "general",
+        "type": "role",
+        "data": {
+          "id": "general",
+          "name": "通用",
+          "description": "自包含任务：用命令行读写文件，也承载 MCP / 浏览器工具",
+          "role": "general"
+        },
+        "position": {
+          "x": 400,
+          "y": 100
+        }
+      },
+      {
+        "id": "explore",
+        "type": "role",
+        "data": {
+          "id": "explore",
+          "name": "探索",
+          "description": "只读检索与探索，成本最低；批量搜索、读文件后只回传结论与路径",
+          "role": "explore"
+        },
+        "position": {
+          "x": 400,
+          "y": 230
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "main-general",
+        "source": "main",
+        "target": "general",
+        "type": "agent-role"
+      },
+      {
+        "id": "main-explore",
+        "source": "main",
+        "target": "explore",
+        "type": "agent-role"
+      }
+    ],
+    "metadata": {
+      "description": "MeowCode 内置极简 Agent 架构：两个工具（read_file / run_command），无门禁，只有通用 / Explore 两个子 Agent"
+    }
+  },
+  "complex": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "main",
+        "type": "agent",
+        "data": {
+          "id": "main",
+          "name": "复杂 Agent",
+          "description": "根 AgentRuntime（复杂档）：先规划，再并行实现，逐关独立评审与验证"
+        },
+        "position": {
+          "x": 40,
+          "y": 1000
+        }
+      },
+      {
+        "id": "general",
+        "type": "role",
+        "data": {
+          "id": "general",
+          "name": "通用",
+          "description": "自包含任务全权处理：可编辑文件、运行命令，也承载 MCP / 浏览器工具",
+          "role": "general"
+        },
+        "position": {
+          "x": 400,
+          "y": 40
+        }
+      },
+      {
+        "id": "explore",
+        "type": "role",
+        "data": {
+          "id": "explore",
+          "name": "探索",
+          "description": "只读检索与探索，成本最低；批量搜索、读文件后只回传结论与路径",
+          "role": "explore"
+        },
+        "position": {
+          "x": 400,
+          "y": 160
+        }
+      },
+      {
+        "id": "T0",
+        "type": "tier",
+        "data": {
+          "id": "T0",
+          "name": "琐碎任务",
+          "description": "无门禁：疑问、机械修改或单条命令；admit 后直接完成并留审计"
+        },
+        "position": {
+          "x": 400,
+          "y": 560
+        }
+      },
+      {
+        "id": "T1",
+        "type": "tier",
+        "data": {
+          "id": "T1",
+          "name": "单车道",
+          "description": "一个聚焦的功能或修复；主 Agent 实现后，独立评审与验证再关门"
+        },
+        "position": {
+          "x": 400,
+          "y": 760
+        }
+      },
+      {
+        "id": "T2",
+        "type": "tier",
+        "data": {
+          "id": "T2",
+          "name": "并行车道",
+          "description": "多个不相交 lane + 依赖 DAG；每条 lane 走完整 G4→G5→G6"
+        },
+        "position": {
+          "x": 400,
+          "y": 960
+        }
+      },
+      {
+        "id": "G0",
+        "type": "gate",
+        "data": {
+          "id": "G0",
+          "name": "基线",
+          "invariant": "未改动的仓库先跑通既有检查，拿到基线；跑不通就不许开工"
+        },
+        "position": {
+          "x": 760,
+          "y": 520
+        }
+      },
+      {
+        "id": "G1",
+        "type": "gate",
+        "data": {
+          "id": "G1",
+          "name": "规划",
+          "invariant": "工作项带文件路径与验证方式；关键设计分叉必须先定，不许边做边改"
+        },
+        "position": {
+          "x": 760,
+          "y": 640
+        }
+      },
+      {
+        "id": "G2",
+        "type": "gate",
+        "data": {
+          "id": "G2",
+          "name": "范围",
+          "invariant": "改动边界写死：可改路径、不可碰的契约、明确不做的部分"
+        },
+        "position": {
+          "x": 760,
+          "y": 760
+        }
+      },
+      {
+        "id": "G3.5",
+        "type": "gate",
+        "data": {
+          "id": "G3.5",
+          "name": "深挖锁定",
+          "invariant": "计划依赖的假设逐条证实/证伪，未解未知不许进入实现"
+        },
+        "position": {
+          "x": 760,
+          "y": 880
+        }
+      },
+      {
+        "id": "G4",
+        "type": "gate",
+        "data": {
+          "id": "G4",
+          "name": "实现",
+          "invariant": "宿主观测到真实文件改动；模型自述完成不算通过"
+        },
+        "position": {
+          "x": 760,
+          "y": 1000
+        }
+      },
+      {
+        "id": "G5",
+        "type": "gate",
+        "data": {
+          "id": "G5",
+          "name": "评审",
+          "invariant": "评审完成且无 critical findings；关账者必须独立于实现者",
+          "onFail": "loop-to:G4"
+        },
+        "position": {
+          "x": 760,
+          "y": 1120
+        }
+      },
+      {
+        "id": "G6",
+        "type": "gate",
+        "data": {
+          "id": "G6",
+          "name": "独立复验",
+          "invariant": "没参与实现的角色自己跑检查，退出码全 0；未运行即不通过",
+          "onFail": "loop-to:G4"
+        },
+        "position": {
+          "x": 760,
+          "y": 1240
+        }
+      },
+      {
+        "id": "G7",
+        "type": "gate",
+        "data": {
+          "id": "G7",
+          "name": "终审",
+          "invariant": "default-FAIL：每条结论都靠亲手打开的证据翻成 PASS，含糊即 FAIL",
+          "onFail": "loop-to:G4"
+        },
+        "position": {
+          "x": 760,
+          "y": 1360
+        }
+      },
+      {
+        "id": "sweep",
+        "type": "gate",
+        "data": {
+          "id": "sweep",
+          "name": "收敛清扫",
+          "invariant": "同改动的调用方/兄弟模块一起看，没有漏改的调用点与残留死代码",
+          "onFail": "loop-to:G4"
+        },
+        "position": {
+          "x": 760,
+          "y": 1480
+        }
+      },
+      {
+        "id": "goal-check",
+        "type": "gate",
+        "data": {
+          "id": "goal-check",
+          "name": "目标核对",
+          "invariant": "用户每条诉求逐条对证据，未验证即未达成"
+        },
+        "position": {
+          "x": 760,
+          "y": 1600
+        }
+      },
+      {
+        "id": "verifier",
+        "type": "role",
+        "data": {
+          "id": "verifier",
+          "name": "验证",
+          "description": "先跑既有检查拿基线，再报告退出码（G0 基线）",
+          "role": "verifier"
+        },
+        "position": {
+          "x": 1120,
+          "y": 520
+        }
+      },
+      {
+        "id": "planner",
+        "type": "role",
+        "data": {
+          "id": "planner",
+          "name": "规划",
+          "description": "只读调研后产出带文件路径的排序工作项（G1 规划）",
+          "role": "planner"
+        },
+        "position": {
+          "x": 1120,
+          "y": 640
+        }
+      },
+      {
+        "id": "scoper",
+        "type": "role",
+        "data": {
+          "id": "scoper",
+          "name": "范围界定",
+          "description": "写死改动边界：可改路径、不可碰的契约、明确不做的部分（G2 范围）",
+          "role": "scoper"
+        },
+        "position": {
+          "x": 1120,
+          "y": 760
+        }
+      },
+      {
+        "id": "depth-prober",
+        "type": "role",
+        "data": {
+          "id": "depth-prober",
+          "name": "深挖",
+          "description": "把计划依赖的假设逐条证实或证伪，未解未知不许进入实现（G3.5 深挖锁定）",
+          "role": "depth-prober"
+        },
+        "position": {
+          "x": 1120,
+          "y": 880
+        }
+      },
+      {
+        "id": "implementer",
+        "type": "role",
+        "data": {
+          "id": "implementer",
+          "name": "实现",
+          "description": "按 TDD 实现一个 lane：先写失败测试，再改代码通过（G4 实现）",
+          "role": "implementer"
+        },
+        "position": {
+          "x": 1120,
+          "y": 1000
+        }
+      },
+      {
+        "id": "reviewer",
+        "type": "role",
+        "data": {
+          "id": "reviewer",
+          "name": "评审",
+          "description": "独立评审正确性、边界、安全与一致性，输出 severity + file:line（G5 评审）",
+          "role": "reviewer"
+        },
+        "position": {
+          "x": 1120,
+          "y": 1120
+        }
+      },
+      {
+        "id": "fresh-verifier",
+        "type": "role",
+        "data": {
+          "id": "fresh-verifier",
+          "name": "独立复验",
+          "description": "没参与实现的人自己复跑全部检查，只认退出码（G6 独立复验）",
+          "role": "fresh-verifier"
+        },
+        "position": {
+          "x": 1120,
+          "y": 1240
+        }
+      },
+      {
+        "id": "juror",
+        "type": "role",
+        "data": {
+          "id": "juror",
+          "name": "终审",
+          "description": "default-FAIL 终审：每条结论都要亲手打开证据才翻 PASS（G7 终审）",
+          "role": "juror"
+        },
+        "position": {
+          "x": 1120,
+          "y": 1360
+        }
+      },
+      {
+        "id": "sweeper",
+        "type": "role",
+        "data": {
+          "id": "sweeper",
+          "name": "收敛清扫",
+          "description": "清扫调用方与兄弟模块：漏改的调用点、半截重命名、残留死代码（sweep 收敛）",
+          "role": "sweeper"
+        },
+        "position": {
+          "x": 1120,
+          "y": 1480
+        }
+      },
+      {
+        "id": "goal-checker",
+        "type": "role",
+        "data": {
+          "id": "goal-checker",
+          "name": "目标核对",
+          "description": "把用户原始诉求逐条对证据，未验证即未达成（goal-check 目标核对）",
+          "role": "goal-checker"
+        },
+        "position": {
+          "x": 1120,
+          "y": 1600
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "main-general",
+        "source": "main",
+        "target": "general",
+        "type": "agent-role"
+      },
+      {
+        "id": "main-explore",
+        "source": "main",
+        "target": "explore",
+        "type": "agent-role"
+      },
+      {
+        "id": "main-T0",
+        "source": "main",
+        "target": "T0",
+        "type": "agent-tier"
+      },
+      {
+        "id": "main-T1",
+        "source": "main",
+        "target": "T1",
+        "type": "agent-tier"
+      },
+      {
+        "id": "main-T2",
+        "source": "main",
+        "target": "T2",
+        "type": "agent-tier"
+      },
+      {
+        "id": "T1-G0",
+        "source": "T1",
+        "target": "G0",
+        "type": "tier-gate",
+        "order": 1
+      },
+      {
+        "id": "T1-G4",
+        "source": "T1",
+        "target": "G4",
+        "type": "tier-gate",
+        "order": 2
+      },
+      {
+        "id": "T1-G5",
+        "source": "T1",
+        "target": "G5",
+        "type": "tier-gate",
+        "order": 3
+      },
+      {
+        "id": "T1-G6",
+        "source": "T1",
+        "target": "G6",
+        "type": "tier-gate",
+        "order": 4
+      },
+      {
+        "id": "T1-goal-check",
+        "source": "T1",
+        "target": "goal-check",
+        "type": "tier-gate",
+        "order": 5
+      },
+      {
+        "id": "T2-G0",
+        "source": "T2",
+        "target": "G0",
+        "type": "tier-gate",
+        "order": 1
+      },
+      {
+        "id": "T2-G1",
+        "source": "T2",
+        "target": "G1",
+        "type": "tier-gate",
+        "order": 2
+      },
+      {
+        "id": "T2-G2",
+        "source": "T2",
+        "target": "G2",
+        "type": "tier-gate",
+        "order": 3
+      },
+      {
+        "id": "T2-G3.5",
+        "source": "T2",
+        "target": "G3.5",
+        "type": "tier-gate",
+        "order": 4
+      },
+      {
+        "id": "T2-G4",
+        "source": "T2",
+        "target": "G4",
+        "type": "tier-gate",
+        "order": 5
+      },
+      {
+        "id": "T2-G5",
+        "source": "T2",
+        "target": "G5",
+        "type": "tier-gate",
+        "order": 6
+      },
+      {
+        "id": "T2-G6",
+        "source": "T2",
+        "target": "G6",
+        "type": "tier-gate",
+        "order": 7
+      },
+      {
+        "id": "T2-G7",
+        "source": "T2",
+        "target": "G7",
+        "type": "tier-gate",
+        "order": 8
+      },
+      {
+        "id": "T2-sweep",
+        "source": "T2",
+        "target": "sweep",
+        "type": "tier-gate",
+        "order": 9
+      },
+      {
+        "id": "T2-goal-check",
+        "source": "T2",
+        "target": "goal-check",
+        "type": "tier-gate",
+        "order": 10
+      },
+      {
+        "id": "G0-verifier",
+        "source": "G0",
+        "target": "verifier",
+        "type": "gate-role"
+      },
+      {
+        "id": "G1-planner",
+        "source": "G1",
+        "target": "planner",
+        "type": "gate-role"
+      },
+      {
+        "id": "G2-scoper",
+        "source": "G2",
+        "target": "scoper",
+        "type": "gate-role"
+      },
+      {
+        "id": "G3.5-depth-prober",
+        "source": "G3.5",
+        "target": "depth-prober",
+        "type": "gate-role"
+      },
+      {
+        "id": "G4-implementer",
+        "source": "G4",
+        "target": "implementer",
+        "type": "gate-role"
+      },
+      {
+        "id": "G5-reviewer",
+        "source": "G5",
+        "target": "reviewer",
+        "type": "gate-role"
+      },
+      {
+        "id": "G6-fresh-verifier",
+        "source": "G6",
+        "target": "fresh-verifier",
+        "type": "gate-role"
+      },
+      {
+        "id": "G7-juror",
+        "source": "G7",
+        "target": "juror",
+        "type": "gate-role"
+      },
+      {
+        "id": "sweep-sweeper",
+        "source": "sweep",
+        "target": "sweeper",
+        "type": "gate-role"
+      },
+      {
+        "id": "goal-check-goal-checker",
+        "source": "goal-check",
+        "target": "goal-checker",
+        "type": "gate-role"
+      },
+      {
+        "id": "planner-implementer",
+        "source": "planner",
+        "target": "implementer",
+        "type": "role-delegation"
+      },
+      {
+        "id": "reviewer-implementer",
+        "source": "reviewer",
+        "target": "implementer",
+        "type": "role-delegation"
+      },
+      {
+        "id": "juror-implementer",
+        "source": "juror",
+        "target": "implementer",
+        "type": "role-delegation"
+      }
+    ],
+    "metadata": {
+      "description": "MeowCode 内置复杂 Agent 架构：T1 走 G0→G4→G5→G6→goal-check，T2 走 G0→G1→G2→G3.5→G4→G5→G6→G7→sweep→goal-check"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-no-trailing-newline",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QUxQSEEKYmV0YQ=="
+    }
+  }
+}

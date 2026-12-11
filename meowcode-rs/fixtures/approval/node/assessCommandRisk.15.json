@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"recursive_delete\",\"privilege_escalation\"],\"reasons\":[\"递归删除磁盘根目录或系统目录\",\"会尝试提权\",\"会递归删除工作区外的路径\"]}",
+  "throws": false
+}

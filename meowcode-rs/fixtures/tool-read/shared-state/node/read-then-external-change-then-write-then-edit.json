@@ -1,0 +1,23 @@
+{
+  "name": "read-then-external-change-then-write-then-edit",
+  "calls": [
+    {
+      "tool": "read_file",
+      "ok": true,
+      "output": "1: alpha\n2: beta\n3: gamma\n4: delta\n5: "
+    },
+    {
+      "tool": "write_file",
+      "ok": true,
+      "output": "Wrote a.txt (14 bytes)\nFile is up to date; no need to re-read."
+    },
+    {
+      "tool": "edit_file",
+      "ok": true,
+      "output": "Edited a.txt\n--- a/a.txt\n+++ b/a.txt\n  one\n- two\n+ TWO\n  three\nFile is up to date; no need to re-read."
+    }
+  ],
+  "files": {
+    "a.txt": "b25lClRXTwp0aHJlZQo="
+  }
+}

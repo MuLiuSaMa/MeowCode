@@ -1,0 +1,598 @@
+{
+  "token": "disk-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "memory.list.empty",
+      "method": "GET",
+      "path": "/memory",
+      "tree": {}
+    },
+    {
+      "name": "memory.list.both-scopes",
+      "method": "GET",
+      "path": "/memory",
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "# 记忆索引\n\n- [user-pref](user-pref.md) — 用户偏好\n- [dup](dup.md) — 第一次出现\n- [dup](dup.md) — 同名重复行",
+        ".meowcode/memory/user-pref.md": "---\ndescription: 来自文件\ncreated: 2026-01-02\ntype: user\n---\n正文",
+        ".meowcode/memory/orphan.md": "没有 frontmatter 的手工文件",
+        "workspace/.meowcode/memory/MEMORY.md": "- [proj-note](proj-note.md) — 项目笔记",
+        "workspace/.meowcode/memory/proj-note.md": "---\ndescription: 项目笔记\n---\n"
+      }
+    },
+    {
+      "name": "memory.list.skips-invalid-names-and-the-index-itself",
+      "method": "GET",
+      "path": "/memory",
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "- [ok](ok.md) — 有效",
+        ".meowcode/memory/ok.md": "---\ndescription: 有效\n---\n",
+        ".meowcode/memory/memory.md": "不该出现",
+        ".meowcode/memory/Bad Name.md": "不该出现",
+        ".meowcode/memory/notes.txt": "不该出现"
+      }
+    },
+    {
+      "name": "memory.list.cwd-selects-the-project-layer",
+      "method": "GET",
+      "path": "/memory",
+      "query": {
+        "cwd": "<root>/other-workspace"
+      },
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "- [shared](shared.md) — user 层",
+        ".meowcode/memory/shared.md": "---\ndescription: user 层\n---\n",
+        "workspace/.meowcode/memory/MEMORY.md": "- [default-ws](default-ws.md) — 默认工作区",
+        "workspace/.meowcode/memory/default-ws.md": "---\ndescription: 默认工作区\n---\n",
+        "other-workspace/.meowcode/memory/MEMORY.md": "- [other-ws](other-ws.md) — 另一个工作区",
+        "other-workspace/.meowcode/memory/other-ws.md": "---\ndescription: 另一个工作区\n---\n"
+      }
+    },
+    {
+      "name": "memory.file.read",
+      "method": "GET",
+      "path": "/memory/file",
+      "query": {
+        "scope": "user",
+        "name": "note"
+      },
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "- [note](note.md) — 索引里的描述",
+        ".meowcode/memory/note.md": "---\ndescription: \"带引号的描述\"\ntype: feedback\ncreated: 2026-03-04\n---\n正文\n"
+      }
+    },
+    {
+      "name": "memory.file.read.missing",
+      "method": "GET",
+      "path": "/memory/file",
+      "query": {
+        "scope": "project",
+        "name": "nope"
+      },
+      "tree": {
+        "workspace/.meowcode/memory/MEMORY.md": "- [other](other.md) — 别的"
+      }
+    },
+    {
+      "name": "memory.file.read.invalid-scope",
+      "method": "GET",
+      "path": "/memory/file",
+      "query": {
+        "scope": "team",
+        "name": "note"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.read.invalid-name",
+      "method": "GET",
+      "path": "/memory/file",
+      "query": {
+        "scope": "user",
+        "name": "Bad Name"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.read.missing-name",
+      "method": "GET",
+      "path": "/memory/file",
+      "query": {
+        "scope": "user"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.creates-file-and-index",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "fresh",
+        "content": "---\ndescription: 新条目\ncreated: 2026-05-06\n---\n正文"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.replaces-existing-index-entry",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "note",
+        "content": "---\ndescription: 改过了\n---\n正文\n"
+      },
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "- [note](note.md) — 旧描述\n- [keep](keep.md) — 保留",
+        ".meowcode/memory/note.md": "---\ndescription: 旧描述\n---\n",
+        ".meowcode/memory/keep.md": "---\ndescription: 保留\n---\n"
+      }
+    },
+    {
+      "name": "memory.file.write.dedupes-repeated-index-lines",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "dup",
+        "content": "---\ndescription: 唯一一行\n---\n"
+      },
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "- [dup](dup.md) — 第一行\n- [dup](dup.md) — 第二行\n- [dup](dup.md) — 第三行"
+      }
+    },
+    {
+      "name": "memory.file.write.preserves-non-entry-lines",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "added",
+        "content": "---\ndescription: 新增\n---\n"
+      },
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "# 标题\n\n- [a](a.md) — 甲\n\n结尾说明\n"
+      }
+    },
+    {
+      "name": "memory.file.write.no-frontmatter-has-no-description",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "project",
+        "name": "plain",
+        "content": "只有正文，没有 frontmatter"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.folds-description-whitespace",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "folded",
+        "content": "---\ndescription: 第一段\t第二段   第三段\n---\n"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.caps-description-at-200-units",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "long",
+        "content": "---\ndescription: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n---\n"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.unknown-type-is-dropped",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "typed",
+        "content": "---\ndescription: d\ntype: nonsense\n---\n"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.appends-trailing-newline",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "nonewline",
+        "content": "---\ndescription: d\n---\n没有结尾换行"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.invalid-scope",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "team",
+        "name": "note",
+        "content": "x"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.invalid-name",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "user",
+        "name": "Bad Name",
+        "content": "x"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.write.body-cwd-selects-the-project-layer",
+      "method": "PUT",
+      "path": "/memory/file",
+      "body": {
+        "scope": "project",
+        "name": "via-body",
+        "content": "---\ndescription: 通过 body 指定 cwd\n---\n",
+        "cwd": "<root>/other-workspace"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.file.delete.removes-file-and-index-line",
+      "method": "DELETE",
+      "path": "/memory/file",
+      "query": {
+        "scope": "user",
+        "name": "gone"
+      },
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "- [gone](gone.md) — 要删的\n- [stay](stay.md) — 留下",
+        ".meowcode/memory/gone.md": "---\ndescription: 要删的\n---\n",
+        ".meowcode/memory/stay.md": "---\ndescription: 留下\n---\n"
+      }
+    },
+    {
+      "name": "memory.file.delete.missing",
+      "method": "DELETE",
+      "path": "/memory/file",
+      "query": {
+        "scope": "user",
+        "name": "nope"
+      },
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "- [other](other.md) — 别的"
+      }
+    },
+    {
+      "name": "memory.file.delete.invalid-name",
+      "method": "DELETE",
+      "path": "/memory/file",
+      "query": {
+        "scope": "user",
+        "name": "memory"
+      },
+      "tree": {}
+    },
+    {
+      "name": "memory.clear.user",
+      "method": "DELETE",
+      "path": "/memory",
+      "query": {
+        "scope": "user"
+      },
+      "tree": {
+        ".meowcode/memory/MEMORY.md": "- [a](a.md) — 甲\n- [b](b.md) — 乙",
+        ".meowcode/memory/a.md": "x",
+        ".meowcode/memory/b.md": "x",
+        ".meowcode/memory/notes.txt": "保留我",
+        ".meowcode/memory/Bad Name.md": "保留我"
+      }
+    },
+    {
+      "name": "memory.clear.project",
+      "method": "DELETE",
+      "path": "/memory",
+      "query": {
+        "scope": "project"
+      },
+      "tree": {
+        "workspace/.meowcode/memory/MEMORY.md": "- [p](p.md) — 项目",
+        "workspace/.meowcode/memory/p.md": "x",
+        ".meowcode/memory/MEMORY.md": "- [u](u.md) — user 层不该被动",
+        ".meowcode/memory/u.md": "x"
+      }
+    },
+    {
+      "name": "memory.clear.invalid-scope",
+      "method": "DELETE",
+      "path": "/memory",
+      "query": {
+        "scope": "all"
+      },
+      "tree": {}
+    },
+    {
+      "name": "rules.list.empty",
+      "method": "GET",
+      "path": "/rules",
+      "tree": {}
+    },
+    {
+      "name": "rules.list.sorted-with-titles",
+      "method": "GET",
+      "path": "/rules",
+      "tree": {
+        "workspace/.meowcode/rules/beta.md": "# Beta 标题\n正文",
+        "workspace/.meowcode/rules/alpha.md": "正文\n## Alpha 次级\n",
+        "workspace/.meowcode/rules/a-b.md": "# 连字符",
+        "workspace/.meowcode/rules/ab.md": "# 无连字符"
+      }
+    },
+    {
+      "name": "rules.list.skips-invalid-names-non-md-and-directories",
+      "method": "GET",
+      "path": "/rules",
+      "tree": {
+        "workspace/.meowcode/rules/ok.md": "# 有效",
+        "workspace/.meowcode/rules/Bad Name.md": "# 跳过",
+        "workspace/.meowcode/rules/notes.txt": "跳过",
+        "workspace/.meowcode/rules/sub.md/inner.md": "# 子目录里的文件"
+      }
+    },
+    {
+      "name": "rules.list.title-falls-back-to-the-file-name",
+      "method": "GET",
+      "path": "/rules",
+      "tree": {
+        "workspace/.meowcode/rules/no-heading.md": "只有正文，没有标题",
+        "workspace/.meowcode/rules/seven-hashes.md": "####### 七个井号不算标题",
+        "workspace/.meowcode/rules/tight.md": "#紧凑不算标题"
+      }
+    },
+    {
+      "name": "rules.list.title-capped-at-120-units",
+      "method": "GET",
+      "path": "/rules",
+      "tree": {
+        "workspace/.meowcode/rules/long.md": "# xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "name": "rules.list.title-keeps-inner-whitespace",
+      "method": "GET",
+      "path": "/rules",
+      "tree": {
+        "workspace/.meowcode/rules/inner.md": "## A  B"
+      }
+    },
+    {
+      "name": "rules.list.cwd-query-wins",
+      "method": "GET",
+      "path": "/rules",
+      "query": {
+        "cwd": "<root>/other-workspace"
+      },
+      "tree": {
+        "workspace/.meowcode/rules/default.md": "# 默认工作区",
+        "other-workspace/.meowcode/rules/other.md": "# 另一个工作区"
+      }
+    },
+    {
+      "name": "rules.list.falls-back-to-the-current-session",
+      "method": "GET",
+      "path": "/rules",
+      "session": {
+        "file": "s1.jsonl",
+        "cwd": "<root>/session-workspace"
+      },
+      "tree": {
+        "workspace/.meowcode/rules/default.md": "# 默认工作区",
+        "session-workspace/.meowcode/rules/from-session.md": "# 来自当前会话"
+      }
+    },
+    {
+      "name": "rules.list.falls-back-to-the-workspace-without-a-session",
+      "method": "GET",
+      "path": "/rules",
+      "tree": {
+        "workspace/.meowcode/rules/default.md": "# 默认工作区"
+      }
+    },
+    {
+      "name": "rules.file.read",
+      "method": "GET",
+      "path": "/rules/file",
+      "query": {
+        "name": "note"
+      },
+      "tree": {
+        "workspace/.meowcode/rules/note.md": "# 标题\n正文\n"
+      }
+    },
+    {
+      "name": "rules.file.read.missing",
+      "method": "GET",
+      "path": "/rules/file",
+      "query": {
+        "name": "nope"
+      },
+      "tree": {
+        "workspace/.meowcode/rules/other.md": "# 别的"
+      }
+    },
+    {
+      "name": "rules.file.read.invalid-name",
+      "method": "GET",
+      "path": "/rules/file",
+      "query": {
+        "name": "Bad Name"
+      },
+      "tree": {}
+    },
+    {
+      "name": "rules.file.read.missing-name",
+      "method": "GET",
+      "path": "/rules/file",
+      "tree": {}
+    },
+    {
+      "name": "rules.file.read.uses-the-current-session",
+      "method": "GET",
+      "path": "/rules/file",
+      "query": {
+        "name": "from-session"
+      },
+      "session": {
+        "file": "s1.jsonl",
+        "cwd": "<root>/session-workspace"
+      },
+      "tree": {
+        "session-workspace/.meowcode/rules/from-session.md": "# 来自当前会话"
+      }
+    },
+    {
+      "name": "rules.junction-escape",
+      "method": "GET",
+      "path": "/rules/file",
+      "query": {
+        "name": "leaked"
+      },
+      "junction": {
+        "link": "workspace/.meowcode/rules",
+        "target": "outside-rules"
+      },
+      "tree": {
+        "outside-rules/leaked.md": "# 不该被读到"
+      }
+    },
+    {
+      "name": "harness.list.builtins-only",
+      "method": "GET",
+      "path": "/harness/list",
+      "query": {
+        "workspace": "<root>/workspace"
+      },
+      "tree": {}
+    },
+    {
+      "name": "harness.list.custom-sorted-numerically",
+      "method": "GET",
+      "path": "/harness/list",
+      "query": {
+        "workspace": "<root>/workspace"
+      },
+      "tree": {
+        "workspace/.meowcode/harness/custom-10.json": "{\"metadata\":{\"name\":\"十\"}}",
+        "workspace/.meowcode/harness/custom-2.json": "{\"metadata\":{\"name\":\"二\"}}",
+        "workspace/.meowcode/harness/custom-1.json": "{\"metadata\":{\"name\":\"一\"}}"
+      }
+    },
+    {
+      "name": "harness.list.skips-builtins-invalid-ids-and-non-json",
+      "method": "GET",
+      "path": "/harness/list",
+      "query": {
+        "workspace": "<root>/workspace"
+      },
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{\"metadata\":{\"name\":\"不该出现\"}}",
+        "workspace/.meowcode/harness/Bad Name.json": "{}",
+        "workspace/.meowcode/harness/notes.txt": "{}",
+        "workspace/.meowcode/harness/ok.json": "{\"metadata\":{\"name\":\"  有效  \"}}"
+      }
+    },
+    {
+      "name": "harness.list.corrupt-files-have-null-names",
+      "method": "GET",
+      "path": "/harness/list",
+      "query": {
+        "workspace": "<root>/workspace"
+      },
+      "tree": {
+        "workspace/.meowcode/harness/broken.json": "not json",
+        "workspace/.meowcode/harness/no-meta.json": "{}",
+        "workspace/.meowcode/harness/blank-name.json": "{\"metadata\":{\"name\":\"   \"}}"
+      }
+    },
+    {
+      "name": "harness.list.uses-the-current-session",
+      "method": "GET",
+      "path": "/harness/list",
+      "session": {
+        "file": "s1.jsonl",
+        "cwd": "<root>/session-workspace"
+      },
+      "tree": {
+        "session-workspace/.meowcode/harness/custom-1.json": "{\"metadata\":{\"name\":\"来自会话\"}}"
+      }
+    },
+    {
+      "name": "harness.list.without-a-session-or-workspace",
+      "method": "GET",
+      "path": "/harness/list",
+      "tree": {}
+    },
+    {
+      "name": "harness.delete.custom",
+      "method": "DELETE",
+      "path": "/harness/architecture",
+      "query": {
+        "workspace": "<root>/workspace",
+        "id": "custom-1"
+      },
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{\"metadata\":{\"name\":\"要删的\"}}",
+        "workspace/.meowcode/harness/custom-2.json": "{\"metadata\":{\"name\":\"留下\"}}"
+      }
+    },
+    {
+      "name": "harness.delete.missing",
+      "method": "DELETE",
+      "path": "/harness/architecture",
+      "query": {
+        "workspace": "<root>/workspace",
+        "id": "custom-9"
+      },
+      "tree": {
+        "workspace/.meowcode/harness/custom-1.json": "{}"
+      }
+    },
+    {
+      "name": "harness.delete.builtin-is-refused",
+      "method": "DELETE",
+      "path": "/harness/architecture",
+      "query": {
+        "workspace": "<root>/workspace",
+        "id": "standard"
+      },
+      "tree": {
+        "workspace/.meowcode/harness/standard.json": "{}"
+      }
+    },
+    {
+      "name": "harness.delete.invalid-id",
+      "method": "DELETE",
+      "path": "/harness/architecture",
+      "query": {
+        "workspace": "<root>/workspace",
+        "id": "Bad Name"
+      },
+      "tree": {}
+    },
+    {
+      "name": "harness.delete.without-a-session-or-workspace",
+      "method": "DELETE",
+      "path": "/harness/architecture",
+      "query": {
+        "id": "custom-1"
+      },
+      "tree": {}
+    }
+  ]
+}

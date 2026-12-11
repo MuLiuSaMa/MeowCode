@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "rules": [
+      {
+        "name": "from-session",
+        "title": "来自当前会话",
+        "size": 20,
+        "mtime": "<mtime>"
+      }
+    ]
+  },
+  "tree": {
+    "session-workspace/.meowcode/rules/from-session.md": "# 来自当前会话",
+    "workspace/.meowcode/rules/default.md": "# 默认工作区"
+  }
+}

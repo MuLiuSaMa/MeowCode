@@ -1,0 +1,331 @@
+{
+  "token": "side-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "session.no-side-session",
+      "request": {
+        "method": "GET",
+        "path": "/side/session"
+      },
+      "seed": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"no_session\",\"message\":\"No side session.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "session.full-projection",
+      "request": {
+        "method": "GET",
+        "path": "/side/session"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-full\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"s1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"approvalMode\":\"default\",\"mode\":\"goal\"}\n{\"type\":\"session_settings\",\"id\":\"s2\",\"parentId\":\"s1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"approvalMode\":\"read-only\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"s2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hello\"}}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"queueId\":\"q2\",\"text\":\"two\"}\n{\"type\":\"turn_end\",\"id\":\"t1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"error\",\"error\":\"boom\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n{\"type\":\"queued_prompt\",\"id\":\"q3e\",\"parentId\":\"q2e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q3\",\"text\":\"three\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"q3r\",\"parentId\":\"q3e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q3\",\"reason\":\"user\"}\n{\"type\":\"queued_prompt\",\"id\":\"q4e\",\"parentId\":\"q3r\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q4\",\"text\":\"four\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"side-full\",\"cwd\":\"<root>/workspace\",\"filePath\":\"<root>/sessions/side/current.jsonl\",\"providerId\":\"\",\"approvalMode\":\"read-only\",\"mode\":\"goal\",\"compacting\":false,\"lastTurn\":{\"status\":\"error\",\"error\":\"boom\"},\"recoveredPrompts\":[{\"id\":\"q1\",\"text\":\"one\"},{\"id\":\"q4\",\"text\":\"four\"}]}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-full\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"s1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"approvalMode\":\"default\",\"mode\":\"goal\"}\n{\"type\":\"session_settings\",\"id\":\"s2\",\"parentId\":\"s1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"approvalMode\":\"read-only\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":\"s2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hello\"}}\n{\"type\":\"turn_start\",\"id\":\"t1\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"queueId\":\"q2\",\"text\":\"two\"}\n{\"type\":\"turn_end\",\"id\":\"t1e\",\"parentId\":\"t1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"turnId\":\"turn-1\",\"status\":\"error\",\"error\":\"boom\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":\"t1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n{\"type\":\"queued_prompt\",\"id\":\"q3e\",\"parentId\":\"q2e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q3\",\"text\":\"three\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"<id>\",\"parentId\":\"q3e\",\"timestamp\":\"<timestamp>\",\"queueId\":\"q3\",\"reason\":\"user\"}\n{\"type\":\"queued_prompt\",\"id\":\"q4e\",\"parentId\":\"q3r\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q4\",\"text\":\"four\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "session.pointer-outside-side",
+      "request": {
+        "method": "GET",
+        "path": "/side/session"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/outside.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"no_session\",\"message\":\"No side session.\"}}",
+        "tree": {
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/outside.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "session.pointer-nested",
+      "request": {
+        "method": "GET",
+        "path": "/side/session"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/sub/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/sub/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"nested\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"no_session\",\"message\":\"No side session.\"}}",
+        "tree": {
+          "sessions/side/sub/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"nested\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/sub/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "session.approval-default-normalizes",
+      "request": {
+        "method": "GET",
+        "path": "/side/session"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-approval\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"s1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"approvalMode\":\"default\",\"mode\":\"plan\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"side-approval\",\"cwd\":\"<root>/workspace\",\"filePath\":\"<root>/sessions/side/current.jsonl\",\"providerId\":\"\",\"approvalMode\":\"ask\",\"mode\":\"plan\",\"compacting\":false,\"lastTurn\":null,\"recoveredPrompts\":[]}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-approval\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"session_settings\",\"id\":\"s1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"approvalMode\":\"default\",\"mode\":\"plan\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "session.provider-fallback",
+      "request": {
+        "method": "GET",
+        "path": "/side/session"
+      },
+      "env": {
+        "MEOWCODE_PROVIDERS": "[{\"id\":\"p1\",\"model\":\"m1\",\"enabled\":false},{\"id\":\"p2\",\"model\":\"m2\"},{\"id\":\"p3\",\"model\":\"m3\",\"enabled\":true}]",
+        "MEOWCODE_PROVIDER_ID": "p1"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-provider\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"id\":\"side-provider\",\"cwd\":\"<root>/workspace\",\"filePath\":\"<root>/sessions/side/current.jsonl\",\"providerId\":\"p2\",\"approvalMode\":\"auto\",\"mode\":\"default\",\"compacting\":false,\"lastTurn\":null,\"recoveredPrompts\":[{\"id\":\"q1\",\"text\":\"one\"}]}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-provider\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "messages.no-side-session",
+      "request": {
+        "method": "GET",
+        "path": "/side/session/messages"
+      },
+      "seed": {},
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"messages\":[],\"compaction\":null,\"compactions\":[]}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "messages.empty-session",
+      "request": {
+        "method": "GET",
+        "path": "/side/session/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-empty\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"messages\":[],\"compaction\":null,\"compactions\":[]}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-empty\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "messages.assets-and-compactions",
+      "request": {
+        "method": "GET",
+        "path": "/side/session/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-messages\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hello\",\"images\":[{\"data\":\"AAAA\"}],\"documents\":[]}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"hi\",\"images\":[],\"documents\":[]}}\n{\"type\":\"compaction_started\",\"id\":\"c1s\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"messageIndex\":2}\n{\"type\":\"compaction_summary\",\"id\":\"c1m\",\"parentId\":\"c1s\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"summary\":\"first\"}\n{\"type\":\"compaction_end\",\"id\":\"c1e\",\"parentId\":\"c1m\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"c1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"second\"}}\n{\"type\":\"compaction_summary\",\"id\":\"n1\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"summary\":\"native\"}\n{\"type\":\"compaction_started\",\"id\":\"c3s\",\"parentId\":\"n1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c3\"}\n{\"type\":\"compaction_summary\",\"id\":\"c3m\",\"parentId\":\"c3s\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c3\",\"summary\":\"\"}\n{\"type\":\"compaction_end\",\"id\":\"c3e\",\"parentId\":\"c3m\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c3\",\"status\":\"failed\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"messages\":[{\"role\":\"user\",\"content\":\"hello\"},{\"role\":\"assistant\",\"content\":\"hi\",\"images\":[],\"documents\":[]},{\"role\":\"user\",\"content\":\"second\"}],\"compaction\":{\"messageIndex\":3,\"summary\":\"\"},\"compactions\":[{\"messageIndex\":2,\"status\":\"completed\",\"summary\":\"first\"},{\"messageIndex\":3,\"summary\":\"native\",\"status\":\"completed\"},{\"messageIndex\":3,\"status\":\"failed\",\"summary\":\"\"}]}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-messages\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"message\",\"id\":\"m1\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"hello\",\"images\":[{\"data\":\"AAAA\"}],\"documents\":[]}}\n{\"type\":\"message\",\"id\":\"m2\",\"parentId\":\"m1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"hi\",\"images\":[],\"documents\":[]}}\n{\"type\":\"compaction_started\",\"id\":\"c1s\",\"parentId\":\"m2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"messageIndex\":2}\n{\"type\":\"compaction_summary\",\"id\":\"c1m\",\"parentId\":\"c1s\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"summary\":\"first\"}\n{\"type\":\"compaction_end\",\"id\":\"c1e\",\"parentId\":\"c1m\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c1\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"m3\",\"parentId\":\"c1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"message\":{\"role\":\"user\",\"content\":\"second\"}}\n{\"type\":\"compaction_summary\",\"id\":\"n1\",\"parentId\":\"m3\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"summary\":\"native\"}\n{\"type\":\"compaction_started\",\"id\":\"c3s\",\"parentId\":\"n1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c3\"}\n{\"type\":\"compaction_summary\",\"id\":\"c3m\",\"parentId\":\"c3s\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c3\",\"summary\":\"\"}\n{\"type\":\"compaction_end\",\"id\":\"c3e\",\"parentId\":\"c3m\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"compactionId\":\"c3\",\"status\":\"failed\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "messages.pointer-outside-side",
+      "request": {
+        "method": "GET",
+        "path": "/side/session/messages"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/outside.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"messages\":[],\"compaction\":null,\"compactions\":[]}",
+        "tree": {
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/outside.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "discard.missing-id",
+      "request": {
+        "method": "POST",
+        "path": "/side/session/recovered/discard",
+        "body": {}
+      },
+      "seed": {},
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"id must be a non-empty string\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "discard.empty-body",
+      "request": {
+        "method": "POST",
+        "path": "/side/session/recovered/discard"
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-empty-body\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n"
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"id must be a non-empty string\"}}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-empty-body\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "discard.no-session",
+      "request": {
+        "method": "POST",
+        "path": "/side/session/recovered/discard",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {},
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_recovered\",\"message\":\"Recovered prompt not found.\"}}",
+        "tree": {}
+      }
+    },
+    {
+      "name": "discard.success",
+      "request": {
+        "method": "POST",
+        "path": "/side/session/recovered/discard",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-discard\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n"
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"discarded\":true}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-discard\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"<id>\",\"parentId\":\"q2e\",\"timestamp\":\"<timestamp>\",\"queueId\":\"q1\",\"reason\":\"discarded\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "discard.unknown",
+      "request": {
+        "method": "POST",
+        "path": "/side/session/recovered/discard",
+        "body": {
+          "id": "nope"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-unknown\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_recovered\",\"message\":\"Recovered prompt not found.\"}}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-unknown\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt\",\"id\":\"q2e\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q2\",\"text\":\"two\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    },
+    {
+      "name": "discard.already-removed",
+      "request": {
+        "method": "POST",
+        "path": "/side/session/recovered/discard",
+        "body": {
+          "id": "q1"
+        }
+      },
+      "seed": {
+        "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}",
+        "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-removed\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"q1r\",\"parentId\":\"q1e\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"reason\":\"discarded\"}\n"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"not_recovered\",\"message\":\"Recovered prompt not found.\"}}",
+        "tree": {
+          "sessions/side/current.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"side-removed\",\"cwd\":\"<root>/workspace\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n{\"type\":\"queued_prompt\",\"id\":\"q1e\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"queueId\":\"q1\",\"text\":\"one\"}\n{\"type\":\"queued_prompt_removed\",\"id\":\"<id>\",\"parentId\":\"q1e\",\"timestamp\":\"<timestamp>\",\"queueId\":\"q1\",\"reason\":\"discarded\"}\n",
+          "sessions/state.json": "{\"version\":1,\"sideLastSessionFile\":\"<root>/sessions/side/current.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+        }
+      }
+    }
+  ]
+}

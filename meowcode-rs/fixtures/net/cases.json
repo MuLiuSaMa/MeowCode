@@ -1,0 +1,1341 @@
+{
+  "cases": [
+    {
+      "name": "auth.default-x-api-key",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "fallback": "x-api-key"
+    },
+    {
+      "name": "auth.default-bearer",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "fallback": "bearer"
+    },
+    {
+      "name": "auth.bearer-x-api-key",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "authStyle": "bearer",
+      "fallback": "x-api-key"
+    },
+    {
+      "name": "auth.bearer-bearer",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "authStyle": "bearer",
+      "fallback": "bearer"
+    },
+    {
+      "name": "auth.api-key-x-api-key",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "authStyle": "api-key",
+      "fallback": "x-api-key"
+    },
+    {
+      "name": "auth.api-key-bearer",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "authStyle": "api-key",
+      "fallback": "bearer"
+    },
+    {
+      "name": "auth.bedrock-api-key-x-api-key",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "authStyle": "bedrock-api-key",
+      "fallback": "x-api-key"
+    },
+    {
+      "name": "auth.bedrock-api-key-bearer",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "authStyle": "bedrock-api-key",
+      "fallback": "bearer"
+    },
+    {
+      "name": "auth.none-x-api-key",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "authStyle": "none",
+      "fallback": "x-api-key"
+    },
+    {
+      "name": "auth.none-bearer",
+      "kind": "auth",
+      "apiKey": "sk-test",
+      "authStyle": "none",
+      "fallback": "bearer"
+    },
+    {
+      "name": "auth.no-key",
+      "kind": "auth",
+      "authStyle": "bearer",
+      "fallback": "bearer"
+    },
+    {
+      "name": "auth.empty-key",
+      "kind": "auth",
+      "apiKey": "",
+      "authStyle": "bearer",
+      "fallback": "bearer"
+    },
+    {
+      "name": "merge.no-extra",
+      "kind": "merge",
+      "base": {
+        "content-type": "application/json",
+        "x-api-key": "old"
+      }
+    },
+    {
+      "name": "merge.override-and-append",
+      "kind": "merge",
+      "base": {
+        "content-type": "application/json",
+        "x-api-key": "old"
+      },
+      "extra": {
+        "x-api-key": "new",
+        "x-extra": "1"
+      }
+    },
+    {
+      "name": "merge.case-sensitive",
+      "kind": "merge",
+      "base": {
+        "x-api-key": "old"
+      },
+      "extra": {
+        "X-API-Key": "new"
+      }
+    },
+    {
+      "name": "merge.empty-extra",
+      "kind": "merge",
+      "base": {
+        "x-api-key": "old"
+      },
+      "extra": {}
+    },
+    {
+      "name": "retryable.200",
+      "kind": "retryable",
+      "status": 200
+    },
+    {
+      "name": "retryable.201",
+      "kind": "retryable",
+      "status": 201
+    },
+    {
+      "name": "retryable.204",
+      "kind": "retryable",
+      "status": 204
+    },
+    {
+      "name": "retryable.299",
+      "kind": "retryable",
+      "status": 299
+    },
+    {
+      "name": "retryable.301",
+      "kind": "retryable",
+      "status": 301
+    },
+    {
+      "name": "retryable.400",
+      "kind": "retryable",
+      "status": 400
+    },
+    {
+      "name": "retryable.401",
+      "kind": "retryable",
+      "status": 401
+    },
+    {
+      "name": "retryable.403",
+      "kind": "retryable",
+      "status": 403
+    },
+    {
+      "name": "retryable.404",
+      "kind": "retryable",
+      "status": 404
+    },
+    {
+      "name": "retryable.408",
+      "kind": "retryable",
+      "status": 408
+    },
+    {
+      "name": "retryable.409",
+      "kind": "retryable",
+      "status": 409
+    },
+    {
+      "name": "retryable.422",
+      "kind": "retryable",
+      "status": 422
+    },
+    {
+      "name": "retryable.429",
+      "kind": "retryable",
+      "status": 429
+    },
+    {
+      "name": "retryable.500",
+      "kind": "retryable",
+      "status": 500
+    },
+    {
+      "name": "retryable.501",
+      "kind": "retryable",
+      "status": 501
+    },
+    {
+      "name": "retryable.502",
+      "kind": "retryable",
+      "status": 502
+    },
+    {
+      "name": "retryable.503",
+      "kind": "retryable",
+      "status": 503
+    },
+    {
+      "name": "retryable.504",
+      "kind": "retryable",
+      "status": 504
+    },
+    {
+      "name": "retryable.505",
+      "kind": "retryable",
+      "status": 505
+    },
+    {
+      "name": "retryable.529",
+      "kind": "retryable",
+      "status": 529
+    },
+    {
+      "name": "retryable.599",
+      "kind": "retryable",
+      "status": 599
+    },
+    {
+      "name": "retryAfter.0",
+      "kind": "retryAfter",
+      "value": "2"
+    },
+    {
+      "name": "retryAfter.1",
+      "kind": "retryAfter",
+      "value": "0"
+    },
+    {
+      "name": "retryAfter.2",
+      "kind": "retryAfter",
+      "value": "1.5"
+    },
+    {
+      "name": "retryAfter.3",
+      "kind": "retryAfter",
+      "value": " 3 "
+    },
+    {
+      "name": "retryAfter.4",
+      "kind": "retryAfter",
+      "value": "1e1"
+    },
+    {
+      "name": "retryAfter.5",
+      "kind": "retryAfter",
+      "value": ".5"
+    },
+    {
+      "name": "retryAfter.6",
+      "kind": "retryAfter",
+      "value": "5."
+    },
+    {
+      "name": "retryAfter.7",
+      "kind": "retryAfter",
+      "value": "-5"
+    },
+    {
+      "name": "retryAfter.8",
+      "kind": "retryAfter",
+      "value": "   "
+    },
+    {
+      "name": "retryAfter.9",
+      "kind": "retryAfter",
+      "value": "0x10"
+    },
+    {
+      "name": "retryAfter.10",
+      "kind": "retryAfter",
+      "value": "0b101"
+    },
+    {
+      "name": "retryAfter.11",
+      "kind": "retryAfter",
+      "value": "0o17"
+    },
+    {
+      "name": "retryAfter.12",
+      "kind": "retryAfter",
+      "value": "abc"
+    },
+    {
+      "name": "retryAfter.13",
+      "kind": "retryAfter",
+      "value": "1 2",
+      "legacyDateParse": true
+    },
+    {
+      "name": "retryAfter.14",
+      "kind": "retryAfter",
+      "value": "1_000"
+    },
+    {
+      "name": "retryAfter.15",
+      "kind": "retryAfter",
+      "value": "0x"
+    },
+    {
+      "name": "retryAfter.16",
+      "kind": "retryAfter",
+      "value": "1e"
+    },
+    {
+      "name": "retryAfter.17",
+      "kind": "retryAfter",
+      "value": "."
+    },
+    {
+      "name": "retryAfter.18",
+      "kind": "retryAfter",
+      "value": "-0x10"
+    },
+    {
+      "name": "retryAfter.19",
+      "kind": "retryAfter",
+      "value": "12abc"
+    },
+    {
+      "name": "retryAfter.20",
+      "kind": "retryAfter",
+      "value": "Infinity"
+    },
+    {
+      "name": "retryAfter.21",
+      "kind": "retryAfter",
+      "value": ""
+    },
+    {
+      "name": "retryAfter.22",
+      "kind": "retryAfter",
+      "value": "Sun, 06 Nov 1994 08:49:37 GMT"
+    },
+    {
+      "name": "retryAfter.23",
+      "kind": "retryAfter",
+      "value": "Sunday, 06-Nov-94 08:49:37 GMT"
+    },
+    {
+      "name": "retryAfter.24",
+      "kind": "retryAfter",
+      "value": "Sun Nov  6 08:49:37 1994"
+    },
+    {
+      "name": "retryAfter.25",
+      "kind": "retryAfter",
+      "value": "Sun, 06 Nov 1994 08:49:37 PST"
+    },
+    {
+      "name": "retryAfter.26",
+      "kind": "retryAfter",
+      "value": "Sun, 06 Nov 1994 08:49:37 EST"
+    },
+    {
+      "name": "retryAfter.27",
+      "kind": "retryAfter",
+      "value": "Sun, 06 Nov 1994 08:49:37 +0800"
+    },
+    {
+      "name": "retryAfter.28",
+      "kind": "retryAfter",
+      "value": "Sun, 06 Nov 1994 08:49:37 XYZ"
+    },
+    {
+      "name": "retryAfter.null",
+      "kind": "retryAfter",
+      "value": null
+    },
+    {
+      "name": "proxy.normalize.0",
+      "kind": "proxyNormalize",
+      "raw": "127.0.0.1:7890"
+    },
+    {
+      "name": "proxy.normalize.1",
+      "kind": "proxyNormalize",
+      "raw": "  http://proxy.local:8080/  "
+    },
+    {
+      "name": "proxy.normalize.2",
+      "kind": "proxyNormalize",
+      "raw": "http://proxy.local:80"
+    },
+    {
+      "name": "proxy.normalize.3",
+      "kind": "proxyNormalize",
+      "raw": "https://proxy.local:443"
+    },
+    {
+      "name": "proxy.normalize.4",
+      "kind": "proxyNormalize",
+      "raw": "http://user:pass@proxy.local:8080"
+    },
+    {
+      "name": "proxy.normalize.5",
+      "kind": "proxyNormalize",
+      "raw": "http://proxy.local:8080/path/"
+    },
+    {
+      "name": "proxy.normalize.6",
+      "kind": "proxyNormalize",
+      "raw": "socks5://proxy.local:1080"
+    },
+    {
+      "name": "proxy.normalize.7",
+      "kind": "proxyNormalize",
+      "raw": "http://not a url"
+    },
+    {
+      "name": "proxy.normalize.8",
+      "kind": "proxyNormalize",
+      "raw": "http://:8080"
+    },
+    {
+      "name": "proxy.normalize.9",
+      "kind": "proxyNormalize",
+      "raw": ""
+    },
+    {
+      "name": "proxy.normalize.10",
+      "kind": "proxyNormalize",
+      "raw": "   "
+    },
+    {
+      "name": "proxy.bypass.0",
+      "kind": "proxyBypass",
+      "target": "http://localhost:11434/v1",
+      "noProxy": "localhost"
+    },
+    {
+      "name": "proxy.bypass.1",
+      "kind": "proxyBypass",
+      "target": "http://api.local/v1",
+      "noProxy": ".local"
+    },
+    {
+      "name": "proxy.bypass.2",
+      "kind": "proxyBypass",
+      "target": "http://api.local/v1",
+      "noProxy": "api.local:8080"
+    },
+    {
+      "name": "proxy.bypass.3",
+      "kind": "proxyBypass",
+      "target": "http://anything/v1",
+      "noProxy": "*"
+    },
+    {
+      "name": "proxy.bypass.4",
+      "kind": "proxyBypass",
+      "target": "http://api.example.com/v1",
+      "noProxy": "local"
+    },
+    {
+      "name": "proxy.bypass.5",
+      "kind": "proxyBypass",
+      "target": "http://api.example.com/v1",
+      "noProxy": ""
+    },
+    {
+      "name": "proxy.bypass.6",
+      "kind": "proxyBypass",
+      "target": "not a url",
+      "noProxy": "localhost"
+    },
+    {
+      "name": "proxy.resolve.0",
+      "kind": "proxyResolve",
+      "config": {
+        "mode": "direct",
+        "url": ""
+      },
+      "env": {},
+      "target": "http://localhost/v1"
+    },
+    {
+      "name": "proxy.resolve.1",
+      "kind": "proxyResolve",
+      "config": {
+        "mode": "manual",
+        "url": "manual-proxy:7890"
+      },
+      "env": {
+        "HTTPS_PROXY": "http://env-proxy:8080"
+      },
+      "target": null
+    },
+    {
+      "name": "proxy.resolve.2",
+      "kind": "proxyResolve",
+      "config": {
+        "mode": "system",
+        "url": ""
+      },
+      "env": {
+        "HTTPS_PROXY": "http://env-proxy:8080",
+        "NO_PROXY": "localhost,127.0.0.1"
+      },
+      "target": "http://api.example.com/v1"
+    },
+    {
+      "name": "proxy.resolve.3",
+      "kind": "proxyResolve",
+      "config": {
+        "mode": "system",
+        "url": ""
+      },
+      "env": {
+        "HTTPS_PROXY": "http://env-proxy:8080",
+        "NO_PROXY": "localhost,127.0.0.1"
+      },
+      "target": "http://localhost:11434/v1"
+    },
+    {
+      "name": "proxy.resolve.4",
+      "kind": "proxyResolve",
+      "config": {
+        "mode": "system",
+        "url": ""
+      },
+      "env": {},
+      "target": null
+    },
+    {
+      "name": "fetch.retries-then-succeeds",
+      "kind": "fetch",
+      "options": {
+        "attempts": 3,
+        "baseDelayMs": 10,
+        "maxDelayMs": 1000,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "status": 500
+        },
+        {
+          "status": 502
+        },
+        {
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "fetch.non-retryable-returns-at-once",
+      "kind": "fetch",
+      "options": {
+        "attempts": 3,
+        "baseDelayMs": 10,
+        "maxDelayMs": 1000,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "status": 400
+        }
+      ]
+    },
+    {
+      "name": "fetch.last-attempt-is-returned",
+      "kind": "fetch",
+      "options": {
+        "attempts": 2,
+        "baseDelayMs": 10,
+        "maxDelayMs": 1000,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "status": 503
+        },
+        {
+          "status": 503
+        }
+      ]
+    },
+    {
+      "name": "fetch.retry-after-wins",
+      "kind": "fetch",
+      "options": {
+        "attempts": 3,
+        "baseDelayMs": 500,
+        "maxDelayMs": 1000,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "status": 429,
+          "headers": {
+            "retry-after": "0"
+          }
+        },
+        {
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "fetch.retry-after-is-clamped",
+      "kind": "fetch",
+      "options": {
+        "attempts": 3,
+        "baseDelayMs": 10,
+        "maxDelayMs": 50,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "status": 429,
+          "headers": {
+            "retry-after": "5"
+          }
+        },
+        {
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "fetch.backoff-is-clamped",
+      "kind": "fetch",
+      "options": {
+        "attempts": 4,
+        "baseDelayMs": 30,
+        "maxDelayMs": 50,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "status": 500
+        },
+        {
+          "status": 500
+        },
+        {
+          "status": 500
+        },
+        {
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "fetch.transport-errors-back-off-unclamped",
+      "kind": "fetch",
+      "options": {
+        "attempts": 3,
+        "baseDelayMs": 30,
+        "maxDelayMs": 20,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "throws": "dns"
+        },
+        {
+          "throws": "reset"
+        },
+        {
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "fetch.transport-error-on-last-attempt-throws",
+      "kind": "fetch",
+      "options": {
+        "attempts": 2,
+        "baseDelayMs": 10,
+        "maxDelayMs": 1000,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "throws": "dns"
+        },
+        {
+          "throws": "eof"
+        }
+      ]
+    },
+    {
+      "name": "fetch.attempts-one-means-no-retry",
+      "kind": "fetch",
+      "options": {
+        "attempts": 1,
+        "baseDelayMs": 10,
+        "maxDelayMs": 1000,
+        "timeoutMs": 5000
+      },
+      "script": [
+        {
+          "status": 500
+        }
+      ]
+    },
+    {
+      "name": "fetch.user-headers-win",
+      "kind": "fetch",
+      "options": {
+        "attempts": 1,
+        "baseDelayMs": 10,
+        "maxDelayMs": 1000,
+        "timeoutMs": 5000
+      },
+      "headers": {
+        "X-Request-Id": "mine",
+        "User-Agent": "custom"
+      },
+      "script": [
+        {
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "ladder.cache-two-rounds",
+      "failSequence": [
+        {
+          "status": 400,
+          "text": "cache_control: too many breakpoints"
+        },
+        {
+          "status": 400,
+          "text": "unknown field cache_control"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.cache-stops-at-off",
+      "failSequence": [
+        {
+          "status": 400,
+          "text": "cache_control: bad"
+        },
+        {
+          "status": 400,
+          "text": "cache_control: bad"
+        },
+        {
+          "status": 400,
+          "text": "cache_control: bad"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.cache-422",
+      "failSequence": [
+        {
+          "status": 422,
+          "text": "invalid cache block"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.no-match",
+      "failSequence": [
+        {
+          "status": 400,
+          "text": "model not found"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.500-is-retried-not-degraded",
+      "failSequence": [
+        {
+          "status": 500,
+          "text": "cache_control: bad"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.404-does-not-degrade",
+      "failSequence": [
+        {
+          "status": 404,
+          "text": "cache_control: bad"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.context-editing",
+      "contextEditing": {
+        "triggerTokens": 30000,
+        "keepToolUses": 3
+      },
+      "failSequence": [
+        {
+          "status": 400,
+          "text": "context_management: unknown field"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.thinking-unsupported",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "reasoningEffort": "high"
+      },
+      "failSequence": [
+        {
+          "status": 400,
+          "text": "thinking is not supported"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.thinking-signature",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "reasoningEffort": "high"
+      },
+      "failSequence": [
+        {
+          "status": 422,
+          "text": "thinking block signature is invalid"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.phase-order",
+      "contextEditing": {
+        "triggerTokens": 30000,
+        "keepToolUses": 3
+      },
+      "failSequence": [
+        {
+          "status": 400,
+          "text": "cache_control and context_management"
+        },
+        {
+          "status": 400,
+          "text": "cache_control and context_management"
+        },
+        {
+          "status": 400,
+          "text": "cache_control and context_management"
+        }
+      ],
+      "kind": "ladder",
+      "protocol": "anthropic-messages",
+      "provider": {
+        "id": "gw",
+        "name": "Gateway",
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ladder.responses-400",
+      "failFirstWith": 400,
+      "incremental": {
+        "responseId": "resp_1",
+        "fromIndex": 1
+      },
+      "kind": "ladder",
+      "protocol": "openai-responses",
+      "provider": {
+        "id": "contract",
+        "name": "Contract",
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5",
+        "incremental": {
+          "responseId": "resp_1",
+          "fromIndex": 1
+        }
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "二"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "ladder.responses-404",
+      "failFirstWith": 404,
+      "incremental": {
+        "responseId": "resp_1",
+        "fromIndex": 1
+      },
+      "kind": "ladder",
+      "protocol": "openai-responses",
+      "provider": {
+        "id": "contract",
+        "name": "Contract",
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5",
+        "incremental": {
+          "responseId": "resp_1",
+          "fromIndex": 1
+        }
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "二"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "ladder.responses-422",
+      "failFirstWith": 422,
+      "incremental": {
+        "responseId": "resp_1",
+        "fromIndex": 1
+      },
+      "kind": "ladder",
+      "protocol": "openai-responses",
+      "provider": {
+        "id": "contract",
+        "name": "Contract",
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5",
+        "incremental": {
+          "responseId": "resp_1",
+          "fromIndex": 1
+        }
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "二"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "ladder.responses-401",
+      "failFirstWith": 401,
+      "incremental": {
+        "responseId": "resp_1",
+        "fromIndex": 1
+      },
+      "kind": "ladder",
+      "protocol": "openai-responses",
+      "provider": {
+        "id": "contract",
+        "name": "Contract",
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5",
+        "incremental": {
+          "responseId": "resp_1",
+          "fromIndex": 1
+        }
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "二"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "ladder.responses-500",
+      "failFirstWith": 500,
+      "incremental": {
+        "responseId": "resp_1",
+        "fromIndex": 1
+      },
+      "kind": "ladder",
+      "protocol": "openai-responses",
+      "provider": {
+        "id": "contract",
+        "name": "Contract",
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5",
+        "incremental": {
+          "responseId": "resp_1",
+          "fromIndex": 1
+        }
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "二"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "ladder.responses-no-incremental-400",
+      "failFirstWith": 400,
+      "kind": "ladder",
+      "protocol": "openai-responses",
+      "provider": {
+        "id": "contract",
+        "name": "Contract",
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "二"
+        }
+      ],
+      "tools": []
+    }
+  ]
+}

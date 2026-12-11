@@ -1,0 +1,39 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "rules": [
+      {
+        "name": "a-b",
+        "title": "连字符",
+        "size": 11,
+        "mtime": "<mtime>"
+      },
+      {
+        "name": "ab",
+        "title": "无连字符",
+        "size": 14,
+        "mtime": "<mtime>"
+      },
+      {
+        "name": "alpha",
+        "title": "Alpha 次级",
+        "size": 23,
+        "mtime": "<mtime>"
+      },
+      {
+        "name": "beta",
+        "title": "Beta 标题",
+        "size": 20,
+        "mtime": "<mtime>"
+      }
+    ]
+  },
+  "tree": {
+    "workspace/.meowcode/rules/a-b.md": "# 连字符",
+    "workspace/.meowcode/rules/ab.md": "# 无连字符",
+    "workspace/.meowcode/rules/alpha.md": "正文\n## Alpha 次级\n",
+    "workspace/.meowcode/rules/beta.md": "# Beta 标题\n正文"
+  }
+}

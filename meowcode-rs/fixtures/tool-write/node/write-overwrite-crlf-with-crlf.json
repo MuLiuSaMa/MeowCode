@@ -1,0 +1,14 @@
+{
+  "name": "write-overwrite-crlf-with-crlf",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote a.txt (10 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "b25lDQp0d28NCg=="
+    }
+  }
+}

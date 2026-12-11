@@ -1,0 +1,14 @@
+{
+  "name": "multi-abort-not-found",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit aborted at edit #1 of 1; nothing was written. oldString was not found.\nThe file has 5 lines. Current content:\n1: alpha\n2: beta\n3: gamma\n4: delta\n5: ",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

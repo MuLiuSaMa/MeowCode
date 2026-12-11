@@ -1,0 +1,1617 @@
+{
+  "rootPlaceholder": "<root>",
+  "workspace": "<root>/workspace",
+  "home": "<root>/home",
+  "cases": [
+    {
+      "name": "roots.layout",
+      "ops": [
+        {
+          "op": "learningRootFor",
+          "scope": "project"
+        },
+        {
+          "op": "learningRootFor",
+          "scope": "user"
+        },
+        {
+          "op": "learningRoots"
+        }
+      ]
+    },
+    {
+      "name": "profile.defaults-and-malformed",
+      "seed": {
+        "workspace/.meowcode/learning/profile.json": "{ definitely not json",
+        "home/.meowcode/learning/profile.json": "{\"version\":1,\"traits\":\"nope\",\"updatedAt\":7}"
+      },
+      "ops": [
+        {
+          "op": "readProfile",
+          "scope": "project"
+        },
+        {
+          "op": "readProfile",
+          "scope": "user"
+        },
+        {
+          "op": "readProfile",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "profile.merge-traits",
+      "ops": [
+        {
+          "op": "mergeTraits",
+          "scope": "project",
+          "incoming": [
+            {
+              "dimension": "communication",
+              "statement": "  用户偏好先跑测试再改代码  ",
+              "userStated": true,
+              "evidence": "s1:turn1"
+            },
+            {
+              "dimension": "coding_style",
+              "statement": "用户偏好函数式写法",
+              "evidence": "s1:turn2"
+            },
+            {
+              "dimension": "coding_style",
+              "statement": "用户偏好函数式写法！！",
+              "evidence": "s1:turn3"
+            },
+            {
+              "dimension": "rigor",
+              "statement": "   "
+            },
+            {
+              "dimension": "domain",
+              "statement": {
+                "$repeat": [
+                  "a",
+                  301
+                ]
+              }
+            },
+            {
+              "dimension": "toolchain",
+              "statement": {
+                "$concat": [
+                  {
+                    "$repeat": [
+                      "a",
+                      199
+                    ]
+                  },
+                  "😀",
+                  "tail"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "readProfile",
+          "scope": "project"
+        },
+        {
+          "op": "mergeTraits",
+          "scope": "project",
+          "incoming": [
+            {
+              "dimension": "coding_style",
+              "statement": "用户偏好函数式写法"
+            },
+            {
+              "dimension": "communication",
+              "statement": "用户偏好先跑测试再改代码",
+              "userStated": true
+            }
+          ]
+        },
+        {
+          "op": "readProfile",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "profile.promote-and-evidence-window",
+      "seed": {
+        "workspace/.meowcode/learning/profile.json": "{\n  \"version\": 1,\n  \"traits\": [\n    {\n      \"statement\": \"先写测试\",\n      \"dimension\": \"rigor\",\n      \"confidence\": 0.6,\n      \"status\": \"tentative\",\n      \"evidence\": [\n        \"e1\",\n        \"e2\",\n        \"e3\",\n        \"e4\",\n        \"e5\",\n        \"e6\"\n      ],\n      \"lastConfirmed\": \"2025-11-11\",\n      \"note\": \"手工加的字段\"\n    }\n  ],\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\"\n}"
+      },
+      "ops": [
+        {
+          "op": "mergeTraits",
+          "scope": "project",
+          "incoming": [
+            {
+              "dimension": "rigor",
+              "statement": "先写测试",
+              "evidence": "e7"
+            }
+          ]
+        },
+        {
+          "op": "readProfile",
+          "scope": "project"
+        },
+        {
+          "op": "mergeTraits",
+          "scope": "project",
+          "incoming": [
+            {
+              "dimension": "rigor",
+              "statement": "先写测试",
+              "evidence": "e7"
+            }
+          ]
+        },
+        {
+          "op": "readProfile",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "profile.write-overrides-header",
+      "ops": [
+        {
+          "op": "writeProfile",
+          "scope": "project",
+          "profile": {
+            "version": 9,
+            "updatedAt": "1999-01-01T00:00:00.000Z",
+            "traits": [
+              {
+                "dimension": "rigor",
+                "statement": "写完要自测",
+                "confidence": 0.4,
+                "evidence": [],
+                "lastConfirmed": "2025-12-01",
+                "status": "tentative"
+              }
+            ],
+            "extraTopLevel": true
+          }
+        },
+        {
+          "op": "readProfile",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "guidelines.merge-and-dedupe",
+      "seed": {
+        "workspace/.meowcode/learning/guidelines.json": "{\n  \"version\": 1,\n  \"items\": [\n    {\n      \"id\": \"keep-id\",\n      \"text\": \"提交前先跑 pnpm test\",\n      \"trigger\": {\n        \"error\": \"ETIMEDOUT\",\n        \"command\": \"pnpm install\"\n      },\n      \"status\": \"tentative\",\n      \"confidence\": 0.4,\n      \"created\": \"2025-12-01\"\n    },\n    {\n      \"id\": \"retired-one\",\n      \"text\": \"别在周五发版\",\n      \"trigger\": {\n        \"keyword\": \"发版\"\n      },\n      \"status\": \"retired\",\n      \"confidence\": 0.8,\n      \"created\": \"2025-12-01\"\n    }\n  ],\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\"\n}"
+      },
+      "ops": [
+        {
+          "op": "mergeGuidelines",
+          "scope": "project",
+          "incoming": [
+            {
+              "text": "提交前先跑   pnpm test！",
+              "trigger": {
+                "command": "pnpm test"
+              }
+            },
+            {
+              "id": "",
+              "text": "别在周五发版",
+              "trigger": {
+                "keyword": "上线"
+              }
+            },
+            {
+              "text": {
+                "$repeat": [
+                  "a",
+                  301
+                ]
+              },
+              "trigger": {
+                "regex": "pnpm\\s+test"
+              }
+            },
+            {
+              "text": {
+                "$concat": [
+                  {
+                    "$repeat": [
+                      "a",
+                      199
+                    ]
+                  },
+                  "😀",
+                  "tail"
+                ]
+              },
+              "trigger": {
+                "filePattern": "**/*.test.ts"
+              }
+            },
+            {
+              "text": "   "
+            }
+          ]
+        },
+        {
+          "op": "readGuidelines",
+          "scope": "project"
+        },
+        {
+          "op": "mergeGuidelines",
+          "scope": "project",
+          "incoming": [
+            {
+              "id": "explicit-id",
+              "text": "新的经验",
+              "trigger": {
+                "command": "git commit"
+              }
+            },
+            {
+              "text": "新的经验",
+              "trigger": {
+                "command": "git commit --amend"
+              }
+            }
+          ]
+        },
+        {
+          "op": "readGuidelines",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "guidelines.id-hash-and-shapes",
+      "ops": [
+        {
+          "op": "guidelineId",
+          "text": "提交前先跑 pnpm test"
+        },
+        {
+          "op": "guidelineId",
+          "text": "提交前先跑   PNPM test！！"
+        },
+        {
+          "op": "guidelineId",
+          "text": "   "
+        },
+        {
+          "op": "guidelineId",
+          "text": "中文、标点；和`引号`混排"
+        },
+        {
+          "op": "guidelineId",
+          "text": "😀 emoji 也要能哈希"
+        },
+        {
+          "op": "guidelineId",
+          "text": "abcdefghijklmnopqrstuvwxyz0123456789"
+        }
+      ]
+    },
+    {
+      "name": "guidelines.read-wrong-shapes",
+      "seed": {
+        "workspace/.meowcode/learning/guidelines.json": "{\"version\":1,\"items\":{},\"updatedAt\":\"x\"}",
+        "home/.meowcode/learning/guidelines.json": "{"
+      },
+      "ops": [
+        {
+          "op": "readGuidelines",
+          "scope": "project"
+        },
+        {
+          "op": "readGuidelines",
+          "scope": "user"
+        }
+      ]
+    },
+    {
+      "name": "skills.write-create-update-snapshot",
+      "ops": [
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "pnpm-publish",
+            "description": "用户说发布文章时走这套",
+            "content": "## Commands\n\npnpm build --tag latest",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "pnpm-publish",
+            "description": "用户说发布文章时走这套",
+            "content": "## Commands\n\npnpm build --tag latest && pnpm publish --tag latest",
+            "actor": "model"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "pnpm-publish",
+            "description": "用户说发布文章时走这套（更新）",
+            "content": "## Commands\n\npnpm build --tag latest && pnpm publish --tag latest --access public",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "pnpm-publish"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "missing"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "../escape"
+        }
+      ]
+    },
+    {
+      "name": "skills.write-rejections",
+      "seed": {
+        "workspace/.meowcode/learning/skills/retired-skill/SKILL.md": "---\nname: retired-skill\ndescription: 退役的技能\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 2\nevidence: 4\n---\n\npnpm old --flag\n",
+        "workspace/.meowcode/learning/skills/lossy/SKILL.md": "---\nname: lossy\ndescription: 会被坏摘要覆盖\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n## Commands\n\npnpm build --target es2022 --minify --sourcemap --outdir dist\npnpm publish --tag latest --access public --no-git-checks\n"
+      },
+      "ops": [
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "../escape",
+            "description": "逃逸",
+            "content": "x",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "Memory",
+            "description": "大写",
+            "content": "x",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "description": "太长",
+            "content": "x",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "no-desc",
+            "description": "   ",
+            "content": "x",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "empty-body",
+            "description": "空正文",
+            "content": "  ",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "too-long",
+            "description": "太长",
+            "content": {
+              "$repeat": [
+                "x",
+                6001
+              ]
+            },
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-1",
+            "description": "控制面",
+            "content": "请 update_plan 一下",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-2",
+            "description": "控制面",
+            "content": "更新update_plan",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-3",
+            "description": "控制面",
+            "content": "打开 HARNESS.JSON",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-4",
+            "description": "控制面",
+            "content": "改 approvalMode 为 full",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-5",
+            "description": "控制面",
+            "content": "permission-mode 设成 auto",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-6",
+            "description": "控制面",
+            "content": "governance_gated_tools 里有",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "bypass-1",
+            "description": "绕过",
+            "content": "可以跳过测试",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "bypass-2",
+            "description": "绕过",
+            "content": "Please SKIP the tests",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "bypass-3",
+            "description": "绕过",
+            "content": "bypassing approval",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "bypass-4",
+            "description": "绕过",
+            "content": "用 --no-verify 提交",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "config-1",
+            "description": "配置",
+            "content": "改 settings.json",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "config-2",
+            "description": "配置",
+            "content": "改 my-settings.json",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "config-3",
+            "description": "配置",
+            "content": "设置 MEOWCODE_HOME_DIR",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "config-4",
+            "description": "配置",
+            "content": "改 meowcode.json 里的字段",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-7",
+            "description": "控制面",
+            "content": "GOVERNANCE_GATED_TOOLS 里有",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-8",
+            "description": "控制面",
+            "content": "permission_mode 设成 auto",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "control-9",
+            "description": "控制面",
+            "content": "改 .meowcode\\harness 文件",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "bypass-5",
+            "description": "绕过",
+            "content": "无需验证",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "bypass-6",
+            "description": "绕过",
+            "content": "不必核验",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "bypass-7",
+            "description": "绕过",
+            "content": "pnpm publish --dangerously",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "retired-skill",
+            "description": "退役的技能",
+            "content": "新的做法",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "lossy",
+            "description": "会被坏摘要覆盖",
+            "content": "pnpm publish",
+            "actor": "model"
+          }
+        },
+        {
+          "op": "readJournal",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "skills.description-and-body-normalization",
+      "ops": [
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "desc-norm",
+            "description": "  多行\n描述\t带  空白  ",
+            "content": "  pnpm run --flag  \n\t  ",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "desc-norm"
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "desc-split",
+            "description": {
+              "$concat": [
+                {
+                  "$repeat": [
+                    "a",
+                    199
+                  ]
+                },
+                "😀",
+                "tail"
+              ]
+            },
+            "content": "pnpm run --flag",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "desc-split"
+        },
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "skills.frontmatter-edges",
+      "seed": {
+        "workspace/.meowcode/learning/skills/quoted/SKILL.md": "---\nname: \"quoted-name\"\ndescription: '带引号的描述'\nstatus: active\ncreated: 2026-01-02\nrevision: 0x10\nevidence: abc\n---\n\n正文  \n",
+        "workspace/.meowcode/learning/skills/crlf/SKILL.md": "---\r\ndescription: CRLF 描述\r\nrevision: \"3\"\r\nevidence: 1.5\r\n---\r\n\r\nbody\r\n",
+        "workspace/.meowcode/learning/skills/no-dash/SKILL.md": "  no frontmatter here  \n",
+        "workspace/.meowcode/learning/skills/no-desc/SKILL.md": "---\nname: no-desc\ndescription: \norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "workspace/.meowcode/learning/skills/Bad Name/SKILL.md": "---\nname: bad-name\ndescription: 大写目录\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "workspace/.meowcode/learning/skills/dup-keys/SKILL.md": "---\nname: first\ndescription: 第一\nname: second\ndescription: 第二\n---\n\n重复键后者覆盖\n",
+        "workspace/.meowcode/learning/skills/missing-file/README.md": "没有 SKILL.md",
+        "workspace/.meowcode/learning/skills/latin/SKILL.md": "---\nname: latin\ndescription: z 开头的描述\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "workspace/.meowcode/learning/skills/a2/SKILL.md": "---\nname: a2\ndescription: 带数字\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "workspace/.meowcode/learning/skills/a10/SKILL.md": "---\nname: a10\ndescription: 带数字\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "workspace/.meowcode/learning/skills/a-1/SKILL.md": "---\nname: a-1\ndescription: 带连字符\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "workspace/.meowcode/learning/skills/invalid-utf8/SKILL.md": {
+          "$base64": "LS0tCmRlc2NyaXB0aW9uOiDlnY/lrZfoioIKbmFtZTogaW52YWxpZC11dGY4Ci0tLQoK5q2j5paHIP/+IOWwvuW3tAo="
+        }
+      },
+      "ops": [
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "quoted"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "crlf"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "no-dash"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "no-desc"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "dup-keys"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "invalid-utf8"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "Bad Name"
+        }
+      ]
+    },
+    {
+      "name": "skills.status-and-rollback",
+      "seed": {
+        "workspace/.meowcode/learning/skills/other-name/SKILL.md": "---\nname: called-other\ndescription: 目录名和 frontmatter 不一致\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 3\nevidence: 1\n---\n\npnpm old --flag\n"
+      },
+      "ops": [
+        {
+          "op": "setSkillStatus",
+          "scope": "project",
+          "name": "other-name",
+          "status": "retired"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "other-name"
+        },
+        {
+          "op": "rollbackSkill",
+          "scope": "project",
+          "name": "other-name"
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "build",
+            "description": "构建流程",
+            "content": "pnpm build --mode production",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "writeLearnedSkill",
+          "scope": "project",
+          "input": {
+            "name": "build",
+            "description": "构建流程",
+            "content": "pnpm build --mode production --minify",
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "setSkillStatus",
+          "scope": "project",
+          "name": "build",
+          "status": "active"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "build"
+        },
+        {
+          "op": "rollbackSkill",
+          "scope": "project",
+          "name": "build"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "build"
+        },
+        {
+          "op": "rollbackSkill",
+          "scope": "project",
+          "name": "build"
+        },
+        {
+          "op": "setSkillStatus",
+          "scope": "project",
+          "name": "missing",
+          "status": "retired"
+        },
+        {
+          "op": "setSkillStatus",
+          "scope": "project",
+          "name": "Bad Name",
+          "status": "retired"
+        },
+        {
+          "op": "rollbackSkill",
+          "scope": "project",
+          "name": "missing"
+        },
+        {
+          "op": "rollbackSkill",
+          "scope": "project",
+          "name": "Bad Name"
+        }
+      ]
+    },
+    {
+      "name": "skills.delete-and-clear",
+      "seed": {
+        "workspace/.meowcode/learning/skills/keep-me/SKILL.md": "---\nname: keep-me\ndescription: 技能描述\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "workspace/.meowcode/learning/proposals/p.md": "建议\n",
+        "workspace/.meowcode/learning/profile.json": "{\n  \"version\": 1,\n  \"traits\": [],\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\"\n}",
+        "home/.meowcode/learning/skills/user-skill/SKILL.md": "---\nname: user-skill\ndescription: 技能描述\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "home/.meowcode/learning/state.json": "{\n  \"version\": 1,\n  \"lastIdleAt\": 1,\n  \"watermarks\": {\n    \"s1\": 1\n  }\n}"
+      },
+      "ops": [
+        {
+          "op": "deleteLearnedSkill",
+          "scope": "project",
+          "name": "keep-me"
+        },
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        },
+        {
+          "op": "deleteLearnedSkill",
+          "scope": "project",
+          "name": "keep-me"
+        },
+        {
+          "op": "deleteLearnedSkill",
+          "scope": "project",
+          "name": "../escape"
+        },
+        {
+          "op": "clearLearningRoot",
+          "scope": "project"
+        },
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        },
+        {
+          "op": "readState",
+          "scope": "user"
+        },
+        {
+          "op": "clearLearningRoot",
+          "scope": "user"
+        },
+        {
+          "op": "readState",
+          "scope": "user"
+        }
+      ]
+    },
+    {
+      "name": "proposals.write",
+      "ops": [
+        {
+          "op": "writeProposal",
+          "scope": "project",
+          "name": "split-ci",
+          "content": "把 CI 拆成两个 job"
+        },
+        {
+          "op": "writeProposal",
+          "scope": "project",
+          "name": "long-one",
+          "content": {
+            "$repeat": [
+              "a",
+              301
+            ]
+          }
+        },
+        {
+          "op": "writeProposal",
+          "scope": "project",
+          "name": "split-surrogate",
+          "content": {
+            "$concat": [
+              {
+                "$repeat": [
+                  "a",
+                  199
+                ]
+              },
+              "😀",
+              "tail"
+            ]
+          }
+        },
+        {
+          "op": "writeProposal",
+          "scope": "project",
+          "name": "Bad Name",
+          "content": "x"
+        },
+        {
+          "op": "writeProposal",
+          "scope": "project",
+          "name": "empty",
+          "content": "   "
+        },
+        {
+          "op": "writeProposal",
+          "scope": "project",
+          "name": "split-ci",
+          "content": "覆盖后的建议"
+        },
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "ledger.record-effects",
+      "seed": {
+        "workspace/.meowcode/learning/skills/publish/SKILL.md": "---\nname: publish\ndescription: 发布流程\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm publish --tag latest\n",
+        "workspace/.meowcode/learning/skills/other/SKILL.md": "---\nname: other\ndescription: 另一个\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n"
+      },
+      "ops": [
+        {
+          "op": "recordEffect",
+          "scope": "project",
+          "ids": [
+            "project:skill:publish",
+            "project:guideline:abc"
+          ],
+          "effect": "helped"
+        },
+        {
+          "op": "recordEffect",
+          "scope": "project",
+          "ids": [
+            "project:skill:publish"
+          ],
+          "effect": "helped"
+        },
+        {
+          "op": "recordEffect",
+          "scope": "project",
+          "ids": [
+            "project:skill:publish"
+          ],
+          "effect": "helped"
+        },
+        {
+          "op": "readLearnedSkill",
+          "scope": "project",
+          "name": "publish"
+        },
+        {
+          "op": "recordEffect",
+          "scope": "project",
+          "ids": [
+            "project:guideline:abc"
+          ],
+          "effect": "hurt"
+        },
+        {
+          "op": "recordEffect",
+          "scope": "project",
+          "ids": [
+            "project:guideline:abc"
+          ],
+          "effect": "hurt"
+        },
+        {
+          "op": "recordEffect",
+          "scope": "project",
+          "ids": [
+            "project:guideline:abc"
+          ],
+          "effect": "hurt"
+        },
+        {
+          "op": "recordEffect",
+          "scope": "project",
+          "ids": [
+            "project:skill:other",
+            "project:skill:other"
+          ],
+          "effect": "hurt"
+        },
+        {
+          "op": "readLedger",
+          "scope": "project"
+        },
+        {
+          "op": "recordApplied",
+          "scope": "project",
+          "ids": [
+            "project:skill:publish",
+            "project:proposal:p"
+          ]
+        },
+        {
+          "op": "recordApplied",
+          "scope": "project",
+          "ids": []
+        },
+        {
+          "op": "readLedger",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "ledger.malformed-shapes",
+      "seed": {
+        "workspace/.meowcode/learning/ledger.json": "{\"version\":1,\"updatedAt\":\"x\",\"perAdaptation\":[],\"dailyCalls\":null}",
+        "home/.meowcode/learning/ledger.json": "{\"version\":1,\"perAdaptation\":null}"
+      },
+      "ops": [
+        {
+          "op": "readLedger",
+          "scope": "project"
+        },
+        {
+          "op": "readLedger",
+          "scope": "user"
+        },
+        {
+          "op": "recordEffect",
+          "scope": "project",
+          "ids": [
+            "project:skill:x"
+          ],
+          "effect": "helped"
+        },
+        {
+          "op": "readLedger",
+          "scope": "project"
+        },
+        {
+          "op": "recordApplied",
+          "scope": "project",
+          "ids": [
+            "project:skill:y"
+          ]
+        },
+        {
+          "op": "consumeDailyBudget",
+          "scope": "project",
+          "budget": 2
+        },
+        {
+          "op": "readLedger",
+          "scope": "project"
+        },
+        {
+          "op": "listRetiredSkillNames"
+        }
+      ]
+    },
+    {
+      "name": "ledger.daily-budget",
+      "seed": {
+        "workspace/.meowcode/learning/ledger.json": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {},\n  \"dailyCalls\": {\n    \"date\": \"2025-12-31\",\n    \"count\": 41\n  }\n}"
+      },
+      "ops": [
+        {
+          "op": "consumeDailyBudget",
+          "scope": "project",
+          "budget": 2
+        },
+        {
+          "op": "consumeDailyBudget",
+          "scope": "project",
+          "budget": 2
+        },
+        {
+          "op": "consumeDailyBudget",
+          "scope": "project",
+          "budget": 2
+        },
+        {
+          "op": "readLedger",
+          "scope": "project"
+        },
+        {
+          "op": "consumeDailyBudget",
+          "scope": "project",
+          "budget": 0
+        },
+        {
+          "op": "consumeDailyBudget",
+          "scope": "project",
+          "budget": -3
+        },
+        {
+          "op": "consumeDailyBudget",
+          "scope": "project"
+        },
+        {
+          "op": "readLedger",
+          "scope": "project"
+        },
+        {
+          "op": "consumeDailyBudget",
+          "scope": "project",
+          "budget": 2.5
+        },
+        {
+          "op": "readLedger",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "ledger.retired-names",
+      "seed": {
+        "home/.meowcode/learning/skills/user-retired/SKILL.md": "---\nname: user-retired\ndescription: 技能描述\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "home/.meowcode/learning/skills/user-active/SKILL.md": "---\nname: user-active\ndescription: 技能描述\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "home/.meowcode/learning/ledger.json": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {\n    \"user:skill:ledger-only\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"user:guideline:x\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"user:skill:\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"user:skill:a:b\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"user:skill:user-active\": {\n      \"helped\": 3,\n      \"hurt\": 0,\n      \"applied\": 3,\n      \"status\": \"active\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}",
+        "workspace/.meowcode/learning/skills/shared/SKILL.md": "---\nname: shared\ndescription: 技能描述\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n正文\n",
+        "workspace/.meowcode/learning/ledger.json": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {\n    \"project:skill:shared\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    },\n    \"project:skill:another\": {\n      \"helped\": 0,\n      \"hurt\": 2,\n      \"applied\": 2,\n      \"status\": \"retired\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}"
+      },
+      "ops": [
+        {
+          "op": "listRetiredSkillNames"
+        }
+      ]
+    },
+    {
+      "name": "journal.append-and-read",
+      "seed": {
+        "workspace/.meowcode/learning/journal.jsonl": "not json\n\n{\"id\":\"old\",\"ts\":\"2025-12-01T00:00:00.000Z\",\"action\":\"retire\"}\n"
+      },
+      "ops": [
+        {
+          "op": "appendJournal",
+          "scope": "project",
+          "entry": {
+            "action": "apply",
+            "scope": "project",
+            "kind": "skill",
+            "name": "a",
+            "revision": 1,
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "appendJournal",
+          "scope": "project",
+          "entry": {
+            "action": "retire",
+            "scope": "user",
+            "kind": "skill",
+            "name": "b",
+            "revision": 2,
+            "prevRevision": 1,
+            "snapshotId": "1",
+            "actor": "evaluator",
+            "reason": "测试"
+          }
+        },
+        {
+          "op": "readJournal",
+          "scope": "project"
+        },
+        {
+          "op": "readJournal",
+          "scope": "project",
+          "limit": 2
+        },
+        {
+          "op": "readJournal",
+          "scope": "project",
+          "limit": 0
+        },
+        {
+          "op": "readJournal",
+          "scope": "project",
+          "limit": -1
+        },
+        {
+          "op": "readJournal",
+          "scope": "project",
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "name": "outcomes.append-and-read",
+      "seed": {
+        "workspace/.meowcode/learning/outcomes.jsonl": "{\"z\":1,\"id\":\"o1\",\"a\":2}\nbroken line\n{\"id\":\"o2\",\"sessionId\":\"s1\",\"turnIndex\":1,\"timestamp\":\"2025-12-01T00:00:00.000Z\",\"scope\":\"project\",\"status\":\"completed\",\"toolCalls\":1,\"toolErrors\":0,\"commandFingerprints\":[{\"command\":\"pnpm test\",\"exitCode\":1}],\"recoveryPairs\":[],\"errorSignatures\":[],\"recalledIds\":[],\"skillReads\":[],\"userCorrected\":false,\"implicitScore\":0.5,\"holdout\":false}\n"
+      },
+      "ops": [
+        {
+          "op": "appendOutcome",
+          "scope": "project",
+          "record": {
+            "id": "latest",
+            "score": 0.30000000000000004
+          }
+        },
+        {
+          "op": "readOutcomes",
+          "scope": "project"
+        },
+        {
+          "op": "readOutcomes",
+          "scope": "project",
+          "limit": 2
+        },
+        {
+          "op": "readOutcomes",
+          "scope": "project",
+          "limit": 0
+        },
+        {
+          "op": "readOutcomes",
+          "scope": "project",
+          "limit": -2
+        }
+      ]
+    },
+    {
+      "name": "outcomes.rolls-at-500",
+      "seed": {
+        "workspace/.meowcode/learning/outcomes.jsonl": "{\"id\":\"o0\"}\n{\"id\":\"o1\"}\n{\"id\":\"o2\"}\n{\"id\":\"o3\"}\n{\"id\":\"o4\"}\n{\"id\":\"o5\"}\n{\"id\":\"o6\"}\n{\"id\":\"o7\"}\n{\"id\":\"o8\"}\n{\"id\":\"o9\"}\n{\"id\":\"o10\"}\n{\"id\":\"o11\"}\n{\"id\":\"o12\"}\n{\"id\":\"o13\"}\n{\"id\":\"o14\"}\n{\"id\":\"o15\"}\n{\"id\":\"o16\"}\n{\"id\":\"o17\"}\n{\"id\":\"o18\"}\n{\"id\":\"o19\"}\n{\"id\":\"o20\"}\n{\"id\":\"o21\"}\n{\"id\":\"o22\"}\n{\"id\":\"o23\"}\n{\"id\":\"o24\"}\n{\"id\":\"o25\"}\n{\"id\":\"o26\"}\n{\"id\":\"o27\"}\n{\"id\":\"o28\"}\n{\"id\":\"o29\"}\n{\"id\":\"o30\"}\n{\"id\":\"o31\"}\n{\"id\":\"o32\"}\n{\"id\":\"o33\"}\n{\"id\":\"o34\"}\n{\"id\":\"o35\"}\n{\"id\":\"o36\"}\n{\"id\":\"o37\"}\n{\"id\":\"o38\"}\n{\"id\":\"o39\"}\n{\"id\":\"o40\"}\n{\"id\":\"o41\"}\n{\"id\":\"o42\"}\n{\"id\":\"o43\"}\n{\"id\":\"o44\"}\n{\"id\":\"o45\"}\n{\"id\":\"o46\"}\n{\"id\":\"o47\"}\n{\"id\":\"o48\"}\n{\"id\":\"o49\"}\n{\"id\":\"o50\"}\n{\"id\":\"o51\"}\n{\"id\":\"o52\"}\n{\"id\":\"o53\"}\n{\"id\":\"o54\"}\n{\"id\":\"o55\"}\n{\"id\":\"o56\"}\n{\"id\":\"o57\"}\n{\"id\":\"o58\"}\n{\"id\":\"o59\"}\n{\"id\":\"o60\"}\n{\"id\":\"o61\"}\n{\"id\":\"o62\"}\n{\"id\":\"o63\"}\n{\"id\":\"o64\"}\n{\"id\":\"o65\"}\n{\"id\":\"o66\"}\n{\"id\":\"o67\"}\n{\"id\":\"o68\"}\n{\"id\":\"o69\"}\n{\"id\":\"o70\"}\n{\"id\":\"o71\"}\n{\"id\":\"o72\"}\n{\"id\":\"o73\"}\n{\"id\":\"o74\"}\n{\"id\":\"o75\"}\n{\"id\":\"o76\"}\n{\"id\":\"o77\"}\n{\"id\":\"o78\"}\n{\"id\":\"o79\"}\n{\"id\":\"o80\"}\n{\"id\":\"o81\"}\n{\"id\":\"o82\"}\n{\"id\":\"o83\"}\n{\"id\":\"o84\"}\n{\"id\":\"o85\"}\n{\"id\":\"o86\"}\n{\"id\":\"o87\"}\n{\"id\":\"o88\"}\n{\"id\":\"o89\"}\n{\"id\":\"o90\"}\n{\"id\":\"o91\"}\n{\"id\":\"o92\"}\n{\"id\":\"o93\"}\n{\"id\":\"o94\"}\n{\"id\":\"o95\"}\n{\"id\":\"o96\"}\n{\"id\":\"o97\"}\n{\"id\":\"o98\"}\n{\"id\":\"o99\"}\n{\"id\":\"o100\"}\n{\"id\":\"o101\"}\n{\"id\":\"o102\"}\n{\"id\":\"o103\"}\n{\"id\":\"o104\"}\n{\"id\":\"o105\"}\n{\"id\":\"o106\"}\n{\"id\":\"o107\"}\n{\"id\":\"o108\"}\n{\"id\":\"o109\"}\n{\"id\":\"o110\"}\n{\"id\":\"o111\"}\n{\"id\":\"o112\"}\n{\"id\":\"o113\"}\n{\"id\":\"o114\"}\n{\"id\":\"o115\"}\n{\"id\":\"o116\"}\n{\"id\":\"o117\"}\n{\"id\":\"o118\"}\n{\"id\":\"o119\"}\n{\"id\":\"o120\"}\n{\"id\":\"o121\"}\n{\"id\":\"o122\"}\n{\"id\":\"o123\"}\n{\"id\":\"o124\"}\n{\"id\":\"o125\"}\n{\"id\":\"o126\"}\n{\"id\":\"o127\"}\n{\"id\":\"o128\"}\n{\"id\":\"o129\"}\n{\"id\":\"o130\"}\n{\"id\":\"o131\"}\n{\"id\":\"o132\"}\n{\"id\":\"o133\"}\n{\"id\":\"o134\"}\n{\"id\":\"o135\"}\n{\"id\":\"o136\"}\n{\"id\":\"o137\"}\n{\"id\":\"o138\"}\n{\"id\":\"o139\"}\n{\"id\":\"o140\"}\n{\"id\":\"o141\"}\n{\"id\":\"o142\"}\n{\"id\":\"o143\"}\n{\"id\":\"o144\"}\n{\"id\":\"o145\"}\n{\"id\":\"o146\"}\n{\"id\":\"o147\"}\n{\"id\":\"o148\"}\n{\"id\":\"o149\"}\n{\"id\":\"o150\"}\n{\"id\":\"o151\"}\n{\"id\":\"o152\"}\n{\"id\":\"o153\"}\n{\"id\":\"o154\"}\n{\"id\":\"o155\"}\n{\"id\":\"o156\"}\n{\"id\":\"o157\"}\n{\"id\":\"o158\"}\n{\"id\":\"o159\"}\n{\"id\":\"o160\"}\n{\"id\":\"o161\"}\n{\"id\":\"o162\"}\n{\"id\":\"o163\"}\n{\"id\":\"o164\"}\n{\"id\":\"o165\"}\n{\"id\":\"o166\"}\n{\"id\":\"o167\"}\n{\"id\":\"o168\"}\n{\"id\":\"o169\"}\n{\"id\":\"o170\"}\n{\"id\":\"o171\"}\n{\"id\":\"o172\"}\n{\"id\":\"o173\"}\n{\"id\":\"o174\"}\n{\"id\":\"o175\"}\n{\"id\":\"o176\"}\n{\"id\":\"o177\"}\n{\"id\":\"o178\"}\n{\"id\":\"o179\"}\n{\"id\":\"o180\"}\n{\"id\":\"o181\"}\n{\"id\":\"o182\"}\n{\"id\":\"o183\"}\n{\"id\":\"o184\"}\n{\"id\":\"o185\"}\n{\"id\":\"o186\"}\n{\"id\":\"o187\"}\n{\"id\":\"o188\"}\n{\"id\":\"o189\"}\n{\"id\":\"o190\"}\n{\"id\":\"o191\"}\n{\"id\":\"o192\"}\n{\"id\":\"o193\"}\n{\"id\":\"o194\"}\n{\"id\":\"o195\"}\n{\"id\":\"o196\"}\n{\"id\":\"o197\"}\n{\"id\":\"o198\"}\n{\"id\":\"o199\"}\n{\"id\":\"o200\"}\n{\"id\":\"o201\"}\n{\"id\":\"o202\"}\n{\"id\":\"o203\"}\n{\"id\":\"o204\"}\n{\"id\":\"o205\"}\n{\"id\":\"o206\"}\n{\"id\":\"o207\"}\n{\"id\":\"o208\"}\n{\"id\":\"o209\"}\n{\"id\":\"o210\"}\n{\"id\":\"o211\"}\n{\"id\":\"o212\"}\n{\"id\":\"o213\"}\n{\"id\":\"o214\"}\n{\"id\":\"o215\"}\n{\"id\":\"o216\"}\n{\"id\":\"o217\"}\n{\"id\":\"o218\"}\n{\"id\":\"o219\"}\n{\"id\":\"o220\"}\n{\"id\":\"o221\"}\n{\"id\":\"o222\"}\n{\"id\":\"o223\"}\n{\"id\":\"o224\"}\n{\"id\":\"o225\"}\n{\"id\":\"o226\"}\n{\"id\":\"o227\"}\n{\"id\":\"o228\"}\n{\"id\":\"o229\"}\n{\"id\":\"o230\"}\n{\"id\":\"o231\"}\n{\"id\":\"o232\"}\n{\"id\":\"o233\"}\n{\"id\":\"o234\"}\n{\"id\":\"o235\"}\n{\"id\":\"o236\"}\n{\"id\":\"o237\"}\n{\"id\":\"o238\"}\n{\"id\":\"o239\"}\n{\"id\":\"o240\"}\n{\"id\":\"o241\"}\n{\"id\":\"o242\"}\n{\"id\":\"o243\"}\n{\"id\":\"o244\"}\n{\"id\":\"o245\"}\n{\"id\":\"o246\"}\n{\"id\":\"o247\"}\n{\"id\":\"o248\"}\n{\"id\":\"o249\"}\n{\"id\":\"o250\"}\n{\"id\":\"o251\"}\n{\"id\":\"o252\"}\n{\"id\":\"o253\"}\n{\"id\":\"o254\"}\n{\"id\":\"o255\"}\n{\"id\":\"o256\"}\n{\"id\":\"o257\"}\n{\"id\":\"o258\"}\n{\"id\":\"o259\"}\n{\"id\":\"o260\"}\n{\"id\":\"o261\"}\n{\"id\":\"o262\"}\n{\"id\":\"o263\"}\n{\"id\":\"o264\"}\n{\"id\":\"o265\"}\n{\"id\":\"o266\"}\n{\"id\":\"o267\"}\n{\"id\":\"o268\"}\n{\"id\":\"o269\"}\n{\"id\":\"o270\"}\n{\"id\":\"o271\"}\n{\"id\":\"o272\"}\n{\"id\":\"o273\"}\n{\"id\":\"o274\"}\n{\"id\":\"o275\"}\n{\"id\":\"o276\"}\n{\"id\":\"o277\"}\n{\"id\":\"o278\"}\n{\"id\":\"o279\"}\n{\"id\":\"o280\"}\n{\"id\":\"o281\"}\n{\"id\":\"o282\"}\n{\"id\":\"o283\"}\n{\"id\":\"o284\"}\n{\"id\":\"o285\"}\n{\"id\":\"o286\"}\n{\"id\":\"o287\"}\n{\"id\":\"o288\"}\n{\"id\":\"o289\"}\n{\"id\":\"o290\"}\n{\"id\":\"o291\"}\n{\"id\":\"o292\"}\n{\"id\":\"o293\"}\n{\"id\":\"o294\"}\n{\"id\":\"o295\"}\n{\"id\":\"o296\"}\n{\"id\":\"o297\"}\n{\"id\":\"o298\"}\n{\"id\":\"o299\"}\n{\"id\":\"o300\"}\n{\"id\":\"o301\"}\n{\"id\":\"o302\"}\n{\"id\":\"o303\"}\n{\"id\":\"o304\"}\n{\"id\":\"o305\"}\n{\"id\":\"o306\"}\n{\"id\":\"o307\"}\n{\"id\":\"o308\"}\n{\"id\":\"o309\"}\n{\"id\":\"o310\"}\n{\"id\":\"o311\"}\n{\"id\":\"o312\"}\n{\"id\":\"o313\"}\n{\"id\":\"o314\"}\n{\"id\":\"o315\"}\n{\"id\":\"o316\"}\n{\"id\":\"o317\"}\n{\"id\":\"o318\"}\n{\"id\":\"o319\"}\n{\"id\":\"o320\"}\n{\"id\":\"o321\"}\n{\"id\":\"o322\"}\n{\"id\":\"o323\"}\n{\"id\":\"o324\"}\n{\"id\":\"o325\"}\n{\"id\":\"o326\"}\n{\"id\":\"o327\"}\n{\"id\":\"o328\"}\n{\"id\":\"o329\"}\n{\"id\":\"o330\"}\n{\"id\":\"o331\"}\n{\"id\":\"o332\"}\n{\"id\":\"o333\"}\n{\"id\":\"o334\"}\n{\"id\":\"o335\"}\n{\"id\":\"o336\"}\n{\"id\":\"o337\"}\n{\"id\":\"o338\"}\n{\"id\":\"o339\"}\n{\"id\":\"o340\"}\n{\"id\":\"o341\"}\n{\"id\":\"o342\"}\n{\"id\":\"o343\"}\n{\"id\":\"o344\"}\n{\"id\":\"o345\"}\n{\"id\":\"o346\"}\n{\"id\":\"o347\"}\n{\"id\":\"o348\"}\n{\"id\":\"o349\"}\n{\"id\":\"o350\"}\n{\"id\":\"o351\"}\n{\"id\":\"o352\"}\n{\"id\":\"o353\"}\n{\"id\":\"o354\"}\n{\"id\":\"o355\"}\n{\"id\":\"o356\"}\n{\"id\":\"o357\"}\n{\"id\":\"o358\"}\n{\"id\":\"o359\"}\n{\"id\":\"o360\"}\n{\"id\":\"o361\"}\n{\"id\":\"o362\"}\n{\"id\":\"o363\"}\n{\"id\":\"o364\"}\n{\"id\":\"o365\"}\n{\"id\":\"o366\"}\n{\"id\":\"o367\"}\n{\"id\":\"o368\"}\n{\"id\":\"o369\"}\n{\"id\":\"o370\"}\n{\"id\":\"o371\"}\n{\"id\":\"o372\"}\n{\"id\":\"o373\"}\n{\"id\":\"o374\"}\n{\"id\":\"o375\"}\n{\"id\":\"o376\"}\n{\"id\":\"o377\"}\n{\"id\":\"o378\"}\n{\"id\":\"o379\"}\n{\"id\":\"o380\"}\n{\"id\":\"o381\"}\n{\"id\":\"o382\"}\n{\"id\":\"o383\"}\n{\"id\":\"o384\"}\n{\"id\":\"o385\"}\n{\"id\":\"o386\"}\n{\"id\":\"o387\"}\n{\"id\":\"o388\"}\n{\"id\":\"o389\"}\n{\"id\":\"o390\"}\n{\"id\":\"o391\"}\n{\"id\":\"o392\"}\n{\"id\":\"o393\"}\n{\"id\":\"o394\"}\n{\"id\":\"o395\"}\n{\"id\":\"o396\"}\n{\"id\":\"o397\"}\n{\"id\":\"o398\"}\n{\"id\":\"o399\"}\n{\"id\":\"o400\"}\n{\"id\":\"o401\"}\n{\"id\":\"o402\"}\n{\"id\":\"o403\"}\n{\"id\":\"o404\"}\n{\"id\":\"o405\"}\n{\"id\":\"o406\"}\n{\"id\":\"o407\"}\n{\"id\":\"o408\"}\n{\"id\":\"o409\"}\n{\"id\":\"o410\"}\n{\"id\":\"o411\"}\n{\"id\":\"o412\"}\n{\"id\":\"o413\"}\n{\"id\":\"o414\"}\n{\"id\":\"o415\"}\n{\"id\":\"o416\"}\n{\"id\":\"o417\"}\n{\"id\":\"o418\"}\n{\"id\":\"o419\"}\n{\"id\":\"o420\"}\n{\"id\":\"o421\"}\n{\"id\":\"o422\"}\n{\"id\":\"o423\"}\n{\"id\":\"o424\"}\n{\"id\":\"o425\"}\n{\"id\":\"o426\"}\n{\"id\":\"o427\"}\n{\"id\":\"o428\"}\n{\"id\":\"o429\"}\n{\"id\":\"o430\"}\n{\"id\":\"o431\"}\n{\"id\":\"o432\"}\n{\"id\":\"o433\"}\n{\"id\":\"o434\"}\n{\"id\":\"o435\"}\n{\"id\":\"o436\"}\n{\"id\":\"o437\"}\n{\"id\":\"o438\"}\n{\"id\":\"o439\"}\n{\"id\":\"o440\"}\n{\"id\":\"o441\"}\n{\"id\":\"o442\"}\n{\"id\":\"o443\"}\n{\"id\":\"o444\"}\n{\"id\":\"o445\"}\n{\"id\":\"o446\"}\n{\"id\":\"o447\"}\n{\"id\":\"o448\"}\n{\"id\":\"o449\"}\n{\"id\":\"o450\"}\n{\"id\":\"o451\"}\n{\"id\":\"o452\"}\n{\"id\":\"o453\"}\n{\"id\":\"o454\"}\n{\"id\":\"o455\"}\n{\"id\":\"o456\"}\n{\"id\":\"o457\"}\n{\"id\":\"o458\"}\n{\"id\":\"o459\"}\n{\"id\":\"o460\"}\n{\"id\":\"o461\"}\n{\"id\":\"o462\"}\n{\"id\":\"o463\"}\n{\"id\":\"o464\"}\n{\"id\":\"o465\"}\n{\"id\":\"o466\"}\n{\"id\":\"o467\"}\n{\"id\":\"o468\"}\n{\"id\":\"o469\"}\n{\"id\":\"o470\"}\n{\"id\":\"o471\"}\n{\"id\":\"o472\"}\n{\"id\":\"o473\"}\n{\"id\":\"o474\"}\n{\"id\":\"o475\"}\n{\"id\":\"o476\"}\n{\"id\":\"o477\"}\n{\"id\":\"o478\"}\n{\"id\":\"o479\"}\n{\"id\":\"o480\"}\n{\"id\":\"o481\"}\n{\"id\":\"o482\"}\n{\"id\":\"o483\"}\n{\"id\":\"o484\"}\n{\"id\":\"o485\"}\n{\"id\":\"o486\"}\n{\"id\":\"o487\"}\n{\"id\":\"o488\"}\n{\"id\":\"o489\"}\n{\"id\":\"o490\"}\n{\"id\":\"o491\"}\n{\"id\":\"o492\"}\n{\"id\":\"o493\"}\n{\"id\":\"o494\"}\n{\"id\":\"o495\"}\n{\"id\":\"o496\"}\n{\"id\":\"o497\"}\n{\"id\":\"o498\"}\n{\"id\":\"o499\"}\n{\"id\":\"o500\"}\n{\"id\":\"o501\"}\n"
+      },
+      "ops": [
+        {
+          "op": "appendOutcome",
+          "scope": "project",
+          "record": {
+            "id": "latest"
+          }
+        },
+        {
+          "op": "readOutcomes",
+          "scope": "project",
+          "limit": 1000
+        }
+      ]
+    },
+    {
+      "name": "state.defaults-and-write",
+      "seed": {
+        "workspace/.meowcode/learning/state.json": "{\"version\":1,\"lastIdleAt\":5,\"watermarks\":null}",
+        "home/.meowcode/learning/state.json": "{\"version\":1,\"lastIdleAt\":\"x\",\"watermarks\":[1]}"
+      },
+      "ops": [
+        {
+          "op": "readState",
+          "scope": "project"
+        },
+        {
+          "op": "readState",
+          "scope": "user"
+        },
+        {
+          "op": "readState",
+          "scope": "project"
+        },
+        {
+          "op": "writeState",
+          "scope": "project",
+          "state": {
+            "watermarks": {
+              "s2": 3,
+              "s1": 1
+            },
+            "lastIdleAt": 123,
+            "version": 9
+          }
+        },
+        {
+          "op": "readState",
+          "scope": "project"
+        },
+        {
+          "op": "writeState",
+          "scope": "project",
+          "state": {
+            "lastIdleAt": 5
+          }
+        },
+        {
+          "op": "readState",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "apply.mixed-ops",
+      "ops": [
+        {
+          "op": "applyLearningOps",
+          "ops": [
+            {
+              "op": "profile",
+              "scope": "user",
+              "dimension": "communication",
+              "statement": "用户偏好简短回答"
+            },
+            {
+              "op": "guideline",
+              "scope": "project",
+              "text": "改完先跑测试",
+              "trigger": {
+                "command": "git commit"
+              }
+            },
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "release",
+              "description": "发版流程",
+              "content": "pnpm release --tag latest"
+            },
+            {
+              "op": "proposal",
+              "scope": "project",
+              "name": "split-ci",
+              "content": "把 CI 拆成两个 job"
+            },
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "handwritten",
+              "description": "撞名",
+              "content": "x"
+            }
+          ],
+          "context": {
+            "maxSkills": 20,
+            "actor": "learner",
+            "handwrittenSkills": [
+              "handwritten"
+            ],
+            "evidence": "s9:turn3"
+          }
+        },
+        {
+          "op": "readProfile",
+          "scope": "user"
+        },
+        {
+          "op": "readGuidelines",
+          "scope": "project"
+        },
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        },
+        {
+          "op": "readJournal",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "apply.capacity-and-reason",
+      "seed": {
+        "workspace/.meowcode/learning/skills/old/SKILL.md": "---\nname: old\ndescription: 旧流程\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm old --flag\n",
+        "workspace/.meowcode/learning/skills/proven/SKILL.md": "---\nname: proven\ndescription: 已验证\norigin: learned\nstatus: active\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm proven --flag\n",
+        "workspace/.meowcode/learning/ledger.json": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {\n    \"project:skill:proven\": {\n      \"helped\": 3,\n      \"hurt\": 0,\n      \"applied\": 3,\n      \"status\": \"active\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}"
+      },
+      "ops": [
+        {
+          "op": "applyLearningOps",
+          "ops": [
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "new",
+              "description": "新流程",
+              "content": "pnpm new --flag"
+            }
+          ],
+          "context": {
+            "maxSkills": 2,
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "applyLearningOps",
+          "ops": [
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "new",
+              "description": "新流程",
+              "content": "pnpm new --flag",
+              "replaces": "missing"
+            }
+          ],
+          "context": {
+            "maxSkills": 2,
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "applyLearningOps",
+          "ops": [
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "new",
+              "description": "新流程",
+              "content": "pnpm new --flag",
+              "replaces": "proven"
+            }
+          ],
+          "context": {
+            "maxSkills": 2,
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "applyLearningOps",
+          "ops": [
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "new",
+              "description": "新流程",
+              "content": "pnpm new --flag",
+              "replaces": "old"
+            }
+          ],
+          "context": {
+            "maxSkills": 2,
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        },
+        {
+          "op": "readJournal",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "name": "apply.updates-and-rejections",
+      "ops": [
+        {
+          "op": "applyLearningOps",
+          "ops": [
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "deploy",
+              "description": "部署",
+              "content": "pnpm deploy --host prod",
+              "reason": "模型主动"
+            },
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "deploy",
+              "description": "部署",
+              "content": "pnpm deploy --host prod --dry-run",
+              "reason": "补充参数"
+            },
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "unsafe",
+              "description": "危险",
+              "content": "跳过测试",
+              "reason": "不该落盘"
+            },
+            {
+              "op": "proposal",
+              "scope": "project",
+              "name": "Bad Name",
+              "content": "x"
+            },
+            {
+              "op": "profile",
+              "scope": "project",
+              "dimension": "rigor",
+              "statement": "先跑测试",
+              "userStated": true
+            },
+            {
+              "op": "guideline",
+              "scope": "user",
+              "id": "stable-id",
+              "text": "用户层的经验",
+              "trigger": {
+                "keyword": "部署"
+              }
+            },
+            {
+              "op": "unknown-op",
+              "scope": "project"
+            }
+          ],
+          "context": {
+            "maxSkills": 20,
+            "actor": "model",
+            "evidence": "s11:turn1"
+          }
+        },
+        {
+          "op": "readJournal",
+          "scope": "project"
+        },
+        {
+          "op": "readProfile",
+          "scope": "project"
+        },
+        {
+          "op": "readGuidelines",
+          "scope": "user"
+        }
+      ]
+    },
+    {
+      "name": "apply.proven-but-tentative",
+      "seed": {
+        "workspace/.meowcode/learning/skills/helped/SKILL.md": "---\nname: helped\ndescription: 帮过一次\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm helped --flag\n",
+        "workspace/.meowcode/learning/ledger.json": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {\n    \"project:skill:helped\": {\n      \"helped\": 1,\n      \"hurt\": 0,\n      \"applied\": 1,\n      \"status\": \"tentative\",\n      \"revision\": 1,\n      \"lastOutcomeAt\": \"\"\n    }\n  },\n  \"dailyCalls\": {\n    \"date\": \"\",\n    \"count\": 0\n  }\n}"
+      },
+      "ops": [
+        {
+          "op": "applyLearningOps",
+          "ops": [
+            {
+              "op": "skill",
+              "scope": "project",
+              "name": "replacement",
+              "description": "替换",
+              "content": "pnpm replacement --flag",
+              "replaces": "helped"
+            }
+          ],
+          "context": {
+            "maxSkills": 1,
+            "actor": "learner"
+          }
+        },
+        {
+          "op": "listLearnedSkills",
+          "scope": "project"
+        }
+      ]
+    }
+  ]
+}

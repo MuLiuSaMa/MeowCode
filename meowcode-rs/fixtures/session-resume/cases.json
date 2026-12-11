@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "name": "stream-interrupted",
+      "expect": {
+        "actions": [
+          "recovered partial assistant response",
+          "closed interrupted turn"
+        ],
+        "recovered": true,
+        "interrupted": true
+      }
+    },
+    {
+      "name": "tool-call-open",
+      "expect": {
+        "actions": [
+          "repaired 1 tool call(s)",
+          "closed interrupted turn"
+        ],
+        "recovered": true,
+        "interrupted": true
+      }
+    },
+    {
+      "name": "approval-pending",
+      "expect": {
+        "actions": [
+          "denied pending approval for write_file",
+          "repaired 1 tool call(s)",
+          "closed interrupted turn"
+        ],
+        "recovered": true,
+        "interrupted": true
+      }
+    },
+    {
+      "name": "compaction-open",
+      "expect": {
+        "actions": [
+          "marked interrupted compaction"
+        ],
+        "recovered": true,
+        "interrupted": false
+      }
+    },
+    {
+      "name": "half-turn-restart",
+      "expect": {
+        "actions": [
+          "denied pending approval for read_file",
+          "repaired 1 tool call(s)",
+          "recovered partial assistant response",
+          "closed interrupted turn",
+          "marked interrupted compaction"
+        ],
+        "recovered": true,
+        "interrupted": true
+      }
+    }
+  ]
+}

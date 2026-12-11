@@ -1,0 +1,35 @@
+{
+  "kind": "ladder",
+  "calls": 4,
+  "requests": [
+    {
+      "cacheControl": 3,
+      "thinking": false,
+      "contextManagement": true,
+      "previousResponseId": false,
+      "store": null
+    },
+    {
+      "cacheControl": 2,
+      "thinking": false,
+      "contextManagement": true,
+      "previousResponseId": false,
+      "store": null
+    },
+    {
+      "cacheControl": 0,
+      "thinking": false,
+      "contextManagement": true,
+      "previousResponseId": false,
+      "store": null
+    },
+    {
+      "cacheControl": 0,
+      "thinking": false,
+      "contextManagement": false,
+      "previousResponseId": false,
+      "store": null
+    }
+  ],
+  "error": null
+}

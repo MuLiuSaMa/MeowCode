@@ -1,0 +1,201 @@
+{
+  "token": "prompt-route-contract-token",
+  "rootPlaceholder": "<root>",
+  "cases": [
+    {
+      "name": "prompt.accepted",
+      "provider": "text",
+      "session": {
+        "create": true
+      },
+      "body": {
+        "message": "say hi"
+      },
+      "observeTurn": true,
+      "expect": {
+        "status": 202,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"accepted\":true}",
+        "turn": {
+          "turnStarts": [
+            {
+              "text": "say hi",
+              "providerId": "p",
+              "model": "m",
+              "approvalMode": "auto"
+            }
+          ],
+          "turnEnds": [
+            {
+              "status": "completed"
+            }
+          ],
+          "queued": []
+        }
+      }
+    },
+    {
+      "name": "prompt.message-missing",
+      "provider": "text",
+      "session": {
+        "create": true
+      },
+      "body": {
+        "message": "   "
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"message must be a non-empty string\"}}"
+      }
+    },
+    {
+      "name": "prompt.session-id-invalid",
+      "provider": "text",
+      "session": {
+        "create": true
+      },
+      "body": {
+        "message": "hi",
+        "sessionId": 42
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"sessionId must be a non-empty string\"}}"
+      }
+    },
+    {
+      "name": "prompt.unknown-session",
+      "provider": "text",
+      "session": {
+        "create": true
+      },
+      "body": {
+        "message": "hi",
+        "sessionId": "not-a-session"
+      },
+      "expect": {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"session_not_found\",\"message\":\"That session is not running.\"}}"
+      }
+    },
+    {
+      "name": "prompt.no-session",
+      "provider": "text",
+      "body": {
+        "message": "hi"
+      },
+      "expect": {
+        "status": 409,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"no_session\",\"message\":\"No active session. Create a session first.\"}}"
+      }
+    },
+    {
+      "name": "prompt.queue-id-invalid",
+      "provider": "text",
+      "session": {
+        "create": true
+      },
+      "body": {
+        "message": "hi",
+        "queueId": "  "
+      },
+      "expect": {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"queueId must be a non-empty string\"}}"
+      }
+    },
+    {
+      "name": "prompt.busy",
+      "provider": "hang",
+      "session": {
+        "create": true
+      },
+      "body": {
+        "message": "long task"
+      },
+      "then": {
+        "body": {
+          "message": "queued task",
+          "queueId": "q-1"
+        }
+      },
+      "observeBusy": true,
+      "expect": {
+        "status": 202,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"accepted\":true}",
+        "second": {
+          "status": 202,
+          "contentType": "application/json; charset=utf-8",
+          "cacheControl": "no-store",
+          "bodyText": "{\"accepted\":true}"
+        }
+      }
+    },
+    {
+      "name": "prompt.read-only",
+      "provider": "text",
+      "session": {
+        "create": true,
+        "approvalMode": "read-only"
+      },
+      "body": {
+        "message": "inspect only"
+      },
+      "observeTurn": true,
+      "expect": {
+        "status": 202,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"accepted\":true}",
+        "turn": {
+          "turnStarts": [
+            {
+              "text": "inspect only",
+              "providerId": "p",
+              "model": "m",
+              "approvalMode": "read-only"
+            }
+          ],
+          "turnEnds": [
+            {
+              "status": "completed"
+            }
+          ],
+          "queued": []
+        }
+      }
+    },
+    {
+      "name": "prompt.too-large",
+      "provider": "text",
+      "session": {
+        "create": true
+      },
+      "body": {
+        "messageRepeat": [
+          "a",
+          1000001
+        ]
+      },
+      "expect": {
+        "status": 413,
+        "contentType": "application/json; charset=utf-8",
+        "cacheControl": "no-store",
+        "bodyText": "{\"error\":{\"code\":\"prompt_too_large\",\"message\":\"消息过长（1,000,001 字符，最多 1,000,000）。请把大段内容放进文件后让模型读取。\"}}"
+      }
+    }
+  ]
+}

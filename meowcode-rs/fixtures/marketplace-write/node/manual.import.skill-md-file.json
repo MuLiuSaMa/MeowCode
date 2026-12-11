@@ -1,0 +1,27 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"id\":\"skill-dir\",\"type\":\"skill\"}",
+      "body": {
+        "id": "skill-dir",
+        "type": "skill"
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-skill-dir.json": "{\"id\":\"skill-dir\",\"type\":\"skill\",\"target\":\"skills\\\\skill-dir\",\"addedAt\":\"<now>\"}",
+    ".meowcode/skills/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+    ".meowcode/skills/skill-dir/reference.md": "参考\n",
+    "sources/not-a-plugin.txt": "文本\n",
+    "sources/plugin-dir/.git/config": "[core]\n",
+    "sources/plugin-dir/index.ts": "export default () => {};\n",
+    "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+    "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+    "sources/plugin-file.ts": "export default () => {};\n",
+    "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+    "sources/skill-dir/reference.md": "参考\n"
+  }
+}

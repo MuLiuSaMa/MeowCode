@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "items": [
+      {
+        "group": "tasks",
+        "name": "第二条会话",
+        "key": "workbuddy-chat:01a10f34-b629-7053-8743-14fe151203fa"
+      },
+      {
+        "group": "tasks",
+        "name": "现在修复主页的 音乐卡片",
+        "key": "workbuddy-chat:01a10f33-b629-7053-8743-14fe151203fa"
+      }
+    ]
+  }
+}

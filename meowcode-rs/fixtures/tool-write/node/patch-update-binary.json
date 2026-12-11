@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-binary",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: a.bin: hunk 1 does not match the current file. Re-read the file and regenerate the patch.",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.bin": "QQBCQw=="
+    }
+  }
+}

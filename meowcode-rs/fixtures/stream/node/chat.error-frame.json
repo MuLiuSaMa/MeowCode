@@ -1,0 +1,7 @@
+{
+  "chunks": [
+    "{\"type\":\"text\",\"delta\":\"x\"}"
+  ],
+  "error": "provider",
+  "message": "boom"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "edit-level-unicode-multiline",
+  "tool": "edit_file",
+  "result": {
+    "output": "Edited a.txt\nNote: quotes/dashes normalized.\n--- a/a.txt\n+++ b/a.txt\n- say “hi”\n- say “bye”\n+ say \"yo\"\n+ say \"yo\"\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "c2F5ICJ5byIKc2F5ICJ5byIK"
+    }
+  }
+}

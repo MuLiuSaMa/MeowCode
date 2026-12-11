@@ -1,0 +1,14 @@
+{
+  "name": "edit-not-found-closest-lines",
+  "tool": "edit_file",
+  "result": {
+    "output": "oldString was not found in a.txt.\nClosest lines in the file:\n  L2: beta",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

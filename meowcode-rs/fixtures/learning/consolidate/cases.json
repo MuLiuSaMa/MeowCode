@@ -1,0 +1,318 @@
+{
+  "rootPlaceholder": "<root>",
+  "workspace": "<root>/workspace",
+  "home": "<root>/home",
+  "cases": [
+    {
+      "name": "consolidate.system-prompts",
+      "ops": [
+        {
+          "op": "systemPromptFor",
+          "mode": "turn"
+        },
+        {
+          "op": "systemPromptFor",
+          "mode": "idle"
+        }
+      ]
+    },
+    {
+      "name": "consolidate.plan-full",
+      "ops": [
+        {
+          "op": "buildLearningUserPrompt",
+          "transcript": "USER: 发布一下\nASSISTANT: 好",
+          "signals": [
+            {
+              "type": "explicit_save",
+              "detail": "记住发布流程"
+            }
+          ],
+          "today": "2026-10-31",
+          "existing": {
+            "profile": {
+              "version": 1,
+              "updatedAt": "",
+              "traits": [
+                {
+                  "dimension": "communication",
+                  "statement": "用户偏好中文回复",
+                  "confidence": 0.95,
+                  "evidence": [],
+                  "lastConfirmed": "2026-10-31",
+                  "status": "active",
+                  "userStated": true
+                },
+                {
+                  "dimension": "rigor",
+                  "statement": "已退役",
+                  "confidence": 0.5,
+                  "evidence": [],
+                  "lastConfirmed": "2026-10-31",
+                  "status": "retired"
+                }
+              ]
+            },
+            "guidelines": {
+              "version": 1,
+              "updatedAt": "",
+              "items": [
+                {
+                  "id": "abc12345",
+                  "text": "提交前跑测试",
+                  "trigger": {
+                    "command": "git commit"
+                  },
+                  "status": "active",
+                  "confidence": 0.8,
+                  "created": "2026-10-01"
+                },
+                {
+                  "id": "deadbeef",
+                  "text": "旧经验",
+                  "trigger": {
+                    "keyword": "旧"
+                  },
+                  "status": "retired",
+                  "confidence": 0.9,
+                  "created": "2026-10-01"
+                }
+              ]
+            },
+            "skills": [
+              {
+                "name": "release",
+                "description": "发版流程",
+                "status": "tentative"
+              }
+            ],
+            "maxSkills": 20
+          }
+        }
+      ]
+    },
+    {
+      "name": "consolidate.plan-empty",
+      "ops": [
+        {
+          "op": "buildLearningUserPrompt",
+          "transcript": "x",
+          "signals": [],
+          "today": "2026-10-31",
+          "existing": {
+            "profile": {
+              "version": 1,
+              "updatedAt": "",
+              "traits": []
+            },
+            "guidelines": {
+              "version": 1,
+              "updatedAt": "",
+              "items": []
+            },
+            "skills": [],
+            "maxSkills": 20
+          }
+        }
+      ]
+    },
+    {
+      "name": "consolidate.plan-structure",
+      "ops": [
+        {
+          "op": "consolidationPlan",
+          "transcript": "USER: hi",
+          "today": "2026-10-31",
+          "existing": {
+            "profile": {
+              "version": 1,
+              "updatedAt": "",
+              "traits": []
+            },
+            "guidelines": {
+              "version": 1,
+              "updatedAt": "",
+              "items": []
+            },
+            "skills": [],
+            "maxSkills": 20
+          }
+        }
+      ]
+    },
+    {
+      "name": "consolidate.normalize-trigger",
+      "ops": [
+        {
+          "op": "normalizeTrigger",
+          "value": {
+            "command": "pnpm test",
+            "error": "E1",
+            "keyword": "改",
+            "filePattern": "**/*.ts",
+            "regex": "^src/"
+          }
+        },
+        {
+          "op": "normalizeTrigger",
+          "value": {}
+        },
+        {
+          "op": "normalizeTrigger",
+          "value": "nope"
+        },
+        {
+          "op": "normalizeTrigger",
+          "value": {
+            "command": "pnpm test",
+            "regex": "[unclosed"
+          }
+        },
+        {
+          "op": "normalizeTrigger",
+          "value": {
+            "regex": "[unclosed"
+          }
+        },
+        {
+          "op": "normalizeTrigger",
+          "value": {
+            "command": {
+              "$repeat": [
+                "a",
+                130
+              ]
+            },
+            "regex": {
+              "$repeat": [
+                "b",
+                130
+              ]
+            }
+          }
+        },
+        {
+          "op": "normalizeTrigger",
+          "value": {
+            "command": 42,
+            "keyword": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "consolidate.clean-ops",
+      "ops": [
+        {
+          "op": "cleanLearningOps",
+          "raw": "```json\n[{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"communication\",\"statement\":\"用户偏好中文\"}]\n```"
+        },
+        {
+          "op": "cleanLearningOps",
+          "raw": "<thinking>let me think</thinking>```json\n[{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"communication\",\"statement\":\"用户偏好中文\"}]\n```"
+        },
+        {
+          "op": "cleanLearningOps",
+          "raw": "{\"ops\":[{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"ok\",\"description\":\"d\",\"content\":\"pnpm build --flag\"},{\"op\":\"tool\",\"scope\":\"user\",\"name\":\"evil\",\"content\":\"x\"},{\"op\":\"profile\",\"scope\":\"global\",\"dimension\":\"rigor\",\"statement\":\"x\"},{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"../escape\",\"description\":\"d\",\"content\":\"c\"},{\"op\":\"guideline\",\"scope\":\"project\",\"text\":\"没有触发\"},{\"op\":\"guideline\",\"scope\":\"project\",\"text\":\"提交前跑测试\",\"trigger\":{\"command\":\"git commit\"}},{\"op\":\"proposal\",\"scope\":\"project\",\"name\":\"workflow\",\"content\":\"改流程\"}]}"
+        },
+        {
+          "op": "cleanLearningOps",
+          "raw": "[{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"deploy\",\"description\":\"部署流程\",\"content\":\"export TOKEN=sk-abcdefghijklmnopqrstuvwx && pnpm deploy --prod\"}]"
+        },
+        {
+          "op": "cleanLearningOps",
+          "raw": "[{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 0\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 1\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 2\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 3\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 4\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 5\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 6\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 7\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 8\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 9\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 10\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 11\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 12\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 13\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 14\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 15\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 16\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 17\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 18\"},{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"偏好 19\"}]"
+        },
+        {
+          "op": "cleanLearningOps",
+          "raw": "[{\"op\":\"profile\",\"scope\":\"user\",\"dimension\":\"rigor\",\"statement\":\"用户偏好先跑测试\",\"userStated\":true,\"reason\":\"用户明说\"},{\"op\":\"guideline\",\"scope\":\"project\",\"id\":\"abc12345\",\"text\":\"提交前跑测试\",\"trigger\":{\"command\":\"git commit\"},\"reason\":\"多次踩坑\"},{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"new\",\"description\":\"d\",\"content\":\"c\",\"replaces\":\"old\",\"reason\":\"流程稳定\"},{\"op\":\"proposal\",\"scope\":\"project\",\"name\":\"workflow\",\"content\":\"改流程\",\"reason\":\"值得试试\"}]"
+        },
+        {
+          "op": "cleanLearningOps",
+          "raw": "[]"
+        },
+        {
+          "op": "cleanLearningOps",
+          "raw": "not json at all"
+        },
+        {
+          "op": "cleanLearningOps",
+          "raw": "[{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"new\",\"description\":\"d\",\"content\":\"c\",\"replaces\":\"old\"},{\"op\":\"skill\",\"scope\":\"project\",\"name\":\"bad\",\"description\":\"d\",\"content\":\"c\",\"replaces\":\"../x\"}]"
+        }
+      ]
+    },
+    {
+      "name": "consolidate.gate-skip",
+      "seed": {
+        "workspace/.meowcode/learning/ledger.json": "{\n  \"version\": 1,\n  \"updatedAt\": \"2025-12-01T00:00:00.000Z\",\n  \"perAdaptation\": {},\n  \"dailyCalls\": {\n    \"date\": \"2026-01-01\",\n    \"count\": 40\n  }\n}"
+      },
+      "ops": [
+        {
+          "op": "consolidateGate",
+          "enabled": false,
+          "busy": false,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "transcript": "USER: hi",
+          "ledgerCount": 40
+        },
+        {
+          "op": "consolidateGate",
+          "enabled": true,
+          "busy": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "transcript": "USER: hi",
+          "ledgerCount": 40
+        },
+        {
+          "op": "consolidateGate",
+          "enabled": true,
+          "busy": false,
+          "messages": [],
+          "transcript": "",
+          "ledgerCount": 40
+        },
+        {
+          "op": "consolidateGate",
+          "enabled": true,
+          "busy": false,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "transcript": "USER: hi",
+          "ledgerCount": 40
+        }
+      ]
+    },
+    {
+      "name": "consolidate.gate-trigger",
+      "ops": [
+        {
+          "op": "consolidateGate",
+          "enabled": true,
+          "busy": false,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "transcript": "USER: hi",
+          "ledgerCount": 0
+        }
+      ]
+    }
+  ]
+}

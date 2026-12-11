@@ -1,0 +1,93 @@
+{
+  "name": "ledger.daily-budget",
+  "steps": [
+    {
+      "op": "consumeDailyBudget",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:47.000Z",
+        "2026-01-01T00:00:48.000Z"
+      ],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "consumeDailyBudget",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:49.000Z",
+        "2026-01-01T00:00:50.000Z"
+      ],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "consumeDailyBudget",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:51.000Z"
+      ],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"2026-01-01T00:00:50.000Z\",\"perAdaptation\":{},\"dailyCalls\":{\"date\":\"2026-01-01\",\"count\":2}}",
+      "error": null
+    },
+    {
+      "op": "consumeDailyBudget",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "consumeDailyBudget",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "consumeDailyBudget",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:52.000Z",
+        "2026-01-01T00:00:53.000Z"
+      ],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"2026-01-01T00:00:53.000Z\",\"perAdaptation\":{},\"dailyCalls\":{\"date\":\"2026-01-01\",\"count\":3}}",
+      "error": null
+    },
+    {
+      "op": "consumeDailyBudget",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:54.000Z"
+      ],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"2026-01-01T00:00:53.000Z\",\"perAdaptation\":{},\"dailyCalls\":{\"date\":\"2026-01-01\",\"count\":3}}",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/ledger.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"updatedAt\": \"2026-01-01T00:00:53.000Z\",\n  \"perAdaptation\": {},\n  \"dailyCalls\": {\n    \"date\": \"2026-01-01\",\n    \"count\": 3\n  }\n}"
+    }
+  }
+}

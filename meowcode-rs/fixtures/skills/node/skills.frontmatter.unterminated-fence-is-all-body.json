@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"open\",\"name\":\"open\",\"description\":\"\",\"source\":\"project\"},{\"id\":\"unterminated\",\"name\":\"unterminated\",\"description\":\"\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "open",
+        "name": "open",
+        "description": "",
+        "source": "project"
+      },
+      {
+        "id": "unterminated",
+        "name": "unterminated",
+        "description": "",
+        "source": "project"
+      }
+    ]
+  }
+}

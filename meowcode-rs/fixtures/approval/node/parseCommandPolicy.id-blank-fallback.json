@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"version\":1,\"rules\":[{\"id\":\"tool:write_file\",\"action\":\"ask\",\"match\":{\"kind\":\"tool\",\"value\":\"write_file\"}}]}",
+  "throws": false
+}

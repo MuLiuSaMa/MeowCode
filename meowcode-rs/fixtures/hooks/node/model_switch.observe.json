@@ -1,0 +1,18 @@
+{
+  "resultText": null,
+  "eventText": "{\"provider\":\"p\",\"model\":\"m\"}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "provider": "p",
+        "model": "m"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

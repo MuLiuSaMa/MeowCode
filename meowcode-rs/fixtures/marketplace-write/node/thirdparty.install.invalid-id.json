@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_id\",\"message\":\"invalid third-party id: ../evil\"}}",
+      "body": {
+        "error": {
+          "code": "invalid_id",
+          "message": "invalid third-party id: ../evil"
+        }
+      }
+    }
+  ],
+  "tree": {}
+}

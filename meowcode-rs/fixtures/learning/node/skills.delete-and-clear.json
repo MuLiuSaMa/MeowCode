@@ -1,0 +1,69 @@
+{
+  "name": "skills.delete-and-clear",
+  "steps": [
+    {
+      "op": "deleteLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    },
+    {
+      "op": "deleteLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "deleteLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "clearLearningRoot",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    },
+    {
+      "op": "readState",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"lastIdleAt\":1,\"watermarks\":{\"s1\":1}}",
+      "error": null
+    },
+    {
+      "op": "clearLearningRoot",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readState",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"lastIdleAt\":0,\"watermarks\":{}}",
+      "error": null
+    }
+  ],
+  "files": {}
+}

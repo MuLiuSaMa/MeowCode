@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"插件代码过长（最多 200000 字符）\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

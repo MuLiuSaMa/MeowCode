@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "invalid_harness",
+          "message": "Role node \"general\" 'systemPrompt' must be a string if defined.\nRole node \"general\" 'tools' must be an array of non-empty strings if defined.\nTier node \"T1\" 'instructions' must be a string if defined.\nGate node \"G4\" 'onFail' must be \"block\" or \"loop-to:<nodeId>\".\nGate node \"G5\" 'onFail' must be a string if defined.\nNode \"pos\" 'position' coordinates (x, y) must be numbers.\nNode \"pos2\" 'position' must be an object with numeric x and y if defined.\nNode \"pos3\" 'position' must be an object with numeric x and y if defined.\nEdge \"e1\" 'order' must be a number if defined."
+        }
+      },
+      "tree": {}
+    }
+  ]
+}

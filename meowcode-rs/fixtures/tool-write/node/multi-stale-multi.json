@@ -1,0 +1,15 @@
+{
+  "name": "multi-stale-multi",
+  "tool": "multi_edit",
+  "result": {
+    "output": "multi_edit: 2 files updated\n- a.txt (1 replacement)\n- b.txt (1 replacement)\nNote: a.txt had changed on disk since your last read; the edits applied to the current content.\nFiles are up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QUxQSEEKYmV0YQpnYW1tYQpkZWx0YQovLyB0b3VjaGVkCg==",
+      "b.txt": "T05FCnR3bwp0aHJlZQo="
+    }
+  }
+}

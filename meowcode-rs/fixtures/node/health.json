@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "healthy": true,
+    "version": "1.6.0"
+  }
+}

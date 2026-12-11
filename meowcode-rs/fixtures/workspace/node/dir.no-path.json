@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 620,
+  "bodyText": "{\"path\":\".\",\"entries\":[{\"name\":\"cjk\",\"path\":\"cjk\",\"dir\":true},{\"name\":\"sub\",\"path\":\"sub\",\"dir\":true},{\"name\":\"a.txt\",\"path\":\"a.txt\",\"dir\":false},{\"name\":\"b.txt\",\"path\":\"b.txt\",\"dir\":false},{\"name\":\"bad-utf8.bin\",\"path\":\"bad-utf8.bin\",\"dir\":false},{\"name\":\"crlf.txt\",\"path\":\"crlf.txt\",\"dir\":false},{\"name\":\"empty.txt\",\"path\":\"empty.txt\",\"dir\":false},{\"name\":\"no-ext\",\"path\":\"no-ext\",\"dir\":false},{\"name\":\"nul-8191.bin\",\"path\":\"nul-8191.bin\",\"dir\":false},{\"name\":\"nul-8192.bin\",\"path\":\"nul-8192.bin\",\"dir\":false},{\"name\":\"nul-early.bin\",\"path\":\"nul-early.bin\",\"dir\":false},{\"name\":\"pic.png\",\"path\":\"pic.png\",\"dir\":false}]}"
+}

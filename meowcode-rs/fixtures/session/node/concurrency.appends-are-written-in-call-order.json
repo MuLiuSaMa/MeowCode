@@ -1,0 +1,80 @@
+{
+  "name": "concurrency.appends-are-written-in-call-order",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:01:49.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "batch",
+      "uuids": [
+        "00000119-0000-4000-8000-000000000000",
+        "00000120-0000-4000-8000-000000000000",
+        "00000121-0000-4000-8000-000000000000",
+        "00000122-0000-4000-8000-000000000000",
+        "00000123-0000-4000-8000-000000000000",
+        "00000124-0000-4000-8000-000000000000"
+      ],
+      "dates": [
+        "2026-01-01T00:01:50.000Z",
+        "2026-01-01T00:01:51.000Z",
+        "2026-01-01T00:01:52.000Z",
+        "2026-01-01T00:01:53.000Z",
+        "2026-01-01T00:01:54.000Z",
+        "2026-01-01T00:01:55.000Z"
+      ],
+      "results": [
+        {
+          "op": "appendTitle",
+          "ret": "\"0000011900004000\"",
+          "error": null
+        },
+        {
+          "op": "appendMessage",
+          "ret": "\"0000012000004000\"",
+          "error": null
+        },
+        {
+          "op": "appendTurnStart",
+          "ret": "\"0000012100004000\"",
+          "error": null
+        },
+        {
+          "op": "appendTitle",
+          "ret": "\"0000012200004000\"",
+          "error": null
+        },
+        {
+          "op": "appendTurnEnd",
+          "ret": "\"0000012300004000\"",
+          "error": null
+        },
+        {
+          "op": "appendMessage",
+          "ret": "\"0000012400004000\"",
+          "error": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000125-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:01:49.000Z\"}\n{\"type\":\"title\",\"id\":\"0000011900004000\",\"parentId\":null,\"timestamp\":\"2026-01-01T00:01:50.000Z\",\"title\":\"一\"}\n{\"type\":\"message\",\"id\":\"0000012000004000\",\"parentId\":\"0000011900004000\",\"timestamp\":\"2026-01-01T00:01:51.000Z\",\"message\":{\"role\":\"user\",\"content\":\"二\"}}\n{\"type\":\"turn_start\",\"id\":\"0000012100004000\",\"parentId\":\"0000012000004000\",\"timestamp\":\"2026-01-01T00:01:52.000Z\",\"turnId\":\"t1\"}\n{\"type\":\"title\",\"id\":\"0000012200004000\",\"parentId\":\"0000012100004000\",\"timestamp\":\"2026-01-01T00:01:53.000Z\",\"title\":\"三\"}\n{\"type\":\"turn_end\",\"id\":\"0000012300004000\",\"parentId\":\"0000012200004000\",\"timestamp\":\"2026-01-01T00:01:54.000Z\",\"turnId\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"message\",\"id\":\"0000012400004000\",\"parentId\":\"0000012300004000\",\"timestamp\":\"2026-01-01T00:01:55.000Z\",\"message\":{\"role\":\"assistant\",\"content\":\"四\"}}\n"
+    }
+  }
+}

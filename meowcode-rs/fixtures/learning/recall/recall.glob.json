@@ -1,0 +1,61 @@
+{
+  "name": "recall.glob",
+  "steps": [
+    {
+      "op": "globTest",
+      "uuids": [],
+      "dates": [],
+      "ret": "[true,false,false]",
+      "error": null
+    },
+    {
+      "op": "globTest",
+      "uuids": [],
+      "dates": [],
+      "ret": "[true,true]",
+      "error": null
+    },
+    {
+      "op": "globTest",
+      "uuids": [],
+      "dates": [],
+      "ret": "[true,false]",
+      "error": null
+    },
+    {
+      "op": "globTest",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "globTest",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "globTest",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"stem\",\"text\":\"测试文件要加用例\",\"trigger\":{\"filePattern\":\"**/*.test.ts\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"},{\"id\":\"candidate\",\"text\":\"路径命中\",\"trigger\":{\"filePattern\":\"*.ts\"},\"status\":\"active\",\"confidence\":0.8,\"created\":\"2026-01-01\"}]",
+      "error": null
+    },
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    }
+  ]
+}

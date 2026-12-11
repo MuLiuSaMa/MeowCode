@@ -1,0 +1,58 @@
+{
+  "name": "mcp-disconnected",
+  "traceId": "trace-contract",
+  "platform": "win32",
+  "mcp": {
+    "statusesBefore": {
+      "fake": {
+        "status": "ready",
+        "toolCount": 2
+      }
+    },
+    "statusesAfter": {
+      "fake": {
+        "status": "failed",
+        "toolCount": 0,
+        "error": "disposed"
+      }
+    },
+    "toolsBefore": [
+      {
+        "type": "function",
+        "function": {
+          "name": "mcp__fake__echo",
+          "description": "Echo a message back.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "msg": {
+                "type": "string",
+                "description": "Message to echo."
+              }
+            },
+            "required": [
+              "msg"
+            ]
+          }
+        }
+      }
+    ],
+    "toolsAfter": [],
+    "notConnected": {
+      "output": "MCP server \"fake\" is not connected.",
+      "ok": false
+    },
+    "retired": {
+      "output": "Tool \"mcp__fake__echo\" is temporarily unavailable (its MCP server disconnected or was removed). Retry later or use another tool.",
+      "ok": false
+    }
+  },
+  "uuids": [],
+  "dates": [],
+  "nowMs": [],
+  "consumed": {
+    "uuids": 0,
+    "dates": 0,
+    "nowMs": 0
+  }
+}

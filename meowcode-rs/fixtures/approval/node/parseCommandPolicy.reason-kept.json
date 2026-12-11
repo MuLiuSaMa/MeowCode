@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"version\":1,\"rules\":[{\"id\":\"x\",\"action\":\"deny\",\"match\":{\"kind\":\"tool\",\"value\":\"t\"},\"reason\":\"为什么\"}]}",
+  "throws": false
+}

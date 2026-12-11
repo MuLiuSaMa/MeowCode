@@ -1,0 +1,21 @@
+{
+  "kind": "fetch",
+  "calls": [
+    {
+      "requestId": "cb0294af-7417-4864-99d4-f3456e27f0bc",
+      "userAgent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    },
+    {
+      "requestId": "d3d95cae-40d0-45d3-896a-9226ec3a35b8",
+      "userAgent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ],
+  "distinctRequestIds": 2,
+  "delays": [
+    50
+  ],
+  "result": {
+    "status": 200
+  },
+  "error": null
+}

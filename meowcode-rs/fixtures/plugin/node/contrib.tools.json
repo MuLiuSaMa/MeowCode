@@ -1,0 +1,191 @@
+{
+  "steps": [
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addPlugin",
+      "ok": true,
+      "value": null
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": false,
+        "error": "\"read_file\" is a reserved tool name"
+      }
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": false,
+        "error": "\"browser_open\" is a reserved tool name"
+      }
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": false,
+        "error": "\"task\" is a reserved tool name"
+      }
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": false,
+        "error": "plugin did not declare the \"tools\" permission"
+      }
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": false,
+        "error": "tool \"ok_tool\" is already registered"
+      }
+    },
+    {
+      "op": "addTool",
+      "ok": true,
+      "value": {
+        "ok": false,
+        "error": "tool \"ok_tool\" is already registered"
+      }
+    },
+    {
+      "op": "toolNamesOf",
+      "ok": true,
+      "value": [
+        "ok_tool"
+      ]
+    },
+    {
+      "op": "toolNamesOf",
+      "ok": true,
+      "value": []
+    },
+    {
+      "op": "toolNamesOf",
+      "ok": true,
+      "value": [
+        "legacy_tool"
+      ]
+    },
+    {
+      "op": "listDescriptors",
+      "ok": true,
+      "value": [
+        {
+          "id": "p1",
+          "path": "<root>/plugins/p1.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p1",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": [
+              "tools"
+            ]
+          },
+          "toolNames": [
+            "ok_tool"
+          ]
+        },
+        {
+          "id": "p2",
+          "path": "<root>/plugins/p2.ts",
+          "source": "user",
+          "enabled": true,
+          "version": "1.0.0",
+          "manifest": {
+            "id": "p2",
+            "version": "1.0.0",
+            "apiVersion": 2,
+            "permissions": []
+          }
+        },
+        {
+          "id": "p3",
+          "path": "<root>/plugins/p3.ts",
+          "source": "user",
+          "enabled": true,
+          "toolNames": [
+            "legacy_tool"
+          ]
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "descriptors": [
+      {
+        "id": "p1",
+        "path": "<root>/plugins/p1.ts",
+        "source": "user",
+        "enabled": true,
+        "version": "1.0.0",
+        "manifest": {
+          "id": "p1",
+          "version": "1.0.0",
+          "apiVersion": 2,
+          "permissions": [
+            "tools"
+          ]
+        },
+        "toolNames": [
+          "ok_tool"
+        ]
+      },
+      {
+        "id": "p2",
+        "path": "<root>/plugins/p2.ts",
+        "source": "user",
+        "enabled": true,
+        "version": "1.0.0",
+        "manifest": {
+          "id": "p2",
+          "version": "1.0.0",
+          "apiVersion": 2,
+          "permissions": []
+        }
+      },
+      {
+        "id": "p3",
+        "path": "<root>/plugins/p3.ts",
+        "source": "user",
+        "enabled": true,
+        "toolNames": [
+          "legacy_tool"
+        ]
+      }
+    ],
+    "commands": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"patch\":\"diff --git a/README.md b/README.md\\nindex 68394c3..c7d8d64 100644\\n--- a/README.md\\n+++ b/README.md\\n@@ -1 +1,2 @@\\n # repo\\n+changed\\n\",\"binary\":false,\"truncated\":false,\"added\":1,\"removed\":0}"
+    }
+  ],
+  "shas": {}
+}

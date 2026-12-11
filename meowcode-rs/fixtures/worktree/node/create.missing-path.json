@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {
+      "error": {
+        "code": "invalid_path",
+        "message": "Workspace does not exist: <root>\\missing"
+      }
+    }
+  ],
+  "probes": [],
+  "tree": null
+}

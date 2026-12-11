@@ -1,0 +1,35 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"source\":\"community\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp/demo-mcp.ts\",\"entryKind\":\"file\",\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"],\"author\":\"someone\",\"channel\":\"community\"}}",
+      "body": {
+        "item": {
+          "id": "demo-mcp",
+          "type": "mcp",
+          "name": "社区 MCP",
+          "description": "社区 MCP 示例",
+          "category": "开发工具",
+          "source": "community",
+          "tags": [],
+          "version": "1.0.0",
+          "entry": "mcp/demo-mcp/demo-mcp.ts",
+          "entryKind": "file",
+          "requiresEnv": [
+            "MEOWCODE_DEMO_TOKEN"
+          ],
+          "author": "someone",
+          "channel": "community"
+        }
+      },
+      "requests": [
+        "https://api.gitcode.com/api/v5/repos/MuLiuSaMa/MeowCode-Plugins/git/trees/main?recursive=1",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-0/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-2/item.json",
+        "https://raw.gitcode.com/MuLiuSaMa/MeowCode-Plugins/blobs/sha-4/item.json"
+      ]
+    }
+  ]
+}

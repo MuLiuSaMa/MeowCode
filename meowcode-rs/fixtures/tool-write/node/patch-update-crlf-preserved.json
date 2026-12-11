@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-crlf-preserved",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "QUxQSEENCmJldGENCmdhbW1hDQpkZWx0YQ0K"
+    }
+  }
+}

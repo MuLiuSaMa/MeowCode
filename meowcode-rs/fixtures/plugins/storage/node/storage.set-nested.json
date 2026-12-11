@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "op": "set"
+    },
+    {
+      "op": "get",
+      "found": true,
+      "value": {
+        "a": 1,
+        "b": [
+          true,
+          null,
+          "x"
+        ],
+        "c": {
+          "d": 2
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/plugin-data/demo.json": "{\n  \"config\": {\n    \"a\": 1,\n    \"b\": [\n      true,\n      null,\n      \"x\"\n    ],\n    \"c\": {\n      \"d\": 2\n    }\n  }\n}"
+  }
+}

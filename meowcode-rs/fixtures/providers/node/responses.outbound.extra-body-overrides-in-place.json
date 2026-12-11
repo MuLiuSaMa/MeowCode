@@ -1,0 +1,44 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    }
+  },
+  "request": {
+    "model": "overridden",
+    "input": [
+      {
+        "role": "user",
+        "content": "hi"
+      }
+    ],
+    "stream": true,
+    "store": false,
+    "enable_thinking": true
+  },
+  "requests": [
+    {
+      "model": "overridden",
+      "input": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "stream": true,
+      "store": false,
+      "enable_thinking": true
+    }
+  ],
+  "urls": [
+    "https://api.example.com/v1/responses"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

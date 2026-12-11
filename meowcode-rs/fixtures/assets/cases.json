@@ -1,0 +1,887 @@
+{
+  "token": "assets-contract-token",
+  "rootPlaceholder": "<root>",
+  "base": {
+    "sessions/a.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"session-a\",\"cwd\":\"<root>/ws-a\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+    "sessions/b.jsonl": "{\"type\":\"session\",\"version\":1,\"id\":\"session-b\",\"cwd\":\"<root>/ws-b\",\"createdAt\":\"2026-01-01T00:00:00.000Z\"}\n",
+    "ws-a/video.mp4": "AAAAA-in-ws-a",
+    "ws-b/video.mp4": "BBBBB-in-ws-b",
+    "ws-a/sub/v.mp4": "sub-video",
+    "ws-a/中文 视频.mp4": "cjk-video",
+    "ws-a/clip.txt": "plain text",
+    "ws-a/empty.mp4": "",
+    "ws-a/noext": "no-extension",
+    "ws-a/.mp4": "dotfile",
+    "ws-a/a.": "trailing-dot",
+    "outside.mp4": "outside-video",
+    "sessions/assets/session-a/pic.png": "png-bytes-here",
+    "sessions/assets/session-a/note.jpg": "jpg-bytes",
+    "sessions/assets/session-a/blob.bin": "bin-bytes",
+    "sessions/assets/session-a/中文 名.png": "cjk-name",
+    "sessions/assets/session-a/noext": "asset-noext",
+    "sessions/assets/session-a/b": "file-named-b"
+  },
+  "cases": [
+    {
+      "name": "asset.png",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/pic.png"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.jpg",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/note.jpg"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.unknown-extension",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/blob.bin"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.uppercase-extension",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/PIC.PNG"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.three-segments-ignore-the-tail",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/pic.png/extra"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.trailing-slash",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/b/"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.dotdot",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/../pic.png"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.backslash",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a\\pic.png"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.blank",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "   "
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.no-file-param",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": []
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.empty-file-name",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.slash-only",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "/"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.dot-segment",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/."
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.missing",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/ghost.png"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.cjk-and-space",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            "session-a/中文 名.png"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "asset.trimmed",
+      "tree": {},
+      "request": {
+        "pathname": "/session/asset",
+        "query": [
+          [
+            "file",
+            " session-a/pic.png "
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.no-session",
+      "tree": {},
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.no-session-with-unknown-session-id",
+      "tree": {},
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ],
+          [
+            "sessionId",
+            "ghost"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.whole-file",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.relative-subdirectory",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "sub/v.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.absolute-path",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "<root>/ws-a/video.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.absolute-path-outside-workspace",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "<root>/outside.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.cjk-path",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "中文 视频.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.trimmed-path",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "  video.mp4  "
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.uppercase-extension",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "VIDEO.MP4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.escapes-workspace",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "../outside.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.range-first-bytes",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=0-3"
+      }
+    },
+    {
+      "name": "stream.range-middle",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=4-8"
+      }
+    },
+    {
+      "name": "stream.range-open-end",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=5-"
+      }
+    },
+    {
+      "name": "stream.range-suffix-is-a-prefix",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=-5"
+      }
+    },
+    {
+      "name": "stream.range-suffix-zero",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=-0"
+      }
+    },
+    {
+      "name": "stream.range-dash-only",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=-"
+      }
+    },
+    {
+      "name": "stream.range-last-byte",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=12-"
+      }
+    },
+    {
+      "name": "stream.range-reversed",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=5-2"
+      }
+    },
+    {
+      "name": "stream.range-start-past-the-end",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=13-"
+      }
+    },
+    {
+      "name": "stream.range-huge-start",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=99999999999999999999-"
+      }
+    },
+    {
+      "name": "stream.range-huge-end",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=0-99999999999999999999"
+      }
+    },
+    {
+      "name": "stream.range-garbage",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=abc"
+      }
+    },
+    {
+      "name": "stream.range-case-sensitive",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "Bytes=0-3"
+      }
+    },
+    {
+      "name": "stream.range-multiple",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "bytes=0-3,5-6"
+      }
+    },
+    {
+      "name": "stream.range-padded",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ]
+        ]
+      },
+      "headers": {
+        "range": "  bytes=0-3  "
+      }
+    },
+    {
+      "name": "stream.unsupported-extension",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "clip.txt"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.dotfile-extension",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            ".mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.trailing-dot-extension",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "a."
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.missing-file",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "ghost.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.empty-file",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "empty.mp4"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.path-missing",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "sessionId",
+            "session-a"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.path-blank",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "   "
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.session-id-of-the-current-session",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ],
+          [
+            "sessionId",
+            "session-a"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.session-id-of-the-current-session-b",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/b.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ],
+          [
+            "sessionId",
+            "session-b"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.session-id-unknown-falls-back",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ],
+          [
+            "sessionId",
+            "ghost"
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.session-id-blank-falls-back",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ],
+          [
+            "sessionId",
+            "   "
+          ]
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "name": "stream.session-id-trimmed",
+      "tree": {
+        "sessions/state.json": "{\"version\":1,\"lastSessionFile\":\"<root>/sessions/a.jsonl\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "request": {
+        "pathname": "/workspace/stream",
+        "query": [
+          [
+            "path",
+            "video.mp4"
+          ],
+          [
+            "sessionId",
+            " session-a "
+          ]
+        ]
+      },
+      "headers": {}
+    }
+  ]
+}

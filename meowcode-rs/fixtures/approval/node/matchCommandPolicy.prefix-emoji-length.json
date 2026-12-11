@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"action\":\"ask\",\"rule\":{\"id\":\"emoji\",\"action\":\"ask\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"git 😀\"}}}",
+  "throws": false
+}

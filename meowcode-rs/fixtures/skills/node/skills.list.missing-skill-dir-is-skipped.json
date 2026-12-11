@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"only-user\",\"name\":\"only-user\",\"description\":\"只有用户层\",\"source\":\"user\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "only-user",
+        "name": "only-user",
+        "description": "只有用户层",
+        "source": "user"
+      }
+    ]
+  }
+}

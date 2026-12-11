@@ -1,0 +1,9 @@
+{
+  "result": "{\"ok\":true,\"id\":\"mine\",\"path\":\"<root>/.meowcode/skills/mine/SKILL.md\"}",
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-mine.json": "{\"id\":\"mine\",\"type\":\"skill\",\"target\":\"skills/mine\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/skills/mine/SKILL.md": "---\nname: 示例技能\ndescription: v2\n---\n\ntwo\n"
+  },
+  "skillCalls": 1,
+  "reloadIds": []
+}

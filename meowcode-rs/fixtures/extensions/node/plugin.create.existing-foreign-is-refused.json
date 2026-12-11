@@ -1,0 +1,9 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"插件 taken 已存在且不是 AI 创建的，拒绝覆盖\"}",
+  "tree": {
+    ".meowcode/plugins/taken/index.ts": "export default () => {};\n",
+    ".meowcode/plugins/taken/plugin.json": "{\"id\":\"taken\",\"version\":\"1.0.0\"}"
+  },
+  "skillCalls": 0,
+  "reloadIds": []
+}

@@ -1,0 +1,96 @@
+{
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "usage": {}
+  },
+  "request": {
+    "model": "claude-sonnet-4-5",
+    "max_tokens": 8192,
+    "messages": [
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "想",
+            "signature": "sig"
+          },
+          {
+            "type": "text",
+            "text": "答"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "hi",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "thinking": {
+      "type": "enabled",
+      "budget_tokens": 4096
+    }
+  },
+  "requests": [
+    {
+      "model": "claude-sonnet-4-5",
+      "max_tokens": 8192,
+      "messages": [
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "想",
+              "signature": "sig"
+            },
+            {
+              "type": "text",
+              "text": "答"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "hi",
+              "cache_control": {
+                "type": "ephemeral"
+              }
+            }
+          ]
+        }
+      ],
+      "stream": true,
+      "thinking": {
+        "type": "enabled",
+        "budget_tokens": 4096
+      }
+    }
+  ],
+  "urls": [
+    "https://api.anthropic.com/v1/messages"
+  ],
+  "headersList": [
+    {
+      "content-type": "application/json",
+      "anthropic-version": "2023-06-01",
+      "x-request-id": "<request-id>",
+      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+    }
+  ]
+}

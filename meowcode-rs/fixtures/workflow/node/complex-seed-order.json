@@ -1,0 +1,992 @@
+{
+  "name": "complex-seed-order",
+  "harness": {
+    "kind": "builtin",
+    "profile": "complex"
+  },
+  "maxRepairs": null,
+  "steps": [
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T2",
+        "task_shape": "metis",
+        "lanes": [
+          {
+            "id": "a",
+            "objective": "all gates"
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T2, 1 lanes): metis\n- a [active]: all gates\nGate sequence per lane from the architecture graph: G0(基线, by verifier) → G1(规划, by planner) → G2(范围, by scoper) → G3.5(深挖锁定, by depth-prober) → G4(实现, by implementer) → G5(评审, by reviewer) → G6(独立复验, by fresh-verifier) → G7(终审, by juror) → sweep(收敛清扫, by sweeper) → goal-check(目标核对, by goal-checker). Dispatch with task(..., lane_id=<id>). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T2, 1 lanes): metis\\n- a [active]: all gates\\nGate sequence per lane from the architecture graph: G0(基线, by verifier) → G1(规划, by planner) → G2(范围, by scoper) → G3.5(深挖锁定, by depth-prober) → G4(实现, by implementer) → G5(评审, by reviewer) → G6(独立复验, by fresh-verifier) → G7(终审, by juror) → sweep(收敛清扫, by sweeper) → goal-check(目标核对, by goal-checker). Dispatch with task(..., lane_id=<id>). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G0 (基线, by verifier) (repairs 0/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "pending",
+                "G1": "pending",
+                "G2": "pending",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "pending",
+                "G1": "pending",
+                "G2": "pending",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G0 (基线, by verifier) (repairs 0/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"pending\",\"G1\":\"pending\",\"G2\":\"pending\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"pending\",\"G1\":\"pending\",\"G2\":\"pending\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "verifier",
+        "agentId": "g0a",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "fail",
+        "laneId": "a",
+        "gateId": "G0",
+        "message": "Gate G0 failed for lane \"a\" (reason: did it). Rework: loop back to G0 (repair 1/3), then repeat the remaining gates."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"fail\",\"laneId\":\"a\",\"gateId\":\"G0\",\"message\":\"Gate G0 failed for lane \\\"a\\\" (reason: did it). Rework: loop back to G0 (repair 1/3), then repeat the remaining gates.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G0 (基线, by verifier) (repairs 1/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "pending",
+                "G1": "pending",
+                "G2": "pending",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {},
+              "repairCount": 1
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "pending",
+                "G1": "pending",
+                "G2": "pending",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 1
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G0 (基线, by verifier) (repairs 1/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"pending\",\"G1\":\"pending\",\"G2\":\"pending\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{},\"repairCount\":1}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"pending\",\"G1\":\"pending\",\"G2\":\"pending\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":1}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "verifier",
+        "agentId": "g0b",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [
+            {
+              "argv": "pnpm test",
+              "exitCode": 0
+            }
+          ],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G0",
+        "message": "Gate G0 passed for lane \"a\". Next: G1 (规划, by planner)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G0\",\"message\":\"Gate G0 passed for lane \\\"a\\\". Next: G1 (规划, by planner).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G1 (规划, by planner) (repairs 1/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "passed",
+                "G1": "pending",
+                "G2": "pending",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {
+                "G0": "g0b"
+              },
+              "repairCount": 1
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "passed",
+                "G1": "pending",
+                "G2": "pending",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 1
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G1 (规划, by planner) (repairs 1/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"passed\",\"G1\":\"pending\",\"G2\":\"pending\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{\"G0\":\"g0b\"},\"repairCount\":1}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"passed\",\"G1\":\"pending\",\"G2\":\"pending\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":1}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "planner",
+        "agentId": "p1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G1",
+        "message": "Gate G1 passed for lane \"a\". Next: G2 (范围, by scoper)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G1\",\"message\":\"Gate G1 passed for lane \\\"a\\\". Next: G2 (范围, by scoper).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G2 (范围, by scoper) (repairs 1/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "pending",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {
+                "G0": "g0b",
+                "G1": "p1"
+              },
+              "repairCount": 1
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "pending",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 1
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G2 (范围, by scoper) (repairs 1/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"pending\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{\"G0\":\"g0b\",\"G1\":\"p1\"},\"repairCount\":1}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"pending\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":1}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "scoper",
+        "agentId": "s1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [
+            {
+              "severity": "minor",
+              "message": "narrow the surface"
+            }
+          ],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G2",
+        "message": "Gate G2 passed for lane \"a\". Next: G3.5 (深挖锁定, by depth-prober)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G2\",\"message\":\"Gate G2 passed for lane \\\"a\\\". Next: G3.5 (深挖锁定, by depth-prober).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G3.5 (深挖锁定, by depth-prober) (repairs 1/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {
+                "G0": "g0b",
+                "G1": "p1",
+                "G2": "s1"
+              },
+              "repairCount": 1
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "pending",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 1
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G3.5 (深挖锁定, by depth-prober) (repairs 1/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{\"G0\":\"g0b\",\"G1\":\"p1\",\"G2\":\"s1\"},\"repairCount\":1}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"pending\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":1}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "depth-prober",
+        "agentId": "d1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G3.5",
+        "message": "Gate G3.5 passed for lane \"a\". Next: G4 (实现, by implementer)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G3.5\",\"message\":\"Gate G3.5 passed for lane \\\"a\\\". Next: G4 (实现, by implementer).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G4 (实现, by implementer) (repairs 1/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "passed",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {
+                "G0": "g0b",
+                "G1": "p1",
+                "G2": "s1",
+                "G3.5": "d1"
+              },
+              "repairCount": 1
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "passed",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 1
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G4 (实现, by implementer) (repairs 1/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"passed\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{\"G0\":\"g0b\",\"G1\":\"p1\",\"G2\":\"s1\",\"G3.5\":\"d1\"},\"repairCount\":1}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"passed\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":1}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "implementer",
+        "agentId": "i1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G4",
+        "message": "Gate G4 passed for lane \"a\". Next: G5 (评审, by reviewer)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G4\",\"message\":\"Gate G4 passed for lane \\\"a\\\". Next: G5 (评审, by reviewer).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G5 (评审, by reviewer) (repairs 1/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "passed",
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {
+                "G0": "g0b",
+                "G1": "p1",
+                "G2": "s1",
+                "G3.5": "d1",
+                "G4": "i1"
+              },
+              "repairCount": 1
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "passed",
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 1
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G5 (评审, by reviewer) (repairs 1/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"passed\",\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{\"G0\":\"g0b\",\"G1\":\"p1\",\"G2\":\"s1\",\"G3.5\":\"d1\",\"G4\":\"i1\"},\"repairCount\":1}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"passed\",\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":1}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "reviewer",
+        "agentId": "r1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [
+            {
+              "severity": "critical",
+              "message": "implementation is wrong"
+            }
+          ],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "fail",
+        "laneId": "a",
+        "gateId": "G5",
+        "message": "Gate G5 failed for lane \"a\" (reason: did it). Rework: loop back to G4 (repair 2/3), then repeat the remaining gates."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"fail\",\"laneId\":\"a\",\"gateId\":\"G5\",\"message\":\"Gate G5 failed for lane \\\"a\\\" (reason: did it). Rework: loop back to G4 (repair 2/3), then repeat the remaining gates.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G4 (实现, by implementer) (repairs 2/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "passed",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {
+                "G0": "g0b",
+                "G1": "p1",
+                "G2": "s1",
+                "G3.5": "d1"
+              },
+              "repairCount": 2
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "passed",
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 2
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G4 (实现, by implementer) (repairs 2/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"passed\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{\"G0\":\"g0b\",\"G1\":\"p1\",\"G2\":\"s1\",\"G3.5\":\"d1\"},\"repairCount\":2}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"passed\",\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":2}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "laneId": "a",
+        "role": "implementer",
+        "agentId": "i2",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [
+            "src/a.ts"
+          ],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "pass",
+        "laneId": "a",
+        "gateId": "G4",
+        "message": "Gate G4 passed for lane \"a\". Next: G5 (评审, by reviewer)."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"pass\",\"laneId\":\"a\",\"gateId\":\"G4\",\"message\":\"Gate G4 passed for lane \\\"a\\\". Next: G5 (评审, by reviewer).\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T2) active: metis\n- lane a [active] await G5 (评审, by reviewer) (repairs 2/3)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G0",
+                "G1",
+                "G2",
+                "G3.5",
+                "G4",
+                "G5",
+                "G6",
+                "G7",
+                "sweep",
+                "goal-check"
+              ],
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "passed",
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "closers": {
+                "G0": "g0b",
+                "G1": "p1",
+                "G2": "s1",
+                "G3.5": "d1",
+                "G4": "i2"
+              },
+              "repairCount": 2
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T2",
+          "taskShape": "metis",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "a",
+              "objective": "all gates",
+              "status": "active",
+              "gates": {
+                "G0": "passed",
+                "G1": "passed",
+                "G2": "passed",
+                "G3.5": "passed",
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending",
+                "G7": "pending",
+                "sweep": "pending",
+                "goal-check": "pending"
+              },
+              "repairCount": 2
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T2) active: metis\\n- lane a [active] await G5 (评审, by reviewer) (repairs 2/3)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G0\",\"G1\",\"G2\",\"G3.5\",\"G4\",\"G5\",\"G6\",\"G7\",\"sweep\",\"goal-check\"],\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"passed\",\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"closers\":{\"G0\":\"g0b\",\"G1\":\"p1\",\"G2\":\"s1\",\"G3.5\":\"d1\",\"G4\":\"i2\"},\"repairCount\":2}],\"completed\":false},\"snapshot\":{\"tier\":\"T2\",\"taskShape\":\"metis\",\"completed\":false,\"lanes\":[{\"id\":\"a\",\"objective\":\"all gates\",\"status\":\"active\",\"gates\":{\"G0\":\"passed\",\"G1\":\"passed\",\"G2\":\"passed\",\"G3.5\":\"passed\",\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\",\"G7\":\"pending\",\"sweep\":\"pending\",\"goal-check\":\"pending\"},\"repairCount\":2}]}}"
+    }
+  ]
+}

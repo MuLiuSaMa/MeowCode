@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-present-skill.json": "{\"id\":\"present-skill\",\"type\":\"skill\",\"target\":\"skills/present-skill\",\"addedAt\":\"<addedAt>\"}",
+    ".meowcode/skills/present-skill/SKILL.md": "---\nname: present\n---\nbody\n",
+    ".meowcode/skills/present-skill/reference/notes.md": "参考\n"
+  }
+}

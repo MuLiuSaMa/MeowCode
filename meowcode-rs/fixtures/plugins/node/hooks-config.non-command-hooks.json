@@ -1,0 +1,65 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "enabled": true,
+    "runMode": "auto",
+    "scope": {
+      "user": true,
+      "workspace": false
+    },
+    "files": [
+      {
+        "layer": "user",
+        "path": "<home>/.claude/settings.json",
+        "exists": true,
+        "excluded": false,
+        "commands": 2
+      },
+      {
+        "layer": "project",
+        "path": "<workspace>/.claude/settings.json",
+        "exists": false,
+        "excluded": true,
+        "commands": 0
+      },
+      {
+        "layer": "local",
+        "path": "<workspace>/.claude/settings.local.json",
+        "exists": false,
+        "excluded": true,
+        "commands": 0
+      }
+    ],
+    "events": [
+      {
+        "event": "PreToolUse",
+        "commands": [
+          {
+            "event": "PreToolUse",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "kept",
+            "timeout": 60,
+            "excluded": false
+          }
+        ]
+      },
+      {
+        "event": "Stop",
+        "commands": [
+          {
+            "event": "Stop",
+            "layer": "user",
+            "source": "<home>/.claude/settings.json",
+            "command": "stop-kept",
+            "timeout": 5,
+            "excluded": false
+          }
+        ]
+      }
+    ],
+    "totalCommands": 2,
+    "unsupportedEvents": []
+  }
+}

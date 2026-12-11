@@ -1,0 +1,751 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "workspace": "<ROOT>",
+      "diagnostics": [],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [],
+        "kept": [],
+        "total": 0,
+        "errors": 0,
+        "warnings": 0,
+        "files": 0,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] No errors or warnings.",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] No errors or warnings.",
+      "feedback": null,
+      "feedbackErrorsOnly": null
+    },
+    {
+      "name": "single",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 1,
+          "column": 2,
+          "severity": "error",
+          "code": "TS1",
+          "message": "boom",
+          "source": "ts"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "a.ts(1,2): error TS1: boom"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 1,
+            "column": 2,
+            "severity": "error",
+            "code": "TS1",
+            "message": "boom",
+            "source": "ts"
+          }
+        ],
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,2): error TS1: boom",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,2): error TS1: boom",
+      "feedback": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,2): error TS1: boom",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,2): error TS1: boom"
+    },
+    {
+      "name": "mixed",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 3,
+          "column": 4,
+          "severity": "warning",
+          "message": "warn one"
+        },
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "code": "TS2",
+          "message": "err one"
+        },
+        {
+          "file": "<ROOT>\\b.ts",
+          "line": 2,
+          "column": 2,
+          "severity": "error",
+          "message": "err two"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "a.ts(3,4): warning: warn one",
+          "a.ts(1,1): error TS2: err one",
+          "b.ts(2,2): error: err two"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 3,
+            "column": 4,
+            "severity": "warning",
+            "message": "warn one"
+          },
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "code": "TS2",
+            "message": "err one"
+          },
+          {
+            "file": "<ROOT>\\b.ts",
+            "line": 2,
+            "column": 2,
+            "severity": "error",
+            "message": "err two"
+          }
+        ],
+        "total": 3,
+        "errors": 2,
+        "warnings": 1,
+        "files": 2,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 2 errors, 1 warning in 2 files (fake)\na.ts(3,4): warning: warn one\na.ts(1,1): error TS2: err one\nb.ts(2,2): error: err two",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 2 errors, 1 warning in 2 files (fake)\na.ts(3,4): warning: warn one\na.ts(1,1): error TS2: err one\nb.ts(2,2): error: err two",
+      "feedback": "--- lsp diagnostics: 2 errors, 1 warning in 2 files (fake) ---\na.ts(3,4): warning: warn one\na.ts(1,1): error TS2: err one\nb.ts(2,2): error: err two",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 2 errors, 0 warnings in 2 files (fake) ---\na.ts(1,1): error TS2: err one\nb.ts(2,2): error: err two"
+    },
+    {
+      "name": "sameFileMany",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "message": "err 1"
+        },
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 2,
+          "column": 1,
+          "severity": "error",
+          "message": "err 2"
+        },
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 3,
+          "column": 1,
+          "severity": "error",
+          "message": "err 3"
+        },
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 4,
+          "column": 1,
+          "severity": "error",
+          "message": "err 4"
+        },
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 5,
+          "column": 1,
+          "severity": "error",
+          "message": "err 5"
+        },
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 6,
+          "column": 1,
+          "severity": "error",
+          "message": "err 6"
+        },
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 7,
+          "column": 1,
+          "severity": "error",
+          "message": "err 7"
+        },
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 8,
+          "column": 1,
+          "severity": "error",
+          "message": "err 8"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "a.ts(1,1): error: err 1",
+          "a.ts(2,1): error: err 2",
+          "a.ts(3,1): error: err 3",
+          "a.ts(4,1): error: err 4",
+          "a.ts(5,1): error: err 5"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "message": "err 1"
+          },
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 2,
+            "column": 1,
+            "severity": "error",
+            "message": "err 2"
+          },
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 3,
+            "column": 1,
+            "severity": "error",
+            "message": "err 3"
+          },
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 4,
+            "column": 1,
+            "severity": "error",
+            "message": "err 4"
+          },
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 5,
+            "column": 1,
+            "severity": "error",
+            "message": "err 5"
+          }
+        ],
+        "total": 8,
+        "errors": 8,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 3
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 8 errors, 0 warnings in 1 file (fake)\na.ts(1,1): error: err 1\na.ts(2,1): error: err 2\na.ts(3,1): error: err 3\na.ts(4,1): error: err 4\na.ts(5,1): error: err 5\na.ts(6,1): error: err 6\na.ts(7,1): error: err 7\na.ts(8,1): error: err 8",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 8 errors, 0 warnings in 1 file (fake)\na.ts(1,1): error: err 1\na.ts(2,1): error: err 2\na.ts(3,1): error: err 3\n... [5 more omitted]",
+      "feedback": "--- lsp diagnostics: 8 errors, 0 warnings in 1 file (fake) ---\na.ts(1,1): error: err 1\na.ts(2,1): error: err 2\na.ts(3,1): error: err 3\na.ts(4,1): error: err 4\na.ts(5,1): error: err 5\n... [3 more omitted]",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 8 errors, 0 warnings in 1 file (fake) ---\na.ts(1,1): error: err 1\na.ts(2,1): error: err 2\na.ts(3,1): error: err 3\na.ts(4,1): error: err 4\na.ts(5,1): error: err 5\n... [3 more omitted]"
+    },
+    {
+      "name": "manyFiles",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\f0.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "message": "m0"
+        },
+        {
+          "file": "<ROOT>\\f1.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "warning",
+          "message": "m1"
+        },
+        {
+          "file": "<ROOT>\\f2.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "message": "m2"
+        },
+        {
+          "file": "<ROOT>\\f3.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "warning",
+          "message": "m3"
+        },
+        {
+          "file": "<ROOT>\\f4.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "message": "m4"
+        },
+        {
+          "file": "<ROOT>\\f5.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "warning",
+          "message": "m5"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "f0.ts(1,1): error: m0",
+          "f1.ts(1,1): warning: m1",
+          "f2.ts(1,1): error: m2",
+          "f3.ts(1,1): warning: m3",
+          "f4.ts(1,1): error: m4",
+          "f5.ts(1,1): warning: m5"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\f0.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "message": "m0"
+          },
+          {
+            "file": "<ROOT>\\f1.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "warning",
+            "message": "m1"
+          },
+          {
+            "file": "<ROOT>\\f2.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "message": "m2"
+          },
+          {
+            "file": "<ROOT>\\f3.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "warning",
+            "message": "m3"
+          },
+          {
+            "file": "<ROOT>\\f4.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "message": "m4"
+          },
+          {
+            "file": "<ROOT>\\f5.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "warning",
+            "message": "m5"
+          }
+        ],
+        "total": 6,
+        "errors": 3,
+        "warnings": 3,
+        "files": 6,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 3 errors, 3 warnings in 6 files (fake)\nf0.ts(1,1): error: m0\nf1.ts(1,1): warning: m1\nf2.ts(1,1): error: m2\nf3.ts(1,1): warning: m3\nf4.ts(1,1): error: m4\nf5.ts(1,1): warning: m5",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 3 errors, 3 warnings in 6 files (fake)\nf0.ts(1,1): error: m0\nf1.ts(1,1): warning: m1\nf2.ts(1,1): error: m2\n... [3 more omitted]",
+      "feedback": "--- lsp diagnostics: 3 errors, 3 warnings in 6 files (fake) ---\nf0.ts(1,1): error: m0\nf1.ts(1,1): warning: m1\nf2.ts(1,1): error: m2\nf3.ts(1,1): warning: m3\nf4.ts(1,1): error: m4\nf5.ts(1,1): warning: m5",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 3 errors, 0 warnings in 3 files (fake) ---\nf0.ts(1,1): error: m0\nf2.ts(1,1): error: m2\nf4.ts(1,1): error: m4"
+    },
+    {
+      "name": "outsideWorkspace",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\..\\outside.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "message": "outside"
+        },
+        {
+          "file": "<ROOT>\\inside.ts",
+          "line": 2,
+          "column": 2,
+          "severity": "error",
+          "message": "inside"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "<ROOT_FWD>/../outside.ts(1,1): error: outside",
+          "inside.ts(2,2): error: inside"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\..\\outside.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "message": "outside"
+          },
+          {
+            "file": "<ROOT>\\inside.ts",
+            "line": 2,
+            "column": 2,
+            "severity": "error",
+            "message": "inside"
+          }
+        ],
+        "total": 2,
+        "errors": 2,
+        "warnings": 0,
+        "files": 2,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 2 errors, 0 warnings in 2 files (fake)\n<ROOT_FWD>/../outside.ts(1,1): error: outside\ninside.ts(2,2): error: inside\n[diagnostics] Partially unavailable: typescript: tsserver not found.",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 2 errors, 0 warnings in 2 files (fake)\n<ROOT_FWD>/../outside.ts(1,1): error: outside\ninside.ts(2,2): error: inside\n[diagnostics] Partially unavailable: typescript: tsserver not found.",
+      "feedback": "--- lsp diagnostics: 2 errors, 0 warnings in 2 files (fake) ---\n<ROOT_FWD>/../outside.ts(1,1): error: outside\ninside.ts(2,2): error: inside",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 2 errors, 0 warnings in 2 files (fake) ---\n<ROOT_FWD>/../outside.ts(1,1): error: outside\ninside.ts(2,2): error: inside"
+    },
+    {
+      "name": "whitespace",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "message": "line\n\tbreak   and   space﻿"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "a.ts(1,1): error: line break and space "
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "message": "line\n\tbreak   and   space﻿"
+          }
+        ],
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,1): error: line break and space ",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,1): error: line break and space ",
+      "feedback": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,1): error: line break and space ",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,1): error: line break and space "
+    },
+    {
+      "name": "longMessage",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "a.ts(1,1): error: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        ],
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,1): error: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,1): error: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "feedback": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,1): error: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,1): error: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "name": "cjkEmoji",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\中文😀.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "code": "TS3",
+          "message": "中文😀 message"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "中文😀.ts(1,1): error TS3: 中文😀 message"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\中文😀.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "code": "TS3",
+            "message": "中文😀 message"
+          }
+        ],
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\n中文😀.ts(1,1): error TS3: 中文😀 message",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\n中文😀.ts(1,1): error TS3: 中文😀 message",
+      "feedback": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\n中文😀.ts(1,1): error TS3: 中文😀 message",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\n中文😀.ts(1,1): error TS3: 中文😀 message"
+    },
+    {
+      "name": "numericLine",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 1.5,
+          "column": 2.25,
+          "severity": "error",
+          "message": "float position"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "a.ts(1.5,2.25): error: float position"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 1.5,
+            "column": 2.25,
+            "severity": "error",
+            "message": "float position"
+          }
+        ],
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1.5,2.25): error: float position",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1.5,2.25): error: float position",
+      "feedback": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1.5,2.25): error: float position",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1.5,2.25): error: float position"
+    },
+    {
+      "name": "emptyCode",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "code": "",
+          "message": "no code"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "a.ts(1,1): error: no code"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "code": "",
+            "message": "no code"
+          }
+        ],
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,1): error: no code",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,1): error: no code",
+      "feedback": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,1): error: no code",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,1): error: no code"
+    },
+    {
+      "name": "zeroCode",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>\\a.ts",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "code": "0",
+          "message": "zero code"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "a.ts(1,1): error 0: zero code"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>\\a.ts",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "code": "0",
+            "message": "zero code"
+          }
+        ],
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,1): error 0: zero code",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\na.ts(1,1): error 0: zero code",
+      "feedback": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,1): error 0: zero code",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\na.ts(1,1): error 0: zero code"
+    },
+    {
+      "name": "sameAsWorkspace",
+      "workspace": "<ROOT>",
+      "diagnostics": [
+        {
+          "file": "<ROOT>",
+          "line": 1,
+          "column": 1,
+          "severity": "error",
+          "message": "workspace itself"
+        }
+      ],
+      "options": {
+        "maxTotal": 20,
+        "maxPerFile": 5
+      },
+      "formatted": {
+        "lines": [
+          "<ROOT_FWD>(1,1): error: workspace itself"
+        ],
+        "kept": [
+          {
+            "file": "<ROOT>",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "message": "workspace itself"
+          }
+        ],
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "files": 1,
+        "omitted": 0
+      },
+      "toolMaxResults": 50,
+      "tool": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\n<ROOT_FWD>(1,1): error: workspace itself",
+      "toolMaxResultsSmall": 3,
+      "toolSmall": "[diagnostics] 1 error, 0 warnings in 1 file (fake)\n<ROOT_FWD>(1,1): error: workspace itself",
+      "feedback": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\n<ROOT_FWD>(1,1): error: workspace itself",
+      "feedbackErrorsOnly": "--- lsp diagnostics: 1 error, 0 warnings in 1 file (fake) ---\n<ROOT_FWD>(1,1): error: workspace itself"
+    }
+  ],
+  "clipped": {
+    "lines": [
+      "a.ts(1,1): error: xxxxxxxxxx"
+    ],
+    "omitted": 0
+  }
+}

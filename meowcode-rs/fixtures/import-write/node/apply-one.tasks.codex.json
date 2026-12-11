@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    "sessions/2026-10-06T03-08-22-591Z_<root>-workspace.jsonl": "{\"type\":\"session\",\"version\":2,\"id\":\"<id-0>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-10-06T03:08:22.591Z\",\"description\":\"codex:01a10f2d-f382-73e3-8743-14fe151203fa\"}\n{\"type\":\"title\",\"id\":\"<id-1>\",\"parentId\":null,\"timestamp\":\"<timestamp>\",\"title\":\"隐藏PawnIO驱动微软商店安装入口\"}\n{\"type\":\"message\",\"id\":\"<id-2>\",\"parentId\":\"<id-1>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"user\",\"content\":\"现在修复主页的 音乐卡片\"}}\n{\"type\":\"message\",\"id\":\"<id-3>\",\"parentId\":\"<id-2>\",\"timestamp\":\"<timestamp>\",\"message\":{\"role\":\"assistant\",\"content\":\"已定位。\"}}\n",
+    "sessions/index.json": "{\"version\":1,\"files\":{\"2026-10-06T03-08-22-591Z_<root>-workspace.jsonl\":{\"id\":\"<id-0>\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-10-06T03:08:22.591Z\",\"updatedAt\":\"<updatedAt>\",\"title\":\"隐藏PawnIO驱动微软商店安装入口\",\"messageCount\":2,\"size\":759,\"mtimeMs\":<mtimeMs>}}}"
+  }
+}

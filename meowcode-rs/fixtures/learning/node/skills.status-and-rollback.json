@@ -1,0 +1,116 @@
+{
+  "name": "skills.status-and-rollback",
+  "steps": [
+    {
+      "op": "setSkillStatus",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"called-other\",\"description\":\"目录名和 frontmatter 不一致\",\"status\":\"retired\",\"created\":\"2026-01-01\",\"revision\":3,\"evidence\":1,\"body\":\"pnpm old --flag\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\other-name\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "rollbackSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:26.000Z"
+      ],
+      "ret": "{\"written\":true,\"revision\":1}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":true,\"revision\":2,\"snapshotId\":\"1\"}",
+      "error": null
+    },
+    {
+      "op": "setSkillStatus",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"build\",\"description\":\"构建流程\",\"status\":\"active\",\"created\":\"2026-01-01\",\"revision\":2,\"evidence\":2,\"body\":\"pnpm build --mode production --minify\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\build\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "rollbackSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"build\",\"description\":\"构建流程\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":1,\"evidence\":1,\"body\":\"pnpm build --mode production\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\build\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "rollbackSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "setSkillStatus",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "setSkillStatus",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "rollbackSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    },
+    {
+      "op": "rollbackSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "false",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/history/skill/build/1.md": {
+      "utf8": "---\nname: build\ndescription: 构建流程\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm build --mode production\n"
+    },
+    "workspace/.meowcode/learning/skills/build/SKILL.md": {
+      "utf8": "---\nname: build\ndescription: 构建流程\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\npnpm build --mode production\n"
+    },
+    "workspace/.meowcode/learning/skills/other-name/SKILL.md": {
+      "utf8": "---\nname: called-other\ndescription: 目录名和 frontmatter 不一致\norigin: learned\nstatus: retired\ncreated: 2026-01-01\nrevision: 3\nevidence: 1\n---\n\npnpm old --flag\n"
+    }
+  }
+}

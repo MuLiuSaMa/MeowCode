@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"patch\":\"diff --git a/fresh.bin b/fresh.bin\\nBinary file (not shown)\",\"binary\":true,\"truncated\":false,\"added\":0,\"removed\":0}"
+    }
+  ],
+  "shas": {}
+}

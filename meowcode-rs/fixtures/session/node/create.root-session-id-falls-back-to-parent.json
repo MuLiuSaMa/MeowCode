@@ -1,0 +1,28 @@
+{
+  "name": "create.root-session-id-falls-back-to-parent",
+  "steps": [
+    {
+      "op": "create",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:01.000Z"
+      ],
+      "ret": "\"contract-session\"",
+      "error": null
+    },
+    {
+      "op": "close",
+      "uuids": [
+        "00000002-0000-4000-8000-000000000000"
+      ],
+      "dates": [],
+      "ret": null,
+      "error": null
+    }
+  ],
+  "files": {
+    "sessions/s.jsonl": {
+      "utf8": "{\"type\":\"session\",\"version\":2,\"id\":\"contract-session\",\"cwd\":\"<root>\\\\workspace\",\"createdAt\":\"2026-01-01T00:00:01.000Z\",\"parentSessionId\":\"parent-1\",\"rootSessionId\":\"parent-1\"}\n"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "sessionId": "00001837-0000-4000-8000-000000000000",
+  "systemMessages": [
+    {
+      "role": "system",
+      "content": "SYSTEM PROMPT"
+    }
+  ],
+  "steps": [
+    {
+      "op": "usage",
+      "sessionId": "00001837-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001837-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001837-0000-4000-8000-000000000000\",\"phase\":\"completed\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://main.local/v1/chat/completions",
+          "bytes": 98194
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "compact",
+      "sessionId": "00001837-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [
+        {
+          "url": "http://main.local/v1/chat/completions",
+          "bytes": 98194
+        }
+      ],
+      "extraNotes": []
+    },
+    {
+      "op": "take",
+      "sessionId": "00001837-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": null
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001837-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 0
+    },
+    {
+      "op": "take",
+      "sessionId": "00001837-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": null
+    }
+  ]
+}

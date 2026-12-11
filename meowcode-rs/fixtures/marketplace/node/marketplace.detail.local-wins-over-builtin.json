@@ -1,0 +1,26 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"computer-control\",\"type\":\"skill\",\"name\":\"本地电脑控制\",\"description\":\"本地\",\"category\":\"\",\"source\":\"local\",\"tags\":[],\"version\":\"\",\"entry\":\"skills/computer-control\",\"entryKind\":\"dir\"},\"detail\":\"本地正文\"}",
+      "body": {
+        "item": {
+          "id": "computer-control",
+          "type": "skill",
+          "name": "本地电脑控制",
+          "description": "本地",
+          "category": "",
+          "source": "local",
+          "tags": [],
+          "version": "",
+          "entry": "skills/computer-control",
+          "entryKind": "dir"
+        },
+        "detail": "本地正文"
+      },
+      "requests": []
+    }
+  ]
+}

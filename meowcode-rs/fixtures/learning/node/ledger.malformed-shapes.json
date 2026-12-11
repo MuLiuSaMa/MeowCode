@@ -1,0 +1,77 @@
+{
+  "name": "ledger.malformed-shapes",
+  "steps": [
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"x\",\"perAdaptation\":[],\"dailyCalls\":{\"date\":\"\",\"count\":0}}",
+      "error": null
+    },
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"\",\"perAdaptation\":{},\"dailyCalls\":{\"date\":\"\",\"count\":0}}",
+      "error": null
+    },
+    {
+      "op": "recordEffect",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:42.000Z",
+        "2026-01-01T00:00:43.000Z"
+      ],
+      "ret": "{\"promoted\":[],\"retired\":[]}",
+      "error": null
+    },
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"2026-01-01T00:00:43.000Z\",\"perAdaptation\":[],\"dailyCalls\":{\"date\":\"\",\"count\":0}}",
+      "error": null
+    },
+    {
+      "op": "recordApplied",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:44.000Z"
+      ],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "consumeDailyBudget",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:45.000Z",
+        "2026-01-01T00:00:46.000Z"
+      ],
+      "ret": "true",
+      "error": null
+    },
+    {
+      "op": "readLedger",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"version\":1,\"updatedAt\":\"2026-01-01T00:00:46.000Z\",\"perAdaptation\":[],\"dailyCalls\":{\"date\":\"2026-01-01\",\"count\":1}}",
+      "error": null
+    },
+    {
+      "op": "listRetiredSkillNames",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    }
+  ],
+  "files": {
+    "home/.meowcode/learning/ledger.json": {
+      "utf8": "{\"version\":1,\"perAdaptation\":null}"
+    },
+    "workspace/.meowcode/learning/ledger.json": {
+      "utf8": "{\n  \"version\": 1,\n  \"updatedAt\": \"2026-01-01T00:00:46.000Z\",\n  \"perAdaptation\": [],\n  \"dailyCalls\": {\n    \"date\": \"2026-01-01\",\n    \"count\": 1\n  }\n}"
+    }
+  }
+}

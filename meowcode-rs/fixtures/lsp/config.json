@@ -1,0 +1,2516 @@
+{
+  "cases": [
+    {
+      "name": "missing-file",
+      "exactWarnings": true,
+      "files": {},
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "empty-object",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "not-an-object",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "[1,2]"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "null-config",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "null"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "invalid-json",
+      "exactWarnings": false,
+      "files": {
+        ".meowcode/lsp.json": "{ not json"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [
+        "[lsp] ignored .meowcode/lsp.json: Expected property name or '}' in JSON at position 2 (line 1 column 3)"
+      ],
+      "warningKeys": [
+        "[lsp] ignored .meowcode/lsp.json"
+      ],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "disabled-and-timeout-clamped-high",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"disabled\":true,\"timeoutMs\":99000}"
+      },
+      "config": "{\"disabled\":true,\"timeoutMs\":30000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "timeout-clamped-low",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"timeoutMs\":500}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":1000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "timeout-rounded",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"timeoutMs\":2500.6}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":2501,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "timeout-not-a-number",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"timeoutMs\":\"5000\"}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "disabled-not-true",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"disabled\":\"true\"}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "typescript",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"typescript\":{\"disabled\":true,\"serverPath\":\"  C:/ts/tsserver.js  \"}}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":true,\"serverPath\":\"C:/ts/tsserver.js\"},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "null"
+        },
+        {
+          "file": "a.tsx",
+          "result": "null"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "null"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "typescript-blank-path",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"typescript\":{\"serverPath\":\"   \"}}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "typescript-array",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"typescript\":[]}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "servers-custom",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"servers\":{\"fake\":{\"command\":\" node \",\"args\":[\"a\",1,\"b\"],\"extensions\":[\".FAKE\",\" ..foo \",\"\",3],\"languageId\":\"  plaintext  \",\"rootMarkers\":[\"marker\",2],\"env\":{\"A\":\"1\",\"B\":2,\"C\":\"3\"},\"initializationOptions\":null}}}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]},\"fake\":{\"command\":\"node\",\"args\":[\"a\",\"b\"],\"extensions\":[\"fake\",\".foo\"],\"languageId\":\"plaintext\",\"rootMarkers\":[\"marker\"],\"env\":{\"A\":\"1\",\"C\":\"3\"},\"initializationOptions\":null}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "{\"kind\":\"server\",\"name\":\"fake\",\"config\":{\"command\":\"node\",\"args\":[\"a\",\"b\"],\"extensions\":[\"fake\",\".foo\"],\"languageId\":\"plaintext\",\"rootMarkers\":[\"marker\"],\"env\":{\"A\":\"1\",\"C\":\"3\"},\"initializationOptions\":null}}"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh",
+        "fake",
+        ".foo"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "servers-override-builtin-keeps-position",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"servers\":{\"pyright\":{\"command\":\"custom-pyright\",\"args\":[],\"extensions\":[\"py\"]}}}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"custom-pyright\",\"args\":[],\"extensions\":[\"py\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"custom-pyright\",\"args\":[],\"extensions\":[\"py\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"custom-pyright\",\"args\":[],\"extensions\":[\"py\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "servers-remove-builtin",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"servers\":{\"pyright\":false}}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "null"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "null"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "servers-invalid",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"servers\":{\"emptyCommand\":{\"command\":\"\"},\"noExtensions\":{\"command\":\"x\"},\"emptyExtensions\":{\"command\":\"x\",\"extensions\":[]},\"notAnObject\":\"nope\",\"nullServer\":null}}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [
+        "[lsp] ignored invalid server config: emptyCommand",
+        "[lsp] ignored invalid server config: noExtensions",
+        "[lsp] ignored invalid server config: emptyExtensions",
+        "[lsp] ignored invalid server config: notAnObject",
+        "[lsp] ignored invalid server config: nullServer"
+      ],
+      "warningKeys": [
+        "[lsp] ignored invalid server config: emptyCommand",
+        "[lsp] ignored invalid server config: noExtensions",
+        "[lsp] ignored invalid server config: emptyExtensions",
+        "[lsp] ignored invalid server config: notAnObject",
+        "[lsp] ignored invalid server config: nullServer"
+      ],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "servers-array",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"servers\":[]}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":4000,\"typescript\":{\"disabled\":false},\"servers\":{\"pyright\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]},\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.tsx",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.py",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"],\"languageId\":\"go\",\"rootMarkers\":[\"go.mod\",\"go.work\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "null"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "{\"kind\":\"typescript\"}"
+        },
+        {
+          "file": "a.PY",
+          "result": "{\"kind\":\"server\",\"name\":\"pyright\",\"config\":{\"command\":\"pyright-langserver\",\"args\":[\"--stdio\"],\"extensions\":[\"py\",\"pyi\"],\"languageId\":\"python\",\"rootMarkers\":[\"pyproject.toml\",\"setup.py\",\"setup.cfg\",\"requirements.txt\"]}}"
+        }
+      ],
+      "supportedExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "mjs",
+        "cjs",
+        "mts",
+        "cts",
+        "py",
+        "pyi",
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    },
+    {
+      "name": "everything",
+      "exactWarnings": true,
+      "files": {
+        ".meowcode/lsp.json": "{\"disabled\":false,\"timeoutMs\":12345,\"typescript\":{\"disabled\":true,\"serverPath\":\"C:/ts/tsserver.js\"},\"servers\":{\"fake\":{\"command\":\"fake-lsp\",\"args\":[],\"extensions\":[\"fake\"]},\"pyright\":false,\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"]}}}"
+      },
+      "config": "{\"disabled\":false,\"timeoutMs\":12345,\"typescript\":{\"disabled\":true,\"serverPath\":\"C:/ts/tsserver.js\"},\"servers\":{\"gopls\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"]},\"rust\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]},\"clangd\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]},\"fake\":{\"command\":\"fake-lsp\",\"args\":[],\"extensions\":[\"fake\"]}}}",
+      "warnings": [],
+      "warningKeys": [],
+      "serverForFile": [
+        {
+          "file": "a.ts",
+          "result": "null"
+        },
+        {
+          "file": "a.tsx",
+          "result": "null"
+        },
+        {
+          "file": "a.py",
+          "result": "null"
+        },
+        {
+          "file": "a.go",
+          "result": "{\"kind\":\"server\",\"name\":\"gopls\",\"config\":{\"command\":\"gopls\",\"args\":[],\"extensions\":[\"go\"]}}"
+        },
+        {
+          "file": "a.rs",
+          "result": "{\"kind\":\"server\",\"name\":\"rust\",\"config\":{\"command\":\"rust-analyzer\",\"args\":[],\"extensions\":[\"rs\"],\"languageId\":\"rust\",\"rootMarkers\":[\"Cargo.toml\"]}}"
+        },
+        {
+          "file": "a.c",
+          "result": "{\"kind\":\"server\",\"name\":\"clangd\",\"config\":{\"command\":\"clangd\",\"args\":[],\"extensions\":[\"c\",\"h\",\"cc\",\"cpp\",\"cxx\",\"hpp\",\"hh\"],\"languageId\":\"cpp\",\"rootMarkers\":[\"compile_commands.json\",\"CMakeLists.txt\"]}}"
+        },
+        {
+          "file": "a.fake",
+          "result": "{\"kind\":\"server\",\"name\":\"fake\",\"config\":{\"command\":\"fake-lsp\",\"args\":[],\"extensions\":[\"fake\"]}}"
+        },
+        {
+          "file": "a.unknown",
+          "result": "null"
+        },
+        {
+          "file": "noext",
+          "result": "null"
+        },
+        {
+          "file": ".ts",
+          "result": "null"
+        },
+        {
+          "file": "A.TS",
+          "result": "null"
+        },
+        {
+          "file": "a.PY",
+          "result": "null"
+        }
+      ],
+      "supportedExtensions": [
+        "go",
+        "rs",
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp",
+        "hh",
+        "fake"
+      ],
+      "isTypeScriptFile": [
+        {
+          "file": "a.ts",
+          "result": true
+        },
+        {
+          "file": "a.tsx",
+          "result": true
+        },
+        {
+          "file": "a.py",
+          "result": false
+        },
+        {
+          "file": "a.go",
+          "result": false
+        },
+        {
+          "file": "a.rs",
+          "result": false
+        },
+        {
+          "file": "a.c",
+          "result": false
+        },
+        {
+          "file": "a.fake",
+          "result": false
+        },
+        {
+          "file": "a.unknown",
+          "result": false
+        },
+        {
+          "file": "noext",
+          "result": false
+        },
+        {
+          "file": ".ts",
+          "result": false
+        },
+        {
+          "file": "A.TS",
+          "result": true
+        },
+        {
+          "file": "a.PY",
+          "result": false
+        }
+      ]
+    }
+  ],
+  "executable": {
+    "pathEnv": "C:\\Users\\MuLiu\\.qoder\\bin;C:\\Users\\MuLiu\\.qoder\\plugins\\cache\\qoderapp-bundler\\qoder-context\\1.0.119.4803a287\\bin;C:\\Users\\MuLiu\\.qoder\\plugins\\cache\\qoderapp-bundler\\qoder-memory\\0.1.4\\bin;C:\\Users\\MuLiu\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\MuLiu\\bin;C:\\Users\\MuLiu\\.qoder\\bin;C:\\Program Files\\Git\\cmd;C:\\Users\\MuLiu\\AppData\\Roaming\\npm;C:\\Users\\MuLiu\\AppData\\Local\\pnpm;C:\\Users\\MuLiu\\.cargo\\bin;C:\\Windows\\System32;C:\\Windows;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32\\OpenSSH;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;D:\\nodejs;D:\\flutter\\bin;C:\\Program Files\\dotnet;C:\\Program Files\\PowerShell\\7;C:\\Users\\MuLiu\\AppData\\Local\\hermes\\bin;D:\\MG\\magpie;C:\\Users\\MuLiu\\.local\\bin;C:\\Users\\MuLiu\\AppData\\Local\\Programs\\Python\\Python313\\Scripts;C:\\Users\\MuLiu\\AppData\\Local\\Programs\\Python\\Python313;D:\\Python\\Python315\\Scripts;D:\\Python\\Python315;D:\\DeepSeek Harness\\resources\\runtime\\cli\\bin;C:\\Users\\MuLiu\\.meituan-catpaw\\bin;C:\\Users\\MuLiu\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\MuLiu\\AppData\\Local\\Programs\\CodeBuddy CN\\bin;C:\\Users\\MuLiu\\.dotnet\\tools;C:\\Users\\MuLiu\\AppData\\Local\\Programs\\CatPawAI\\bin;D:\\JDK\\17\\bin;C:\\Users\\MuLiu\\AppData\\Local\\Android\\Sdk\\platform-tools;C:\\Users\\MuLiu\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;D:\\CatPawAI\\bin;C:\\Users\\MuLiu\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl",
+    "pathext": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
+    "cases": [
+      {
+        "command": "D:\\nodejs\\node.exe",
+        "expected": "D:\\nodejs\\node.exe"
+      },
+      {
+        "command": "node",
+        "expected": "D:\\nodejs\\node.EXE"
+      },
+      {
+        "command": "meowcode-no-such-lsp-binary",
+        "expected": null
+      },
+      {
+        "command": "   ",
+        "expected": null
+      }
+    ]
+  },
+  "typescriptServer": {
+    "found": "C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meowcode-lsp-contract-tsserver\\node_modules\\typescript\\lib\\tsserver.js",
+    "foundRelative": "node_modules/typescript/lib/tsserver.js",
+    "configuredPath": "C:\\Users\\MuLiu\\AppData\\Local\\Temp\\meowcode-lsp-contract-tsserver\\tsconfig.json"
+  }
+}

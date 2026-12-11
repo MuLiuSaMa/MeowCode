@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "rules": [
+      {
+        "name": "ok",
+        "title": "有效",
+        "size": 8,
+        "mtime": "<mtime>"
+      }
+    ]
+  },
+  "tree": {
+    "workspace/.meowcode/rules/Bad Name.md": "# 跳过",
+    "workspace/.meowcode/rules/notes.txt": "跳过",
+    "workspace/.meowcode/rules/ok.md": "# 有效",
+    "workspace/.meowcode/rules/sub.md/inner.md": "# 子目录里的文件"
+  }
+}

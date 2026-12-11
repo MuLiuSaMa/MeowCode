@@ -1,0 +1,138 @@
+{
+  "sessionId": "00001620-0000-4000-8000-000000000000",
+  "systemMessages": [
+    {
+      "role": "system",
+      "content": "SYSTEM PROMPT"
+    }
+  ],
+  "steps": [
+    {
+      "op": "usage",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001620-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001620-0000-4000-8000-000000000000\",\"phase\":\"failed\",\"error\":\"Provider request failed (401): down-1\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98191
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "cancel",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001620-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001620-0000-4000-8000-000000000000\",\"phase\":\"failed\",\"error\":\"Provider request failed (401): down-2\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98257
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "cancel",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 0
+    },
+    {
+      "op": "advance",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 0
+    },
+    {
+      "op": "advance",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001620-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001620-0000-4000-8000-000000000000\",\"phase\":\"failed\",\"error\":\"Provider request failed (401): probe-fail\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98455
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "cancel",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "notes": 0
+    },
+    {
+      "op": "advance",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": []
+    },
+    {
+      "op": "usage",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001620-0000-4000-8000-000000000000\",\"phase\":\"started\"}",
+        "{\"type\":\"compaction_warmup\",\"sessionId\":\"00001620-0000-4000-8000-000000000000\",\"phase\":\"completed\"}"
+      ],
+      "requests": [
+        {
+          "url": "http://aux.local/v1/chat/completions",
+          "bytes": 98587
+        }
+      ],
+      "notes": 0
+    },
+    {
+      "op": "take",
+      "sessionId": "00001620-0000-4000-8000-000000000000",
+      "events": [],
+      "requests": [],
+      "taken": {
+        "summary": "PROBE-OK",
+        "prefixLength": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "chunks": [
+    "{\"type\":\"usage\",\"usage\":{\"inputTokens\":100,\"uncachedInputTokens\":0,\"outputTokens\":1,\"cacheReadTokens\":100}}",
+    "{\"type\":\"text\",\"delta\":\"x\"}",
+    "{\"type\":\"usage\",\"usage\":{\"inputTokens\":100,\"uncachedInputTokens\":60,\"outputTokens\":20,\"cacheReadTokens\":40}}",
+    "{\"type\":\"text\",\"delta\":\"y\"}",
+    "{\"type\":\"finished\",\"reason\":\"stop\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "xy"
+    },
+    "usage": {
+      "inputTokens": 100,
+      "uncachedInputTokens": 60,
+      "outputTokens": 20,
+      "cacheReadTokens": 40
+    },
+    "finishReason": "stop"
+  }
+}

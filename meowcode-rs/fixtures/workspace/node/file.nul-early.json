@@ -1,0 +1,9 @@
+{
+  "status": 415,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 76,
+  "bodyText": "{\"error\":{\"code\":\"binary_file\",\"message\":\"Binary files are not supported.\"}}"
+}

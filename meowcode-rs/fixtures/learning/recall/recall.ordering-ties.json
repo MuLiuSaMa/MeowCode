@@ -1,0 +1,12 @@
+{
+  "name": "recall.ordering-ties",
+  "steps": [
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"b\",\"text\":\"高 B\",\"trigger\":{\"keyword\":\"改\"},\"status\":\"active\",\"confidence\":0.9,\"created\":\"2026-01-01\"},{\"id\":\"d\",\"text\":\"高 D\",\"trigger\":{\"keyword\":\"改\"},\"status\":\"active\",\"confidence\":0.9,\"created\":\"2026-01-01\"},{\"id\":\"e\",\"text\":\"字符串置信度\",\"trigger\":{\"keyword\":\"改\"},\"status\":\"active\",\"confidence\":\"0.7\",\"created\":\"2026-01-01\"}]",
+      "error": null
+    }
+  ]
+}

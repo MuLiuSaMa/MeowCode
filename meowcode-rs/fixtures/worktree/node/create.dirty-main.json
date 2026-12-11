@@ -1,0 +1,74 @@
+{
+  "steps": [
+    {
+      "result": {
+        "worktree": {
+          "sourceCwd": "<root>\\repo",
+          "repoRoot": "<root>\\repo",
+          "path": "<root>\\worktrees\\<id:1>",
+          "branch": "meowcode/<id:1>",
+          "baseSha": "6120bb8a83769f6d6358794148f4d3b1159b4d11",
+          "createdAt": "<createdAt>"
+        },
+        "cwd": "<root>\\worktrees\\<id:1>",
+        "dirty": true
+      }
+    }
+  ],
+  "probes": [
+    {
+      "cwd": "repo",
+      "args": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "code": 0,
+      "stdout": "worktree <root>/repo\nHEAD 6120bb8a83769f6d6358794148f4d3b1159b4d11\nbranch refs/heads/main\n\nworktree <root>/worktrees/<id:1>\nHEAD 6120bb8a83769f6d6358794148f4d3b1159b4d11\nbranch refs/heads/meowcode/<id:1>\n\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "branch",
+        "--list",
+        "--format=%(refname:short)"
+      ],
+      "code": 0,
+      "stdout": "main\nmeowcode/<id:1>\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "code": 0,
+      "stdout": "?? uncommitted.txt\n"
+    },
+    {
+      "cwd": "repo",
+      "args": [
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/meowcode-backup/"
+      ],
+      "code": 0,
+      "stdout": ""
+    }
+  ],
+  "tree": [
+    {
+      "path": "<id:1>",
+      "value": "dir"
+    },
+    {
+      "path": "<id:1>/.git",
+      "value": "file:gitdir: <root>/repo/.git/worktrees/<id:1>\n"
+    },
+    {
+      "path": "<id:1>/README.md",
+      "value": "file:# repo\n"
+    }
+  ]
+}

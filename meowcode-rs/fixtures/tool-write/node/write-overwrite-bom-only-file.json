@@ -1,0 +1,14 @@
+{
+  "name": "write-overwrite-bom-only-file",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote a.txt (4 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "77u/eA=="
+    }
+  }
+}

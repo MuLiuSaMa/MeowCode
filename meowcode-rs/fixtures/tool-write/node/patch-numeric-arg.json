@@ -1,0 +1,12 @@
+{
+  "name": "patch-numeric-arg",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: unexpected line outside a file section: 5",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"sha is required.\"}}"
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"sha is required.\"}}"
+    },
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_path\",\"message\":\"sha is not a valid revision.\"}}"
+    },
+    {
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"git_failed\",\"message\":\"fatal: bad object deadbeefdeadbeefdeadbeefdeadbeefdeadbeef\"}}"
+    }
+  ],
+  "shas": {}
+}

@@ -1,0 +1,12 @@
+{
+  "status": 400,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "error": {
+      "code": "invalid_scope",
+      "message": "scope must be \"user\" or \"project\"."
+    }
+  },
+  "tree": {}
+}

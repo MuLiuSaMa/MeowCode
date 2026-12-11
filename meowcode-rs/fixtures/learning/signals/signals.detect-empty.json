@@ -1,0 +1,12 @@
+{
+  "name": "signals.detect-empty",
+  "steps": [
+    {
+      "op": "detectSignals",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    }
+  ]
+}

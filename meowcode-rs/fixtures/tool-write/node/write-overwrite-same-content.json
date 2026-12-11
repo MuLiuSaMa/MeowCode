@@ -1,0 +1,14 @@
+{
+  "name": "write-overwrite-same-content",
+  "tool": "write_file",
+  "result": {
+    "output": "Wrote a.txt (23 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

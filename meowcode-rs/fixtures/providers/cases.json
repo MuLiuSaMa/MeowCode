@@ -1,0 +1,2466 @@
+{
+  "protocol": "openai-chat-completions",
+  "provider": {
+    "id": "contract",
+    "name": "Contract",
+    "protocol": "openai-chat-completions",
+    "baseUrl": "https://api.example.com/v1",
+    "model": "contract-model",
+    "contextWindow": 128000
+  },
+  "cases": [
+    {
+      "name": "text.plain",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50Ijoi5L2gIn19XX0KCmRhdGE6IHsiY2hvaWNlcyI6W3siZGVsdGEiOnsiY29udGVudCI6IuWlvSJ9fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7fSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV19CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "text.multibyte-split-across-chunks",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50Ijoi5L2g5aW95LiW55WMIn19XX0KCmRhdGE6IHsiY2hvaWNlcyI6W3siZA==",
+        "ZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "text.reasoning-content",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJyZWFzb25pbmdfY29udGVudCI6IuaDsyJ9fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7InJlYXNvbmluZyI6IuazlSJ9fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7ImNvbnRlbnQiOiLnrZQifX1dfQoKZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "tools.two-calls-out-of-order",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJ0b29sX2NhbGxzIjpbeyJpbmRleCI6MSwiaWQiOiJiIiwiZnVuY3Rpb24iOnsibmFtZSI6InNlY29uZCIsImFyZ3VtZW50cyI6IntcInhcIjoifX1dfX1dfQoKZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJ0b29sX2NhbGxzIjpbeyJpbmRleCI6MCwiaWQiOiJhIiwiZnVuY3Rpb24iOnsibmFtZSI6ImZpcnN0IiwiYXJndW1lbnRzIjoieyJ9fV19fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7InRvb2xfY2FsbHMiOlt7ImluZGV4IjowLCJmdW5jdGlvbiI6eyJhcmd1bWVudHMiOiJ9In19XX19XX0KCmRhdGE6IHsiY2hvaWNlcyI6W3siZGVsdGEiOnt9LCJmaW5pc2hfcmVhc29uIjoidG9vbF9jYWxscyJ9XX0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "tools.no-text-means-null-content",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJ0b29sX2NhbGxzIjpbeyJpbmRleCI6MCwiaWQiOiJhIiwiZnVuY3Rpb24iOnsibmFtZSI6ImYiLCJhcmd1bWVudHMiOiJ7fSJ9fV19fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7fSwiZmluaXNoX3JlYXNvbiI6InRvb2xfY2FsbHMifV19CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "usage.nested-cached-clamped-to-prompt",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50IjoieCJ9fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7fSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwMCwiY29tcGxldGlvbl90b2tlbnMiOjIwLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTUwfX19CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "usage.exclusive-prompt",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMCwiY29tcGxldGlvbl90b2tlbnMiOjUsImNhY2hlX3JlYWRfaW5wdXRfdG9rZW5zIjo5MCwiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjo3LCJ0b3RhbF90b2tlbnMiOjExMn19CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "usage.deepseek-hit-and-miss",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoxLCJwcm9tcHRfY2FjaGVfaGl0X3Rva2VucyI6NDAsInByb21wdF9jYWNoZV9taXNzX3Rva2VucyI6NjB9fQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "usage.cache-write-clamped",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo1MCwiY29tcGxldGlvbl90b2tlbnMiOjEsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjo0MCwiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjozMH19fQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "usage.last-frame-wins",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50IjoiYSJ9fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7fX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxLCJjb21wbGV0aW9uX3Rva2VucyI6MX19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7fSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjksImNvbXBsZXRpb25fdG9rZW5zIjo5fX0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "usage.null-is-ignored",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50IjoiYSJ9fV0sInVzYWdlIjpudWxsfQoKZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "usage.missing-prompt-tokens",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJjb21wbGV0aW9uX3Rva2VucyI6M319CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "frames.malformed-and-non-data-lines-are-skipped",
+      "chunks": [
+        "ZGF0YTogbm90IGpzb24KCmRhdGE6IHsiY2hvaWNlcyI6W3siZGVsdGEiOnsiY29udGVudCI6Im9rIn19XX0KCmRhdGE6IHsiY2hvaWNlcyI6W3siZGVsdGEiOnt9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XX0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "frames.done-stops-processing",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50IjoiYSJ9fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7ImNvbnRlbnQiOiJiIn19XX0KCmRhdGE6IFtET05FXQoK",
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50IjoiYyJ9fV19Cgo="
+      ]
+    },
+    {
+      "name": "frames.empty-finish-reason-does-not-count",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50IjoiYSJ9fV19CgpkYXRhOiB7ImNob2ljZXMiOlt7ImRlbHRhIjp7fSwiZmluaXNoX3JlYXNvbiI6IiJ9XX0KCg=="
+      ]
+    },
+    {
+      "name": "error.provider-frame",
+      "chunks": [
+        "ZGF0YTogeyJlcnJvciI6eyJtZXNzYWdlIjoiYm9vbSJ9fQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "error.incomplete-without-done-or-finish",
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6eyJjb250ZW50IjoieCJ9fV19Cgo="
+      ]
+    },
+    {
+      "name": "anthropic.text-and-message-stop",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoiY29udGVudF9ibG9ja19kZWx0YSIsImluZGV4IjowLCJkZWx0YSI6eyJ0eXBlIjoidGV4dF9kZWx0YSIsInRleHQiOiLkvaAifX0KCmRhdGE6IHsidHlwZSI6ImNvbnRlbnRfYmxvY2tfZGVsdGEiLCJpbmRleCI6MCwiZGVsdGEiOnsidHlwZSI6InRleHRfZGVsdGEiLCJ0ZXh0Ijoi5aW9In19CgpkYXRhOiB7InR5cGUiOiJtZXNzYWdlX2RlbHRhIiwiZGVsdGEiOnsic3RvcF9yZWFzb24iOiJlbmRfdHVybiJ9fQoKZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.stop-reason-mapping",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9kZWx0YSIsImRlbHRhIjp7InN0b3BfcmVhc29uIjoibWF4X3Rva2VucyJ9fQoKZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.stop-reason-tool-use",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9kZWx0YSIsImRlbHRhIjp7InN0b3BfcmVhc29uIjoidG9vbF91c2UifX0KCmRhdGE6IHsidHlwZSI6Im1lc3NhZ2Vfc3RvcCJ9CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "anthropic.usage-merges-by-max",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdGFydCIsIm1lc3NhZ2UiOnsidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoxMDAsIm91dHB1dF90b2tlbnMiOjEsImNhY2hlX3JlYWRfaW5wdXRfdG9rZW5zIjo1MCwiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjoxMH19fQoKZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9kZWx0YSIsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MCwib3V0cHV0X3Rva2VucyI6NywiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MH19CgpkYXRhOiB7InR5cGUiOiJtZXNzYWdlX3N0b3AifQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "anthropic.usage-absent-is-empty-object",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoiY29udGVudF9ibG9ja19kZWx0YSIsImluZGV4IjowLCJkZWx0YSI6eyJ0eXBlIjoidGV4dF9kZWx0YSIsInRleHQiOiJ4In19CgpkYXRhOiB7InR5cGUiOiJtZXNzYWdlX3N0b3AifQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "anthropic.thinking-kept-only-with-signature",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoiY29udGVudF9ibG9ja19zdGFydCIsImluZGV4IjowLCJjb250ZW50X2Jsb2NrIjp7InR5cGUiOiJ0aGlua2luZyIsInRoaW5raW5nIjoiIn19CgpkYXRhOiB7InR5cGUiOiJjb250ZW50X2Jsb2NrX2RlbHRhIiwiaW5kZXgiOjAsImRlbHRhIjp7InR5cGUiOiJ0aGlua2luZ19kZWx0YSIsInRoaW5raW5nIjoi5oOzIn19CgpkYXRhOiB7InR5cGUiOiJjb250ZW50X2Jsb2NrX2RlbHRhIiwiaW5kZXgiOjAsImRlbHRhIjp7InR5cGUiOiJzaWduYXR1cmVfZGVsdGEiLCJzaWduYXR1cmUiOiJzaWcifX0KCmRhdGE6IHsidHlwZSI6ImNvbnRlbnRfYmxvY2tfc3RhcnQiLCJpbmRleCI6MSwiY29udGVudF9ibG9jayI6eyJ0eXBlIjoidGhpbmtpbmciLCJ0aGlua2luZyI6IiJ9fQoKZGF0YTogeyJ0eXBlIjoiY29udGVudF9ibG9ja19kZWx0YSIsImluZGV4IjoxLCJkZWx0YSI6eyJ0eXBlIjoidGhpbmtpbmdfZGVsdGEiLCJ0aGlua2luZyI6IuWNiuaIqiJ9fQoKZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.redacted-thinking",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoiY29udGVudF9ibG9ja19zdGFydCIsImluZGV4IjowLCJjb250ZW50X2Jsb2NrIjp7InR5cGUiOiJyZWRhY3RlZF90aGlua2luZyIsImRhdGEiOiJlbmMifX0KCmRhdGE6IHsidHlwZSI6Im1lc3NhZ2Vfc3RvcCJ9CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "anthropic.tool-use-by-index",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoiY29udGVudF9ibG9ja19zdGFydCIsImluZGV4IjoxLCJjb250ZW50X2Jsb2NrIjp7InR5cGUiOiJ0b29sX3VzZSIsImlkIjoiYiIsIm5hbWUiOiJzZWNvbmQifX0KCmRhdGE6IHsidHlwZSI6ImNvbnRlbnRfYmxvY2tfc3RhcnQiLCJpbmRleCI6MCwiY29udGVudF9ibG9jayI6eyJ0eXBlIjoidG9vbF91c2UiLCJpZCI6ImEiLCJuYW1lIjoiZmlyc3QifX0KCmRhdGE6IHsidHlwZSI6ImNvbnRlbnRfYmxvY2tfZGVsdGEiLCJpbmRleCI6MCwiZGVsdGEiOnsidHlwZSI6ImlucHV0X2pzb25fZGVsdGEiLCJwYXJ0aWFsX2pzb24iOiJ7XCJrXCI6In19CgpkYXRhOiB7InR5cGUiOiJjb250ZW50X2Jsb2NrX2RlbHRhIiwiaW5kZXgiOjAsImRlbHRhIjp7InR5cGUiOiJpbnB1dF9qc29uX2RlbHRhIiwicGFydGlhbF9qc29uIjoiMX0ifX0KCmRhdGE6IHsidHlwZSI6Im1lc3NhZ2Vfc3RvcCJ9CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "anthropic.malformed-frames-are-skipped",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogbm90IGpzb24KCmRhdGE6IHsidHlwZSI6ImNvbnRlbnRfYmxvY2tfZGVsdGEiLCJpbmRleCI6MCwiZGVsdGEiOnsidHlwZSI6InRleHRfZGVsdGEiLCJ0ZXh0Ijoib2sifX0KCmRhdGE6IHsidHlwZSI6Im1lc3NhZ2Vfc3RvcCJ9CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "anthropic.done-is-terminal",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoiY29udGVudF9ibG9ja19kZWx0YSIsImluZGV4IjowLCJkZWx0YSI6eyJ0eXBlIjoidGV4dF9kZWx0YSIsInRleHQiOiJhIn19CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "anthropic.error-frame",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJlcnJvciI6eyJtZXNzYWdlIjoiYm9vbSJ9fQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "anthropic.incomplete-without-terminal",
+      "protocol": "anthropic-messages",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoiY29udGVudF9ibG9ja19kZWx0YSIsImluZGV4IjowLCJkZWx0YSI6eyJ0eXBlIjoidGV4dF9kZWx0YSIsInRleHQiOiJ4In19Cgo="
+      ]
+    },
+    {
+      "name": "responses.text-and-completed",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2Uub3V0cHV0X3RleHQuZGVsdGEiLCJkZWx0YSI6IuS9oCJ9CgpkYXRhOiB7InR5cGUiOiJyZXNwb25zZS5vdXRwdXRfdGV4dC5kZWx0YSIsImRlbHRhIjoi5aW9In0KCmRhdGE6IHsidHlwZSI6InJlc3BvbnNlLmNvbXBsZXRlZCIsInJlc3BvbnNlIjp7ImlkIjoicmVzcF8xIn19CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "responses.response-id-only-on-incremental-chain",
+      "protocol": "openai-responses",
+      "incremental": {},
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwXzEifX0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "responses.reasoning-summary",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UucmVhc29uaW5nX3N1bW1hcnlfdGV4dC5kZWx0YSIsImRlbHRhIjoi5oOzIn0KCmRhdGE6IHsidHlwZSI6InJlc3BvbnNlLnJlYXNvbmluZ190ZXh0LmRlbHRhIiwiZGVsdGEiOiLkuI3or6Xlh7rnjrAifQoKZGF0YTogeyJ0eXBlIjoicmVzcG9uc2Uub3V0cHV0X3RleHQuZGVsdGEiLCJkZWx0YSI6IuetlCJ9CgpkYXRhOiB7InR5cGUiOiJyZXNwb25zZS5jb21wbGV0ZWQifQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "responses.usage-subtracts-cached-and-write",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoxMDAsIm91dHB1dF90b2tlbnMiOjUsImlucHV0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjMwLCJjYWNoZV93cml0ZV90b2tlbnMiOjEwfX19fQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "responses.function-call-merged",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2Uub3V0cHV0X2l0ZW0uYWRkZWQiLCJpdGVtIjp7InR5cGUiOiJmdW5jdGlvbl9jYWxsIiwiY2FsbF9pZCI6ImMxIiwibmFtZSI6ImYifX0KCmRhdGE6IHsidHlwZSI6InJlc3BvbnNlLmZ1bmN0aW9uX2NhbGxfYXJndW1lbnRzLmRlbHRhIiwiZGVsdGEiOiJ7XCJrXCI6In0KCmRhdGE6IHsidHlwZSI6InJlc3BvbnNlLmZ1bmN0aW9uX2NhbGxfYXJndW1lbnRzLmRlbHRhIiwiZGVsdGEiOiIxfSJ9CgpkYXRhOiB7InR5cGUiOiJyZXNwb25zZS5vdXRwdXRfaXRlbS5kb25lIiwiaXRlbSI6eyJ0eXBlIjoiZnVuY3Rpb25fY2FsbCIsImNhbGxfaWQiOiJjMSIsIm5hbWUiOiJmIiwiYXJndW1lbnRzIjoie1wia1wiOjF9In19CgpkYXRhOiB7InR5cGUiOiJyZXNwb25zZS5jb21wbGV0ZWQifQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "responses.completed-output-fallback",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsib3V0cHV0IjpbeyJ0eXBlIjoiZnVuY3Rpb25fY2FsbCIsImNhbGxfaWQiOiJjMSIsIm5hbWUiOiJmIiwiYXJndW1lbnRzIjoie30ifV19fQoKZGF0YTogW0RPTkVdCgo="
+      ]
+    },
+    {
+      "name": "responses.two-calls-delta-goes-to-the-last-inserted",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2Uub3V0cHV0X2l0ZW0uYWRkZWQiLCJpdGVtIjp7InR5cGUiOiJmdW5jdGlvbl9jYWxsIiwiY2FsbF9pZCI6ImMxIiwibmFtZSI6ImZpcnN0In19CgpkYXRhOiB7InR5cGUiOiJyZXNwb25zZS5vdXRwdXRfaXRlbS5hZGRlZCIsIml0ZW0iOnsidHlwZSI6ImZ1bmN0aW9uX2NhbGwiLCJjYWxsX2lkIjoiYzIiLCJuYW1lIjoic2Vjb25kIn19CgpkYXRhOiB7InR5cGUiOiJyZXNwb25zZS5mdW5jdGlvbl9jYWxsX2FyZ3VtZW50cy5kZWx0YSIsImRlbHRhIjoie30ifQoKZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "responses.incomplete-max-output-tokens",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuaW5jb21wbGV0ZSIsInJlc3BvbnNlIjp7ImluY29tcGxldGVfZGV0YWlscyI6eyJyZWFzb24iOiJtYXhfb3V0cHV0X3Rva2VucyJ9fX0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "responses.incomplete-other-reason",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuaW5jb21wbGV0ZSIsInJlc3BvbnNlIjp7ImluY29tcGxldGVfZGV0YWlscyI6eyJyZWFzb24iOiJjb250ZW50X2ZpbHRlciJ9fX0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "responses.failed",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuZmFpbGVkIiwicmVzcG9uc2UiOnsiZXJyb3IiOnsibWVzc2FnZSI6Im5vcGUifX19CgpkYXRhOiBbRE9ORV0KCg=="
+      ]
+    },
+    {
+      "name": "responses.failed-without-message",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuZmFpbGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "responses.incomplete-without-terminal",
+      "protocol": "openai-responses",
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2Uub3V0cHV0X3RleHQuZGVsdGEiLCJkZWx0YSI6IngifQoK"
+      ]
+    },
+    {
+      "name": "outbound.plain",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "outbound.passthrough-strips-archive-fields",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "答",
+          "imageRefs": [
+            "a"
+          ],
+          "documentRefs": [
+            "b"
+          ],
+          "reasoning": "想",
+          "thinkingMs": 12,
+          "anthropic_thinking": [
+            {
+              "type": "thinking",
+              "thinking": "x",
+              "signature": "s"
+            }
+          ],
+          "tool_calls": [
+            {
+              "id": "c1",
+              "type": "function",
+              "function": {
+                "name": "f",
+                "arguments": "{}"
+              }
+            }
+          ]
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "outbound.user-with-images",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "看图",
+          "images": [
+            {
+              "mimeType": "image/png",
+              "data": "AAAA"
+            }
+          ]
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "outbound.user-with-documents-only",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "看文档",
+          "documents": [
+            {
+              "name": "spec.pdf",
+              "mimeType": "application/pdf",
+              "data": "JVBERi0="
+            }
+          ]
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "outbound.tool-with-images",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "name": "read",
+          "content": "结果",
+          "images": [
+            {
+              "mimeType": "image/png",
+              "data": "BBBB"
+            }
+          ]
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "outbound.tool-with-documents-only",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "content": "结果",
+          "documents": [
+            {
+              "name": "",
+              "mimeType": "application/pdf",
+              "data": "JVBERi0="
+            }
+          ]
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "outbound.native-compaction",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "native_compaction",
+          "content": "被压掉的历史",
+          "native": {
+            "providerId": "contract",
+            "endpoint": "https://api.example.com",
+            "model": "contract-model",
+            "protocol": "openai-responses",
+            "items": []
+          }
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "outbound.tool-choice-none",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "f",
+            "parameters": {}
+          }
+        }
+      ],
+      "toolChoice": "none"
+    },
+    {
+      "name": "outbound.max-tokens-and-effort",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "maxTokens": 4096,
+        "reasoningEffort": "high"
+      }
+    },
+    {
+      "name": "outbound.prompt-cache-key-on-official-openai",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "baseUrl": "https://api.openai.com/v1",
+        "promptCacheKey": "affinity-1"
+      }
+    },
+    {
+      "name": "outbound.prompt-cache-key-on-third-party-is-dropped",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "baseUrl": "https://api.example.com/v1",
+        "promptCacheKey": "affinity-1"
+      }
+    },
+    {
+      "name": "outbound.extra-body-overrides-in-place",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "extraBody": {
+          "model": "overridden",
+          "enable_thinking": true
+        }
+      }
+    },
+    {
+      "name": "responses.outbound.plain",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwXzEifX0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "responses.outbound.system-becomes-instructions",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "system",
+          "content": ""
+        },
+        {
+          "role": "system",
+          "content": "二"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "responses.outbound.user-with-attachments",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "看",
+          "images": [
+            {
+              "mimeType": "image/png",
+              "data": "AAAA"
+            }
+          ],
+          "documents": [
+            {
+              "name": "",
+              "mimeType": "application/pdf",
+              "data": "JVBERi0="
+            }
+          ]
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "responses.outbound.user-without-content",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "responses.outbound.assistant-text-and-tool-calls",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "答",
+          "tool_calls": [
+            {
+              "id": "c1",
+              "type": "function",
+              "function": {
+                "name": "f",
+                "arguments": "{}"
+              }
+            }
+          ]
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "responses.outbound.tool-result-with-attachments",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "name": "read",
+          "content": "结果",
+          "images": [
+            {
+              "mimeType": "image/png",
+              "data": "BBBB"
+            }
+          ],
+          "documents": [
+            {
+              "name": "spec.pdf",
+              "mimeType": "application/pdf",
+              "data": "JVBERi0="
+            }
+          ]
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "responses.outbound.tool-result-without-content",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "name": "read"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "responses.outbound.native-compaction",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "native_compaction",
+          "content": "被压掉的历史",
+          "native": {
+            "providerId": "contract",
+            "endpoint": "https://api.example.com",
+            "model": "contract-model",
+            "protocol": "openai-responses",
+            "items": [
+              {
+                "type": "compaction",
+                "encrypted": "abc"
+              }
+            ]
+          }
+        }
+      ],
+      "tools": []
+    },
+    {
+      "name": "responses.outbound.tools-and-tool-choice-none",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "b",
+            "description": "b 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "toolChoice": "none"
+    },
+    {
+      "name": "responses.outbound.reasoning-and-max-tokens",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "provider": {
+        "maxTokens": 4096,
+        "reasoningEffort": "high",
+        "reasoningSummary": "concise"
+      }
+    },
+    {
+      "name": "responses.outbound.summary-none-is-dropped",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "provider": {
+        "reasoningEffort": "low",
+        "reasoningSummary": "none"
+      }
+    },
+    {
+      "name": "responses.outbound.retention-on-official-openai",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "provider": {
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5",
+        "promptCacheKey": "affinity-1"
+      }
+    },
+    {
+      "name": "responses.outbound.retention-dropped-on-third-party",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "provider": {
+        "baseUrl": "https://gw.example.com/v1",
+        "model": "gpt-5",
+        "promptCacheKey": "affinity-1"
+      }
+    },
+    {
+      "name": "responses.outbound.extra-body-overrides-in-place",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "extraBody": {
+          "model": "overridden",
+          "enable_thinking": true
+        }
+      }
+    },
+    {
+      "name": "responses.outbound.incremental-chain",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwXzIifX0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "assistant",
+          "content": "二"
+        },
+        {
+          "role": "user",
+          "content": "三"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "incremental": {
+          "responseId": "resp_1",
+          "fromIndex": 2
+        }
+      }
+    },
+    {
+      "name": "responses.outbound.incremental-chain-head",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwXzEifX0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "incremental": {}
+      }
+    },
+    {
+      "name": "responses.outbound.incremental-out-of-range",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwXzIifX0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "二"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "incremental": {
+          "responseId": "resp_1",
+          "fromIndex": 9
+        }
+      }
+    },
+    {
+      "name": "responses.outbound.incremental-fallback-after-400",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "failFirstWith": 400,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwXzIifX0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "assistant",
+          "content": "二"
+        },
+        {
+          "role": "user",
+          "content": "三"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "incremental": {
+          "responseId": "resp_1",
+          "fromIndex": 2
+        }
+      }
+    },
+    {
+      "name": "anthropic.outbound.plain",
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.two-system-blocks",
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "system",
+          "content": "二"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.qwen-profile",
+      "provider": {
+        "baseUrl": "https://dashscope.aliyuncs.com",
+        "model": "qwen3-max"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.gateway-degraded",
+      "gatewayMinimal": true,
+      "provider": {
+        "baseUrl": "https://one-api.example.com",
+        "model": "some-model",
+        "id": "gw"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.user-with-attachments",
+      "messages": [
+        {
+          "role": "user",
+          "content": "看",
+          "images": [
+            {
+              "mimeType": "image/png",
+              "data": "AAAA"
+            }
+          ],
+          "documents": [
+            {
+              "name": "spec.pdf",
+              "mimeType": "application/pdf",
+              "data": "JVBERi0="
+            }
+          ]
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.user-without-content",
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": ""
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.native-compaction",
+      "messages": [
+        {
+          "role": "native_compaction",
+          "content": "被压掉的历史",
+          "native": {
+            "providerId": "contract",
+            "endpoint": "https://api.anthropic.com",
+            "model": "claude-sonnet-4-5",
+            "protocol": "openai-responses",
+            "items": []
+          }
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.assistant-thinking-kept",
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "reasoningEffort": "high"
+      },
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "答",
+          "anthropic_thinking": [
+            {
+              "type": "thinking",
+              "thinking": "想",
+              "signature": "sig"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.assistant-thinking-stripped",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "答",
+          "anthropic_thinking": [
+            {
+              "type": "thinking",
+              "thinking": "想",
+              "signature": "sig"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.assistant-thinking-without-signature",
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "reasoningEffort": "low"
+      },
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "答",
+          "anthropic_thinking": [
+            {
+              "type": "thinking",
+              "thinking": "想"
+            },
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "sig"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.assistant-redacted-thinking",
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "reasoningEffort": "low"
+      },
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "答",
+          "anthropic_thinking": [
+            {
+              "type": "redacted_thinking",
+              "data": "enc"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.assistant-tool-calls",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "c1",
+              "type": "function",
+              "function": {
+                "name": "f",
+                "arguments": "{\"k\":1}"
+              }
+            },
+            {
+              "id": "c2",
+              "type": "function",
+              "function": {
+                "name": "g",
+                "arguments": "not json"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.parallel-tool-results",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c1",
+              "type": "function",
+              "function": {
+                "name": "f",
+                "arguments": "{}"
+              }
+            },
+            {
+              "id": "c2",
+              "type": "function",
+              "function": {
+                "name": "g",
+                "arguments": "{}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "name": "f",
+          "content": "一"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "c2",
+          "name": "g",
+          "content": "二"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.tool-result-with-images",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c1",
+              "type": "function",
+              "function": {
+                "name": "f",
+                "arguments": "{}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "name": "f",
+          "content": "结果",
+          "images": [
+            {
+              "mimeType": "image/png",
+              "data": "BBBB"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.tool-result-with-documents",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c1",
+              "type": "function",
+              "function": {
+                "name": "f",
+                "arguments": "{}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "name": "f",
+          "content": "结果",
+          "documents": [
+            {
+              "name": "scan.pdf",
+              "mimeType": "application/pdf",
+              "data": "JVBERi0="
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.tool-result-after-real-user",
+      "messages": [
+        {
+          "role": "user",
+          "content": "先说一句"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "name": "f",
+          "content": "结果"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.tools-and-tool-choice-none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "b",
+            "description": "b 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "toolChoice": "none",
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.tool-cache-anchor",
+      "toolCacheAnchor": 0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "b",
+            "description": "b 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.thinking-budget-explicit",
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "thinkingBudget": 3000
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.thinking-budget-clamped-by-max-tokens",
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "maxTokens": 2048,
+        "reasoningEffort": "high"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.thinking-budget-too-small",
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "maxTokens": 1500,
+        "reasoningEffort": "high"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.deepseek-thinking",
+      "provider": {
+        "baseUrl": "https://api.deepseek.com",
+        "model": "deepseek-chat",
+        "reasoningEffort": "high"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.gateway-reasoning-effort",
+      "provider": {
+        "baseUrl": "https://gw.example.com",
+        "model": "glm-4.6",
+        "reasoningEffort": "high"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.max-tokens-default",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.extra-body-overrides-in-place",
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "extraBody": {
+          "model": "overridden",
+          "enable_thinking": true
+        }
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.context-editing",
+      "contextEditing": {
+        "triggerTokens": 30000,
+        "keepToolUses": 3,
+        "clearAtLeastTokens": 5000
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.prefix-reuse",
+      "cacheMode": "prefix-reuse",
+      "messages": [
+        {
+          "role": "user",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "合成指令"
+        }
+      ],
+      "tools": [],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "anthropic.outbound.cache-ladder",
+      "failSequence": [
+        {
+          "status": 400,
+          "text": "cache_control: too many breakpoints"
+        },
+        {
+          "status": 400,
+          "text": "unknown field cache_control"
+        }
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "一"
+        },
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ]
+    },
+    {
+      "name": "outbound.auth-bearer-default",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "apiKey": "secret"
+      }
+    },
+    {
+      "name": "outbound.auth-style-none",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "apiKey": "secret",
+        "authStyle": "none"
+      }
+    },
+    {
+      "name": "outbound.auth-style-api-key",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "apiKey": "secret",
+        "authStyle": "api-key"
+      }
+    },
+    {
+      "name": "outbound.auth-style-bedrock",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "apiKey": "secret",
+        "authStyle": "bedrock-api-key"
+      }
+    },
+    {
+      "name": "outbound.extra-headers-override",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "extraHeaders": {
+          "content-type": "application/x-www-form-urlencoded",
+          "x-custom": "1",
+          "X-Request-Id": "fixed"
+        }
+      }
+    },
+    {
+      "name": "outbound.url-without-version",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "baseUrl": "https://api.example.com"
+      }
+    },
+    {
+      "name": "outbound.url-v1beta-openai",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "baseUrl": "https://gw.example.com/v1beta/openai"
+      }
+    },
+    {
+      "name": "outbound.url-already-suffixed",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJjaG9pY2VzIjpbeyJkZWx0YSI6e30sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dfQoKZGF0YTogW0RPTkVdCgo="
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "baseUrl": "https://api.example.com/v1/chat/completions/"
+      }
+    },
+    {
+      "name": "responses.outbound.auth-bearer",
+      "protocol": "openai-responses",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "apiKey": "secret"
+      }
+    },
+    {
+      "name": "anthropic.outbound.auth-x-api-key",
+      "protocol": "anthropic-messages",
+      "outbound": true,
+      "chunks": [
+        "ZGF0YTogeyJ0eXBlIjoibWVzc2FnZV9zdG9wIn0KCmRhdGE6IFtET05FXQoK"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "tools": [],
+      "provider": {
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5",
+        "apiKey": "secret"
+      }
+    },
+    {
+      "name": "plan.anthropic-native",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.claude-model-on-gateway",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://gateway.example.com",
+        "model": "claude-3-5"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.qwen-by-host",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://dashscope.aliyuncs.com",
+        "model": "x"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.qwen-by-model",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://gw.example.com",
+        "model": "qwen3-max"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.qwq-by-model",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://gw.example.com",
+        "model": "qwq-32b"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.unknown-anthropic-host-is-gateway",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://one-api.example.com",
+        "model": "some-model",
+        "id": "gw"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.gateway-degraded",
+      "gatewayMinimal": true,
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://one-api.example.com",
+        "model": "some-model",
+        "id": "gw"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.unparseable-base-url",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "not a url",
+        "model": "x"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.ttl-explicit-1h",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-x",
+        "cacheTtl": "1h"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.ttl-auto-interactive",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-x",
+        "pace": "interactive"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.ttl-auto-unstamped",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-x"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.ttl-explicit-5m",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-x",
+        "cacheTtl": "5m"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.ttl-1h-on-unmeasured-host",
+      "provider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://gw.example.com",
+        "model": "claude-x",
+        "cacheTtl": "1h"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.responses-retention-gpt5",
+      "provider": {
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.responses-retention-gpt41",
+      "provider": {
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-4.1-mini"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.responses-retention-o3",
+      "provider": {
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "o3"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.responses-retention-o4",
+      "provider": {
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "o4-mini"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.responses-no-retention-gpt4o",
+      "provider": {
+        "protocol": "openai-responses",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-4o"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.responses-no-retention-third-party",
+      "provider": {
+        "protocol": "openai-responses",
+        "baseUrl": "https://gw.example.com",
+        "model": "gpt-5"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.chat-completions-has-no-breakpoints",
+      "provider": {
+        "protocol": "openai-chat-completions",
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "plan.protocol-defaults-to-chat",
+      "provider": {
+        "baseUrl": "https://api.openai.com/v1",
+        "model": "gpt-5"
+      },
+      "plan": true,
+      "chunks": []
+    },
+    {
+      "name": "tools.anchor-defaults-to-last",
+      "planProvider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "b",
+            "description": "b 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "c",
+            "description": "c 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "toolsOutbound": true,
+      "chunks": []
+    },
+    {
+      "name": "tools.explicit-anchor",
+      "planProvider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "b",
+            "description": "b 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "anchor": 0,
+      "toolsOutbound": true,
+      "chunks": []
+    },
+    {
+      "name": "tools.anchor-clamped-to-last",
+      "planProvider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "b",
+            "description": "b 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "anchor": 9,
+      "toolsOutbound": true,
+      "chunks": []
+    },
+    {
+      "name": "tools.empty",
+      "planProvider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-sonnet-4-5"
+      },
+      "tools": [],
+      "toolsOutbound": true,
+      "chunks": []
+    },
+    {
+      "name": "tools.qwen-profile-never-tags",
+      "planProvider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://dashscope.aliyuncs.com",
+        "model": "qwen3-max"
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "toolsOutbound": true,
+      "chunks": []
+    },
+    {
+      "name": "tools.one-hour-ttl",
+      "planProvider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://api.anthropic.com",
+        "model": "claude-x",
+        "cacheTtl": "1h"
+      },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "toolsOutbound": true,
+      "chunks": []
+    },
+    {
+      "name": "tools.gateway-degraded-has-no-tools-breakpoint",
+      "planProvider": {
+        "protocol": "anthropic-messages",
+        "baseUrl": "https://one-api.example.com",
+        "model": "some-model",
+        "id": "gw"
+      },
+      "gatewayMinimal": true,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "a",
+            "description": "a 的说明",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "toolsOutbound": true,
+      "chunks": []
+    }
+  ]
+}

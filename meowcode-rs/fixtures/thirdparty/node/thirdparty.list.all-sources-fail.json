@@ -1,0 +1,26 @@
+{
+  "responses": [
+    {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"not_found\",\"message\":\"all third-party sources failed: clawhub and skillhub are unreachable\"}}",
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "all third-party sources failed: clawhub and skillhub are unreachable"
+        }
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://clawhub.ai/api/v1/skills?limit=50&sort=downloads",
+    "https://api.skillhub.cn/api/skills?page=1&pageSize=50",
+    "https://clawhub.ai/api/v1/skills?limit=50&sort=downloads",
+    "https://api.skillhub.cn/api/skills?page=1&pageSize=50",
+    "https://clawhub.ai/api/v1/skills?limit=50&sort=downloads",
+    "https://api.skillhub.cn/api/skills?page=1&pageSize=50",
+    "https://clawhub.ai/api/v1/skills?limit=50&sort=downloads",
+    "https://api.skillhub.cn/api/skills?page=1&pageSize=50"
+  ]
+}

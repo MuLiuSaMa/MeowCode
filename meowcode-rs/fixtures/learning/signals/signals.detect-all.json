@@ -1,0 +1,19 @@
+{
+  "name": "signals.detect-all",
+  "steps": [
+    {
+      "op": "detectSignals",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"type\":\"correction\",\"detail\":\"不对，记住：以后发版都走 pnpm release\"},{\"type\":\"explicit_save\",\"detail\":\"不对，记住：以后发版都走 pnpm release\"},{\"type\":\"command_failure\",\"detail\":\"pnpm build (failed 2x)\"},{\"type\":\"recovery\",\"detail\":\"pnpm build -> pnpm install\"},{\"type\":\"heavy_turn\",\"detail\":\"8 tool calls\"},{\"type\":\"skill_recall\",\"detail\":\"release\"}]",
+      "error": null
+    },
+    {
+      "op": "detectSignals",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"type\":\"correction\",\"detail\":\"不对，记住：以后发版都走 pnpm release\"},{\"type\":\"explicit_save\",\"detail\":\"不对，记住：以后发版都走 pnpm release\"},{\"type\":\"command_failure\",\"detail\":\"pnpm build (failed 2x)\"},{\"type\":\"recovery\",\"detail\":\"pnpm build -> pnpm install\"},{\"type\":\"heavy_turn\",\"detail\":\"8 tool calls\"},{\"type\":\"skill_recall\",\"detail\":\"release\"}]",
+      "error": null
+    }
+  ]
+}

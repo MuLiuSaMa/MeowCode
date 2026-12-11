@@ -1,0 +1,17 @@
+{
+  "resultText": null,
+  "eventText": "{\"text\":\"hello\"}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "text": "hello"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

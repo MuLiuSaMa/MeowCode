@@ -1,0 +1,42 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "user": [
+      {
+        "name": "user-pref",
+        "description": "来自文件",
+        "created": "2026-01-02",
+        "mtime": "<mtime>"
+      },
+      {
+        "name": "dup",
+        "description": "第一次出现",
+        "created": null,
+        "mtime": null
+      },
+      {
+        "name": "orphan",
+        "description": "",
+        "created": null,
+        "mtime": "<mtime>"
+      }
+    ],
+    "project": [
+      {
+        "name": "proj-note",
+        "description": "项目笔记",
+        "created": null,
+        "mtime": "<mtime>"
+      }
+    ]
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "# 记忆索引\n\n- [user-pref](user-pref.md) — 用户偏好\n- [dup](dup.md) — 第一次出现\n- [dup](dup.md) — 同名重复行",
+    ".meowcode/memory/orphan.md": "没有 frontmatter 的手工文件",
+    ".meowcode/memory/user-pref.md": "---\ndescription: 来自文件\ncreated: 2026-01-02\ntype: user\n---\n正文",
+    "workspace/.meowcode/memory/MEMORY.md": "- [proj-note](proj-note.md) — 项目笔记",
+    "workspace/.meowcode/memory/proj-note.md": "---\ndescription: 项目笔记\n---\n"
+  }
+}

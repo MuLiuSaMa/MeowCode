@@ -1,0 +1,2388 @@
+{
+  "hookNames": [
+    "tool_call",
+    "tool_result",
+    "prompt_submit",
+    "permission_request",
+    "context_inject",
+    "before_provider_request",
+    "turn_start",
+    "turn_stop",
+    "turn_end",
+    "session_start",
+    "session_end",
+    "session_info_changed",
+    "model_switch",
+    "subagent_start",
+    "subagent_stop",
+    "compaction_start",
+    "compaction_end",
+    "interrupt",
+    "tool_execution_start",
+    "tool_execution_end",
+    "assistant_message_start",
+    "assistant_message_end"
+  ],
+  "cases": [
+    {
+      "name": "tool_call.no-handlers",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": []
+    },
+    {
+      "name": "tool_result.no-handlers",
+      "hook": "tool_result",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": []
+    },
+    {
+      "name": "prompt_submit.no-handlers",
+      "hook": "prompt_submit",
+      "event": {
+        "text": "hello"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": []
+    },
+    {
+      "name": "permission_request.no-handlers",
+      "hook": "permission_request",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": []
+    },
+    {
+      "name": "tool_call.non-object-null",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": null
+        }
+      ]
+    },
+    {
+      "name": "tool_call.non-object-number",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "tool_call.non-object-string",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "name": "tool_call.non-object-false",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "tool_call.array-result",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tool_call.array-result-then-transform",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "input": {
+              "path": "b.ts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.transform-single",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "input": {
+              "path": "b.ts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.transform-chain",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "input": {
+              "path": "b.ts"
+            }
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "input": {
+              "path": "c.ts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.transform-input-not-object",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "input": "b.ts"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.transform-input-array",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "input": [
+              "b.ts"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.transform-input-missing",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "other": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_result.transform-both",
+      "hook": "tool_result",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "output": "new",
+            "ok": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_result.transform-output-only",
+      "hook": "tool_result",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "output": "new"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_result.transform-ok-only",
+      "hook": "tool_result",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "ok": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_result.transform-wrong-types",
+      "hook": "tool_result",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "output": 5,
+            "ok": "no"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_result.transform-chain",
+      "hook": "tool_result",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "output": "one"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "output": "two",
+            "ok": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "prompt_submit.transform",
+      "hook": "prompt_submit",
+      "event": {
+        "text": "hello"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "text": "changed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "prompt_submit.transform-wrong-type",
+      "hook": "prompt_submit",
+      "event": {
+        "text": "hello"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "text": 42
+          }
+        }
+      ]
+    },
+    {
+      "name": "prompt_submit.transform-chain",
+      "hook": "prompt_submit",
+      "event": {
+        "text": "hello"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "text": "one"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "text": "two"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.block",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "block": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.block-with-reason",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "block": true,
+            "reason": "nope"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.block-reason-not-string",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "block": true,
+            "reason": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.block-after-transform",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "input": {
+              "path": "b.ts"
+            }
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "block": true,
+            "reason": "stop"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.block-not-true",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "block": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "permission_request.block",
+      "hook": "permission_request",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "block": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "permission_request.block-with-reason",
+      "hook": "permission_request",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "block": true,
+            "reason": "denied by policy"
+          }
+        }
+      ]
+    },
+    {
+      "name": "turn_stop.block",
+      "hook": "turn_stop",
+      "event": {
+        "reason": "end_turn"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "block": true,
+            "reason": "keep going"
+          }
+        }
+      ]
+    },
+    {
+      "name": "turn_start.block",
+      "hook": "turn_start",
+      "event": {
+        "sessionId": "s1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "block": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-deny",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "deny"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-deny-reason",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "deny",
+            "reason": "no"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-deny-reason-not-string",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "deny",
+            "reason": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "permission_request.permission-deny",
+      "hook": "permission_request",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "deny"
+          }
+        }
+      ]
+    },
+    {
+      "name": "permission_request.permission-deny-reason",
+      "hook": "permission_request",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "deny",
+            "reason": "policy"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-ask",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-ask-reason",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "needs review"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-allow",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "allow"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-allow-then-ask",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "allow"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "second"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-ask-then-allow",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "first"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "permission": "allow"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-ask-twice",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "first"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "second"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-allow-twice",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "allow"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "permission": "allow"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-ask-reason-then-ask-no-reason",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "first"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "permission": "ask"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-ask-no-reason-then-ask-reason",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "second"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-unknown-value",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "maybe"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.permission-plus-transform",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "review",
+            "input": {
+              "path": "b.ts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "permission_request.permission-allow-then-ask",
+      "hook": "permission_request",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "allow"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "confirm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "permission_request.permission-ask-then-deny",
+      "hook": "permission_request",
+      "event": {
+        "toolName": "run_command",
+        "input": {
+          "command": "ls"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask",
+            "reason": "confirm"
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "permission": "deny",
+            "reason": "final"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_result.permission-ignored",
+      "hook": "tool_result",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "output": "old",
+        "ok": true
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "permission": "ask"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.throw-then-transform",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "throw",
+          "message": "boom"
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "input": {
+              "path": "b.ts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.throw-only",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "throw",
+          "message": "boom"
+        }
+      ]
+    },
+    {
+      "name": "tool_call.throw-twice",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "throw",
+          "message": "first"
+        },
+        {
+          "pluginId": "p2",
+          "kind": "throw",
+          "message": "second"
+        }
+      ]
+    },
+    {
+      "name": "tool_call.timeout-then-transform",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "timeout"
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "input": {
+              "path": "b.ts"
+            }
+          }
+        }
+      ],
+      "timeoutMs": 5
+    },
+    {
+      "name": "tool_call.timeout-only",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "timeout"
+        }
+      ],
+      "timeoutMs": 5
+    },
+    {
+      "name": "tool_call.timeout-message-from-env",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "timeout"
+        }
+      ],
+      "envTimeout": "7"
+    },
+    {
+      "name": "tool_call.timeout-message-from-env-invalid",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "timeout"
+        }
+      ],
+      "envTimeout": "abc"
+    },
+    {
+      "name": "tool_call.timeout-then-block",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "timeout"
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "block": true,
+            "reason": "stop"
+          }
+        }
+      ],
+      "timeoutMs": 5
+    },
+    {
+      "name": "tool_call.throw-then-timeout",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "throw",
+          "message": "boom"
+        },
+        {
+          "pluginId": "p2",
+          "kind": "timeout"
+        }
+      ],
+      "timeoutMs": 5
+    },
+    {
+      "name": "context_inject.notes-single",
+      "hook": "context_inject",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "notes": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "context_inject.notes-accumulate",
+      "hook": "context_inject",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "notes": [
+              "a"
+            ]
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "notes": [
+              "b",
+              "c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "context_inject.notes-filter",
+      "hook": "context_inject",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "notes": [
+              "a",
+              "",
+              "   ",
+              5,
+              null,
+              {
+                "x": 1
+              },
+              "b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "context_inject.notes-all-filtered",
+      "hook": "context_inject",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "notes": [
+              "",
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "context_inject.notes-not-array",
+      "hook": "context_inject",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "notes": "a"
+          }
+        }
+      ]
+    },
+    {
+      "name": "context_inject.notes-missing",
+      "hook": "context_inject",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "other": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "context_inject.notes-empty-array",
+      "hook": "context_inject",
+      "event": {
+        "prompt": "p"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "notes": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.messages-only",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "changed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.tools-only",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "write_file"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.messages-chain",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "one"
+              }
+            ]
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "two"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.messages-not-array",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "messages": "nope",
+            "tools": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.extra-body-first",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "extraBody": {
+              "a": 1,
+              "b": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.extra-body-merge",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "extraBody": {
+              "a": 1,
+              "b": 2
+            }
+          }
+        },
+        {
+          "pluginId": "p2",
+          "kind": "return",
+          "value": {
+            "extraBody": {
+              "b": 3,
+              "c": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.extra-body-not-object",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "extraBody": "x"
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.extra-body-array",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "extraBody": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "before_provider_request.all-fields",
+      "hook": "before_provider_request",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "one"
+              }
+            ],
+            "tools": [
+              {
+                "type": "function"
+              }
+            ],
+            "extraBody": {
+              "a": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "turn_start.observe",
+      "hook": "turn_start",
+      "event": {
+        "sessionId": "s1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "turn_end.observe",
+      "hook": "turn_end",
+      "event": {
+        "sessionId": "s1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "session_start.observe",
+      "hook": "session_start",
+      "event": {
+        "sessionId": "s1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "session_end.observe",
+      "hook": "session_end",
+      "event": {
+        "sessionId": "s1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "session_info_changed.observe",
+      "hook": "session_info_changed",
+      "event": {
+        "sessionId": "s1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "model_switch.observe",
+      "hook": "model_switch",
+      "event": {
+        "provider": "p",
+        "model": "m"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "subagent_start.observe",
+      "hook": "subagent_start",
+      "event": {
+        "subagentId": "a1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "subagent_stop.observe",
+      "hook": "subagent_stop",
+      "event": {
+        "subagentId": "a1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "compaction_start.observe",
+      "hook": "compaction_start",
+      "event": {
+        "reason": "auto"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "compaction_end.observe",
+      "hook": "compaction_end",
+      "event": {
+        "reason": "auto"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "interrupt.observe",
+      "hook": "interrupt",
+      "event": {
+        "reason": "user"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_execution_start.observe",
+      "hook": "tool_execution_start",
+      "event": {
+        "callId": "c1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_execution_end.observe",
+      "hook": "tool_execution_end",
+      "event": {
+        "callId": "c1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "assistant_message_start.observe",
+      "hook": "assistant_message_start",
+      "event": {
+        "turnId": "t1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "assistant_message_end.observe",
+      "hook": "assistant_message_end",
+      "event": {
+        "turnId": "t1"
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      },
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "anything": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_call.no-context",
+      "hook": "tool_call",
+      "event": {
+        "name": "read_file",
+        "callId": "c1",
+        "input": {
+          "path": "a.ts"
+        }
+      },
+      "context": null,
+      "handlers": [
+        {
+          "pluginId": "p1",
+          "kind": "return",
+          "value": {
+            "input": {
+              "path": "b.ts"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

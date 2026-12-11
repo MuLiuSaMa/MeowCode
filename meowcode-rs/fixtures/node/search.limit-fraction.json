@@ -1,0 +1,112 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "query": "needle",
+    "hits": [
+      {
+        "sessionId": "sess-gamma",
+        "filePath": "<sessions>\\2026-11-04T12-00-00-000Z_D-gamma.jsonl",
+        "title": null,
+        "cwd": "D:\\gamma",
+        "createdAt": "2026-11-04T12:00:00.000Z",
+        "titleMatch": false,
+        "totalMatches": 5,
+        "snippets": [
+          {
+            "text": "😀 needle one zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            "ranges": [
+              {
+                "start": 3,
+                "end": 9
+              }
+            ],
+            "prefix": false,
+            "suffix": true,
+            "messageIndex": 1,
+            "role": "assistant"
+          },
+          {
+            "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz needle two zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            "ranges": [
+              {
+                "start": 40,
+                "end": 46
+              }
+            ],
+            "prefix": true,
+            "suffix": true,
+            "messageIndex": 1,
+            "role": "assistant"
+          },
+          {
+            "text": "only Needle once here with trailing spaces",
+            "ranges": [
+              {
+                "start": 5,
+                "end": 11
+              }
+            ],
+            "prefix": false,
+            "suffix": false,
+            "messageIndex": 3,
+            "role": "user"
+          }
+        ]
+      },
+      {
+        "sessionId": "sess-delta",
+        "filePath": "<sessions>\\2026-11-05T00-00-00-000Z_D-delta.jsonl",
+        "title": null,
+        "cwd": "D:\\delta",
+        "createdAt": "2026-11-05T00:00:00.000Z",
+        "titleMatch": false,
+        "totalMatches": 1,
+        "snippets": [
+          {
+            "text": "a single needle in a newer session",
+            "ranges": [
+              {
+                "start": 9,
+                "end": 15
+              }
+            ],
+            "prefix": false,
+            "suffix": false,
+            "messageIndex": 0,
+            "role": "user"
+          }
+        ]
+      },
+      {
+        "sessionId": "sess-crlf",
+        "filePath": "<sessions>\\2026-11-03T00-00-00-000Z_D-crlf.jsonl",
+        "title": "CRLF session",
+        "cwd": "D:\\crlf",
+        "createdAt": "2026-11-03T00:00:00.000Z",
+        "titleMatch": false,
+        "totalMatches": 1,
+        "snippets": [
+          {
+            "text": "A needle written with CRLF line endings",
+            "ranges": [
+              {
+                "start": 2,
+                "end": 8
+              }
+            ],
+            "prefix": false,
+            "suffix": false,
+            "messageIndex": 0,
+            "role": "user"
+          }
+        ]
+      }
+    ],
+    "scanned": 8,
+    "skipped": 1,
+    "reindexed": 8,
+    "truncated": true
+  }
+}

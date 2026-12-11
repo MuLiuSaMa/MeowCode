@@ -1,0 +1,27 @@
+{
+  "steps": [
+    {
+      "result": {
+        "removed": 0,
+        "skippedDirty": 0,
+        "skippedReferenced": 0,
+        "failed": 0
+      }
+    }
+  ],
+  "probes": [],
+  "tree": [
+    {
+      "path": "loose.txt",
+      "value": "file:keep\n"
+    },
+    {
+      "path": "plain",
+      "value": "dir"
+    },
+    {
+      "path": "plain/keep.txt",
+      "value": "file:keep\n"
+    }
+  ]
+}

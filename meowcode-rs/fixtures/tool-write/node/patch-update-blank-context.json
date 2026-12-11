@@ -1,0 +1,14 @@
+{
+  "name": "patch-update-blank-context",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch applied.\nupdated a.txt",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKCkJFVEEK"
+    }
+  }
+}

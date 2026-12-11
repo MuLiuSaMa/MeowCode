@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"crlf\",\"name\":\"crlf\",\"description\":\"CRLF 换行\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "crlf",
+        "name": "crlf",
+        "description": "CRLF 换行",
+        "source": "project"
+      }
+    ]
+  }
+}

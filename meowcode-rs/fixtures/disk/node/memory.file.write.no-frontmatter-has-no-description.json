@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    "workspace/.meowcode/memory/MEMORY.md": "\n- [plain](plain.md)\n",
+    "workspace/.meowcode/memory/plain.md": "只有正文，没有 frontmatter\n"
+  }
+}

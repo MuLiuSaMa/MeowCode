@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MemoryFileResponse",
+  "description": "`GET /memory/file`：`{ name, scope, content, created }`。 `content` 是文件原文（含 frontmatter）；`description` 不在响应里。",
+  "type": "object",
+  "required": [
+    "content",
+    "name",
+    "scope"
+  ],
+  "properties": {
+    "content": {
+      "type": "string"
+    },
+    "created": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "chunks": [
+    "{\"type\":\"usage\",\"usage\":{\"inputTokens\":10,\"uncachedInputTokens\":10,\"outputTokens\":1}}",
+    "{\"type\":\"usage\",\"usage\":{\"inputTokens\":20,\"uncachedInputTokens\":20,\"outputTokens\":1}}",
+    "{\"type\":\"finished\",\"reason\":\"stop\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": ""
+    },
+    "usage": {
+      "inputTokens": 20,
+      "uncachedInputTokens": 20,
+      "outputTokens": 1
+    },
+    "finishReason": "stop"
+  }
+}

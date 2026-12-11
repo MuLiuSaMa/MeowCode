@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"patch\":\"diff --git a/a.txt b/a.txt\\nindex 5626abf..814f4a4 100644\\n--- a/a.txt\\n+++ b/a.txt\\n@@ -1 +1,2 @@\\n one\\n+two\\n\",\"binary\":false,\"truncated\":false,\"added\":1,\"removed\":0}"
+    }
+  ],
+  "shas": {}
+}

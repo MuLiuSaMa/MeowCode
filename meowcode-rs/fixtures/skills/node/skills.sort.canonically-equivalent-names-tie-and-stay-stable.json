@@ -1,0 +1,28 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"plain\",\"name\":\"cafe\",\"description\":\"无重音\",\"source\":\"project\"},{\"id\":\"tie-project\",\"name\":\"café\",\"description\":\"预组合\",\"source\":\"project\"},{\"id\":\"tie-user\",\"name\":\"café\",\"description\":\"分解\",\"source\":\"user\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "plain",
+        "name": "cafe",
+        "description": "无重音",
+        "source": "project"
+      },
+      {
+        "id": "tie-project",
+        "name": "café",
+        "description": "预组合",
+        "source": "project"
+      },
+      {
+        "id": "tie-user",
+        "name": "café",
+        "description": "分解",
+        "source": "user"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "patch-no-operations",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: patch contains no file operations",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

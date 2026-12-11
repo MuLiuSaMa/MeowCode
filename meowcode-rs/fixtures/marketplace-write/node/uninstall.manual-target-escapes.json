@@ -1,0 +1,20 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_id\",\"message\":\"unsafe manual target: ../outside\"}}",
+      "body": {
+        "error": {
+          "code": "invalid_id",
+          "message": "unsafe manual target: ../outside"
+        }
+      }
+    }
+  ],
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-leak.json": "{\"id\":\"leak\",\"type\":\"skill\",\"target\":\"../outside\",\"addedAt\":\"<now>\"}",
+    "outside/leaked.md": "不该被删掉\n"
+  }
+}

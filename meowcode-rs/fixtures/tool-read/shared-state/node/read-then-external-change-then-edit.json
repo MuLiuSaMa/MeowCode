@@ -1,0 +1,18 @@
+{
+  "name": "read-then-external-change-then-edit",
+  "calls": [
+    {
+      "tool": "read_file",
+      "ok": true,
+      "output": "1: alpha\n2: beta\n3: gamma\n4: delta\n5: "
+    },
+    {
+      "tool": "edit_file",
+      "ok": true,
+      "output": "Edited a.txt\n--- a/a.txt\n+++ b/a.txt\n- alpha\n+ ALPHA\n  beta\n  gamma\n  delta\n  ... 1 unchanged lines ...\nFile is up to date; no need to re-read.\nNote: the file had changed on disk since your last read; the edit applied to the current content."
+    }
+  ],
+  "files": {
+    "a.txt": "QUxQSEEKYmV0YQpnYW1tYQpkZWx0YQovLyB0b3VjaGVkIGV4dGVybmFsbHkK"
+  }
+}

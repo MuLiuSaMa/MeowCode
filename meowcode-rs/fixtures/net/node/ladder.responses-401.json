@@ -1,0 +1,14 @@
+{
+  "kind": "ladder",
+  "calls": 1,
+  "requests": [
+    {
+      "cacheControl": 0,
+      "thinking": false,
+      "contextManagement": false,
+      "previousResponseId": true,
+      "store": true
+    }
+  ],
+  "error": "Provider request failed (401): request failed"
+}

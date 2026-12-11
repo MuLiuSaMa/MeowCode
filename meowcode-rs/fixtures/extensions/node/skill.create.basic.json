@@ -1,0 +1,9 @@
+{
+  "result": "{\"ok\":true,\"id\":\"demo-skill\",\"path\":\"<root>/.meowcode/skills/demo-skill/SKILL.md\"}",
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-demo-skill.json": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"target\":\"skills/demo-skill\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/skills/demo-skill/SKILL.md": "---\nname: 示例技能\ndescription: 演示用技能\n---\n\n# 步骤\n1. 做一件事\n"
+  },
+  "skillCalls": 1,
+  "reloadIds": []
+}

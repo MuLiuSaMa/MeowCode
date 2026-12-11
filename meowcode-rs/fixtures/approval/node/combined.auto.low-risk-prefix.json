@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"approval\":{\"id\":\"c2\",\"tool\":\"run_command\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"pnpm run test\"},\"createdAt\":\"2026-01-01T00:00:00.000Z\"},\"policy\":null,\"risk\":null}",
+  "throws": false
+}

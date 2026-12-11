@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"svg\",\"name\":\"svg\",\"description\":\"d\",\"source\":\"project\",\"iconUrl\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnLz4=\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "svg",
+        "name": "svg",
+        "description": "d",
+        "source": "project",
+        "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnLz4="
+      }
+    ]
+  }
+}

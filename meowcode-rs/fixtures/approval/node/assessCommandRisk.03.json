@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"level\":\"high\",\"categories\":[\"disk_system\",\"system_config\"],\"reasons\":[\"reg delete 会删除系统注册表项\",\"会修改系统或安全配置\"]}",
+  "throws": false
+}

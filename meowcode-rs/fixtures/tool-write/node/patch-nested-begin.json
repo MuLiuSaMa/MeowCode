@@ -1,0 +1,12 @@
+{
+  "name": "patch-nested-begin",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: nested *** Begin Patch",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

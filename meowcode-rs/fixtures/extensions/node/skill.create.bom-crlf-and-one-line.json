@@ -1,0 +1,9 @@
+{
+  "result": "{\"ok\":true,\"id\":\"bom-id\",\"path\":\"<root>/.meowcode/skills/bom-id/SKILL.md\"}",
+  "tree": {
+    ".meowcode/.marketplace/manual-skill-bom-id.json": "{\"id\":\"bom-id\",\"type\":\"skill\",\"target\":\"skills/bom-id\",\"addedAt\":\"<ts>\"}",
+    ".meowcode/skills/bom-id/SKILL.md": "---\nname: 标题 第二行\ndescription: 描述 换行\nalways: \"true\"\n---\n\n# 标题\n正文\n"
+  },
+  "skillCalls": 1,
+  "reloadIds": []
+}

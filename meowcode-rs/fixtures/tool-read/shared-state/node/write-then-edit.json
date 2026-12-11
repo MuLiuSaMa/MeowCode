@@ -1,0 +1,18 @@
+{
+  "name": "write-then-edit",
+  "calls": [
+    {
+      "tool": "write_file",
+      "ok": true,
+      "output": "Wrote a.txt (17 bytes)\nFile is up to date; no need to re-read."
+    },
+    {
+      "tool": "edit_file",
+      "ok": true,
+      "output": "Edited a.txt\n--- a/a.txt\n+++ b/a.txt\n  alpha\n- beta\n+ BETA\n  gamma\nFile is up to date; no need to re-read."
+    }
+  ],
+  "files": {
+    "a.txt": "YWxwaGEKQkVUQQpnYW1tYQo="
+  }
+}

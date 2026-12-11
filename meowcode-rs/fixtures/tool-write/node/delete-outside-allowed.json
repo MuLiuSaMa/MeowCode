@@ -1,0 +1,12 @@
+{
+  "name": "delete-outside-allowed",
+  "tool": "delete_file",
+  "result": {
+    "output": "Deleted <root>/../outside.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

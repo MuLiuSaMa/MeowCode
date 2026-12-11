@@ -1,0 +1,12 @@
+{
+  "chunks": [
+    "{\"type\":\"text\",\"delta\":\"x\"}",
+    "{\"type\":\"finished\"}"
+  ],
+  "outcome": {
+    "message": {
+      "role": "assistant",
+      "content": "x"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MemoryItem",
+  "description": "记忆列表的一行，与 `src/agent/memory.ts` 的 `MemoryItem` 同形。\n\n`created` / `mtime` 在 Node 端是 `null` 而不是「省略」，所以这里不能用 `skip_serializing_if`——输出必须是显式的 `null`。",
+  "type": "object",
+  "required": [
+    "description",
+    "name"
+  ],
+  "properties": {
+    "created": {
+      "description": "frontmatter 里的创建日期（YYYY-MM-DD）；缺 frontmatter 时为 null",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "mtime": {
+      "description": "文件 mtime（ISO）；文件读不到时为 null",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string"
+    }
+  }
+}

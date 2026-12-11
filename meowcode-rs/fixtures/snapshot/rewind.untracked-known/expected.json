@@ -1,0 +1,95 @@
+{
+  "steps": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "ownerId": "owner-1",
+        "file": "index/cp1.json",
+        "count": 1,
+        "bytes": 2,
+        "cwd": "<root>/ws"
+      }
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-z6se38qg",
+        "mode": "code",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "unchanged"
+          },
+          {
+            "path": "g.txt",
+            "action": "delete",
+            "bytes": 5,
+            "target": null
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [],
+        "requiresForce": false
+      }
+    },
+    {
+      "ok": true,
+      "json": {
+        "planId": "plan-mjwrnn9k-pz7xzvyi",
+        "mode": "code",
+        "checkpoint": {
+          "id": "cp1",
+          "timestamp": "2026-01-02T11:04:05.000Z",
+          "messageIndex": 0
+        },
+        "cwd": "<root>/ws",
+        "files": [
+          {
+            "path": "a.txt",
+            "action": "unchanged"
+          },
+          {
+            "path": "g.txt",
+            "action": "unchanged",
+            "bytes": 5
+          }
+        ],
+        "skipped": [],
+        "conversation": {
+          "dropMessages": 1,
+          "totalMessages": 1
+        },
+        "warnings": [],
+        "requiresForce": false
+      }
+    }
+  ]
+}

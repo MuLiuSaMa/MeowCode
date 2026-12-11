@@ -1,0 +1,30 @@
+{
+  "resultText": "{\"messages\":[{\"role\":\"user\",\"content\":\"one\"}],\"tools\":[{\"type\":\"function\"}],\"extraBody\":{\"a\":1}}",
+  "eventText": "{\"messages\":[{\"role\":\"user\",\"content\":\"one\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\"}}]}",
+  "calls": [
+    {
+      "pluginId": "p1",
+      "event": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file"
+            }
+          }
+        ]
+      },
+      "context": {
+        "permissionMode": "ask",
+        "chatMode": "chat"
+      }
+    }
+  ],
+  "errors": []
+}

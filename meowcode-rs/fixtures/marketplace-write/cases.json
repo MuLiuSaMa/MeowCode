@@ -1,0 +1,2396 @@
+{
+  "token": "marketplace-write-contract-token",
+  "rootPlaceholder": "<root>",
+  "nowPlaceholder": "<now>",
+  "scopes": [
+    ".meowcode",
+    "bundles",
+    "sources",
+    "outside"
+  ],
+  "cases": [
+    {
+      "name": "install.skill",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-skill",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.plugin",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-plugin",
+            "type": "plugin"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "install.mcp",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-mcp",
+            "type": "mcp"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "install.skill-overwrites-the-directory",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}",
+        ".meowcode/skills/demo-skill/SKILL.md": "旧正文\n",
+        ".meowcode/skills/demo-skill/stale.md": "该被删掉\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-skill",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.mcp-overwrites-the-entry",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}",
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-mcp\":{\"command\":\"old\"},\"other\":{\"url\":\"https://mcp.example.com/other\"}}}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-mcp",
+            "type": "mcp"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "install.mcp-into-a-missing-config",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-mcp",
+            "type": "mcp"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "install.blank-id",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "   ",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.missing-id",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.invalid-type",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-skill",
+            "type": "bundle"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.invalid-id",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "../evil",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.not-found",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "ghost",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.type-mismatch",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"demo mcp\",\"server\":{\"url\":\"https://mcp.example.com/sse\",\"headers\":{\"A\":\"b\"}}}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-skill",
+            "type": "plugin"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.malformed-mcp-bundle",
+      "bundles": "bundles",
+      "tree": {
+        "bundles/skills/demo-skill/SKILL.md": "---\nname: demo-skill\ndescription: A demo skill\n---\n正文\n\n第二段\n",
+        "bundles/skills/demo-skill/reference.md": "官方参考\n",
+        "bundles/plugins/demo-plugin.ts": "export default () => {};\n",
+        "bundles/mcp/demo-mcp.json": "{\"description\":\"没有 server\"}",
+        "bundles/index.json": "{\"version\":1,\"generatedAt\":\"2026-01-01T00:00:00Z\",\"items\":[{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"Demo\",\"description\":\"A demo skill\",\"category\":\"效率提升\",\"source\":\"builtin\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"skills/demo-skill\",\"entryKind\":\"dir\"},{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"Demo Plugin\",\"description\":\"A demo plugin\",\"category\":\"开发工具\",\"source\":\"metis\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"plugins/demo-plugin.ts\",\"entryKind\":\"file\"},{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"Demo MCP\",\"description\":\"A demo mcp\",\"category\":\"开发工具\",\"source\":\"trae\",\"tags\":[],\"version\":\"1.0.0\",\"entry\":\"mcp/demo-mcp.json\",\"entryKind\":\"file\"}]}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-mcp",
+            "type": "mcp"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "install.without-bundles",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/install",
+          "body": {
+            "id": "demo-skill",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "uninstall.skill",
+      "tree": {
+        ".meowcode/skills/demo-skill/SKILL.md": "正文\n",
+        ".meowcode/skills/keep/SKILL.md": "留下\n",
+        ".meowcode/.marketplace/skill-demo-skill.json": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"source\":\"builtin\",\"installedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/uninstall",
+          "body": {
+            "id": "demo-skill",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "uninstall.plugin",
+      "tree": {
+        ".meowcode/plugins/demo-plugin.ts": "export default () => {};\n",
+        ".meowcode/.marketplace/plugin-demo-plugin.json": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"source\":\"metis\",\"installedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/uninstall",
+          "body": {
+            "id": "demo-plugin",
+            "type": "plugin"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "uninstall.mcp",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-mcp\":{\"url\":\"https://mcp.example.com/sse\"},\"other\":{\"url\":\"https://mcp.example.com/other\"}}}",
+        ".meowcode/.marketplace/mcp-demo-mcp.json": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"source\":\"trae\",\"installedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/uninstall",
+          "body": {
+            "id": "demo-mcp",
+            "type": "mcp"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "uninstall.manual-marker-target",
+      "tree": {
+        ".meowcode/plugins/manual-plugin/index.ts": "export default () => {};\n",
+        ".meowcode/.marketplace/manual-plugin-manual-plugin.json": "{\"id\":\"manual-plugin\",\"type\":\"plugin\",\"target\":\"plugins/manual-plugin\",\"addedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/uninstall",
+          "body": {
+            "id": "manual-plugin",
+            "type": "plugin"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "uninstall.manual-target-escapes",
+      "tree": {
+        "outside/leaked.md": "不该被删掉\n",
+        ".meowcode/.marketplace/manual-skill-leak.json": "{\"id\":\"leak\",\"type\":\"skill\",\"target\":\"../outside\",\"addedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/uninstall",
+          "body": {
+            "id": "leak",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "uninstall.not-managed",
+      "tree": {
+        ".meowcode/skills/demo-skill/SKILL.md": "手放的，不该动\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/uninstall",
+          "body": {
+            "id": "demo-skill",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "uninstall.missing-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/uninstall",
+          "body": {
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "uninstall.invalid-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/uninstall",
+          "body": {
+            "id": "../evil",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "community.install.skill",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/community/install",
+          "body": {
+            "id": "demo-skill",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/git/trees/main",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"tree\":[{\"type\":\"blob\",\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"},{\"type\":\"blob\",\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-0/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"author\":\"someone\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-1/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n社区正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-2/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "社区参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-3/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"2.0.0\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-4/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "export default () => {};\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-5/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"1.0.0\",\"server\":{\"url\":\"https://mcp.example.com/community\"},\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"]}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "community.install.plugin",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/community/install",
+          "body": {
+            "id": "demo-plugin",
+            "type": "plugin"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/git/trees/main",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"tree\":[{\"type\":\"blob\",\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"},{\"type\":\"blob\",\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-0/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"author\":\"someone\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-1/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n社区正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-2/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "社区参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-3/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"2.0.0\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-4/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "export default () => {};\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-5/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"1.0.0\",\"server\":{\"url\":\"https://mcp.example.com/community\"},\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"]}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "community.install.mcp",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/community/install",
+          "body": {
+            "id": "demo-mcp",
+            "type": "mcp"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/git/trees/main",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"tree\":[{\"type\":\"blob\",\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"},{\"type\":\"blob\",\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-0/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"author\":\"someone\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-1/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n社区正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-2/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "社区参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-3/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"2.0.0\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-4/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "export default () => {};\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-5/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"1.0.0\",\"server\":{\"url\":\"https://mcp.example.com/community\"},\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"]}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "community.install.skill-keeps-existing-files",
+      "tree": {
+        ".meowcode/skills/demo-skill/extra.md": "已经有的\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/community/install",
+          "body": {
+            "id": "demo-skill",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/git/trees/main",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"tree\":[{\"type\":\"blob\",\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"},{\"type\":\"blob\",\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-0/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"author\":\"someone\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-1/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n社区正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-2/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "社区参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-3/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"2.0.0\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-4/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "export default () => {};\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-5/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"1.0.0\",\"server\":{\"url\":\"https://mcp.example.com/community\"},\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"]}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "community.install.not-found",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/community/install",
+          "body": {
+            "id": "ghost",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/git/trees/main",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"tree\":[{\"type\":\"blob\",\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"},{\"type\":\"blob\",\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-0/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"author\":\"someone\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-1/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n社区正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-2/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "社区参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-3/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"2.0.0\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-4/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "export default () => {};\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-5/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"1.0.0\",\"server\":{\"url\":\"https://mcp.example.com/community\"},\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"]}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "community.install.type-mismatch",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/community/install",
+          "body": {
+            "id": "demo-skill",
+            "type": "plugin"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/git/trees/main",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"tree\":[{\"type\":\"blob\",\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"},{\"type\":\"blob\",\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-0/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"author\":\"someone\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-1/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n社区正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-2/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "社区参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-3/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"2.0.0\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-4/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "export default () => {};\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-5/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"1.0.0\",\"server\":{\"url\":\"https://mcp.example.com/community\"},\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"]}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "community.install.invalid-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/community/install",
+          "body": {
+            "id": "../evil",
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/git/trees/main",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"tree\":[{\"type\":\"blob\",\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"},{\"type\":\"blob\",\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-0/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"author\":\"someone\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-1/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n社区正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-2/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "社区参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-3/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"2.0.0\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-4/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "export default () => {};\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-5/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"1.0.0\",\"server\":{\"url\":\"https://mcp.example.com/community\"},\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"]}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "community.install.missing-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/community/install",
+          "body": {
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/git/trees/main",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"tree\":[{\"type\":\"blob\",\"path\":\"skills/demo-skill/item.json\",\"sha\":\"sha-0\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/SKILL.md\",\"sha\":\"sha-1\"},{\"type\":\"blob\",\"path\":\"skills/demo-skill/reference.md\",\"sha\":\"sha-2\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/item.json\",\"sha\":\"sha-3\"},{\"type\":\"blob\",\"path\":\"plugins/demo-plugin/demo-plugin.ts\",\"sha\":\"sha-4\"},{\"type\":\"blob\",\"path\":\"mcp/demo-mcp/item.json\",\"sha\":\"sha-5\"}]}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-0/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-skill\",\"type\":\"skill\",\"name\":\"社区技能\",\"description\":\"社区技能示例\",\"category\":\"效率提升\",\"tags\":[\"社区\"],\"version\":\"1.0.0\",\"author\":\"someone\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-1/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n社区正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-2/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "社区参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-3/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-plugin\",\"type\":\"plugin\",\"name\":\"社区插件\",\"description\":\"社区插件示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"2.0.0\"}"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-4/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "export default () => {};\n"
+              }
+            ]
+          },
+          {
+            "match": "/blobs/sha-5/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"name\":\"社区 MCP\",\"description\":\"社区 MCP 示例\",\"category\":\"开发工具\",\"tags\":[],\"version\":\"1.0.0\",\"server\":{\"url\":\"https://mcp.example.com/community\"},\"requiresEnv\":[\"MEOWCODE_DEMO_TOKEN\"]}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.install.clawhub",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/thirdparty/install",
+          "body": {
+            "id": "clawhub-demo-skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=SKILL.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n第三方正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=reference.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "第三方参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/versions/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"version\":{\"version\":\"1.0.0\",\"files\":[{\"path\":\"SKILL.md\",\"size\":41,\"sha256\":\"9c107fc9cffe3eaa82c6e78cbc99c446ef0bc74b74fcc41d8ed3e0478c564696\"},{\"path\":\"reference.md\",\"size\":16,\"sha256\":\"928a51a97cf668ac363dbe2e6a0d40cc95e33a174d83c6d98f5686b775b3008a\"}]}}"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"skill\":{\"slug\":\"demo-skill\",\"displayName\":\"Demo\",\"summary\":\"第三方技能\",\"latestVersion\":{\"version\":\"1.0.0\"}},\"latestVersion\":{\"version\":\"1.0.0\"}}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.install.skillhub",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/thirdparty/install",
+          "body": {
+            "id": "skillhub-demo-skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=SKILL.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n第三方正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=reference.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "第三方参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/files",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"files\":[{\"path\":\"SKILL.md\",\"size\":41},{\"path\":\"reference.md\",\"size\":16}]}"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"skill\":{\"slug\":\"demo-skill\",\"name\":\"Demo\",\"version\":\"1.0.0\"}}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.install.overwrites",
+      "tree": {
+        ".meowcode/skills/clawhub-demo-skill/stale.md": "该被删掉\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/thirdparty/install",
+          "body": {
+            "id": "clawhub-demo-skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=SKILL.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n第三方正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=reference.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "第三方参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/versions/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"version\":{\"version\":\"1.0.0\",\"files\":[{\"path\":\"SKILL.md\",\"size\":41,\"sha256\":\"9c107fc9cffe3eaa82c6e78cbc99c446ef0bc74b74fcc41d8ed3e0478c564696\"},{\"path\":\"reference.md\",\"size\":16,\"sha256\":\"928a51a97cf668ac363dbe2e6a0d40cc95e33a174d83c6d98f5686b775b3008a\"}]}}"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"skill\":{\"slug\":\"demo-skill\",\"displayName\":\"Demo\",\"summary\":\"第三方技能\",\"latestVersion\":{\"version\":\"1.0.0\"}},\"latestVersion\":{\"version\":\"1.0.0\"}}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.install.checksum-mismatch",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/thirdparty/install",
+          "body": {
+            "id": "clawhub-demo-skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=SKILL.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n第三方正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=reference.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "第三方参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/versions/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"version\":{\"version\":\"1.0.0\",\"files\":[{\"path\":\"SKILL.md\",\"size\":41,\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"},{\"path\":\"reference.md\",\"size\":16,\"sha256\":\"928a51a97cf668ac363dbe2e6a0d40cc95e33a174d83c6d98f5686b775b3008a\"}]}}"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"skill\":{\"slug\":\"demo-skill\",\"displayName\":\"Demo\",\"summary\":\"第三方技能\",\"latestVersion\":{\"version\":\"1.0.0\"}},\"latestVersion\":{\"version\":\"1.0.0\"}}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.install.no-file-list",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/thirdparty/install",
+          "body": {
+            "id": "clawhub-demo-skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/api/v1/skills/demo-skill/versions/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"version\":{\"version\":\"1.0.0\",\"files\":[]}}"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"skill\":{\"slug\":\"demo-skill\",\"displayName\":\"Demo\",\"summary\":\"第三方技能\",\"latestVersion\":{\"version\":\"1.0.0\"}},\"latestVersion\":{\"version\":\"1.0.0\"}}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.install.invalid-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/thirdparty/install",
+          "body": {
+            "id": "../evil"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=SKILL.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n第三方正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=reference.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "第三方参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/versions/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"version\":{\"version\":\"1.0.0\",\"files\":[{\"path\":\"SKILL.md\",\"size\":41,\"sha256\":\"9c107fc9cffe3eaa82c6e78cbc99c446ef0bc74b74fcc41d8ed3e0478c564696\"},{\"path\":\"reference.md\",\"size\":16,\"sha256\":\"928a51a97cf668ac363dbe2e6a0d40cc95e33a174d83c6d98f5686b775b3008a\"}]}}"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"skill\":{\"slug\":\"demo-skill\",\"displayName\":\"Demo\",\"summary\":\"第三方技能\",\"latestVersion\":{\"version\":\"1.0.0\"}},\"latestVersion\":{\"version\":\"1.0.0\"}}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.install.unknown-source",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/thirdparty/install",
+          "body": {
+            "id": "demo-skill"
+          }
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=SKILL.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n第三方正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=reference.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "第三方参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/versions/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"version\":{\"version\":\"1.0.0\",\"files\":[{\"path\":\"SKILL.md\",\"size\":41,\"sha256\":\"9c107fc9cffe3eaa82c6e78cbc99c446ef0bc74b74fcc41d8ed3e0478c564696\"},{\"path\":\"reference.md\",\"size\":16,\"sha256\":\"928a51a97cf668ac363dbe2e6a0d40cc95e33a174d83c6d98f5686b775b3008a\"}]}}"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"skill\":{\"slug\":\"demo-skill\",\"displayName\":\"Demo\",\"summary\":\"第三方技能\",\"latestVersion\":{\"version\":\"1.0.0\"}},\"latestVersion\":{\"version\":\"1.0.0\"}}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirdparty.install.missing-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/thirdparty/install",
+          "body": {}
+        }
+      ],
+      "expectHooks": [],
+      "stub": {
+        "hosts": [
+          "api.gitcode.com",
+          "raw.gitcode.com",
+          "clawhub.ai",
+          "api.skillhub.cn",
+          "mcp.example.com"
+        ],
+        "rules": [
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=SKILL.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "---\nname: demo-skill\n---\n第三方正文\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/file?path=reference.md",
+            "responses": [
+              {
+                "status": 200,
+                "body": "第三方参考\n"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill/versions/",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"version\":{\"version\":\"1.0.0\",\"files\":[{\"path\":\"SKILL.md\",\"size\":41,\"sha256\":\"9c107fc9cffe3eaa82c6e78cbc99c446ef0bc74b74fcc41d8ed3e0478c564696\"},{\"path\":\"reference.md\",\"size\":16,\"sha256\":\"928a51a97cf668ac363dbe2e6a0d40cc95e33a174d83c6d98f5686b775b3008a\"}]}}"
+              }
+            ]
+          },
+          {
+            "match": "/api/v1/skills/demo-skill",
+            "responses": [
+              {
+                "status": 200,
+                "body": "{\"skill\":{\"slug\":\"demo-skill\",\"displayName\":\"Demo\",\"summary\":\"第三方技能\",\"latestVersion\":{\"version\":\"1.0.0\"}},\"latestVersion\":{\"version\":\"1.0.0\"}}"
+              }
+            ]
+          },
+          {
+            "match": "mcp.example.com",
+            "responses": [
+              {
+                "status": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "manual.import.skill-directory",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "skill",
+            "path": "<root>/sources/skill-dir"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.skill-md-file",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "skill",
+            "path": "<root>/sources/skill-dir/SKILL.md"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.plugin-file",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "plugin",
+            "path": "<root>/sources/plugin-file.ts"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "manual.import.plugin-directory",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "plugin",
+            "path": "<root>/sources/plugin-dir"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "manual.import.skill-without-skill-md",
+      "tree": {
+        "sources/bare/readme.md": "没有 SKILL.md\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "skill",
+            "path": "<root>/sources/bare"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.plugin-directory-without-index",
+      "tree": {
+        "sources/no-index/readme.md": "x\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "plugin",
+            "path": "<root>/sources/no-index"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.plugin-file-with-bad-extension",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "plugin",
+            "path": "<root>/sources/not-a-plugin.txt"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.source-missing",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "skill",
+            "path": "<root>/sources/nope"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.missing-path",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "skill"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.invalid-type",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "mcp",
+            "path": "<root>/sources/skill-dir"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.conflict-with-the-marketplace",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n",
+        ".meowcode/.marketplace/skill-skill-dir.json": "{\"id\":\"skill-dir\",\"type\":\"skill\",\"source\":\"builtin\",\"installedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "skill",
+            "path": "<root>/sources/skill-dir"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.conflict-with-mine",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n",
+        ".meowcode/.marketplace/manual-skill-skill-dir.json": "{\"id\":\"skill-dir\",\"type\":\"skill\",\"target\":\"skills/skill-dir\",\"addedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "skill",
+            "path": "<root>/sources/skill-dir"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.import.conflict-with-a-hand-placed-directory",
+      "tree": {
+        "sources/skill-dir/SKILL.md": "---\nname: skill-dir\ndescription: 手动导入的技能\n---\n正文\n",
+        "sources/skill-dir/reference.md": "参考\n",
+        "sources/plugin-dir/index.ts": "export default () => {};\n",
+        "sources/plugin-dir/package.json": "{\"name\":\"plugin-dir\"}",
+        "sources/plugin-dir/node_modules/dep/index.js": "module.exports = {};\n",
+        "sources/plugin-dir/.git/config": "[core]\n",
+        "sources/plugin-file.ts": "export default () => {};\n",
+        "sources/not-a-plugin.txt": "文本\n",
+        ".meowcode/skills/skill-dir/keep.md": "手放的\n"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/import",
+          "body": {
+            "type": "skill",
+            "path": "<root>/sources/skill-dir"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp.save",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "demo-manual",
+            "server": {
+              "url": "https://mcp.example.com/manual",
+              "headers": {
+                "A": "b"
+              }
+            }
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "manual.mcp.save-into-an-existing-config",
+      "tree": {
+        ".meowcode/mcp.json": "{\"other\":\"保留\",\"mcpServers\":{\"other\":{\"url\":\"https://mcp.example.com/other\"}}}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "demo-manual",
+            "server": {
+              "command": "node",
+              "args": [
+                "server.js"
+              ]
+            }
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "manual.mcp.overwrite-a-manual-entry",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/old\"}}}",
+        ".meowcode/.marketplace/manual-mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"target\":\"mcp.json\",\"addedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "demo-manual",
+            "server": {
+              "url": "https://mcp.example.com/new"
+            }
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "manual.mcp.missing-server",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "demo-manual"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp.server-is-an-array",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "demo-manual",
+            "server": []
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp.needs-url-or-command",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "demo-manual",
+            "server": {
+              "args": []
+            }
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp.conflict-with-the-marketplace",
+      "tree": {
+        ".meowcode/.marketplace/mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"source\":\"trae\",\"installedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "demo-manual",
+            "server": {
+              "url": "https://mcp.example.com/manual"
+            }
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp.conflict-with-a-hand-edited-entry",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/hand\"}}}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "demo-manual",
+            "server": {
+              "url": "https://mcp.example.com/manual"
+            }
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp.invalid-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "id": "../evil",
+            "server": {
+              "url": "https://mcp.example.com/manual"
+            }
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp.missing-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp",
+          "body": {
+            "server": {
+              "url": "https://x"
+            }
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp-toggle.on",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/manual\"}}}",
+        ".meowcode/.marketplace/manual-mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"target\":\"mcp.json\",\"addedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp-toggle",
+          "body": {
+            "id": "demo-manual",
+            "enabled": true
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "manual.mcp-toggle.off",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/manual\",\"enabled\":true}}}",
+        ".meowcode/.marketplace/manual-mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"target\":\"mcp.json\",\"addedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp-toggle",
+          "body": {
+            "id": "demo-manual",
+            "enabled": false
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "manual.mcp-toggle.not-a-manual-entry",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/manual\"}}}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp-toggle",
+          "body": {
+            "id": "demo-manual",
+            "enabled": false
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp-toggle.missing-from-mcp-json",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{}}",
+        ".meowcode/.marketplace/manual-mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"target\":\"mcp.json\",\"addedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp-toggle",
+          "body": {
+            "id": "demo-manual",
+            "enabled": false
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp-toggle.missing-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp-toggle",
+          "body": {
+            "enabled": true
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "manual.mcp-toggle.enabled-is-not-a-boolean",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/manual/mcp-toggle",
+          "body": {
+            "id": "demo-manual",
+            "enabled": "yes"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "mcp.remove.local-entry",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"local-one\":{\"url\":\"https://mcp.example.com/one\"},\"local-two\":{\"command\":\"node\"}}}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/mcp/remove",
+          "body": {
+            "id": "local-one"
+          }
+        }
+      ],
+      "expectHooks": [
+        "plugins_changed"
+      ]
+    },
+    {
+      "name": "mcp.remove.managed-by-the-marketplace",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-mcp\":{\"url\":\"https://mcp.example.com/sse\"}}}",
+        ".meowcode/.marketplace/mcp-demo-mcp.json": "{\"id\":\"demo-mcp\",\"type\":\"mcp\",\"source\":\"trae\",\"installedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/mcp/remove",
+          "body": {
+            "id": "demo-mcp"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "mcp.remove.manual-entry",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"demo-manual\":{\"url\":\"https://mcp.example.com/manual\"}}}",
+        ".meowcode/.marketplace/manual-mcp-demo-manual.json": "{\"id\":\"demo-manual\",\"type\":\"mcp\",\"target\":\"mcp.json\",\"addedAt\":\"2026-01-01T00:00:00.000Z\"}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/mcp/remove",
+          "body": {
+            "id": "demo-manual"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "mcp.remove.missing-entry",
+      "tree": {
+        ".meowcode/mcp.json": "{\"mcpServers\":{\"other\":{\"url\":\"https://x\"}}}"
+      },
+      "steps": [
+        {
+          "path": "/marketplace/mcp/remove",
+          "body": {
+            "id": "ghost"
+          }
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "mcp.remove.missing-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/mcp/remove",
+          "body": {}
+        }
+      ],
+      "expectHooks": []
+    },
+    {
+      "name": "mcp.remove.invalid-id",
+      "tree": {},
+      "steps": [
+        {
+          "path": "/marketplace/mcp/remove",
+          "body": {
+            "id": "../evil"
+          }
+        }
+      ],
+      "expectHooks": []
+    }
+  ]
+}

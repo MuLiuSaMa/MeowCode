@@ -1,0 +1,67 @@
+{
+  "name": "skills.write-create-update-snapshot",
+  "steps": [
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [
+        "2026-01-01T00:00:19.000Z"
+      ],
+      "ret": "{\"written\":true,\"revision\":1}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":true,\"revision\":2,\"snapshotId\":\"1\"}",
+      "error": null
+    },
+    {
+      "op": "writeLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"written\":true,\"revision\":3,\"snapshotId\":\"2\"}",
+      "error": null
+    },
+    {
+      "op": "listLearnedSkills",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"name\":\"pnpm-publish\",\"description\":\"用户说发布文章时走这套（更新）\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":3,\"evidence\":3,\"body\":\"## Commands\\n\\npnpm build --tag latest && pnpm publish --tag latest --access public\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\pnpm-publish\\\\SKILL.md\"}]",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "{\"name\":\"pnpm-publish\",\"description\":\"用户说发布文章时走这套（更新）\",\"status\":\"tentative\",\"created\":\"2026-01-01\",\"revision\":3,\"evidence\":3,\"body\":\"## Commands\\n\\npnpm build --tag latest && pnpm publish --tag latest --access public\",\"path\":\"<root>\\\\workspace\\\\.meowcode\\\\learning\\\\skills\\\\pnpm-publish\\\\SKILL.md\"}",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    },
+    {
+      "op": "readLearnedSkill",
+      "uuids": [],
+      "dates": [],
+      "ret": "null",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/history/skill/pnpm-publish/1.md": {
+      "utf8": "---\nname: pnpm-publish\ndescription: 用户说发布文章时走这套\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 1\nevidence: 1\n---\n\n## Commands\n\npnpm build --tag latest\n"
+    },
+    "workspace/.meowcode/learning/history/skill/pnpm-publish/2.md": {
+      "utf8": "---\nname: pnpm-publish\ndescription: 用户说发布文章时走这套\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 2\nevidence: 2\n---\n\n## Commands\n\npnpm build --tag latest && pnpm publish --tag latest\n"
+    },
+    "workspace/.meowcode/learning/skills/pnpm-publish/SKILL.md": {
+      "utf8": "---\nname: pnpm-publish\ndescription: 用户说发布文章时走这套（更新）\norigin: learned\nstatus: tentative\ncreated: 2026-01-01\nrevision: 3\nevidence: 3\n---\n\n## Commands\n\npnpm build --tag latest && pnpm publish --tag latest --access public\n"
+    }
+  }
+}

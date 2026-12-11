@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "success": true
+  },
+  "tree": {
+    ".meowcode/memory/MEMORY.md": "- [note](note.md) — 改过了\n- [keep](keep.md) — 保留\n",
+    ".meowcode/memory/keep.md": "---\ndescription: 保留\n---\n",
+    ".meowcode/memory/note.md": "---\ndescription: 改过了\n---\n正文\n"
+  }
+}

@@ -1,0 +1,537 @@
+{
+  "name": "t1-fail-closed-repair-limit",
+  "harness": {
+    "kind": "default"
+  },
+  "maxRepairs": 1,
+  "steps": [
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "repair budget"
+      },
+      "expect": {
+        "ok": true,
+        "report": "Governed run admitted (T1, single lane \"main\"): repair budget\nRoute from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier).\nDispatch gates with task(agent_type=<role>, lane_id=\"main\"). Mutating tools are unblocked."
+      },
+      "expectJson": "{\"ok\":true,\"report\":\"Governed run admitted (T1, single lane \\\"main\\\"): repair budget\\nRoute from the architecture graph: G4(实现, by implementer) → G5(独立评审, by reviewer) → G6(验证, by verifier).\\nDispatch gates with task(agent_type=<role>, lane_id=\\\"main\\\"). Mutating tools are unblocked.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: repair budget\n- lane main [active] await G4 (实现, by implementer) (repairs 0/1)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: repair budget\\n- lane main [active] await G4 (实现, by implementer) (repairs 0/1)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "root-mutation",
+      "input": {
+        "path": "src/a.ts"
+      },
+      "expect": "Gate G4 passed (lane \"main\"): root implementation observed changing src/a.ts.",
+      "expectJson": "\"Gate G4 passed (lane \\\"main\\\"): root implementation observed changing src/a.ts.\"",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: repair budget\n- lane main [active] await G5 (独立评审, by reviewer) (repairs 0/1)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "root"
+              },
+              "repairCount": 0
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 0
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: repair budget\\n- lane main [active] await G5 (独立评审, by reviewer) (repairs 0/1)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"root\"},\"repairCount\":0}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":0}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "reviewer",
+        "agentId": "r1",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": false,
+          "invalidReason": "EMPTY_SUMMARY"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "fail",
+        "laneId": "main",
+        "gateId": "G5",
+        "message": "Gate G5 failed for lane \"main\" (reason: EMPTY_SUMMARY). Rework: loop back to G4 (repair 1/1), then repeat the remaining gates."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"fail\",\"laneId\":\"main\",\"gateId\":\"G5\",\"message\":\"Gate G5 failed for lane \\\"main\\\" (reason: EMPTY_SUMMARY). Rework: loop back to G4 (repair 1/1), then repeat the remaining gates.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: repair budget\n- lane main [active] await G4 (实现, by implementer) (repairs 1/1)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 1
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "status": "active",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 1
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: repair budget\\n- lane main [active] await G4 (实现, by implementer) (repairs 1/1)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":1}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"status\":\"active\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":1}]}}"
+    },
+    {
+      "op": "root-mutation",
+      "input": {
+        "path": "src/a.ts"
+      },
+      "expect": "Gate G4 passed (lane \"main\"): root implementation observed changing src/a.ts.",
+      "expectJson": "\"Gate G4 passed (lane \\\"main\\\"): root implementation observed changing src/a.ts.\"",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": false,
+        "shouldContinue": true,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: repair budget\n- lane main [active] await G5 (独立评审, by reviewer) (repairs 1/1)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "active",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {
+                "G4": "root"
+              },
+              "repairCount": 1
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "status": "active",
+              "gates": {
+                "G4": "passed",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 1
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":false,\"shouldContinue\":true,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: repair budget\\n- lane main [active] await G5 (独立评审, by reviewer) (repairs 1/1)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"active\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{\"G4\":\"root\"},\"repairCount\":1}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"status\":\"active\",\"gates\":{\"G4\":\"passed\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":1}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "reviewer",
+        "agentId": "r2",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": false,
+          "invalidReason": ""
+        }
+      },
+      "expect": {
+        "ok": true,
+        "verdict": "fail",
+        "laneId": "main",
+        "gateId": "G5",
+        "message": "Gate G5 failed for lane \"main\" (reason: ). Repair limit (1) reached — lane blocked; report the blockage to the user."
+      },
+      "expectJson": "{\"ok\":true,\"verdict\":\"fail\",\"laneId\":\"main\",\"gateId\":\"G5\",\"message\":\"Gate G5 failed for lane \\\"main\\\" (reason: ). Repair limit (1) reached — lane blocked; report the blockage to the user.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": true,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: repair budget\n- lane main [blocked] BLOCKED — tell the user (repairs 2/1)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "blocked",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 2
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "status": "blocked",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 2
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":true,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: repair budget\\n- lane main [blocked] BLOCKED — tell the user (repairs 2/1)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"blocked\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":2}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"status\":\"blocked\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":2}]}}"
+    },
+    {
+      "op": "gate",
+      "input": {
+        "role": "reviewer",
+        "agentId": "r3",
+        "childResult": {
+          "status": "completed",
+          "summary": "did it",
+          "findings": [],
+          "checked": [
+            "src/a.ts:1"
+          ],
+          "filesChanged": [],
+          "commands": [],
+          "blockMissing": false,
+          "valid": true
+        }
+      },
+      "expect": {
+        "ok": false,
+        "verdict": "none",
+        "message": "Lane \"main\" is blocked (repair limit); report to the user."
+      },
+      "expectJson": "{\"ok\":false,\"verdict\":\"none\",\"message\":\"Lane \\\"main\\\" is blocked (repair limit); report to the user.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": true,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: repair budget\n- lane main [blocked] BLOCKED — tell the user (repairs 2/1)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "blocked",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 2
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "status": "blocked",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 2
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":true,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: repair budget\\n- lane main [blocked] BLOCKED — tell the user (repairs 2/1)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"blocked\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":2}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"status\":\"blocked\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":2}]}}"
+    },
+    {
+      "op": "admit",
+      "input": {
+        "tier": "T1",
+        "task_shape": "next"
+      },
+      "expect": {
+        "ok": false,
+        "error": "A governed run is already active. Finish its gates (see workflow context) before admitting a new task."
+      },
+      "expectJson": "{\"ok\":false,\"error\":\"A governed run is already active. Finish its gates (see workflow context) before admitting a new task.\"}",
+      "view": {
+        "needsAdmission": false,
+        "active": true,
+        "stalled": true,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": "Governed run (tier T1) active: repair budget\n- lane main [blocked] BLOCKED — tell the user (repairs 2/1)\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.",
+        "state": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "ownedPaths": [],
+              "verificationCommands": [],
+              "dependsOn": [],
+              "status": "blocked",
+              "gateOrder": [
+                "G4",
+                "G5",
+                "G6"
+              ],
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "closers": {},
+              "repairCount": 2
+            }
+          ],
+          "completed": false
+        },
+        "snapshot": {
+          "tier": "T1",
+          "taskShape": "repair budget",
+          "completed": false,
+          "lanes": [
+            {
+              "id": "main",
+              "objective": "repair budget",
+              "status": "blocked",
+              "gates": {
+                "G4": "pending",
+                "G5": "pending",
+                "G6": "pending"
+              },
+              "repairCount": 2
+            }
+          ]
+        }
+      },
+      "viewJson": "{\"needsAdmission\":false,\"active\":true,\"stalled\":true,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":\"Governed run (tier T1) active: repair budget\\n- lane main [blocked] BLOCKED — tell the user (repairs 2/1)\\nProgress: 0/1 lanes done. Do not claim the task complete while any lane awaits a gate.\",\"state\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"ownedPaths\":[],\"verificationCommands\":[],\"dependsOn\":[],\"status\":\"blocked\",\"gateOrder\":[\"G4\",\"G5\",\"G6\"],\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"closers\":{},\"repairCount\":2}],\"completed\":false},\"snapshot\":{\"tier\":\"T1\",\"taskShape\":\"repair budget\",\"completed\":false,\"lanes\":[{\"id\":\"main\",\"objective\":\"repair budget\",\"status\":\"blocked\",\"gates\":{\"G4\":\"pending\",\"G5\":\"pending\",\"G6\":\"pending\"},\"repairCount\":2}]}}"
+    },
+    {
+      "op": "reset",
+      "input": {},
+      "expect": null,
+      "expectJson": "null",
+      "view": {
+        "needsAdmission": true,
+        "active": false,
+        "stalled": false,
+        "shouldContinue": false,
+        "rootAgentTools": null,
+        "rootAgentPrompt": null,
+        "frontier": null,
+        "state": null,
+        "snapshot": null
+      },
+      "viewJson": "{\"needsAdmission\":true,\"active\":false,\"stalled\":false,\"shouldContinue\":false,\"rootAgentTools\":null,\"rootAgentPrompt\":null,\"frontier\":null,\"state\":null,\"snapshot\":null}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "resultText": "{\"action\":\"ask\",\"rule\":{\"id\":\"colon\",\"action\":\"ask\",\"match\":{\"kind\":\"command-prefix\",\"value\":\"pnpm run test\"}}}",
+  "throws": false
+}

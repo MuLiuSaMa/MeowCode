@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {
+      "error": {
+        "code": "not_a_repo",
+        "message": "fatal: not a git repository (or any of the parent directories): .git",
+        "detail": "fatal: not a git repository (or any of the parent directories): .git"
+      }
+    }
+  ],
+  "probes": [],
+  "tree": null
+}

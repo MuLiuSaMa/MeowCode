@@ -1,0 +1,6 @@
+{
+  "result": "{\"ok\":false,\"stage\":\"validate\",\"error\":\"permissions 必须是权限名数组\"}",
+  "tree": {},
+  "skillCalls": 0,
+  "reloadIds": []
+}

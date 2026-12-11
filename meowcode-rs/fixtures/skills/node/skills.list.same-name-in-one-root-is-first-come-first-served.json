@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "bodyText": "{\"skills\":[{\"id\":\"aaa-dir\",\"name\":\"shared\",\"description\":\"from aaa-dir\",\"source\":\"project\"}]}",
+  "body": {
+    "skills": [
+      {
+        "id": "aaa-dir",
+        "name": "shared",
+        "description": "from aaa-dir",
+        "source": "project"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "enabled": true,
+    "runMode": "auto",
+    "scope": {
+      "user": true,
+      "workspace": false
+    },
+    "files": [
+      {
+        "layer": "user",
+        "path": "<home>/.claude/settings.json",
+        "exists": true,
+        "excluded": false,
+        "commands": 0
+      },
+      {
+        "layer": "project",
+        "path": "<workspace>/.claude/settings.json",
+        "exists": false,
+        "excluded": true,
+        "commands": 0
+      },
+      {
+        "layer": "local",
+        "path": "<workspace>/.claude/settings.local.json",
+        "exists": true,
+        "excluded": true,
+        "commands": 0
+      }
+    ],
+    "events": [],
+    "totalCommands": 0,
+    "unsupportedEvents": []
+  }
+}

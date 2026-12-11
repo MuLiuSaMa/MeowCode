@@ -1,0 +1,17 @@
+{
+  "responses": [
+    {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"id and enabled are required\"}}",
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "id and enabled are required"
+        }
+      }
+    }
+  ],
+  "tree": {}
+}

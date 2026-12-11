@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "bodyLength": 63,
+  "bodyText": "{\"error\":{\"code\":\"not_a_file\",\"message\":\"Path is not a file.\"}}"
+}

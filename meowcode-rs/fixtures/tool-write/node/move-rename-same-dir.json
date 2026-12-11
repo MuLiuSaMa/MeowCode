@@ -1,0 +1,14 @@
+{
+  "name": "move-rename-same-dir",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved a.txt → b.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "b.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

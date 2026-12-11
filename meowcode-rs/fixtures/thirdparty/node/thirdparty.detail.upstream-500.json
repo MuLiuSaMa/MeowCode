@@ -1,0 +1,22 @@
+{
+  "responses": [
+    {
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"error\":{\"code\":\"marketplace_failed\",\"message\":\"upstream 500: https://clawhub.ai/api/v1/skills/alpha\"}}",
+      "body": {
+        "error": {
+          "code": "marketplace_failed",
+          "message": "upstream 500: https://clawhub.ai/api/v1/skills/alpha"
+        }
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://clawhub.ai/api/v1/skills/alpha",
+    "https://clawhub.ai/api/v1/skills/alpha",
+    "https://clawhub.ai/api/v1/skills/alpha",
+    "https://clawhub.ai/api/v1/skills/alpha"
+  ]
+}

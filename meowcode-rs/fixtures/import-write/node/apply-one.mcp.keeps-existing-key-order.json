@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "status": "imported"
+  },
+  "tree": {
+    ".meowcode/mcp.json": "{\"mcpServers\":{\"zeta\":{\"url\":\"https://z.example/mcp\"},\"alpha\":{\"url\":\"https://a.example/mcp\"},\"connector:ima\":{\"url\":\"https://ima.qq.com/mcp\"}}}"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"items\":[{\"id\":\"skillhub-s7\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"a b\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"s7\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"installed\":false},{\"id\":\"skillhub-s4\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"a_b\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"s4\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"installed\":false},{\"id\":\"skillhub-s5\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"a-b\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"s5\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"installed\":false},{\"id\":\"skillhub-s6\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"a1\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"s6\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"installed\":false},{\"id\":\"skillhub-s1\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"alpha\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"s1\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"installed\":false},{\"id\":\"skillhub-s2\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"Alpha\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"s2\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"installed\":false},{\"id\":\"skillhub-s3\",\"type\":\"skill\",\"channel\":\"thirdparty\",\"name\":\"ALPHA\",\"description\":\"Beta skill summary\",\"category\":\"第三方\",\"source\":\"skillhub\",\"upstream\":\"skillhub\",\"slug\":\"s3\",\"tags\":[],\"version\":\"2.0.0\",\"entry\":\"\",\"entryKind\":\"dir\",\"downloads\":200,\"updatedAt\":1700000100,\"installed\":false}],\"sources\":{\"clawhub\":\"ok\",\"skillhub\":\"ok\"},\"icons\":{},\"nextCursors\":{}}",
+      "body": {
+        "items": [
+          {
+            "id": "skillhub-s7",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "a b",
+            "description": "Beta skill summary",
+            "category": "第三方",
+            "source": "skillhub",
+            "upstream": "skillhub",
+            "slug": "s7",
+            "tags": [],
+            "version": "2.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 200,
+            "updatedAt": 1700000100,
+            "installed": false
+          },
+          {
+            "id": "skillhub-s4",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "a_b",
+            "description": "Beta skill summary",
+            "category": "第三方",
+            "source": "skillhub",
+            "upstream": "skillhub",
+            "slug": "s4",
+            "tags": [],
+            "version": "2.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 200,
+            "updatedAt": 1700000100,
+            "installed": false
+          },
+          {
+            "id": "skillhub-s5",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "a-b",
+            "description": "Beta skill summary",
+            "category": "第三方",
+            "source": "skillhub",
+            "upstream": "skillhub",
+            "slug": "s5",
+            "tags": [],
+            "version": "2.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 200,
+            "updatedAt": 1700000100,
+            "installed": false
+          },
+          {
+            "id": "skillhub-s6",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "a1",
+            "description": "Beta skill summary",
+            "category": "第三方",
+            "source": "skillhub",
+            "upstream": "skillhub",
+            "slug": "s6",
+            "tags": [],
+            "version": "2.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 200,
+            "updatedAt": 1700000100,
+            "installed": false
+          },
+          {
+            "id": "skillhub-s1",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "alpha",
+            "description": "Beta skill summary",
+            "category": "第三方",
+            "source": "skillhub",
+            "upstream": "skillhub",
+            "slug": "s1",
+            "tags": [],
+            "version": "2.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 200,
+            "updatedAt": 1700000100,
+            "installed": false
+          },
+          {
+            "id": "skillhub-s2",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "Alpha",
+            "description": "Beta skill summary",
+            "category": "第三方",
+            "source": "skillhub",
+            "upstream": "skillhub",
+            "slug": "s2",
+            "tags": [],
+            "version": "2.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 200,
+            "updatedAt": 1700000100,
+            "installed": false
+          },
+          {
+            "id": "skillhub-s3",
+            "type": "skill",
+            "channel": "thirdparty",
+            "name": "ALPHA",
+            "description": "Beta skill summary",
+            "category": "第三方",
+            "source": "skillhub",
+            "upstream": "skillhub",
+            "slug": "s3",
+            "tags": [],
+            "version": "2.0.0",
+            "entry": "",
+            "entryKind": "dir",
+            "downloads": 200,
+            "updatedAt": 1700000100,
+            "installed": false
+          }
+        ],
+        "sources": {
+          "clawhub": "ok",
+          "skillhub": "ok"
+        },
+        "icons": {},
+        "nextCursors": {}
+      }
+    }
+  ],
+  "fetchLog": [
+    "https://api.skillhub.cn/api/skills?page=1&pageSize=50"
+  ]
+}

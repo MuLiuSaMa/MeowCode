@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "rules": [
+      {
+        "name": "no-heading",
+        "title": "no-heading",
+        "size": 27,
+        "mtime": "<mtime>"
+      },
+      {
+        "name": "seven-hashes",
+        "title": "seven-hashes",
+        "size": 32,
+        "mtime": "<mtime>"
+      },
+      {
+        "name": "tight",
+        "title": "tight",
+        "size": 19,
+        "mtime": "<mtime>"
+      }
+    ]
+  },
+  "tree": {
+    "workspace/.meowcode/rules/no-heading.md": "只有正文，没有标题",
+    "workspace/.meowcode/rules/seven-hashes.md": "####### 七个井号不算标题",
+    "workspace/.meowcode/rules/tight.md": "#紧凑不算标题"
+  }
+}

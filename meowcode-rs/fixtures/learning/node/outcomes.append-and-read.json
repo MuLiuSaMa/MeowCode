@@ -1,0 +1,45 @@
+{
+  "name": "outcomes.append-and-read",
+  "steps": [
+    {
+      "op": "appendOutcome",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "readOutcomes",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"z\":1,\"id\":\"o1\",\"a\":2},{\"id\":\"o2\",\"sessionId\":\"s1\",\"turnIndex\":1,\"timestamp\":\"2025-12-01T00:00:00.000Z\",\"scope\":\"project\",\"status\":\"completed\",\"toolCalls\":1,\"toolErrors\":0,\"commandFingerprints\":[{\"command\":\"pnpm test\",\"exitCode\":1}],\"recoveryPairs\":[],\"errorSignatures\":[],\"recalledIds\":[],\"skillReads\":[],\"userCorrected\":false,\"implicitScore\":0.5,\"holdout\":false},{\"id\":\"latest\",\"score\":0.30000000000000004}]",
+      "error": null
+    },
+    {
+      "op": "readOutcomes",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"o2\",\"sessionId\":\"s1\",\"turnIndex\":1,\"timestamp\":\"2025-12-01T00:00:00.000Z\",\"scope\":\"project\",\"status\":\"completed\",\"toolCalls\":1,\"toolErrors\":0,\"commandFingerprints\":[{\"command\":\"pnpm test\",\"exitCode\":1}],\"recoveryPairs\":[],\"errorSignatures\":[],\"recalledIds\":[],\"skillReads\":[],\"userCorrected\":false,\"implicitScore\":0.5,\"holdout\":false},{\"id\":\"latest\",\"score\":0.30000000000000004}]",
+      "error": null
+    },
+    {
+      "op": "readOutcomes",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"z\":1,\"id\":\"o1\",\"a\":2},{\"id\":\"o2\",\"sessionId\":\"s1\",\"turnIndex\":1,\"timestamp\":\"2025-12-01T00:00:00.000Z\",\"scope\":\"project\",\"status\":\"completed\",\"toolCalls\":1,\"toolErrors\":0,\"commandFingerprints\":[{\"command\":\"pnpm test\",\"exitCode\":1}],\"recoveryPairs\":[],\"errorSignatures\":[],\"recalledIds\":[],\"skillReads\":[],\"userCorrected\":false,\"implicitScore\":0.5,\"holdout\":false},{\"id\":\"latest\",\"score\":0.30000000000000004}]",
+      "error": null
+    },
+    {
+      "op": "readOutcomes",
+      "uuids": [],
+      "dates": [],
+      "ret": "[{\"id\":\"latest\",\"score\":0.30000000000000004}]",
+      "error": null
+    }
+  ],
+  "files": {
+    "workspace/.meowcode/learning/outcomes.jsonl": {
+      "utf8": "{\"z\":1,\"id\":\"o1\",\"a\":2}\n{\"id\":\"o2\",\"sessionId\":\"s1\",\"turnIndex\":1,\"timestamp\":\"2025-12-01T00:00:00.000Z\",\"scope\":\"project\",\"status\":\"completed\",\"toolCalls\":1,\"toolErrors\":0,\"commandFingerprints\":[{\"command\":\"pnpm test\",\"exitCode\":1}],\"recoveryPairs\":[],\"errorSignatures\":[],\"recalledIds\":[],\"skillReads\":[],\"userCorrected\":false,\"implicitScore\":0.5,\"holdout\":false}\n{\"id\":\"latest\",\"score\":0.30000000000000004}\n"
+    }
+  }
+}

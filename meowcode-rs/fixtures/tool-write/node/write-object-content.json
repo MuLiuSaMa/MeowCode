@@ -1,0 +1,14 @@
+{
+  "name": "write-object-content",
+  "tool": "write_file",
+  "result": {
+    "output": "Created a.txt (15 bytes)\nFile is up to date; no need to re-read.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "W29iamVjdCBPYmplY3Rd"
+    }
+  }
+}

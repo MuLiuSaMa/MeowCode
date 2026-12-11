@@ -1,0 +1,12 @@
+{
+  "name": "patch-add-bad-prefix",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: new.txt: add lines must start with \"+\"",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {}
+  }
+}

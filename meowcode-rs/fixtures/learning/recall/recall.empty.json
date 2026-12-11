@@ -1,0 +1,40 @@
+{
+  "name": "recall.empty",
+  "steps": [
+    {
+      "op": "matchGuidelines",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    },
+    {
+      "op": "recallNote",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "learnedPreferences",
+      "uuids": [],
+      "dates": [],
+      "ret": null,
+      "error": null
+    },
+    {
+      "op": "recallKey",
+      "uuids": [],
+      "dates": [],
+      "ret": "\"\"",
+      "error": null
+    },
+    {
+      "op": "summarizeTraits",
+      "uuids": [],
+      "dates": [],
+      "ret": "[]",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "descriptors": [
+    {
+      "id": "shadow-me",
+      "path": "<root>/home/.meowcode/plugins/shadow-me.ts",
+      "source": "user",
+      "enabled": false,
+      "error": "shadowed by a project plugin with the same id"
+    },
+    {
+      "id": "flat",
+      "path": "<root>/workspace/.meowcode/plugins/flat.ts",
+      "source": "project",
+      "enabled": true
+    },
+    {
+      "id": "header",
+      "path": "<root>/workspace/.meowcode/plugins/header/index.ts",
+      "source": "project",
+      "enabled": true,
+      "displayName": "头名",
+      "description": "头介绍"
+    },
+    {
+      "id": "manifest-named",
+      "path": "<root>/workspace/.meowcode/plugins/manifest-named/index.ts",
+      "source": "project",
+      "enabled": true,
+      "version": "1.0.0",
+      "manifest": {
+        "id": "manifest-named",
+        "name": "显示名",
+        "version": "1.0.0",
+        "apiVersion": 2,
+        "permissions": [
+          "tools"
+        ]
+      },
+      "displayName": "显示名"
+    },
+    {
+      "id": "manifest-unnamed",
+      "path": "<root>/workspace/.meowcode/plugins/manifest-unnamed/index.ts",
+      "source": "project",
+      "enabled": true,
+      "version": "2.0.0",
+      "manifest": {
+        "id": "manifest-unnamed",
+        "version": "2.0.0",
+        "apiVersion": 2,
+        "permissions": []
+      }
+    },
+    {
+      "id": "off",
+      "path": "<root>/workspace/.meowcode/plugins/off/index.ts",
+      "source": "project",
+      "enabled": false
+    },
+    {
+      "id": "shadow-me",
+      "path": "<root>/workspace/.meowcode/plugins/shadow-me.ts",
+      "source": "project",
+      "enabled": true
+    },
+    {
+      "id": "ai-made",
+      "path": "<root>/home/.meowcode/plugins/ai-made.ts",
+      "source": "user",
+      "enabled": true,
+      "aiAuthored": true
+    },
+    {
+      "id": "user-one",
+      "path": "<root>/home/.meowcode/plugins/user-one/index.ts",
+      "source": "user",
+      "enabled": true
+    },
+    {
+      "id": "builtin-one",
+      "path": "<root>/builtin/builtin-one/index.js",
+      "source": "builtin",
+      "enabled": true
+    }
+  ],
+  "errors": []
+}

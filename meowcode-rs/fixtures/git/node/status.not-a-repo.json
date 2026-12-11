@@ -1,0 +1,11 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"isRepo\":false,\"staged\":[],\"unstaged\":[],\"conflicted\":[],\"reason\":\"not_a_repo\"}"
+    }
+  ],
+  "shas": {}
+}

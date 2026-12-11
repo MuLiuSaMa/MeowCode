@@ -1,0 +1,18 @@
+{
+  "name": "move-nested-deep",
+  "tool": "move_file",
+  "result": {
+    "output": "Moved sub/a.txt → other/deep/b.txt.",
+    "ok": true
+  },
+  "tree": {
+    "dirs": [
+      "other",
+      "other/deep",
+      "sub"
+    ],
+    "files": {
+      "other/deep/b.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}

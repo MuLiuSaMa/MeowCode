@@ -1,0 +1,26 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "bodyText": "{\"item\":{\"id\":\"blank\",\"type\":\"skill\",\"name\":\"blank\",\"description\":\"d\",\"category\":\"\",\"source\":\"local\",\"tags\":[],\"version\":\"\",\"entry\":\"skills/blank\",\"entryKind\":\"dir\"},\"detail\":\"正文\"}",
+      "body": {
+        "item": {
+          "id": "blank",
+          "type": "skill",
+          "name": "blank",
+          "description": "d",
+          "category": "",
+          "source": "local",
+          "tags": [],
+          "version": "",
+          "entry": "skills/blank",
+          "entryKind": "dir"
+        },
+        "detail": "正文"
+      },
+      "requests": []
+    }
+  ]
+}

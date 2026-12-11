@@ -1,0 +1,36 @@
+{
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "cacheControl": "no-store",
+  "body": {
+    "workspace": "<root>/workspace",
+    "architectures": [
+      {
+        "id": "standard",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "minimal",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "complex",
+        "name": null,
+        "builtin": true
+      },
+      {
+        "id": "ok",
+        "name": "有效",
+        "builtin": false
+      }
+    ]
+  },
+  "tree": {
+    "workspace/.meowcode/harness/Bad Name.json": "{}",
+    "workspace/.meowcode/harness/notes.txt": "{}",
+    "workspace/.meowcode/harness/ok.json": "{\"metadata\":{\"name\":\"  有效  \"}}",
+    "workspace/.meowcode/harness/standard.json": "{\"metadata\":{\"name\":\"不该出现\"}}"
+  }
+}

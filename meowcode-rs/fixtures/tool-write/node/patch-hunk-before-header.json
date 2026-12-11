@@ -1,0 +1,14 @@
+{
+  "name": "patch-hunk-before-header",
+  "tool": "apply_patch",
+  "result": {
+    "output": "Patch not applied: a.txt: hunk lines must follow an \"@@\" header",
+    "ok": false
+  },
+  "tree": {
+    "dirs": [],
+    "files": {
+      "a.txt": "YWxwaGEKYmV0YQpnYW1tYQpkZWx0YQo="
+    }
+  }
+}
