@@ -16,24 +16,28 @@ function pngSize(file: string): { width: number; height: number } {
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
-function loadHooks() {
+function loadHooks(platform: NodeJS.Platform = "win32", extraFs: Record<string, unknown> = {}) {
   const execFileSync = vi.fn();
   const rmSync = vi.fn();
+  const chmodSync = vi.fn();
   const exports: Record<string, (...args: unknown[]) => Promise<void>> = {};
   vm.runInNewContext(source, {
     exports,
     __dirname: desktop,
-    process: { platform: "win32", execPath: "node.exe" },
+    process: { platform, execPath: platform === "win32" ? "node.exe" : "node" },
     Buffer,
     require(id: string) {
       if (id === "node:path") return path;
       if (id === "node:child_process") return { execFileSync };
       if (id === "node:fs") return {
         rmSync,
+        chmodSync,
         mkdirSync: vi.fn(),
         existsSync: () => true,
+        readdirSync: () => [],
         readFileSync: () => Buffer.alloc(0),
         writeFileSync: vi.fn(),
+        ...extraFs,
       };
       if (id === "resedit") return {
         NtExecutable: { from: () => ({ generate: () => new ArrayBuffer(0) }) },
@@ -43,7 +47,7 @@ function loadHooks() {
       throw new Error(`Unexpected module ${id}`);
     },
   });
-  return { ...exports, execFileSync, rmSync };
+  return { ...exports, execFileSync, rmSync, chmodSync };
 }
 
 describe("release packaging", () => {
@@ -141,5 +145,106 @@ describe("release packaging", () => {
     expect(signScript).toContain("-NoInstall");
     expect(signScript).toContain("signtool");
     expect(signScript).toContain("created-cert.txt");
+  });
+
+  it("ships a macOS DMG/ZIP target without touching the Windows release", async () => {
+    const pkg = JSON.parse(readFileSync(path.join(desktop, "package.json"), "utf8"));
+    const rootPkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+    expect(pkg.scripts["package:mac"]).toBe(
+      "pnpm build && electron-builder --mac --config electron-builder.mac.config.cjs",
+    );
+    expect(pkg.scripts["package:mac:arm64"]).toContain("--arm64");
+    expect(pkg.scripts["package:mac:x64"]).toContain("--x64");
+    expect(rootPkg.scripts["package:mac"]).toContain("package:mac");
+    expect(rootPkg.scripts["make:mac-icons"]).toBe("node scripts/make-mac-icons.mjs");
+
+    const macConfig = requireFromTest(path.join(desktop, "electron-builder.mac.config.cjs"));
+    expect(macConfig.mac.icon).toBe("../resources/icon.icns");
+    expect(macConfig.mac.artifactName).toBe("${productName}-${version}-${arch}.${ext}");
+    expect(macConfig.dmg.artifactName).toBe("${productName}-${version}-${arch}.dmg");
+    expect(macConfig.files).toContain("!**/node_modules/node-pty/prebuilds/win32-*/**");
+    // macOS 产物不包含 Windows 专用资源与 koffi 沙箱依赖，且包含内置 ripgrep
+    expect(
+      macConfig.extraResources.some((entry: { to?: string }) => entry.to === "agent-server/ripgrep/rg"),
+    ).toBe(true);
+    expect(
+      macConfig.extraResources.some((entry: { to?: string }) => entry.to === "agent-server/ripgrep/rg.exe"),
+    ).toBe(false);
+    expect(
+      macConfig.extraResources.some((entry: { to?: string }) => entry.to === "icons/MeowCode.ico"),
+    ).toBe(false);
+    const agentRes = macConfig.extraResources.find(
+      (entry: { to?: string }) => entry.to === "agent-server/node_modules",
+    );
+    expect(agentRes?.filter).toContain("!**/koffi/**");
+    expect(agentRes?.filter).toContain("!**/@koromix/koffi-*/**");
+
+    // 模拟 darwin + 不带 --arm64/--x64 参数加载配置，防止 defaultArch TDZ 导致静默丢失 rg
+    const macConfigSource = readFileSync(path.join(desktop, "electron-builder.mac.config.cjs"), "utf8");
+    const loadMacConfigInVm = (argv: string[], rgPath: string) => {
+      const mod: { exports: Record<string, unknown> } = { exports: {} };
+      vm.runInNewContext(macConfigSource, {
+        module: mod,
+        exports: mod.exports,
+        process: { platform: "darwin", arch: "arm64", argv, env: {} },
+        require(id: string) {
+          if (id === "./package.json") return pkg;
+          if (id === "@vscode/ripgrep") return { rgPath };
+          throw new Error(`Unexpected module ${id}`);
+        },
+      });
+      return mod.exports as { extraResources: Array<{ from?: string; to?: string }> };
+    };
+    const simulated = loadMacConfigInVm(
+      ["node", "electron-builder", "--mac"],
+      "/fake/@vscode/ripgrep-darwin-arm64/bin/rg",
+    );
+    expect(simulated.extraResources).toContainEqual({
+      from: "/fake/@vscode/ripgrep-darwin-arm64/bin/rg",
+      to: "agent-server/ripgrep/rg",
+    });
+    expect(() =>
+      loadMacConfigInVm(
+        ["node", "electron-builder", "--mac", "--x64"],
+        "/fake/@vscode/ripgrep-darwin-arm64/bin/rg",
+      ),
+    ).toThrow(/Cannot cross-package macOS x64 on arm64/);
+
+    // macOS 图标与权限清单文件存在且格式正确
+    const icnsHeader = readFileSync(path.join(root, "resources", "icon.icns")).subarray(0, 4).toString("ascii");
+    expect(icnsHeader).toBe("icns");
+    expect(pngSize(path.join(root, "resources", "tray", "tray.png"))).toEqual({ width: 18, height: 18 });
+    expect(pngSize(path.join(root, "resources", "tray", "tray@2x.png"))).toEqual({ width: 36, height: 36 });
+    const entitlements = readFileSync(path.join(root, "resources", "mac", "entitlements.plist"), "utf8");
+    expect(entitlements).toContain("com.apple.security.cs.disable-library-validation");
+
+    // darwin afterPack 为 rg 与 node-pty spawn-helper 补执行权限并跑 .app 冒烟校验
+    const hooks = loadHooks("darwin", { readdirSync: () => ["darwin-arm64", "darwin-x64"] });
+    const appOutDir = path.join(desktop, "release", "mac-arm64");
+    const appBundle = path.join(appOutDir, "MeowCode.app");
+    await hooks.afterPack({ appOutDir, packager: { appInfo: { productName: "MeowCode", version: "1.6.0" } } });
+    expect(hooks.chmodSync).toHaveBeenCalledWith(
+      path.join(appBundle, "Contents", "Resources", "agent-server", "ripgrep", "rg"),
+      0o755,
+    );
+    expect(hooks.chmodSync).toHaveBeenCalledWith(
+      path.join(
+        appBundle,
+        "Contents",
+        "Resources",
+        "app.asar.unpacked",
+        "node_modules",
+        "node-pty",
+        "prebuilds",
+        "darwin-arm64",
+        "spawn-helper",
+      ),
+      0o755,
+    );
+    expect(hooks.execFileSync).toHaveBeenCalledWith(
+      "node",
+      [path.join(root, "scripts", "release-smoke.mjs"), appBundle],
+      { stdio: "inherit" },
+    );
   });
 });
