@@ -5,12 +5,11 @@
   "author": { "name": "MuLiuSaMa" },
   "type": "module",
   "license": "GPL-3.0-or-later",
-  "main": "dist/server/server.js",
+  "main": "dist/plugin-host/main.js",
   "files": ["dist"],
   "scripts": {
     "build:agent": "tsc -p tsconfig.json",
     "dev:server": "tsx watch src/server/server.ts",
-    "start:server": "node dist/server/server.js",
     "dev:desktop": "pnpm --filter @meowcode/desktop dev",
     "brand:dev": "node scripts/brand-electron.mjs",
     "make:ico": "node scripts/make-meowcode-ico.mjs",

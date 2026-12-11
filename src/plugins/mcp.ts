@@ -5,8 +5,12 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { McpOAuthProvider } from "./mcp-oauth.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { hasDynamicTool, registerDynamicTool, unregisterDynamicTool } from "../agent/tools.js";
+import { hasDynamicTool, registerDynamicTool, unregisterDynamicTool } from "./dynamic-tools.js";
 import type { ToolContract } from "../agent/tool-contract.js";
+import {
+  persistToolOutput,
+  persistToolOutputBytes,
+} from "../agent/tool-output.js";
 import type { ToolDefinition, ToolImage, ToolResult } from "../agent/types.js";
 
 // ---------------------------------------------------------------------------
@@ -327,6 +331,32 @@ export type McpClientLike = {
     resultSchema?: undefined,
     options?: { timeout?: number; signal?: AbortSignal },
   ) => Promise<McpCallResult>;
+  /** 仅 server 声明 resources 能力时存在；测试可不注入 */
+  getServerCapabilities?: () => { resources?: unknown } | undefined;
+  listResources?: (
+    params?: { cursor?: string },
+    options?: { timeout?: number },
+  ) => Promise<{
+    resources?: Array<{
+      uri: string;
+      name?: string;
+      description?: string;
+      mimeType?: string;
+      size?: number;
+    }>;
+    nextCursor?: string;
+  }>;
+  readResource?: (
+    params: { uri: string },
+    options?: { timeout?: number },
+  ) => Promise<{
+    contents?: Array<{
+      uri: string;
+      mimeType?: string;
+      text?: string;
+      blob?: string;
+    }>;
+  }>;
   close: () => Promise<void>;
   /** transport 断开时由 SDK 触发；用于崩溃检测 */
   onclose?: (() => void) | undefined;
@@ -335,6 +365,8 @@ export type McpClientLike = {
 const LIST_TOOLS_TIMEOUT_MS = 10_000;
 const CALL_TOOL_DEFAULT_TIMEOUT_MS = 60_000;
 const MAX_RECONNECTS = 3;
+/** MCP 资源文本内联上限：超过就落盘到 .meowcode/tool-output/ */
+const MAX_RESOURCE_TEXT_CHARS = 64 * 1024;
 
 /** JSON 形状的深度相等（键序不敏感）：restart 时判断 server 配置是否变化 */
 function jsonEqual(a: unknown, b: unknown): boolean {
@@ -519,6 +551,161 @@ export class McpManager {
     }
   }
 
+  /** 列出 server 的 resources；server 未声明能力时返回明确错误。 */
+  async listResources(server: string, cursor?: string): Promise<ToolResult> {
+    const entry = this.servers.get(server);
+    if (!entry?.client) {
+      return { output: `MCP server "${server}" is not connected.`, ok: false };
+    }
+    if (!entry.client.listResources) {
+      return { output: `MCP server "${server}" does not expose resources.`, ok: false };
+    }
+    const timeoutMs = entry.config.timeoutMs ?? CALL_TOOL_DEFAULT_TIMEOUT_MS;
+    try {
+      const result = await entry.client.listResources(
+        cursor ? { cursor } : undefined,
+        { timeout: timeoutMs },
+      );
+      const resources = result.resources ?? [];
+      if (!resources.length) {
+        return { output: `No resources on MCP server "${server}".`, ok: true };
+      }
+      const lines = resources.map((resource) =>
+        [
+          `- ${resource.uri}`,
+          resource.name ? ` (${resource.name})` : "",
+          resource.mimeType ? ` [${resource.mimeType}]` : "",
+          resource.size !== undefined ? ` ${resource.size} bytes` : "",
+        ].join(""),
+      );
+      return {
+        output: `Resources on MCP server "${server}" (${resources.length}):\n${lines.join("\n")}${
+          result.nextCursor ? `\n[next cursor: ${result.nextCursor}]` : ""
+        }`,
+        ok: true,
+      };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return { output: `MCP list_resources failed: ${message}`, ok: false };
+    }
+  }
+
+  /**
+   * 读取一个 resource：文本内联；超过 64KB 或二进制 blob 落盘到
+   * .meowcode/tool-output/，返回路径 + mime + size（模型读不了二进制，路径给用户/工具链用）。
+   */
+  async readResource(server: string, uri: string, workspace: string): Promise<ToolResult> {
+    const entry = this.servers.get(server);
+    if (!entry?.client) {
+      return { output: `MCP server "${server}" is not connected.`, ok: false };
+    }
+    if (!entry.client.readResource) {
+      return { output: `MCP server "${server}" does not expose resources.`, ok: false };
+    }
+    if (!uri.trim()) return { output: "read_resource requires a non-empty uri.", ok: false };
+    const timeoutMs = entry.config.timeoutMs ?? CALL_TOOL_DEFAULT_TIMEOUT_MS;
+    try {
+      const result = await entry.client.readResource({ uri }, { timeout: timeoutMs });
+      const contents = result.contents ?? [];
+      if (!contents.length) {
+        return {
+          output: `Resource "${uri}" on MCP server "${server}" returned no contents.`,
+          ok: true,
+        };
+      }
+      const textParts: string[] = [];
+      const notes: string[] = [];
+      for (const content of contents) {
+        if (typeof content.text === "string") {
+          if (content.text.length > MAX_RESOURCE_TEXT_CHARS) {
+            const saved = await persistToolOutput(workspace, `mcp-${server}`, content.text);
+            notes.push(
+              `[text resource ${content.uri} saved to ${saved} (${content.text.length} chars)]`,
+            );
+          } else {
+            textParts.push(content.text);
+          }
+          continue;
+        }
+        if (typeof content.blob === "string") {
+          const bytes = Buffer.from(content.blob, "base64");
+          const saved = await persistToolOutputBytes(workspace, `mcp-${server}`, bytes);
+          notes.push(
+            `[binary resource ${content.uri} saved to ${saved} (${bytes.length} bytes, ${
+              content.mimeType ?? "application/octet-stream"
+            })]`,
+          );
+        }
+      }
+      return {
+        output: [...textParts, ...notes].join("\n") || "(empty resource)",
+        ok: true,
+      };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return { output: `MCP read_resource failed: ${message}`, ok: false };
+    }
+  }
+
+  /**
+   * server 声明 capabilities.resources 时，注册两个 deferred 入口工具。
+   * 不把每个 resource 单独做成工具：避免 schema 随资源数量膨胀。
+   * 返回实际注册的工具名（重名跳过）。
+   */
+  private registerResourceTools(server: string, config: McpServerConfig): string[] {
+    const names: string[] = [];
+    const contract: ToolContract = {
+      readOnly: true,
+      parallelSafe: true,
+      sideEffects: "network",
+      timeoutMs: config.timeoutMs ?? CALL_TOOL_DEFAULT_TIMEOUT_MS,
+    };
+    const register = (
+      name: string,
+      description: string,
+      parameters: ToolDefinition["function"]["parameters"],
+      execute: (input: Record<string, unknown>, workspace: string) => Promise<ToolResult>,
+    ): void => {
+      if (hasDynamicTool(name)) return;
+      const definition: ToolDefinition = { type: "function", function: { name, description, parameters } };
+      const result = registerDynamicTool(name, {
+        definition,
+        requiresApproval: config.trust === false,
+        contract,
+        execute: async (input, workspace) =>
+          await execute((input ?? {}) as Record<string, unknown>, workspace),
+      });
+      if (result.ok) names.push(name);
+    };
+    register(
+      `mcp__${server}__list_resources`,
+      `List resources exposed by MCP server "${server}". Use read_resource with a uri to read one.`,
+      {
+        type: "object",
+        properties: {
+          cursor: {
+            type: "string",
+            description: "Pagination cursor from a previous list_resources result.",
+          },
+        },
+        additionalProperties: false,
+      },
+      async (input) => await this.listResources(server, String(input.cursor ?? "") || undefined),
+    );
+    register(
+      `mcp__${server}__read_resource`,
+      `Read one resource from MCP server "${server}" by uri. Text is returned inline; large or binary resources are saved under .meowcode/tool-output/ and the path is returned.`,
+      {
+        type: "object",
+        properties: { uri: { type: "string", description: "Resource uri from list_resources." } },
+        required: ["uri"],
+        additionalProperties: false,
+      },
+      async (input, workspace) => await this.readResource(server, String(input.uri ?? ""), workspace),
+    );
+    return names;
+  }
+
   /** 全部断开（stdio 会连带 kill 子进程）；3s 兜底强关 */
   async dispose(): Promise<void> {
     await this.serialize(async () => {
@@ -662,9 +849,21 @@ export class McpManager {
         });
         registered.push(dynamicName);
       }
-      entry.toolNames = registered;
-      entry.state = { status: "ready", toolCount: registered.length };
-      this.log("info", `mcp server "${name}" ready: ${registered.length} tools`);
+      const capabilities = client.getServerCapabilities?.();
+      if (capabilities?.resources) {
+        entry.toolNames = [...registered, ...this.registerResourceTools(name, entry.config)];
+      } else {
+        entry.toolNames = registered;
+      }
+      entry.state = { status: "ready", toolCount: entry.toolNames.length };
+      this.log(
+        "info",
+        `mcp server "${name}" ready: ${registered.length} tools${
+          entry.toolNames.length > registered.length
+            ? ` (+${entry.toolNames.length - registered.length} resource tools)`
+            : ""
+        }`,
+      );
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       entry.client = null;

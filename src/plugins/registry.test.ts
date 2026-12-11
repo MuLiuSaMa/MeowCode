@@ -3,12 +3,12 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  executeTool,
   hasDynamicTool,
   isDynamicToolRequiringApproval,
   listDynamicToolDefinitions,
   promoteDynamicTool,
-} from "../agent/tools.js";
+  runRegisteredDynamicTool,
+} from "./dynamic-tools.js";
 import { PluginRegistry } from "./registry.js";
 import type { PluginManifest, PluginTool } from "./types.js";
 
@@ -59,8 +59,8 @@ describe("PluginRegistry.addTool", () => {
     registry.addTool("p1", makeTool("free_tool"));
     expect(isDynamicToolRequiringApproval("gate_tool")).toBe(true);
     expect(isDynamicToolRequiringApproval("free_tool")).toBe(false);
-    const result = await executeTool("free_tool", {}, "D:/tmp");
-    expect(result.ok).toBe(true);
+    const result = await runRegisteredDynamicTool("free_tool", {}, "D:/tmp", {});
+    expect(result?.ok).toBe(true);
     registry.unregisterAll();
   });
 });

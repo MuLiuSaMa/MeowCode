@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hasDynamicTool, isDynamicToolRequiringApproval, listDynamicToolDefinitions, promoteDynamicTool } from "../agent/tools.js";
+import { hasDynamicTool, isDynamicToolRequiringApproval, listDynamicToolDefinitions, promoteDynamicTool } from "./dynamic-tools.js";
 import {
   McpAuthRequiredError,
   McpManager,
@@ -563,5 +563,75 @@ describe("revoke（解除授权）", () => {
       if (previous === undefined) delete process.env.MEOWCODE_TEST_ARG;
       else process.env.MEOWCODE_TEST_ARG = previous;
     }
+  });
+});
+
+describe("MCP resources", () => {
+  it("声明 resources 的 server 注册 list/read 两个工具并可读取", async () => {
+    const { manager } = managerWith([
+      fakeClient({
+        getServerCapabilities: () => ({ resources: {} }),
+        listResources: async () => ({
+          resources: [
+            {
+              uri: "file:///readme.md",
+              name: "README",
+              mimeType: "text/markdown",
+              size: 12,
+            },
+          ],
+        }),
+        readResource: async ({ uri }) => ({
+          contents: [{ uri, mimeType: "text/markdown", text: "hello" }],
+        }),
+      }),
+    ]);
+    await manager.start({ demo: { url: "http://localhost:9" } });
+    expect(hasDynamicTool("mcp__demo__list_resources")).toBe(true);
+    expect(hasDynamicTool("mcp__demo__read_resource")).toBe(true);
+    expect(manager.statuses().demo).toMatchObject({ status: "ready", toolCount: 4 });
+
+    const listed = await manager.listResources("demo");
+    expect(listed).toMatchObject({ ok: true });
+    expect(listed.output).toContain("file:///readme.md");
+    const read = await manager.readResource("demo", "file:///readme.md", await makeTempRoot());
+    expect(read).toMatchObject({ ok: true, output: "hello" });
+
+    await manager.dispose();
+    expect(hasDynamicTool("mcp__demo__list_resources")).toBe(false);
+    expect(hasDynamicTool("mcp__demo__read_resource")).toBe(false);
+  });
+
+  it("未声明 resources 的 server 不注册资源工具", async () => {
+    const { manager } = managerWith([fakeClient()]);
+    await manager.start({ demo: { url: "http://localhost:9" } });
+    expect(hasDynamicTool("mcp__demo__list_resources")).toBe(false);
+    expect(hasDynamicTool("mcp__demo__read_resource")).toBe(false);
+    expect(await manager.listResources("demo")).toMatchObject({ ok: false });
+    await manager.dispose();
+  });
+
+  it("二进制 blob 落盘并返回路径、mime 与大小", async () => {
+    const { manager } = managerWith([
+      fakeClient({
+        getServerCapabilities: () => ({ resources: {} }),
+        readResource: async () => ({
+          contents: [
+            {
+              uri: "file:///bin.dat",
+              mimeType: "application/octet-stream",
+              blob: Buffer.from("hi").toString("base64"),
+            },
+          ],
+        }),
+      }),
+    ]);
+    await manager.start({ demo: { url: "http://localhost:9" } });
+    const read = await manager.readResource("demo", "file:///bin.dat", await makeTempRoot());
+    expect(read.ok).toBe(true);
+    expect(read.output).toContain("binary resource");
+    expect(read.output).toContain("2 bytes");
+    expect(read.output).toContain(".meowcode/tool-output/");
+    await manager.dispose();
   });
 });

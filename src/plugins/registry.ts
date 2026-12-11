@@ -2,7 +2,7 @@ import {
   registerDynamicTool,
   unregisterDynamicTool,
   type ToolRunOptions,
-} from "../agent/tools.js";
+} from "./dynamic-tools.js";
 import type { ToolDefinition, ToolResult } from "../agent/types.js";
 import { createPluginStorage } from "./storage.js";
 import type {

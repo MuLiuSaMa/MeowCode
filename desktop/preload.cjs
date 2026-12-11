@@ -1,14 +1,20 @@
 const { contextBridge, ipcRenderer, webUtils } = require("electron");
 
 // 会话图片资产基址：只缓存成功值；server 未就绪时返回 null，下次调用会重取
-// （窗口加载早于 agent server fork，一次性 invoke 会把 null 固化成永久失败）
+// （窗口加载早于 agent server fork，一次性 invoke 会把 null 固化成永久失败）。
+// 旁路重启会换端口，所以成功值只缓存 5 秒，之后重新取一次。
+const ASSET_BASE_TTL_MS = 5_000;
 let assetBase = null;
+let assetBaseAt = 0;
 async function resolveAssetBase() {
-  if (assetBase) return assetBase;
+  if (assetBase && Date.now() - assetBaseAt < ASSET_BASE_TTL_MS) return assetBase;
   try {
     const base = await ipcRenderer.invoke("meow:asset-base");
     // null 不缓存：server 起来后要能拿到
-    if (base) assetBase = base;
+    if (base) {
+      assetBase = base;
+      assetBaseAt = Date.now();
+    }
   } catch {
     // 主进程未就绪，下次再取
   }
@@ -45,21 +51,32 @@ contextBridge.exposeInMainWorld("meow", {
   /** 会话落盘图片的绝对 URL（带 query token）；server 未就绪时返回 null */
   assetUrl: (file) => {
     if (!assetBase || !file) return null;
-    return `${assetBase.serverUrl}/session/asset?file=${encodeURIComponent(file)}&token=${encodeURIComponent(assetBase.token)}`;
+    return `${assetBase.assetServerUrl}/session/asset?file=${encodeURIComponent(file)}&token=${encodeURIComponent(assetBase.token)}`;
   },
+  /**
+   * 工作区视频的流式 URL（带 query token + Range 支持，供 <video> 直接起播/拖进度）。
+   * 必须同步返回：时间线重建在同步 map 里用它；server 未就绪时返回 null。
+   */
+  videoUrl: (relativePath, sessionId) => {
+    if (!assetBase || !relativePath) return null;
+    const session = sessionId ? `&sessionId=${encodeURIComponent(sessionId)}` : "";
+    return `${assetBase.assetServerUrl}/workspace/stream?path=${encodeURIComponent(relativePath)}&token=${encodeURIComponent(assetBase.token)}${session}`;
+  },
+  /** server 基址就绪（含 token）；历史回放时同步取不到 videoUrl 的条目用它补算 */
+  assetBaseReady: () => resolveAssetBase(),
   /** 插件自带面板的 URL（带 query token：iframe 带不了 Authorization 头）；server 未就绪返回 null（可重试） */
   pluginUiUrl: async (pluginId, entry = "index.html") => {
     if (!pluginId) return null;
     const base = await resolveAssetBase();
     if (!base) return null;
-    return `${base.serverUrl}/plugin-ui/${encodeURIComponent(pluginId)}/${encodeURIComponent(entry)}?token=${encodeURIComponent(base.token)}`;
+    return `${base.assetServerUrl ?? base.serverUrl}/plugin-ui/${encodeURIComponent(pluginId)}/${encodeURIComponent(entry)}?token=${encodeURIComponent(base.token)}`;
   },
   /** 插件槽位脚本的 URL（与面板同一个 `/plugin-ui` 资源通道，带 query token） */
   pluginClientUrl: async (pluginId, entry = "client.js") => {
     if (!pluginId) return null;
     const base = await resolveAssetBase();
     if (!base) return null;
-    return `${base.serverUrl}/plugin-ui/${encodeURIComponent(pluginId)}/${encodeURIComponent(entry)}?token=${encodeURIComponent(base.token)}`;
+    return `${base.assetServerUrl ?? base.serverUrl}/plugin-ui/${encodeURIComponent(pluginId)}/${encodeURIComponent(entry)}?token=${encodeURIComponent(base.token)}`;
   },
   /** 窗口是否启用了系统亚克力背板（渲染层据此把 body/root 画成透明） */
   acrylic: process.argv.includes("--meow-backdrop=acrylic"),
@@ -182,23 +199,6 @@ contextBridge.exposeInMainWorld("meow", {
     return () => ipcRenderer.removeListener("meow:preferences-changed", wrapped);
   },
 
-  // ---- AI 悬浮岛 ----
-  /** 上报岛体交互矩形（视口坐标，展开=面板/折叠=胶囊）；主进程轮询光标据此切换穿透 */
-  setIslandRect: (rect) => ipcRenderer.invoke("meow:island-rect", rect),
-  /** 主进程光标进出岛体的判定结果（穿透已同步切换）：false = 光标已离开岛体 */
-  onIslandCursor: (listener) => {
-    const wrapped = (_event, payload) => listener(payload);
-    ipcRenderer.on("meow:island-cursor", wrapped);
-    return () => ipcRenderer.removeListener("meow:island-cursor", wrapped);
-  },
-  /** 岛内发出的 prompt 回报主进程广播（主窗口当前会话命中时补用户气泡） */
-  notifyIslandPrompt: (payload) => ipcRenderer.invoke("meow:island-notify-prompt", payload),
-  /** 悬浮岛发出 prompt 的广播（仅主窗口消费） */
-  onIslandPromptSent: (listener) => {
-    const wrapped = (_event, payload) => listener(payload);
-    ipcRenderer.on("meow:island-prompt-sent", wrapped);
-    return () => ipcRenderer.removeListener("meow:island-prompt-sent", wrapped);
-  },
   /** 通知里回复投递失败：把草稿还原进输入框并提示原因 */
   onNotificationReplyFailed: (listener) => {
     const wrapped = (_event, payload) => listener(payload);
@@ -331,6 +331,8 @@ contextBridge.exposeInMainWorld("meow", {
   },
 
   // ---- 终端（右侧面板终端页签）----
+  /** 原生窗口标题跟随当前会话：任务栏 / Alt-Tab 里能认出是哪个对话 */
+  setWindowTitle: (title) => ipcRenderer.send("meow:set-window-title", title),
   termCreate: (options) => ipcRenderer.invoke("meow:term-create", options),
   termWrite: (id, data) => ipcRenderer.invoke("meow:term-write", id, data),
   termResize: (id, cols, rows) => ipcRenderer.invoke("meow:term-resize", id, cols, rows),

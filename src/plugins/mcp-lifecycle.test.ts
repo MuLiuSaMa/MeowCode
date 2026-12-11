@@ -5,7 +5,7 @@ import {
   listDynamicToolDefinitions,
   promoteDynamicTool,
   unregisterDynamicTool,
-} from "../agent/tools.js";
+} from "./dynamic-tools.js";
 import { McpManager, type McpClientLike, type McpClientFactory } from "./mcp.js";
 
 /**

@@ -121,6 +121,8 @@ export type MeowEvent = AgentEventMeta &
       spilled?: string;
       /** 工具返回的图片（截图类）：UI 工具行展开可见，模型侧走 tool 消息 */
       images?: ToolImage[];
+      /** 工具返回的视频引用（show_video）：UI 工具行内联播放，模型侧看不到画面 */
+      videos?: ToolVideoRef[];
     }
   | { type: "tool_finished"; sessionId: string; callId: string; ok: boolean }
   | {
@@ -629,6 +631,11 @@ export type ChatMessage =
        * user 消息，见 toResponsesInput / toAnthropicMessages。
        */
       documents?: ToolDocument[];
+      /**
+       * 工具结果附带的视频引用（show_video）：只有路径，随消息落盘供回放内联播放；
+       * 序列化层显式构造请求对象，不会发给服务商。
+       */
+      videos?: ToolVideoRef[];
     }
   | {
       /**
@@ -713,6 +720,19 @@ export type TokenUsage = {
 export type ToolImage = {
   data: string;
   mimeType: string;
+};
+
+/**
+ * 工具结果附带的视频引用：只有路径，不带字节（base64 会把会话文件撑爆）。
+ * 落盘的是路径本身（几十字节），画面由前端按路径走流式路由现取。
+ */
+export type ToolVideoRef = {
+  /** 相对会话 cwd 的 posix 路径（反斜杠已归一） */
+  path: string;
+  mimeType: string;
+  /** 展示名（文件名） */
+  name: string;
+  sizeBytes: number;
 };
 
 /**
@@ -970,7 +990,13 @@ export type PendingApproval = {
   sandboxEscape?: { command: string; detail: string };
 };
 
-import type { SandboxDenial } from "./sandbox/types.js";
+/** 沙箱写拒绝证据（只用于 run_command 的出沙箱重试判定，不进模型可见输出）。 */
+type SandboxDenial = {
+  kind: "write_denied" | "delete_denied" | "unknown_denied";
+  evidence: string;
+  exitCode: number | null;
+  writableRoots: string[];
+};
 
 export type ToolResult = {
   output: string;
@@ -978,6 +1004,8 @@ export type ToolResult = {
   images?: ToolImage[];
   /** 文档块（扫描版 PDF 回退），与 images 同样只在当轮内存里 */
   documents?: ToolDocument[];
+  /** 视频引用（show_video）：只有路径，随消息落盘，前端按路径流式取画面 */
+  videos?: ToolVideoRef[];
   /** 内容被省略（已落盘或明确提示），UI 用它显示截断标记。 */
   truncated?: boolean;
   /** 完整内容已落盘的相对路径；UI 用「已落盘」区分于「已截断」。 */
@@ -1236,7 +1264,8 @@ export type SessionEntry =
         | "permission_request_hook"
         | "sandbox_escape"
         | "sandbox_denied"
-        | "rule";
+        | "rule"
+        | "policy";
       turnId?: string;
     }
   | {
@@ -1403,6 +1432,8 @@ export type SessionEntry =
       durationMs?: number;
       error?: string;
       usage?: UsageSummary;
+      /** task mode=stop 的墓碑：有值表示不可再 resume */
+      stoppedAt?: string;
     }
   | {
       /** 治理 run 准入（admit 工具成功）；审计用，不参与消息重放 */
@@ -1467,6 +1498,8 @@ export type SubagentSummary = {
   durationMs?: number;
   error?: string;
   usage?: UsageSummary;
+  /** task mode=stop 的墓碑：有值表示不可再 resume */
+  stoppedAt?: string;
 };
 
 export type PlanEntry = Extract<SessionEntry, { type: "plan" }>;

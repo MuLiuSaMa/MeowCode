@@ -15,7 +15,7 @@ const {
   session,
   shell,
 } = require("electron");
-const { registerTerminalIpc } = require("./terminals.cjs");
+const { registerTerminalIpc, setBotContributor } = require("./terminals.cjs");
 const { createJobHost } = require("./job-host.cjs");
 const { createBrowserHostController } = require("./browser-host.cjs");
 const { createComputerHostController } = require("./computer-host.cjs");
@@ -77,6 +77,14 @@ const {
 } = require("./data-location.cjs");
 const { createEventBatcher } = require("./event-batcher.cjs");
 const { createPerfMonitor } = require("./perf-monitor.cjs");
+const {
+  createRustSidecar,
+  routeRequest,
+  eventStreamBase,
+  sidecarFailureBody,
+  sidecarPrimaryEnabled,
+  sidecarPrimaryMode,
+} = require("./rust-sidecar.cjs");
 const {
   DEFAULT_CLIENT_ID: GITHUB_OAUTH_CLIENT_ID,
   startDeviceFlow: startGithubDeviceFlow,
@@ -325,11 +333,6 @@ const ACRYLIC_BACKDROP =
   process.platform === "win32" && Number(os.release().split(".")[2] ?? 0) >= 22000;
 
 let mainWindow = null;
-/** AI 悬浮岛窗口：屏幕顶部居中的透明置顶胶囊，显示所有运行中会话的状态 */
-let islandWindow = null;
-/** 悬浮岛窗口尺寸：需容纳展开态迷你聊天窗 ~460×640 + 边距 */
-const ISLAND_WINDOW_WIDTH = 480;
-const ISLAND_WINDOW_HEIGHT = 680;
 /** 内嵌浏览器的 agent 控制桥：随窗口起停，agent server 通过 env 拿到地址与 token */
 const browserHost = createBrowserHostController({
   /** 页面预览的根目录：agent 传相对路径，预览按当前工作区解析 */
@@ -356,9 +359,35 @@ let eventController = null;
 let eventLoopActive = false;
 /** SSE 已处理到的序号：重连时通过 Last-Event-ID 让服务端补发漏掉的事件 */
 let lastEventId = 0;
+/** 主路模式下 Node 侧事件的中继：渲染层连 Rust，Node 插件宿主的帧要灌进 Rust `/event` */
+let nodeRelayController = null;
+let nodeRelayLastId = 0;
 let settingsDir = null;
 /** 性能采样器（见 perf-monitor.cjs）：app ready 后创建，before-quit 时落盘退出 */
 let perfMonitor = null;
+/**
+ * Rust 旁路（阶段 1）：只接管路由表里的只读路由，其余请求仍走 Node 服务端。
+ * 默认开启：按「MEOWCODE_RUST_SERVER > 打包内 > 开发态构建产物」找可执行文件，
+ * 找不到或起不来就回落到 Node；`MEOWCODE_RUST_SERVER=off` 可强制关闭。
+ */
+const rustSidecar = createRustSidecar();
+/**
+ * Rust 写完盘后发来的失效钩子帧（`meowcode-rs/meow-server/src/hooks.rs`）：原样转给 Node
+ * 服务端，由它调 `invalidateInstructions()` / `refreshHarness()` / 重载插件。
+ * 合并语义全部留在 Rust，这里只转发。
+ *
+ * `serverProcess` 可能还没起来（旁路先于 Node 拉起），所以每次都现看通道是否还连着；
+ * 丢了只当没发生——写操作在 Rust 那边已经成功，失效是幂等的，下一轮读指令自然会重读。
+ */
+rustSidecar.setHookSink((frame) => {
+  try {
+    if (serverProcess?.connected) serverProcess.send(frame);
+  } catch {
+    // 通道已关 / Node 已退出
+  }
+});
+/** 可路由的请求等旁路就绪的上限：它通常 20–40ms 就绪，超过这个时间就当它起不来。 */
+const SIDECAR_WAIT_MS = 300;
 let settingsPath = null;
 let sessionsDir = null;
 let windowStatePath = null;
@@ -815,8 +844,6 @@ function defaultSettings() {
     selfLearning: false,
     // 辅助任务模型（标题/记忆/学习/压缩/建议等）：providerId 或 null = 跟随主模型
     auxProviderId: null,
-    // 悬浮岛模型（从悬浮岛发送时切到的模型）：providerId 或 null = 跟随会话当前模型
-    islandProviderId: null,
     // 供应商故障转移：默认关闭，开启后超时/限流/5xx 时本回合自动切备用服务商
     providerFallback: false,
     // 命令沙箱（Windows 受限令牌 + ACL）：默认关闭，设置页显式开启
@@ -824,6 +851,8 @@ function defaultSettings() {
     // 网络代理：direct = 直连（默认，与加代理之前行为一致）
     proxyMode: "direct",
     proxyUrl: "",
+    // 机器人贡献者：默认关闭，开启后提交记到 MeowCode-Bot 名下
+    botContributor: false,
     onboardingCompleted: false,
     archivedSessions: [],
     projectNames: {},
@@ -911,7 +940,7 @@ function normalizeGithubAuth(raw) {
 function migrateSettings(raw) {
   const base = defaultSettings();
   const parsed = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-  return {
+  const migrated = {
     ...base,
     ...parsed,
     schemaVersion: 2,
@@ -945,11 +974,6 @@ function migrateSettings(raw) {
     // 辅助任务模型：null = 跟随主模型
     auxProviderId:
       typeof parsed.auxProviderId === "string" && parsed.auxProviderId ? parsed.auxProviderId : null,
-    // 悬浮岛模型：null = 跟随会话当前模型
-    islandProviderId:
-      typeof parsed.islandProviderId === "string" && parsed.islandProviderId
-        ? parsed.islandProviderId
-        : null,
     // 供应商故障转移：缺字段的老用户补 false（新功能，默认关闭）
     providerFallback: parsed.providerFallback === true,
     // 网络代理：缺字段的老用户补直连（保持原有网络行为）
@@ -983,6 +1007,37 @@ function migrateSettings(raw) {
     },
     sandbox: normalizeSandbox(parsed.sandbox),
   };
+  // AI 悬浮岛已移除：老用户 settings.json 里残留的字段不再带进内存模型。
+  // 落盘清理见 purgeRemovedSettingsFields()。
+  delete migrated.floatingIsland;
+  delete migrated.islandProviderId;
+  return migrated;
+}
+
+/**
+ * 一次性落盘清理：把已移除功能在老用户 settings.json 里留下的字段删掉。
+ *
+ * migrateSettings 只在内存里丢弃，不落盘的话字段会一直留在文件里。
+ * 这里直接改原始 JSON（不走 writeSettings），只删这两个键，不动其它字段。
+ */
+function purgeRemovedSettingsFields() {
+  try {
+    if (!fs.existsSync(settingsPath)) return;
+    const raw = readJsonWithBackup(settingsPath, () => null);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return;
+    if (!("floatingIsland" in raw) && !("islandProviderId" in raw)) return;
+    const next = { ...raw };
+    delete next.floatingIsland;
+    delete next.islandProviderId;
+    writeJsonAtomic(settingsPath, next);
+    // 让下一次 readSettings 重新读盘
+    settingsCache = null;
+  } catch (error) {
+    console.warn(
+      "[MeowCode] Failed to purge removed settings fields:",
+      error instanceof Error ? error.message : String(error),
+    );
+  }
 }
 
 /**
@@ -1200,13 +1255,10 @@ function publicSettings(settings) {
       typeof settings.auxProviderId === "string" && settings.auxProviderId
         ? settings.auxProviderId
         : null,
-    /** 悬浮岛模型：null = 跟随会话当前模型 */
-    islandProviderId:
-      typeof settings.islandProviderId === "string" && settings.islandProviderId
-        ? settings.islandProviderId
-        : null,
     /** 供应商故障转移：默认关（开 = 临时故障时本回合切备用服务商） */
     providerFallback: settings.providerFallback === true,
+    /** 机器人贡献者：默认关（开 = MeowCode 里的 git 提交记到 MeowCode-Bot 名下） */
+    botContributor: settings.botContributor === true,
     /** 网络代理：direct / system / manual */
     proxyMode: PROXY_MODES.includes(settings.proxyMode) ? settings.proxyMode : "direct",
     proxyUrl: typeof settings.proxyUrl === "string" ? settings.proxyUrl : "",
@@ -1227,7 +1279,6 @@ function publicSettings(settings) {
     showViewTabs: typeof settings.showViewTabs === "boolean" ? settings.showViewTabs : true,
     // 跳转条随声音律动：默认关闭
     navAudioPulse: typeof settings.navAudioPulse === "boolean" ? settings.navAudioPulse : false,
-    floatingIsland: typeof settings.floatingIsland === "boolean" ? settings.floatingIsland : false,
     nextPromptSuggestions:
       typeof settings.nextPromptSuggestions === "boolean" ? settings.nextPromptSuggestions : false,
     webSearchProvider: ["auto", "provider-native", "deepseek-search-api", "off"].includes(
@@ -1310,9 +1361,22 @@ function devRepoRoot() {
 }
 
 function serverScriptPath() {
+  // Node 只剩薄插件宿主（完整服务端已删，Rust 是唯一 API 服务端）
   const root = devRepoRoot();
-  if (root) return path.join(root, "dist", "server", "server.js");
-  return path.join(process.resourcesPath, "agent-server", "dist", "server", "server.js");
+  if (root) return path.join(root, "dist", "plugin-host", "main.js");
+  return path.join(process.resourcesPath, "agent-server", "dist", "plugin-host", "main.js");
+}
+
+/**
+ * 内置插件根：与 Node 的 `builtinPluginsDir()` 同源（`<agent-server>/dist/plugins/builtin`，
+ * dev 是仓库的 `dist/plugins/builtin`）。旁路进程没有 Node 的 dist 基点，靠这个变量才能扫到
+ * 同一批内置插件——`GET /plugins` 的接管前置。
+ */
+function builtinPluginsDir() {
+  const root = devRepoRoot();
+  return root
+    ? path.join(root, "dist", "plugins", "builtin")
+    : path.join(process.resourcesPath, "agent-server", "dist", "plugins", "builtin");
 }
 
 /** 插件市场 bundles：dev=仓库 resources/marketplace；打包=extraResources/marketplace */
@@ -1693,6 +1757,70 @@ function magpieServerPrefs(providerPrefs) {
   return out;
 }
 
+/**
+ * 机器人贡献者的 git 钩子目录。
+ *
+ * git 没有给 co-author 用的环境变量，只能用 prepare-commit-msg 追加 `Co-authored-by:` 行。
+ * 钩子不写进用户仓库，而是放在 userData 下，由 MeowCode 用 env 注入 core.hooksPath。
+ * 其余钩子名都是转发器：core.hooksPath 被占用后，仓库自己的钩子要靠它们继续跑。
+ */
+const BOT_COAUTHOR = "Co-authored-by: meowcode-bot[bot] <365041449+meowcode-bot[bot]@users.noreply.github.com>";
+const GIT_HOOK_NAMES = [
+  "applypatch-msg",
+  "pre-applypatch",
+  "post-applypatch",
+  "pre-commit",
+  "prepare-commit-msg",
+  "commit-msg",
+  "post-commit",
+  "pre-rebase",
+  "post-checkout",
+  "post-merge",
+  "pre-push",
+  "post-rewrite",
+];
+
+function gitHooksDir() {
+  return path.join(app.getPath("userData"), "git-hooks");
+}
+
+function ensureGitHooks() {
+  const dir = gitHooksDir();
+  fs.mkdirSync(dir, { recursive: true });
+  const forward = (name) =>
+    [
+      "#!/bin/sh",
+      "# MeowCode 转发器：core.hooksPath 被占用时，把钩子交回仓库自己的实现",
+      `target="$(git rev-parse --git-dir 2>/dev/null)/hooks/${name}"`,
+      'if [ -x "$target" ]; then exec "$target" "$@"; fi',
+      "exit 0",
+      "",
+    ].join("\n");
+  const prepare = [
+    "#!/bin/sh",
+    "# MeowCode：提交信息追加 Co-authored-by（作者与提交者仍是用户自己）",
+    'msg="$1"',
+    'if [ -n "$msg" ] && [ -f "$msg" ]; then',
+    `  if ! grep -q '^Co-authored-by: meowcode-bot\\[bot\\] ' "$msg" 2>/dev/null; then`,
+    '    if [ -n "$(tail -c 1 "$msg")" ]; then printf "\\n" >> "$msg"; fi',
+    `    printf "\\n${BOT_COAUTHOR}\\n" >> "$msg"`,
+    "  fi",
+    "fi",
+    'target="$(git rev-parse --git-dir 2>/dev/null)/hooks/prepare-commit-msg"',
+    'if [ -x "$target" ]; then exec "$target" "$@"; fi',
+    "exit 0",
+    "",
+  ].join("\n");
+  for (const name of GIT_HOOK_NAMES) {
+    const file = path.join(dir, name);
+    const content = name === "prepare-commit-msg" ? prepare : forward(name);
+    if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== content) {
+      fs.writeFileSync(file, content, { mode: 0o755 });
+    }
+  }
+  return dir;
+}
+
 function buildServerEnv(settings) {
   // magpie 的模型走文件（MEOWCODE_MAGPIE_FILE）：上百个模型塞进 env 会撞上
   // Windows 环境块 32767 字符的上限，直接让 server 起不来。
@@ -1758,11 +1886,12 @@ function buildServerEnv(settings) {
     // 辅助任务模型：server 只认 env，运行中切换走 /config/aux-model（空 = 跟随主模型）
     MEOWCODE_AUX_PROVIDER_ID:
       typeof settings.auxProviderId === "string" ? settings.auxProviderId : "",
-    // 悬浮岛模型：server 只认 env，运行中切换走 /config/island-model（空 = 跟随会话当前模型）
-    MEOWCODE_ISLAND_PROVIDER_ID:
-      typeof settings.islandProviderId === "string" ? settings.islandProviderId : "",
     // 供应商故障转移：server 只认 env，运行中切换走 /config/provider-fallback（默认关）
     MEOWCODE_PROVIDER_FALLBACK: settings.providerFallback === true ? "1" : "0",
+    // 机器人贡献者：同上，运行中切换走 /config/bot-contributor（默认关）
+    MEOWCODE_BOT_CONTRIBUTOR: settings.botContributor === true ? "1" : "0",
+    // 钩子目录由主进程写好，server 只管指过去
+    MEOWCODE_GIT_HOOKS_DIR: settings.botContributor === true ? ensureGitHooks() : "",
     // 网络代理：system 模式在启动时把系统代理解析成具体地址传给 server
     // （agent 侧再退到 HTTPS_PROXY/HTTP_PROXY 兜底）；运行中切换走 /config/proxy
     MEOWCODE_PROXY_MODE: PROXY_MODES.includes(settings.proxyMode) ? settings.proxyMode : "direct",
@@ -1799,6 +1928,7 @@ function buildServerEnv(settings) {
     MEOWCODE_SERVER_TOKEN: serverToken,
     // 插件市场 bundles 根（未设置=市场功能为空）
     MEOWCODE_MARKETPLACE_DIR: marketplaceDir(),
+    MEOWCODE_BUILTIN_PLUGINS_DIR: builtinPluginsDir(),
     MEOWCODE_RIPGREP_PATH: ripgrepPath,
     ...(browserHost.baseUrl
       ? {
@@ -1868,7 +1998,7 @@ function saveGithubToken(token) {
 async function updateServerMcpCredentials(env) {
   if (!serverUrl) return false;
   try {
-    const response = await fetch(`${serverUrl}/plugins/mcp-credentials`, {
+    const response = await agentRequest("/plugins/mcp-credentials", {
       method: "POST",
       headers: {
         authorization: `Bearer ${serverToken}`,
@@ -2276,6 +2406,10 @@ async function bootServerOnce() {
     );
   }
   const settings = ensureDefaultWorkspace();
+  setBotContributor(
+    settings.botContributor === true,
+    settings.botContributor === true ? ensureGitHooks() : "",
+  );
   await stopServer();
   const script = serverScriptPath();
   if (!fs.existsSync(script)) {
@@ -2283,12 +2417,19 @@ async function bootServerOnce() {
   }
   // 后台任务控制面必须在 fork 前就绪：agent 通过 env 拿到 baseUrl/token
   await jobHost.start().catch(() => undefined);
+  // Node 服务端与 Rust 旁路共用同一份环境：会话目录、令牌完全一致
+  const serverEnv = buildServerEnv(settings);
+  // 两个进程的 cwd 也必须一致：相对路径（`manual/import` 的 path、`MEOWCODE_WORKSPACE`
+  // 缺省时的 process.cwd()）两边解析到同一个目录。打包后 app.getAppPath() 是 app.asar
+  // 文件路径，不能当 cwd（spawn 会 ENOENT）。
+  const serverCwd = devRepoRoot() ?? process.resourcesPath;
   const spawn = () =>
     new Promise((resolve, reject) => {
+      // fork → ready 的墙钟时间：agent server 冷启动成本，记进 perf 日志的 server-ready 行
+      const forkedAt = Date.now();
       const child = fork(script, [], {
-        // 打包后 app.getAppPath() 是 app.asar 文件路径，不能当 cwd（spawn 会 ENOENT）
-        cwd: devRepoRoot() ?? process.resourcesPath,
-        env: buildServerEnv(settings),
+        cwd: serverCwd,
+        env: serverEnv,
         stdio: ["ignore", "pipe", "pipe", "ipc"],
         serialization: "advanced",
       });
@@ -2299,6 +2440,9 @@ async function bootServerOnce() {
       child.on("message", (message) => {
         if (message?.type === "ready" && message.url) {
           serverUrl = message.url;
+          // Rust 主路把插件代码命令 / 动态工具 / 插件注册表转发到这台薄 Node 宿主
+          rustSidecar.setPeer(serverUrl);
+          perfMonitor?.note("server-ready", { ms: Date.now() - forkedAt, pid: child.pid });
           for (const waiter of serverReadyWaiters) waiter(serverUrl);
           serverReadyWaiters.clear();
           if (!settled) {
@@ -2314,6 +2458,8 @@ async function bootServerOnce() {
         if (serverProcess === child) {
           serverProcess = null;
           serverUrl = null;
+          // Node 走了：Rust 回落本地静态兜底，直到下一次 ready 重新注入
+          rustSidecar.setPeer(null);
         }
         if (!settled) {
           settled = true;
@@ -2322,21 +2468,34 @@ async function bootServerOnce() {
       });
     });
 
-  try {
+  // Rust 旁路与 Node 服务端同生命周期、同环境；起不来也只是回落到 Node。
+  // 旁路要先并行拉起：它 20–40ms 就绪，而 Node 要 700ms 以上；等 Node 就绪再拉的话，
+  // 首屏那段时间的只读请求全落在 Node 上，冷启动收益等于白丢。
+  const startWithSidecar = async () => {
+    void rustSidecar.start(serverEnv, { cwd: serverCwd }).catch(() => undefined);
     return await spawn();
+  };
+
+  try {
+    return await startWithSidecar();
   } catch (error) {
     // 子进程「干净退出（0）且从未 ready」几乎只可能是被 shutdown 打断（重启/退出竞态），
     // 而不是崩溃。自动重试一次；真正的崩溃会带非 0 退出码，照常抛出。
     if (error instanceof Error && /exited before becoming ready \(0\)/.test(error.message)) {
       console.warn("[MeowCode] Agent server exited cleanly before ready; retrying once.");
       await stopServer();
-      return await spawn();
+      return await startWithSidecar();
     }
     throw error;
   }
 }
 
 async function stopServer() {
+  stopNodeEventRelay();
+  // 先摘掉 peer：Node 退出时 `serverProcess === child` 的判定可能已失效，不能只靠 exit 回调
+  rustSidecar.setPeer(null);
+  // 旁路与 Node 服务端一起停：下次启动会拿到同一份新环境
+  await rustSidecar.stop();
   if (eventController) {
     eventController.abort();
     eventController = null;
@@ -2370,9 +2529,122 @@ async function stopServer() {
   });
 }
 
+/**
+ * 向 agent server 要一份内存/CPU 快照（perf-monitor 每 10s 调一次）。
+ * 子进程是 fork 出来的 Node 进程，不在 app.getAppMetrics() 里，只能它自己量自己回传。
+ * 没在跑、通道断了或 3 秒没回，都按「这一拍没有」处理。
+ */
+function requestAgentPerf() {
+  const child = serverProcess;
+  if (!child || !child.connected) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    let settled = false;
+    let timer = null;
+    const onMessage = (message) => {
+      if (message?.type === "perf") finish(message);
+    };
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      child.off("message", onMessage);
+      resolve(value);
+    };
+    timer = setTimeout(() => finish(null), 3000);
+    child.on("message", onMessage);
+    try {
+      child.send({ type: "perf" }, (error) => {
+        if (error) finish(null);
+      });
+    } catch {
+      finish(null);
+    }
+  });
+}
+
 function broadcast(event, payload) {
   for (const window of BrowserWindow.getAllWindows()) {
     window.webContents.send(event, payload);
+  }
+}
+
+/**
+ * 主进程自己的 agent 请求：按与渲染层相同的路由表决定发给 Rust 还是薄 Node 宿主。
+ * strict 下 Node 只服务插件宿主端点，`/sessions` 之类的业务路由必须落到 Rust。
+ */
+async function agentRequest(pathname, init = {}) {
+  const route = await routeRequest({
+    requestPath: pathname,
+    init,
+    sidecar: rustSidecar,
+    env: process.env,
+    waitMs: SIDECAR_WAIT_MS,
+    nodeBase: () => Promise.resolve(serverUrl),
+  });
+  if (route.unavailable) {
+    throw new Error(`Agent server unavailable (${route.unavailable.error.reason}).`);
+  }
+  return fetch(`${route.base}${pathname}`, init);
+}
+
+function stopNodeEventRelay() {
+  nodeRelayController?.abort();
+  nodeRelayController = null;
+  nodeRelayLastId = 0;
+}
+
+/**
+ * 主路模式：把 Node 的 `/event` 帧转进 Rust 的 `/event`。
+ *
+ * 渲染层只订阅 Rust；Node 现在只剩「薄插件宿主」角色，但它广播的 `plugins_changed`、
+ * 插件启停等帧仍是界面要用的。这里只做单向中继，Rust 自己发出的帧不会回流。
+ */
+async function startNodeEventRelay() {
+  if (nodeRelayController || !serverUrl) return;
+  const controller = new AbortController();
+  nodeRelayController = controller;
+  while (nodeRelayController === controller && serverUrl) {
+    try {
+      const response = await fetch(`${serverUrl}/event`, {
+        signal: controller.signal,
+        headers: {
+          accept: "text/event-stream",
+          authorization: `Bearer ${serverToken}`,
+          ...(nodeRelayLastId > 0 ? { "last-event-id": String(nodeRelayLastId) } : {}),
+        },
+      });
+      if (!response.ok || !response.body) {
+        throw new Error(`Node event relay failed: ${response.status}`);
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      while (nodeRelayController === controller) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        buffer += decoder.decode(chunk.value, { stream: true });
+        const lines = buffer.split(/\r?\n/);
+        buffer = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.startsWith("data:")) continue;
+          let payload;
+          try {
+            payload = JSON.parse(line.slice(5).trim());
+          } catch {
+            continue;
+          }
+          if (Number.isInteger(payload?.seq)) {
+            nodeRelayLastId = Math.max(nodeRelayLastId, payload.seq);
+          }
+          rustSidecar.emit(payload);
+        }
+      }
+    } catch (error) {
+      if (error.name === "AbortError" || controller.signal.aborted) break;
+    }
+    if (nodeRelayController === controller) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
   }
 }
 
@@ -2382,7 +2654,27 @@ async function startEventStream() {
   while (eventLoopActive && serverUrl) {
     eventController = new AbortController();
     try {
-      const response = await fetch(`${serverUrl}/event`, {
+      // 事件流与回合必须在同一个进程：主路模式下连旁路的 /event，关闭时连 Node（`serverUrl`，
+      // 与接入判定点之前一致）。主路模式下旁路没就绪不回落 Node——和 meow:request 的 502 同口径，
+      // 抛给下面的 catch 记一条诊断后按原有节奏重试。
+      const route = await eventStreamBase({
+        sidecar: rustSidecar,
+        env: process.env,
+        waitMs: SIDECAR_WAIT_MS,
+        nodeBase: () => Promise.resolve(serverUrl),
+      });
+      if (route.unavailable) {
+        throw new Error(
+          `Event stream unavailable: rust sidecar is primary but ${route.unavailable.error.reason}.`,
+        );
+      }
+      // 主路下渲染层连 Rust：Node 插件宿主的帧经 stdin 灌进 Rust，别让界面漏事件
+      if (route.via === "sidecar") {
+        void startNodeEventRelay();
+      } else {
+        stopNodeEventRelay();
+      }
+      const response = await fetch(`${route.base}/event`, {
         signal: eventController.signal,
         headers: {
           accept: "text/event-stream",
@@ -2617,7 +2909,7 @@ function pathToFileUrl(filePath) {
 async function sessionFilePath(sessionId) {
   if (!sessionId || !serverUrl) return "";
   try {
-    const response = await fetch(`${serverUrl}/sessions`, {
+    const response = await agentRequest("/sessions", {
       headers: { authorization: `Bearer ${serverToken}` },
     });
     if (!response.ok) return "";
@@ -2636,9 +2928,24 @@ async function sessionFilePath(sessionId) {
  * 空闲会话的 runtime 会被服务端回收，此时 /session/prompt 返回 404；
  * 先 /session/switch 把它激活再重试，用户点通知回复时不必关心会话是否还热着。
  * 返回 { filePath }：发生过切换时调用方要让渲染层跟着切过去，否则 UI 还停在旧会话。
+ *
+ * 投递本身走与渲染层同一个判定点：主路模式下提示词必须进 Rust，否则回合在 Node 里跑、
+ * 渲染层订阅的却是 Rust 的 /event，界面收不到事件。`/session/switch` 仍留 Node：
+ * 那是 Node 的活跃 runtime 与 state.json 指针，Rust 侧按 state.json 推当前会话。
  */
 async function promptSession(sessionId, message) {
-  const base = await waitForServerReady();
+  const route = await routeRequest({
+    requestPath: "/session/prompt",
+    init: { method: "POST" },
+    sidecar: rustSidecar,
+    env: process.env,
+    waitMs: SIDECAR_WAIT_MS,
+    nodeBase: waitForServerReady,
+  });
+  if (route.unavailable) {
+    throw new Error("Rust sidecar is primary for prompts but is not ready.");
+  }
+  const base = route.base;
   const send = () =>
     fetch(`${base}/session/prompt`, {
       method: "POST",
@@ -2650,7 +2957,8 @@ async function promptSession(sessionId, message) {
   if (response.status === 404) {
     const filePath = await sessionFilePath(sessionId);
     if (filePath) {
-      const switched = await fetch(`${base}/session/switch`, {
+      const nodeBase = await waitForServerReady();
+      const switched = await fetch(`${nodeBase}/session/switch`, {
         method: "POST",
         headers: { authorization: `Bearer ${serverToken}`, "content-type": "application/json" },
         body: JSON.stringify({ filePath }),
@@ -2681,7 +2989,6 @@ async function handleNotificationReply(text, sessionId) {
   const labels = notificationLabels();
   try {
     const { filePath } = await promptSession(sessionId, message);
-    broadcast("meow:island-prompt-sent", { sessionId, text: message });
     // 服务端已切到该会话时，渲染层也跟着切（窗口不弹出，只是保持状态一致）
     if (filePath) sendTrayAction("meow:tray-switch-session", filePath);
   } catch (error) {
@@ -2748,7 +3055,7 @@ const automationScheduler = createScheduler({
   openSession: async ({ cwd }) => {
     await waitForServerReady();
     if (!serverUrl) throw new Error("agent server is not running");
-    const created = await fetch(`${serverUrl}/session/new`, {
+    const created = await agentRequest("/session/new", {
       method: "POST",
       headers: { authorization: `Bearer ${serverToken}`, "content-type": "application/json" },
       body: JSON.stringify({ cwd }),
@@ -2762,7 +3069,7 @@ const automationScheduler = createScheduler({
   deliver: async ({ sessionId, message }) => {
     await waitForServerReady();
     if (!serverUrl) throw new Error("agent server is not running");
-    const sent = await fetch(`${serverUrl}/session/prompt`, {
+    const sent = await agentRequest("/session/prompt", {
       method: "POST",
       headers: { authorization: `Bearer ${serverToken}`, "content-type": "application/json" },
       body: JSON.stringify({ sessionId, message }),
@@ -2971,7 +3278,7 @@ function uiStrings() {
 async function refreshTraySessions() {
   if (!serverUrl) return;
   try {
-    const response = await fetch(`${serverUrl}/sessions`, {
+    const response = await agentRequest("/sessions", {
       headers: { authorization: `Bearer ${serverToken}` },
     });
     if (!response.ok) return;
@@ -3099,200 +3406,6 @@ ipcMain.handle("meow:close-decision", (_event, choice, remember) => {
     mainWindow.close();
   }
 });
-
-// ---- AI 悬浮岛：屏幕顶部居中的透明置顶胶囊（设置 → AI 悬浮岛开关）----
-
-let islandScreenHooksInstalled = false;
-
-/**
- * 渲染层上报的岛体交互矩形（窗口内视口坐标）：展开=面板，折叠=胶囊。
- * 屏幕坐标必须每次轮询用窗口当前位置现算——启动定位、显示器指标变化都会移动窗口，
- * 缓存屏幕坐标会让命中区停留在旧位置，岛整体变成点不动的穿透窗口。
- */
-let islandLocalRect = null;
-/** 主进程轮询判定的光标是否在岛上 */
-let islandCursorInside = false;
-let islandPollTimer = null;
-
-/**
- * 轮询光标位置直接切换穿透（NexBox 灵动岛同款）。
- * 不用渲染层 mousemove + IPC：快速点击时穿透还没切回来，点击会穿到下层窗口——这就是「有时展不开」的根源。
- *
- * 但恒定 60ms 在空闲时也要每秒跑 16 次 GetCursorPos + getContentBounds。改成自适应节奏：
- *   - 光标在岛附近（外扩 96px）→ 60ms，保证点开的手感不变；
- *   - 光标在远处但在动 → 180ms，用户朝岛移动时会先经过近距离圈；
- *   - 光标静止 2.5s 以上 → 240ms，这是真正的空闲态；
- *   - 岛不可见（托盘/隐藏）→ 600ms，只做恢复探测。
- */
-const ISLAND_POLL_NEAR_MS = 60;
-const ISLAND_POLL_FAR_MS = 180;
-const ISLAND_POLL_IDLE_MS = 240;
-const ISLAND_POLL_HIDDEN_MS = 600;
-const ISLAND_POLL_NEAR_RADIUS = 96;
-const ISLAND_POLL_IDLE_AFTER_MS = 2500;
-
-/** 上一帧光标位置与最近移动时间：用来区分「在动」和「静止」 */
-let islandLastCursor = null;
-let islandLastMoveAt = 0;
-
-function scheduleIslandPoll(delay) {
-  if (islandPollTimer) clearTimeout(islandPollTimer);
-  islandPollTimer = setTimeout(runIslandPollTick, delay);
-}
-
-function runIslandPollTick() {
-  islandPollTimer = null;
-  // 默认慢速：任何一步抛错都从这条出口恢复，保证轮询链不断。
-  // 原来的 setInterval 即使单次回调抛错也会继续，改成递归 setTimeout 后
-  // 必须自己兜住异常，否则岛会永久停在某个穿透状态里。
-  let delay = ISLAND_POLL_HIDDEN_MS;
-  try {
-    const win = islandWindow;
-    // 岛还没上报交互矩形、或正在销毁：慢速空转，等矩形上报后自动恢复全速
-    if (win && !win.isDestroyed() && islandLocalRect && win.isVisible()) {
-      const now = Date.now();
-      const pt = screen.getCursorScreenPoint();
-      const bounds = win.getContentBounds();
-      const rect = {
-        x: bounds.x + islandLocalRect.x,
-        y: bounds.y + islandLocalRect.y,
-        width: islandLocalRect.width,
-        height: islandLocalRect.height,
-      };
-      // 进入只留 4px（给轮询一点提前量），离开 8px 回差避免边缘抖动。
-      // 旧值 14/26 会在胶囊周围形成一圈可拦截点击的透明区域。
-      const margin = islandCursorInside ? 8 : 4;
-      const inside =
-        pt.x >= rect.x - margin &&
-        pt.x <= rect.x + rect.width + margin &&
-        pt.y >= rect.y - margin &&
-        pt.y <= rect.y + rect.height + margin;
-
-      // 光标到矩形的欧氏距离（矩形内为 0）：只用平方比较，避免每帧开根号
-      const dx = Math.max(rect.x - pt.x, 0, pt.x - (rect.x + rect.width));
-      const dy = Math.max(rect.y - pt.y, 0, pt.y - (rect.y + rect.height));
-      const near = dx * dx + dy * dy <= ISLAND_POLL_NEAR_RADIUS * ISLAND_POLL_NEAR_RADIUS;
-
-      if (!islandLastCursor || islandLastCursor.x !== pt.x || islandLastCursor.y !== pt.y) {
-        islandLastMoveAt = now;
-        islandLastCursor = pt;
-      }
-
-      if (inside !== islandCursorInside) {
-        islandCursorInside = inside;
-        win.setIgnoreMouseEvents(!inside, { forward: true });
-        // 同步给渲染层：离开岛体时收起展开面板
-        win.webContents.send("meow:island-cursor", inside);
-      }
-
-      const idle = now - islandLastMoveAt >= ISLAND_POLL_IDLE_AFTER_MS;
-      delay = near ? ISLAND_POLL_NEAR_MS : idle ? ISLAND_POLL_IDLE_MS : ISLAND_POLL_FAR_MS;
-    }
-  } catch (error) {
-    // 窗口在 tick 中途销毁、显示器热插拔都可能抛错：吞掉继续跑
-    console.warn("[MeowCode] island poll tick failed:", error?.message ?? error);
-    delay = ISLAND_POLL_IDLE_MS;
-  }
-  scheduleIslandPoll(delay);
-}
-
-function startIslandPoll() {
-  if (islandPollTimer) return;
-  islandLastCursor = null;
-  islandLastMoveAt = 0;
-  scheduleIslandPoll(ISLAND_POLL_NEAR_MS);
-}
-
-function stopIslandPoll() {
-  if (islandPollTimer) {
-    clearTimeout(islandPollTimer);
-    islandPollTimer = null;
-  }
-  islandCursorInside = false;
-  islandLocalRect = null;
-  islandLastCursor = null;
-  islandLastMoveAt = 0;
-}
-
-/** 贴住主显示器工作区顶部居中；分辨率变化 / 插拔显示器时由 screen 事件回调自动校正 */
-function positionIslandWindow() {
-  if (!islandWindow || islandWindow.isDestroyed()) return;
-  const { workArea } = screen.getPrimaryDisplay();
-  const width = ISLAND_WINDOW_WIDTH;
-  const x = Math.max(workArea.x, Math.round(workArea.x + (workArea.width - width) / 2));
-  islandWindow.setPosition(x, workArea.y);
-}
-
-function ensureIslandScreenHooks() {
-  if (islandScreenHooksInstalled) return;
-  islandScreenHooksInstalled = true;
-  screen.on("display-metrics-changed", () => positionIslandWindow());
-  screen.on("displays-changed", () => positionIslandWindow());
-}
-
-function createIslandWindow() {
-  if (islandWindow && !islandWindow.isDestroyed()) return;
-  ensureIslandScreenHooks();
-  startIslandPoll();
-  islandWindow = new BrowserWindow({
-    width: ISLAND_WINDOW_WIDTH,
-    height: ISLAND_WINDOW_HEIGHT,
-    show: false,
-    // 无边框透明：岛体形状完全由渲染层绘制
-    frame: false,
-    transparent: true,
-    hasShadow: false,
-    alwaysOnTop: true,
-    skipTaskbar: true,
-    resizable: false,
-    minimizable: false,
-    maximizable: false,
-    fullscreenable: false,
-    // 输入框需要键盘焦点：hover 展开不抢焦点（showInactive），点进输入框才聚焦。
-    // focusable:false 在 Windows 上收不到键盘事件，直接输入要求必须可聚焦。
-    focusable: true,
-    webPreferences: {
-      preload: path.join(__dirname, "preload.cjs"),
-      contextIsolation: true,
-      nodeIntegration: false,
-      sandbox: false,
-      devTools: false,
-      // 常驻后台的流式动画与状态推进不能被节流
-      backgroundThrottling: false,
-    },
-  });
-  islandWindow.setMenu(null);
-  // 兜底：任何未被渲染层 preventDefault 的拖放都不允许导航岛页面（Chromium 默认会打开文件）
-  islandWindow.webContents.on("will-navigate", (event) => event.preventDefault());
-  // 空闲时整窗穿透；forward:true 让渲染层仍能收到 mousemove，据此判定光标进出岛体再切换
-  islandWindow.setIgnoreMouseEvents(true, { forward: true });
-  islandWindow.once("ready-to-show", () => {
-    if (!islandWindow || islandWindow.isDestroyed()) return;
-    positionIslandWindow();
-    islandWindow.showInactive();
-  });
-  const devServerUrl = process.env.VITE_DEV_SERVER_URL;
-  if (devServerUrl) {
-    islandWindow.loadURL(`${devServerUrl.replace(/\/+$/, "")}/island.html`);
-  } else {
-    islandWindow.loadFile(path.join(__dirname, "renderer", "island.html"));
-  }
-  islandWindow.on("closed", () => {
-    islandWindow = null;
-  });
-}
-
-function destroyIslandWindow() {
-  if (!islandWindow) return;
-  const win = islandWindow;
-  islandWindow = null;
-  stopIslandPoll();
-  try {
-    win.destroy();
-  } catch {
-    // 已销毁则忽略
-  }
-}
 
 let nativeThemeListenerInstalled = false;
 
@@ -3456,15 +3569,26 @@ function createWindow() {
   mainWindow.on("closed", () => {
     mainWindow = null;
     rendererReady = false;
-    // 悬浮岛跟着销毁：否则它常驻会让 window-all-closed 不触发，应用退不干净
-    destroyIslandWindow();
     // 关窗即释放所有终端 pty，避免 conpty 残留阻塞退出
     terminalManager?.disposeAll();
   });
 }
 
 ipcMain.handle("meow:request", async (_event, requestPath, init) => {
-  const base = await waitForServerReady();
+  // Rust 旁路只接管路由表里的路由。旁路还在启动中时等它一小会儿（它 20–40ms 就绪，
+  // Node 要 700ms 以上），等不到才回落到 Node 服务端。
+  // 主路模式（MEOWCODE_SIDECAR_PRIMARY=1）下，命中路由表却拿不到旁路地址时**不回落**，
+  // 直接回 502 + sidecar_unavailable 诊断；开关关闭时 `routeRequest` 与旧逻辑等价。
+  const route = await routeRequest({
+    requestPath,
+    init,
+    sidecar: rustSidecar,
+    env: process.env,
+    waitMs: SIDECAR_WAIT_MS,
+    nodeBase: waitForServerReady,
+  });
+  if (route.unavailable) return { ok: false, status: 502, body: route.unavailable };
+  const base = route.base;
   if (typeof requestPath !== "string" || !requestPath.startsWith("/")) {
     throw new Error("Invalid agent request path.");
   }
@@ -3474,7 +3598,25 @@ ipcMain.handle("meow:request", async (_event, requestPath, init) => {
   }
   const headers = new Headers(init?.headers);
   headers.set("authorization", `Bearer ${serverToken}`);
-  const response = await fetch(requestUrl, { ...init, headers, redirect: "error" });
+  let response;
+  try {
+    response = await fetch(requestUrl, { ...init, headers, redirect: "error" });
+  } catch (error) {
+    // 旁路已经交给 fetch 却失败（进程刚好退出 / 端口没了）：主路模式下同样不回落 Node，
+    // 回 502 + 诊断。开关关闭时保持旧行为——错误原样抛给渲染层。
+    if (route.via !== "sidecar" || !sidecarPrimaryEnabled(process.env)) throw error;
+    return {
+      ok: false,
+      status: 502,
+      body: sidecarFailureBody({
+        requestPath,
+        init,
+        sidecar: rustSidecar,
+        env: process.env,
+        error,
+      }),
+    };
+  }
   const text = await response.text();
   let body = null;
   try {
@@ -3497,10 +3639,15 @@ ipcMain.handle("meow:workspace-exists", (_event, target) => {
   }
 });
 
-// 会话图片资产的基址与 token：<img> 标签带不了 Authorization，渲染层用 query token 取图
-ipcMain.handle("meow:asset-base", () =>
-  serverUrl ? { serverUrl, token: serverToken } : null,
-);
+// 会话图片资产的基址与 token：<img> 标签带不了 Authorization，渲染层用 query token 取图。
+// 图片/视频两条路由已由旁路接管，assetServerUrl 优先指向旁路；插件 UI 仍在 Node，
+// 所以 serverUrl 保持 Node 的地址（preload 对 plugin-ui 用的是它）。
+ipcMain.handle("meow:asset-base", () => {
+  // 主路下资产/视频由旁路服务：Node 没就绪也要能给出旁路地址
+  const assetServerUrl = rustSidecar.url() ?? serverUrl;
+  if (!assetServerUrl || !serverToken) return null;
+  return { serverUrl: serverUrl ?? assetServerUrl, assetServerUrl, token: serverToken };
+});
 
 // ---- 渲染层布局/草稿：主进程校验后防抖原子落盘 ----
 ipcMain.handle("meow:get-ui-state", () => {
@@ -3559,7 +3706,7 @@ ipcMain.handle("meow:save-settings", async (_event, nextSettings) => {
  */
 async function pushProviders(providers, providerId) {
   if (!serverUrl) return;
-  const response = await fetch(`${serverUrl}/config/providers`, {
+  const response = await agentRequest("/config/providers", {
     method: "PUT",
     headers: {
       authorization: `Bearer ${serverToken}`,
@@ -3611,7 +3758,7 @@ ipcMain.handle("meow:save-providers", async (_event, payload) => {
 async function pushPluginDisabled(disabled) {
   if (!serverUrl) await startServer();
   if (!serverUrl) throw new Error("Agent server is not ready.");
-  const response = await fetch(`${serverUrl}/plugins/disabled`, {
+  const response = await agentRequest("/plugins/disabled", {
     method: "POST",
     headers: {
       authorization: `Bearer ${serverToken}`,
@@ -3644,7 +3791,7 @@ ipcMain.handle("meow:set-plugins-state", async (_event, payload) => {
  */
 async function pushHooksConfig({ runMode, includeWorkspace }) {
   if (!serverUrl) return;
-  const response = await fetch(`${serverUrl}/config/hooks`, {
+  const response = await agentRequest("/config/hooks", {
     method: "POST",
     headers: {
       authorization: `Bearer ${serverToken}`,
@@ -5232,14 +5379,6 @@ ipcMain.handle("meow:save-provider-prefs", (_event, prefs) => {
     next.auxProviderId =
       typeof prefs.auxProviderId === "string" && prefs.auxProviderId ? prefs.auxProviderId : null;
   }
-  // 悬浮岛模型：只写盘（启动时经 MEOWCODE_ISLAND_PROVIDER_ID 传给 server），
-  // 实时生效走 /config/island-model，由渲染层另行调用——绝不走 saveSettings
-  if (prefs?.islandProviderId !== undefined) {
-    next.islandProviderId =
-      typeof prefs.islandProviderId === "string" && prefs.islandProviderId
-        ? prefs.islandProviderId
-        : null;
-  }
   // 网络代理：落盘供下次启动，实时生效走 /config/proxy
   if (PROXY_MODES.includes(prefs?.proxyMode)) {
     next.proxyMode = prefs.proxyMode;
@@ -5290,11 +5429,11 @@ ipcMain.handle("meow:get-preferences", () => {
     announcements: typeof settings.announcements === "boolean" ? settings.announcements : true,
     // 跳转条随声音律动：默认关闭
     navAudioPulse: typeof settings.navAudioPulse === "boolean" ? settings.navAudioPulse : false,
-    // AI 悬浮岛：默认关闭
-    floatingIsland: typeof settings.floatingIsland === "boolean" ? settings.floatingIsland : false,
     // 输入建议：每轮回合后预测下一句（默认关闭，开启前会提示额外 token）
     nextPromptSuggestions:
       typeof settings.nextPromptSuggestions === "boolean" ? settings.nextPromptSuggestions : false,
+    // 机器人贡献者：默认关闭
+    botContributor: settings.botContributor === true,
     webSearchProvider: ["auto", "provider-native", "deepseek-search-api", "off"].includes(
       settings.webSearchProvider,
     )
@@ -5433,13 +5572,13 @@ ipcMain.handle("meow:save-preferences", (_event, prefs) => {
   if (typeof prefs?.codeFontFamily === "string") {
     next.codeFontFamily = prefs.codeFontFamily.slice(0, 120);
   }
-  // AI 悬浮岛开关：默认关闭
-  if (typeof prefs?.floatingIsland === "boolean") {
-    next.floatingIsland = prefs.floatingIsland;
-  }
   // 输入建议：默认关闭；只影响渲染层是否在回合后请求预测
   if (typeof prefs?.nextPromptSuggestions === "boolean") {
     next.nextPromptSuggestions = prefs.nextPromptSuggestions;
+  }
+  // 机器人贡献者：只写盘；运行中由渲染层调 /config/bot-contributor 热切换
+  if (typeof prefs?.botContributor === "boolean") {
+    next.botContributor = prefs.botContributor;
   }
   // 网页搜索与获取：搜索/抓取分别选提供方；运行中经 /config/web-options 热切换
   if (
@@ -5562,6 +5701,13 @@ ipcMain.handle("meow:save-preferences", (_event, prefs) => {
   }
   // 读-改-写：保留 providers 里的 apiKeyEncrypted
   writeSettings(next);
+  if (typeof prefs?.botContributor === "boolean") {
+    // 终端 PTY 在主进程里跑，不经过 agent server，得单独同步一次
+    setBotContributor(
+      next.botContributor === true,
+      next.botContributor === true ? ensureGitHooks() : "",
+    );
+  }
   if (prefs?.language !== undefined) {
     // 托盘菜单是原生 UI，切语言后必须重建才会跟着变
     updateTrayMenu();
@@ -5578,18 +5724,7 @@ ipcMain.handle("meow:save-preferences", (_event, prefs) => {
       mainWindow.setBackgroundColor(windowBackground(next.theme, next.palette));
     }
   }
-  // 悬浮岛开关变化：按需创建/销毁窗口（比较旧值，避免无谓重建闪一下）
-  if (
-    typeof prefs?.floatingIsland === "boolean" &&
-    prefs.floatingIsland !== (typeof settings.floatingIsland === "boolean" ? settings.floatingIsland : false)
-  ) {
-    if (prefs.floatingIsland) {
-      createIslandWindow();
-    } else {
-      destroyIslandWindow();
-    }
-  }
-  // 广播给所有窗口（含悬浮岛）：岛据此跟随主题/语言变化
+  // 广播给所有窗口
   broadcast("meow:preferences-changed", publicSettings(next));
   return {
     theme: next.theme,
@@ -5619,9 +5754,9 @@ ipcMain.handle("meow:save-preferences", (_event, prefs) => {
     announcements: typeof next.announcements === "boolean" ? next.announcements : true,
     showViewTabs: typeof next.showViewTabs === "boolean" ? next.showViewTabs : true,
     navAudioPulse: typeof next.navAudioPulse === "boolean" ? next.navAudioPulse : false,
-    floatingIsland: typeof next.floatingIsland === "boolean" ? next.floatingIsland : false,
     nextPromptSuggestions:
       typeof next.nextPromptSuggestions === "boolean" ? next.nextPromptSuggestions : false,
+    botContributor: next.botContributor === true,
     webSearchProvider: ["auto", "provider-native", "deepseek-search-api", "off"].includes(
       next.webSearchProvider,
     )
@@ -5849,6 +5984,17 @@ ipcMain.on("meow:startup-wallpaper", (event) => {
   }
 });
 
+/**
+ * 原生窗口标题跟随当前会话。
+ * 自绘标题栏画的是字标（品牌位），但原生 title 会出现在任务栏与 Alt-Tab ——
+ * 只写应用名在那里认不出是哪个对话。
+ */
+ipcMain.on("meow:set-window-title", (_event, title) => {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const next = typeof title === "string" && title.trim() ? title.trim() : "MeowCode";
+  if (mainWindow.getTitle() !== next) mainWindow.setTitle(next);
+});
+
 // ---- 会话导出：选路径 → 主进程拉内容 → 写盘 ----
 // 渲染层没有 fs，也不该把几 MB 的 Markdown 走 IPC；内容由 server 产出，这里直接落盘。
 ipcMain.handle("meow:export-session", async (_event, payload) => {
@@ -6017,8 +6163,6 @@ ipcMain.handle("meow:open-installer", async (_event, filePath) => {
     if (failure) throw new Error(`无法启动安装包：${failure}`);
     // 安装包要覆盖正在运行的文件，得先把应用退掉；窗口立刻收起，
     // 会话落盘等优雅关停留在后台完成
-    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.hide();
-    destroyIslandWindow();
     setTimeout(() => app.quit(), 300);
     return { launched: true, quit: true };
   }
@@ -6044,38 +6188,6 @@ ipcMain.handle("meow:open-installer", async (_event, filePath) => {
 
 ipcMain.handle("meow:model-profiles", () => modelProfiles);
 ipcMain.handle("meow:models-dev", () => modelsDev);
-
-// ---- AI 悬浮岛 IPC ----
-
-/** 渲染层上报岛体交互矩形（视口 CSS 坐标）：只存窗口内偏移，屏幕坐标由轮询实时换算 */
-ipcMain.handle("meow:island-rect", (_event, rect) => {
-  const win = islandWindow;
-  if (!win || win.isDestroyed() || !rect || typeof rect !== "object") return;
-  const x = Number(rect.x);
-  const y = Number(rect.y);
-  const width = Number(rect.width);
-  const height = Number(rect.height);
-  if (![x, y, width, height].every(Number.isFinite)) return;
-  // 首次上报（或几何变化）时立即补一次轮询：否则要等下一个慢速 tick 才恢复全速，
-  // 岛刚展开的头 600ms 里点击会穿透到下层窗口。
-  const geometryChanged =
-    !islandLocalRect ||
-    islandLocalRect.x !== x ||
-    islandLocalRect.y !== y ||
-    islandLocalRect.width !== width ||
-    islandLocalRect.height !== height;
-  islandLocalRect = { x, y, width, height };
-  if (geometryChanged && islandPollTimer) scheduleIslandPoll(0);
-});
-
-/** 悬浮岛发出的 prompt 广播给主窗口：当前会话命中时由渲染层补用户气泡（服务端事件不带用户消息文本） */
-ipcMain.handle("meow:island-notify-prompt", (_event, payload) => {
-  if (!payload || typeof payload.sessionId !== "string" || !payload.sessionId) return;
-  broadcast("meow:island-prompt-sent", {
-    sessionId: payload.sessionId,
-    text: typeof payload.text === "string" ? payload.text : "",
-  });
-});
 
 // ---- 自动化（定时任务）：列表/保存/删除/启停/立即运行/打开历史会话 ----
 ipcMain.handle("meow:automations-list", () => automationScheduler.list());
@@ -6108,12 +6220,24 @@ if (!hasSingleInstanceLock) {
 
   app.whenReady().then(async () => {
     ensureDirs();
+    // 已移除功能留在老用户 settings.json 里的字段，启动时一次性清掉
+    purgeRemovedSettingsFields();
     // 最小性能观测：10s 采样各进程 CPU/内存，60s 异步落盘；崩溃与无响应单独记录。
     // 设置里 performanceTelemetry 显式为 false 时关闭（缺字段按开启处理）。
     perfMonitor = createPerfMonitor({
       app,
       dir: path.join(app.getPath("userData"), "perf"),
       isEnabled: () => readSettings().performanceTelemetry !== false,
+      // 两个后台进程都不在 getAppMetrics() 里，各给一个探针：agent server 走 IPC，
+      // Rust 旁路走它自己的 stdin 协议。旁路常驻 8–9MB，单独列出来才看得出它值不值。
+      child: [
+        { pid: () => serverProcess?.pid ?? null, probe: () => requestAgentPerf() },
+        {
+          type: "rust-sidecar",
+          pid: () => rustSidecar.pid(),
+          probe: () => rustSidecar.probe(),
+        },
+      ],
     });
     perfMonitor.start();
     automationScheduler.start();
@@ -6156,10 +6280,6 @@ if (!hasSingleInstanceLock) {
     createTray();
     // Windows toast 的输入框回复：注册一次全局激活回调（冷启动也走这里）
     registerNotificationActivation();
-    // AI 悬浮岛：设置里开着就随应用启动（island 渲染层自行拉快照、带重试）
-    if (readSettings().floatingIsland) {
-      createIslandWindow();
-    }
     // 启动就强制校验一次：缓存再新也问一遍（304 几乎不花钱），保证开窗拿到的就是最新表；
     // 失败按 15s/60s/3min/10min 重试，避免开机时代理还没起来就整整一天用旧表
     fetchModelProfiles(true);
@@ -6260,8 +6380,6 @@ app.on("before-quit", (event) => {
   // 把采样缓冲刷盘（最多丢最近 60s，异步失败不影响退出）
   void perfMonitor?.stop();
   perfMonitor = null;
-  // 悬浮岛先于窗口关闭流程销毁，避免 WebView 销毁时闪现原生边框
-  destroyIslandWindow();
   if (quitAfterShutdown) return;
   if (appShutdownInFlight) {
     event.preventDefault();

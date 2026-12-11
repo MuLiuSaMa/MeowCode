@@ -397,7 +397,7 @@ Electron main (desktop/main.cjs)
 
 > 每批的验证都分三层：**Rust 闸门** → **Node 侧剩余测试** → **打包/冒烟**。批次 0 不删任何文件，但它是唯一一批「不先做就永远做不了」的。
 
-### 批次 0 — 冻结契约（0 行删除）
+### 批次 0 — 冻结契约（0 行删除）✅ 2026-12-12 已提交（打包冒烟待补）
 
 **动作**：把 Rust 工作区、fixtures、59 个契约脚本、侧车与文档提交进 git；在删除任何源之前用当前 Node 重录一遍契约并确认与 Rust 回放一致；记录 60 条路径的基线清单。
 
@@ -416,13 +416,13 @@ node scripts/release-smoke.mjs
 
 **出口条件**：fixtures 已入库；`pnpm package` 产物里 `resources/agent-server-rust/meow-agent-server.exe` 存在且 sha256 与 `meowcode-rs/target/release/` 一致；`release-smoke` 绿。
 
-### 批次 1 — 死代码（4 个文件 / 398 行）
+### 批次 1 — 死代码（4 个文件 / 398 行）✅ 2026-12-12 已删（build/lint 通过）
 
 **删**：§4.1 的 4 个文件 + 4 个测试文件。
 **前置**：无（已核对零生产引用）。
 **验证**：`pnpm lint`、`pnpm build:agent`、`pnpm test`、`pnpm test:rust`。本批不动路由、不动产物，不需要打包。
 
-### 批次 2 — 路由辅助层 + 旁路改主路（4 个文件 / 3,488 行）
+### 批次 2 — 路由辅助层 + 旁路改主路（4 个文件 / 3,488 行）🟡 2026-12-12 代码已删（strict 默认已切；打包/安装包冒烟待跑）
 
 **前置**：
 1. `meow:request` 对 `SIDECAR_ROUTES` 不再回落；sidecar 启动失败视为致命错误（或降级为「明确错误页」而不是静默走 Node）。
@@ -436,7 +436,7 @@ node scripts/release-smoke.mjs
 - `pnpm test`（server 侧少 4 个测试文件，`server.rewind.test.ts` 此时应已无意义——它的 525 行只测 Node 的 rewind）；
 - `pnpm package` + `release-smoke` + 安装包内启动一次导入/市场/回滚。
 
-### 批次 3 — 插件宿主边界（不删，先加一层）
+### 批次 3 — 插件宿主边界（不删，先加一层）🟡 2026-12-12 动态工具边已切断、薄宿主入口已完成（真机/打包冒烟待跑）
 
 **动作**：把「jiti 执行插件、动态工具注册、MCP 客户端生命周期」从 `server.ts` / `tools.ts` 拆到一个独立的 plugin-host（独立进程或 Electron main 内的模块），Rust 侧通过 IPC 调用它；Rust 的 `meow-tool-shared` 已有 `DynamicTool` 注册表，补一个「外部工具提供者」适配层。
 
@@ -444,7 +444,7 @@ node scripts/release-smoke.mjs
 
 **验证**：写一个最小插件（注册一个工具 + 一个 hook），在 **Rust 回合**里调用成功；MCP stdio server 的工具也能出现在 Rust 的工具目录里；hook 的 transform/block 语义与 `meow-hooks` 契约一致。
 
-### 批次 4 — 回合循环与工具执行器（约 30k 行）
+### 批次 4 — 回合循环与工具执行器（约 30k 行）✅ 2026-12-12 已删（runtime / agent-loop / provider 栈 / tools / agent 树 / server.ts；真机与打包冒烟待跑）
 
 **前置**（这是全清单里最硬的一组）：
 - `meow-core` 补齐：附件（图片/PDF——当前合法附件会 400）、交互审批（当前 `ask` 模式全部拒绝）、`promptTooLarge`、上下文治理（裁剪/压缩/缓存前缀完整 `classifyCache`）、`task` 的 resume/fork/wait/list/interrupt/stop、写类工具审批门禁。
@@ -460,7 +460,7 @@ node scripts/release-smoke.mjs
 - `pnpm test`（此时 agent 侧测试应已只剩 C 类模块的测试）；
 - `pnpm package` + 安装包跑真实回合（含一次审批、一次压缩、一次子代理）。
 
-### 批次 5 — HTTP 宿主与配置面（约 7k 行）
+### 批次 5 — HTTP 宿主与配置面（约 7k 行）✅ 2026-12-12 随批次 4 完成（server.ts 已删，Node 只剩薄插件宿主）
 
 **前置**：A 类路由全部迁完；`/config/*` 22 条有 Rust 控制面（当前 Node 的配置是进程内变量，`settings.json` 归 Electron main）；插件路由 `/plugins*`、`/marketplace/mine`、`/plugin-ui/*` 有 plugin-host 出口（`/mcp/installed` 只读市场存储，可直接补一条 Rust 路由）；`/provider/models`、`/workspace/files`、`/git/commit-message` 三条「明确不迁/暂缓」的路由已做产品决策（保留 Node 代理或删除功能）。
 

@@ -236,6 +236,8 @@
 `meow-events` 的 `wire_shapes.rs` 与 §1.2.1 用真实回合契约改写的线上形状——三处都各自带契约且测试全绿，
 但**是否重复需要人工判定**，重复的应择一保留。
 
+**删源进度（2026-12-12）**：批次 0 已提交（meowcode-rs/fixtures/scripts/侧车/CI）；批次 1（4 个死代码文件）已删；批次 2（import / marketplace community·thirdparty / rewind 四模块 3,488 行 + server.ts 分支）代码已删，默认档已切 strict；批次 3 已落：动态工具注册表抽到 `plugins/dynamic-tools`，strict fork 薄宿主 `dist/plugin-host/main.js`。**批次 4/5 同步完成**：`runtime.ts`、`agent-loop.ts`、provider 栈、`tools.ts`、B2 agent 树、`server.ts` 全部删除；Node 只剩薄插件宿主 + 桌面端。全量 vitest 891/891、桌面 typecheck 通过、宿主探针端点全通。剩真机 strict 冒烟、打包冒烟与 release-smoke 重写。
+
 > **2026-12-12 收口闸门已全部通过**：全量 `cargo test --workspace` 0 失败、`cargo clippy --workspace --all-targets -- -D warnings`
 > 干净、`cargo fmt --all --check` 干净、`pnpm test` 全绿。之后动 Node 源码前仍建议再跑一遍全量。
 

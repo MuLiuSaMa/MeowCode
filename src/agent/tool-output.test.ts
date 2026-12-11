@@ -2,8 +2,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { truncateWithSpill } from "./tools.js";
-import { executeTool } from "./tools.js";
+import { truncateWithSpill } from "./tool-output.js";
 
 /** 落盘与指针：超预算的工具输出必须能靠 read_file 找回全文，且读产物不再生成新产物。 */
 
@@ -44,22 +43,5 @@ describe("truncateWithSpill", () => {
     expect(result.truncated).toBe(true);
     expect(result.spilled).toBeUndefined();
     expect(result.output).toContain("narrow the result or re-run with a smaller scope");
-  });
-});
-
-describe("read_file 不重复落盘", () => {
-  it("reading a spilled artifact does not spawn another artifact", async () => {
-    const root = tempRoot();
-    const dir = path.join(root, ".meowcode", "tool-output");
-    mkdirSync(dir, { recursive: true });
-    // 2000 行 × 约 4 token：超过 read_file 的落盘阈值且一屏读不完
-    const body = Array.from({ length: 2_000 }, (_, index) => `line ${index} content`).join("\n");
-    writeFileSync(path.join(dir, "big.log"), body, "utf8");
-
-    const result = await executeTool("read_file", { path: ".meowcode/tool-output/big.log" }, root);
-
-    expect(result.ok).toBe(true);
-    expect(result.output).not.toContain("full content of");
-    expect(readdirSync(dir)).toEqual(["big.log"]);
   });
 });

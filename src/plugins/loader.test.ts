@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { hasDynamicTool } from "../agent/tools.js";
+import { hasDynamicTool } from "./dynamic-tools.js";
 import { PluginRegistry } from "./registry.js";
 import { discoverPlugins, loadPlugins } from "./loader.js";
 import type { ExtensionHost } from "./types.js";

@@ -13,7 +13,7 @@
 | 维度 | 现状 | 缺口 |
 |---|---|---|
 | 路由 | Node 148 条路径 / 170 个方法分支；Rust 已实现 **147 / 169** | 仅 `POST /plugins/{id}/rpc` |
-| 主路接管 | **已开**：`MEOWCODE_SIDECAR_PRIMARY` 未设置即 strict（整张表给 Rust、不回落），`=graceful` 是显式过渡档（起不来回落 Node）；只有 `POST /plugins/{id}/rpc` 与 CORS 预检留给 Node | 真机桌面冒烟未跑；`rust-main-path-smoke.mjs` 35/35（只起 Rust） |
+| 主路接管 | **已开**：`MEOWCODE_SIDECAR_PRIMARY` 未设置即 strict（整张表给 Rust、不回落），只有 strict 可用（完整 Node 服务端已删，graceful/off 档位代码保留但无可用回落目标）；只有 `POST /plugins/{id}/rpc` 与 CORS 预检留给 Node | 真机桌面冒烟未跑；`rust-main-path-smoke.mjs` 35/35（只起 Rust） |
 | 宿主能力 | 回合、工具、队列、压缩、审批、`ask_user`、`update_plan`、诊断、斜杠命令、`task` 子 Agent、`/review/start`、侧栏、PDF、缩图、子 Agent 续聊 | 见 §3（**全部接线**；插件 JS 经薄 Node 宿主桥） |
 | 配置热切换 | 16 条 `/config/*` 路径（26 个分支）**全部有读取方**（含 bot-contributor） | 无 |
 | 工具目录 | 31 条可执行 + `admit` + 插件三件套，顺序与 Node 一致 | `run_code` 在 `ask` 档只跑只读子集（见 §3） |
@@ -39,9 +39,9 @@
 | 档位 | 触发 | 行为 |
 |---|---|---|
 | `strict`（默认） | `MEOWCODE_SIDECAR_PRIMARY` 未设置 | **整张路由表**给 Rust；旁路没起来直接 502（不回落） |
-| `graceful`（过渡档） | `=graceful` / `=auto` | 整张表给 Rust；旁路没起来回落 Node（功能优先） |
+| ~~`graceful`~~ | 已删除 | 完整 Node 服务端已删，回落目标只剩薄插件宿主，不再提供该档 |
 | `strict` | `=1/true/on/yes` | 不回落；旁路没就绪直接 502 + `sidecar_unavailable`，用来验收「只靠 Rust 也接得住」 |
-| `off` | `=0/off/false/no` 或空串 | 回到旁路阶段，只路由 `SIDECAR_ROUTES`（72 条路径 / 83 个分支） |
+| ~~`off`~~ | 已删除 | 完整 Node 服务端已删，该档不再可用 |
 
 例外只有 `NODE_ONLY_ROUTES`：`POST /plugins/{id}/rpc`（需要 JS 宿主，见 §1）与 CORS 预检（`OPTIONS`）。
 `GET /event` 与 `POST /session/prompt` 不再需要单独的 `PRIMARY_ROUTES`——它们和其余写路由一样随整张表接管，
@@ -127,9 +127,9 @@ Node 的 `computeTools()`（`runtime.ts:2155`）发**全部**静态定义 − �
 
 ## 8. 建议顺序
 
-1. ~~**成批接管 + 主路冒烟**~~ ✅：接管已开（strict 默认、graceful 为显式过渡档），`rust-main-path-smoke.mjs` 35/35。剩下的是**真机桌面**跑一遍（Electron 没在 CI 里）。
+1. ~~**成批接管 + 主路冒烟**~~ ✅：接管已开（strict 唯一档），`rust-main-path-smoke.mjs` 35/35。剩下的是**真机桌面**跑一遍（Electron 没在 CI 里）。
 2. ~~**`run_code` 的审批桥**~~ ✅ / ~~**压缩预热生成端**~~ ✅ / ~~**插件命令与动态工具**~~ ✅（薄 Node 宿主桥）。
-3. **真机桌面冒烟**：Electron 里跑 strict（默认）与 graceful 过渡档（含插件安装、动态工具调用、PDF 读取、子 Agent 续聊）。
+3. **真机桌面冒烟**：Electron 里跑 strict（含插件安装、动态工具调用、PDF 读取、子 Agent 续聊）。
 4. **提交资产**：`meowcode-rs/`、`fixtures/`、`scripts/rust-*.mjs` 目前仍未进 git（见 `rust-deletion-plan.md` §0）。契约是**不可再生资产**，删 Node 之前必须先落库。
 
 ## 9. 本轮补齐（2026-12-11 晚，均已复核）
@@ -148,6 +148,8 @@ Node 的 `computeTools()`（`runtime.ts:2155`）发**全部**静态定义 − �
 | Anthropic / Responses 流式增量 | 实时帧采集器原来只认 OpenAI `choices[].delta`：`anthropic-messages` 的 `content_block_delta` 与 Responses 的 `response.output_text.delta` 不进 `assistant_delta`，界面「等半天一次性出现」且没有首字/速度。现已映射 text/thinking/工具参数增量与增量首字计时 | `tests/prompt_anthropic.rs`（≥2 条 `assistant_delta` + metrics 带 firstTokenMs/tokensPerSecond） |
 | `/session/model` 切模型 | 只切 provider（不带 `modelId`）时原实现只落盘、不切注册表：设置页已显示 DeepSeek 官方，下一回合仍打旧模型（免费额度 429，表现为「一直等待」）。`setModel` / `setActiveProvider` 都按 Node 切 `this.providerId` | `tests/session_model_switch.rs` + `session_settings` 14 条 |
 | 流式事件实时出口 | **核心原因**：流中产生的事件先攒在 `buffered`，等整个 `stream_model` 结束才统一 `emit`——任何协议都表现为「等半天一次性出现」。新增 `TurnHost::live_events()` 实时出口，`ServerTurnHost` 每帧处理完立即发布（含诊断与 traceId），测试宿主保持旧的收齐路径 | `prompt_anthropic.rs` 断言首个 `assistant_delta` 比 `turn_complete` 早 ≥60ms（桩尾部停 120ms） |
+| 薄插件宿主（批次 3） | `src/plugins/dynamic-tools.ts` 承接动态工具注册表（插件系统值依赖已切断）；新增 `src/plugin-host/main.ts`：strict 下 Electron fork 它，提供 rpc、`/internal/*`、`/plugins*`、`/marketplace/mine`、`/event` 广播与 reload 串行化；主进程自身请求改走同一张路由表 | 宿主探针（健康/插件/动态工具/执行/命令/rpc/事件）；`pnpm test` 全绿 |
+| 批次 4/5 删源完成 | `runtime.ts` / `agent-loop.ts` / provider 栈 / `tools.ts` / B2 agent 树 / `server.ts` 已删；Node 只剩 `src/plugin-host`（+插件系统）与桌面端；测试从 2711 条收敛到 891 条（删掉的是被删实现的单测，Rust 契约仍在） | `pnpm test` 891/891、`tsc`/桌面 typecheck、宿主探针全通 |
 | 审查修复（宿主桥/事件/资源） | ① `peer_passthrough` / 插件工具目录 / 命令展开改走 `spawn_blocking`，宿主卡住不再占 tokio worker；② Electron 把 Node `/event` 帧经 stdin `emit` 灌进 Rust（插件宿主广播不再丢）；③ 宿主错误文案读 `{error:{message}}`；④ `requiresApproval` 非布尔按「要审批」处理，批准后宿主掉线明确报错而不是 `Unknown tool`；⑤ `stopServer` 显式清 peer，重启不残留旧端口；⑥ 资产基址独立于 Node、preload 缓存 5s 失效 | `node_peer_e2e`、`rust-sidecar.test.ts` 39 条 |
 | 事件线上层 | `meow-events` 增加按**真实 emit 点**建模的线上形状（`approval_required` / `usage` / `turn_complete` / `tool_call_progress` 的实际键序、`traceId`、side 的 `side`、联合外的 `plugins_changed` / `workspace_changed`） | 47 条线上用例 + 12 个测试；`node scripts/rust-events-wire-contract.mjs check` 一致 |
 | 循环护栏与预算 | `meow-loop`：`loop-guard` + `thinking-budget` + `turn-budget`（`output-budget` 复用 `meow-context`） | 265 条契约 + 21 个测试；`node scripts/rust-loop-contract.mjs check` 一致 |

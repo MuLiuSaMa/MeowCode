@@ -16,23 +16,33 @@ function pngSize(file: string): { width: number; height: number } {
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
-function loadHooks(platform: NodeJS.Platform = "win32", extraFs: Record<string, unknown> = {}) {
+function loadHooks(
+  platformOrEnv: NodeJS.Platform | Record<string, string> = "win32",
+  extraFs: Record<string, unknown> = {},
+) {
+  const platform = typeof platformOrEnv === "string" ? platformOrEnv : "win32";
+  const env = typeof platformOrEnv === "string" ? {} : platformOrEnv;
   const execFileSync = vi.fn();
   const rmSync = vi.fn();
   const chmodSync = vi.fn();
+  const mkdirSync = vi.fn();
+  const copyFileSync = vi.fn();
+  const warn = vi.fn();
   const exports: Record<string, (...args: unknown[]) => Promise<void>> = {};
   vm.runInNewContext(source, {
     exports,
     __dirname: desktop,
-    process: { platform, execPath: platform === "win32" ? "node.exe" : "node" },
+    process: { platform, execPath: platform === "win32" ? "node.exe" : "node", env },
     Buffer,
+    console: { warn },
     require(id: string) {
       if (id === "node:path") return path;
       if (id === "node:child_process") return { execFileSync };
       if (id === "node:fs") return {
         rmSync,
         chmodSync,
-        mkdirSync: vi.fn(),
+        mkdirSync,
+        copyFileSync,
         existsSync: () => true,
         readdirSync: () => [],
         readFileSync: () => Buffer.alloc(0),
@@ -47,7 +57,7 @@ function loadHooks(platform: NodeJS.Platform = "win32", extraFs: Record<string, 
       throw new Error(`Unexpected module ${id}`);
     },
   });
-  return { ...exports, execFileSync, rmSync, chmodSync };
+  return { ...exports, execFileSync, rmSync, chmodSync, mkdirSync, copyFileSync, warn };
 }
 
 describe("release packaging", () => {
@@ -65,6 +75,37 @@ describe("release packaging", () => {
     const hooks = loadHooks();
     hooks.execFileSync.mockImplementation(() => { throw new Error("deploy failed"); });
     await expect(hooks.beforePack()).rejects.toThrow("deploy failed");
+  });
+
+  it("builds the Rust sidecar and stages the exe for extraResources", async () => {
+    const hooks = loadHooks();
+    await hooks.beforePack();
+    expect(hooks.execFileSync).toHaveBeenCalledWith(
+      "cargo",
+      ["build", "--release", "--manifest-path", "meowcode-rs/Cargo.toml"],
+      { cwd: root, stdio: "inherit" },
+    );
+    // 暂存目录故意在 .tmp/agent-release 之外：那条 extraResources 不做文件过滤，
+    // 放进去会让 exe 在 agent-server/rust 与 agent-server-rust 各出现一份
+    expect(hooks.copyFileSync).toHaveBeenCalledWith(
+      path.join(root, "meowcode-rs", "target", "release", "meow-agent-server.exe"),
+      path.join(root, ".tmp", "agent-rust", "meow-agent-server.exe"),
+    );
+  });
+
+  it("fails packaging when the Rust toolchain is missing", async () => {
+    const hooks = loadHooks();
+    hooks.execFileSync.mockImplementation((command: string) => {
+      if (command === "cargo") throw new Error("cargo not found");
+    });
+    await expect(hooks.beforePack()).rejects.toThrow("Rust 旁路编译失败");
+  });
+
+  it("skips the Rust sidecar only when explicitly asked", async () => {
+    const hooks = loadHooks({ MEOWCODE_SKIP_RUST: "1" });
+    await hooks.beforePack();
+    expect(hooks.execFileSync).not.toHaveBeenCalledWith("cargo", expect.anything(), expect.anything());
+    expect(hooks.warn).toHaveBeenCalled();
   });
 
   it("runs the isolated smoke check on the actual packaged directory", async () => {
@@ -99,15 +140,18 @@ describe("release packaging", () => {
     );
     expect(modulesResource?.from).toBe("../.tmp/agent-release/node_modules");
     expect(modulesResource?.filter).toContain("!**/pdfjs-dist/build/**");
-    expect(main).toContain('path.join(process.resourcesPath, "agent-server", "dist", "server", "server.js")');
-    expect(main).toContain("cwd: devRepoRoot() ?? process.resourcesPath");
+    // Node 只剩薄插件宿主（完整 Node 服务端已删）
+    expect(main).toContain('path.join(process.resourcesPath, "agent-server", "dist", "plugin-host", "main.js")');
+    // Node 服务端与 Rust 旁路共用同一个 cwd：相对路径两边必须解析到同一个目录
+    expect(main).toContain("const serverCwd = devRepoRoot() ?? process.resourcesPath");
+    expect(main).toContain("cwd: serverCwd");
     expect(main).not.toContain("cwd: devRepoRoot() ?? app.getAppPath()");
   });
 
   it("ships a Microsoft Store MSIX target without touching the NSIS release", () => {
     const pkg = JSON.parse(readFileSync(path.join(desktop, "package.json"), "utf8"));
     expect(pkg.scripts["package:msix"]).toBe(
-      "pnpm build && electron-builder --win --x64 --config electron-builder.msix.config.cjs",
+      "pnpm build && node ../scripts/package-win.mjs --win --x64 --config electron-builder.msix.config.cjs",
     );
     // 常规发版仍是 NSIS，互不影响
     expect(pkg.build.win.target).toEqual([{ target: "nsis", arch: ["x64"] }]);

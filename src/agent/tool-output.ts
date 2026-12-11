@@ -8,7 +8,36 @@
 import { randomUUID } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { estimateTokens } from "./context.js";
 import { canonicalPathSync, resolveToolPath } from "./paths.js";
+import { truncateToTokens } from "./tool-budget.js";
+
+const OUTPUT_TRUNCATE_TOKENS = 3_000;
+
+/**
+ * 通用截断收口：超预算就把完整文本落盘，并在头尾之间留一条可续读指针。
+ * 插件宿主（MCP / 插件动态工具）与子 Agent 报告共用。
+ */
+export async function truncateWithSpill(
+  workspace: string,
+  tool: string,
+  text: string,
+  maxTokens = OUTPUT_TRUNCATE_TOKENS,
+): Promise<{ output: string; truncated: boolean; spilled?: string }> {
+  if (estimateTokens(text) <= maxTokens) return { output: text, truncated: false };
+  const saved = await persistToolOutput(workspace, tool, text).catch(() => null);
+  const truncated = truncateToTokens(text, maxTokens, {
+    note: (omitted, original) =>
+      saved
+        ? `... [${omitted} of ${original} tokens omitted; full output saved to ${saved} — read that path with read_file (offset/limit)]`
+        : `... [${omitted} of ${original} tokens omitted; narrow the result or re-run with a smaller scope]`,
+  });
+  return {
+    output: truncated.text,
+    truncated: truncated.truncated,
+    ...(saved ? { spilled: saved } : {}),
+  };
+}
 
 export const TOOL_OUTPUT_DIR = path.join(".meowcode", "tool-output");
 export const TOOL_OUTPUT_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
@@ -19,11 +48,20 @@ export async function persistToolOutput(
   tool: string,
   text: string,
 ): Promise<string> {
+  return await persistToolOutputBytes(workspace, tool, Buffer.from(text, "utf8"));
+}
+
+/** 二进制版本：MCP blob 等非文本内容按原始字节落盘。 */
+export async function persistToolOutputBytes(
+  workspace: string,
+  tool: string,
+  data: Buffer,
+): Promise<string> {
   const dir = await resolveToolPath(workspace, TOOL_OUTPUT_DIR);
   await fs.mkdir(dir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const file = path.join(dir, `${tool}-${stamp}-${randomUUID().slice(0, 8)}.log`);
-  await fs.writeFile(file, text, "utf8");
+  await fs.writeFile(file, data);
   await cleanupToolOutput(dir);
   // dir 来自 realpath；workspace 可能是短路径 / junction，直接 relative 会得到一串 ..
   return path.relative(canonicalPathSync(workspace), file).split(path.sep).join("/");
