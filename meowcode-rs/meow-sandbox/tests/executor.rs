@@ -544,145 +544,82 @@ fn everyone_modify_directory_is_still_blocked_by_the_low_label() {
     fixture.cleanup();
 }
 
-/// 超时 + 进程树清理：父进程 spawn 子进程，子进程再 spawn 孙进程；
-/// 超时后三者必须全部消失。
+/// 超时 + 进程树清理：三层进程（父 → 子 → 孙），超时后三者必须全部消失。
+///
+/// 三层都用本测试二进制自己跑（原生进程），不经过 PowerShell/.NET：受限令牌 +
+/// 服务会话下嵌套 PowerShell 起不来或起一半卡死，两轮 CI 各挂在不同层。
 #[test]
 fn timeout_kills_the_whole_process_tree() {
     let _guard = serial();
     let fixture = Fixture::new("tree");
-    // 每层各自写自己的 pid 文件：没有跨进程写同一个文件，顺序与先后都不影响结果。
-    // 起子进程用 .NET ProcessStartInfo（UseShellExecute=false）而不是 Start-Process：
-    // 后者带 -WindowStyle 时走 ShellExecute，在 CI 的服务会话里起不来；
-    // 可执行文件直接取父进程自己的路径，不依赖子进程拿到的 PATH。
-    // 不能设 CreateNoWindow：沙箱的受限令牌下 CREATE_NO_WINDOW 会破坏 DLL 初始化，
-    // 进程创建成功但启动即挂（既没有 pid 文件也没有异常）。隐藏窗口用 WindowStyle。
-    let spawn = |script: &str| {
-        format!(
-            concat!(
-                "try {{\n",
-                "  $root = $PSScriptRoot\n",
-                "  $target = Join-Path $root '{script}'\n",
-                "  $psi = New-Object System.Diagnostics.ProcessStartInfo\n",
-                "  $psi.FileName = (Get-Process -Id $PID).Path\n",
-                "  $psi.Arguments = '-NoProfile -ExecutionPolicy Bypass -File \"' + $target + '\"'\n",
-                "  $psi.WorkingDirectory = $root\n",
-                "  $psi.UseShellExecute = $false\n",
-                "  $psi.WindowStyle = 'Hidden'\n",
-                "  $proc = [System.Diagnostics.Process]::Start($psi)\n",
-                "  Start-Sleep -Seconds 3\n",
-                "  $state = if ($proc.HasExited) {{ \"exited=$($proc.ExitCode)\" }} ",
-                "else {{ 'running' }}\n",
-                "  Set-Content -Path (Join-Path $root '{script}.spawned') ",
-                "-Value \"$($proc.Id) $state root=$root\"\n",
-                "}} catch {{\n",
-                "  Set-Content -Path (Join-Path $PSScriptRoot 'spawn-error.txt') ",
-                "-Value $_.Exception.Message\n",
-                "}}\n",
-            ),
-            script = script
-        )
-    };
-    std::fs::write(
-        fixture.workspace.join("grandchild.ps1"),
-        concat!(
-            "Set-Content -Path (Join-Path $PSScriptRoot 'grandchild.pid') -Value $PID\n",
-            "Start-Sleep -Seconds 180\n",
-        ),
-    )
-    .expect("write grandchild.ps1");
-    std::fs::write(
-        fixture.workspace.join("child.ps1"),
-        format!(
-            concat!(
-                "Set-Content -Path (Join-Path $PSScriptRoot 'child.pid') -Value $PID\n",
-                "{spawn}",
-                "Start-Sleep -Seconds 180\n",
-            ),
-            spawn = spawn("grandchild.ps1")
-        ),
-    )
-    .expect("write child.ps1");
-    std::fs::write(
-        fixture.workspace.join("parent.ps1"),
-        format!(
-            concat!(
-                "Set-Content -Path (Join-Path $PSScriptRoot 'parent.pid') -Value $PID\n",
-                "{spawn}",
-                "Write-Output 'spawned'\n",
-                "Start-Sleep -Seconds 180\n",
-            ),
-            spawn = spawn("child.ps1")
-        ),
-    )
-    .expect("write parent.ps1");
+    let helper = std::env::current_exe().expect("test 二进制路径");
 
     let mut request = request_for(
         &fixture,
-        &[
-            "/d",
-            "/s",
-            "/c",
-            "powershell.exe -NoProfile -ExecutionPolicy Bypass -File parent.ps1",
-        ],
-        // 三层 PowerShell 冷启动在慢机器上要好几秒（CI 2 核），8s 会在树长全之前就超时，
-        // pids 一个都记不到。超时只是为了让树被杀，预算给足。
-        30_000,
+        &["--exact", "process_tree_helper", "--ignored", "--nocapture"],
+        15_000,
         65_536,
     );
-    request["executable"] = Value::from("powershell.exe");
-    request["args"] = json!([
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        "parent.ps1"
-    ]);
+    request["executable"] = Value::from(helper.to_string_lossy().to_string());
+    if let Some(env) = request["env"].as_object_mut() {
+        env.insert("MEOW_TREE_HELPER".to_owned(), Value::from("parent"));
+    }
     request["pidFiles"] = json!(["parent.pid", "child.pid", "grandchild.pid"]);
 
     let rust = rust_run(&fixture, &request);
-    let read = |name: &str| {
-        std::fs::read_to_string(fixture.workspace.join(name))
-            .unwrap_or_default()
-            .trim()
-            .to_owned()
-    };
-    let spawn_error = read("spawn-error.txt");
-    let child_spawned = read("child.ps1.spawned");
-    let grandchild_spawned = read("grandchild.ps1.spawned");
     assert!(rust.timed_out, "必须超时：{}", describe(&rust));
     assert_eq!(rust.code, None, "超时不能回退出码");
-    // 父/子自己报 pid；孙进程用 spawn 方记下的 pid —— 它在受限令牌下未必写得动文件，
-    // 而这条契约要验的是「三层进程树存在且超时后全死」，不是孙进程能不能落盘。
     assert!(
-        rust.checked_pids.len() >= 2,
-        "至少记到父/子两个 pid（spawn 报错：{spawn_error}；spawner 记到：child={child_spawned} \
-         grandchild={grandchild_spawned}）：{}",
+        rust.checked_pids.len() >= 3,
+        "应该记到父/子/孙三个 pid：{}",
         describe(&rust)
     );
-    let grandchild_pid: u32 = grandchild_spawned
-        .split_whitespace()
-        .next()
-        .and_then(|value| value.parse().ok())
-        .unwrap_or_else(|| {
-            panic!(
-                "孙进程必须被拉起（spawn 报错：{spawn_error}；child={child_spawned} \
-                 grandchild={grandchild_spawned}）"
-            )
-        });
     assert!(
-        grandchild_spawned.contains("running"),
-        "孙进程必须真的在跑：{grandchild_spawned}（spawn 报错：{spawn_error}）"
-    );
-    let mut leftover = rust.leftover_pids.clone();
-    if process_running(grandchild_pid) {
-        leftover.push(grandchild_pid);
-    }
-    assert!(
-        leftover.is_empty(),
-        "超时后进程树必须被杀干净（残留 {leftover:?}）：{}",
+        rust.leftover_pids.is_empty(),
+        "超时后进程树必须被杀干净：{}",
         describe(&rust)
     );
     fixture.cleanup();
+}
+
+/// `timeout_kills_the_whole_process_tree` 的辅助入口：按 `MEOW_TREE_HELPER` 扮演
+/// 父/子/孙，把 pid 写进 cwd（沙箱把 cwd 设成 workspace）；角色为 child 时再拉起
+/// 一个孙进程。写完就睡到被沙箱的超时整棵杀掉。
+#[test]
+#[ignore = "由 timeout_kills_the_whole_process_tree 按需拉起"]
+#[allow(clippy::zombie_processes)] // 子进程要活到沙箱超时、由 Job 整棵杀掉，这里不能 wait
+fn process_tree_helper() {
+    let Ok(role) = std::env::var("MEOW_TREE_HELPER") else {
+        return;
+    };
+    let cwd = std::env::current_dir().expect("helper cwd");
+    std::fs::write(
+        cwd.join(format!("{role}.pid")),
+        std::process::id().to_string(),
+    )
+    .expect("写 helper pid");
+    let next = match role.as_str() {
+        "parent" => Some("child"),
+        "child" => Some("grandchild"),
+        _ => None,
+    };
+    if let Some(next) = next {
+        let helper = std::env::current_exe().expect("helper 二进制路径");
+        let spawned = std::process::Command::new(helper)
+            .args(["--exact", "process_tree_helper", "--ignored", "--nocapture"])
+            .env("MEOW_TREE_HELPER", next)
+            .current_dir(&cwd)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap_or_else(|error| panic!("拉起 {next} 失败：{error}"));
+        std::fs::write(
+            cwd.join(format!("{next}.spawned")),
+            spawned.id().to_string(),
+        )
+        .expect("写子进程 pid");
+    }
+    std::thread::sleep(std::time::Duration::from_secs(180));
 }
 
 /// 私有 temp：子进程拿到的 TMP/TEMP 必须落在 `sandbox-temp/mb-*` 里，
