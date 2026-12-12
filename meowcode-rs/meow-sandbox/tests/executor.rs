@@ -550,18 +550,22 @@ fn everyone_modify_directory_is_still_blocked_by_the_low_label() {
 fn timeout_kills_the_whole_process_tree() {
     let _guard = serial();
     let fixture = Fixture::new("tree");
+    // 每层各自写自己的 pid 文件：没有跨进程写同一个文件，顺序与先后都不影响结果。
     std::fs::write(
         fixture.workspace.join("grandchild.ps1"),
-        "Start-Sleep -Seconds 180\n",
+        concat!(
+            "Set-Content -Path (Join-Path $PSScriptRoot 'grandchild.pid') -Value $PID\n",
+            "Start-Sleep -Seconds 180\n",
+        ),
     )
     .expect("write grandchild.ps1");
     std::fs::write(
         fixture.workspace.join("child.ps1"),
         concat!(
-            "$grand = Start-Process -FilePath 'powershell.exe' -ArgumentList ",
+            "Set-Content -Path (Join-Path $PSScriptRoot 'child.pid') -Value $PID\n",
+            "Start-Process -FilePath 'powershell.exe' -ArgumentList ",
             "'-NoProfile','-ExecutionPolicy','Bypass','-File','grandchild.ps1' ",
-            "-WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru\n",
-            "Add-Content -Path (Join-Path $PSScriptRoot 'pids.txt') -Value $grand.Id\n",
+            "-WorkingDirectory $PSScriptRoot -WindowStyle Hidden\n",
             "Start-Sleep -Seconds 180\n",
         ),
     )
@@ -569,10 +573,10 @@ fn timeout_kills_the_whole_process_tree() {
     std::fs::write(
         fixture.workspace.join("parent.ps1"),
         concat!(
-            "$child = Start-Process -FilePath 'powershell.exe' -ArgumentList ",
+            "Set-Content -Path (Join-Path $PSScriptRoot 'parent.pid') -Value $PID\n",
+            "Start-Process -FilePath 'powershell.exe' -ArgumentList ",
             "'-NoProfile','-ExecutionPolicy','Bypass','-File','child.ps1' ",
-            "-WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru\n",
-            "Set-Content -Path (Join-Path $PSScriptRoot 'pids.txt') -Value \"$PID`n$($child.Id)\"\n",
+            "-WorkingDirectory $PSScriptRoot -WindowStyle Hidden\n",
             "Write-Output 'spawned'\n",
             "Start-Sleep -Seconds 180\n",
         ),
@@ -587,7 +591,9 @@ fn timeout_kills_the_whole_process_tree() {
             "/c",
             "powershell.exe -NoProfile -ExecutionPolicy Bypass -File parent.ps1",
         ],
-        8_000,
+        // 三层 PowerShell 冷启动在慢机器上要好几秒（CI 2 核），8s 会在树长全之前就超时，
+        // pids 一个都记不到。超时只是为了让树被杀，预算给足。
+        30_000,
         65_536,
     );
     request["executable"] = Value::from("powershell.exe");
@@ -598,7 +604,7 @@ fn timeout_kills_the_whole_process_tree() {
         "-File",
         "parent.ps1"
     ]);
-    request["pidFiles"] = json!(["pids.txt"]);
+    request["pidFiles"] = json!(["parent.pid", "child.pid", "grandchild.pid"]);
 
     let rust = rust_run(&fixture, &request);
     assert!(rust.timed_out, "必须超时：{}", describe(&rust));
