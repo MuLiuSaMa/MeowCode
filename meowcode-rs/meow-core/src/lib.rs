@@ -18,6 +18,7 @@ pub mod escalation;
 pub mod events;
 pub mod governance;
 pub mod guards;
+pub mod plan_freshness;
 pub mod resume;
 pub mod sandbox_escape;
 pub mod session_log;

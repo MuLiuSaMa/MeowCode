@@ -5,8 +5,8 @@
 ## 开始之前
 
 - **主平台是 Windows**。开发和 CI 都在 `windows-latest` 上跑（PowerShell 语义、路径大小写、node-pty 走 ConPTY）。其他系统能跑，但请以 Windows 上的行为为准。
-- **Node.js 20+，pnpm 11**。CI 用的 Node 24 / pnpm 11。
-- 熟悉 TypeScript 和 Electron 会轻松一些，不熟也没关系——代码里没什么魔法。
+- **Node.js 20+，pnpm 11，Rust 1.85+（edition 2024）**。CI 用的 Node 24 / pnpm 11。
+- Agent 服务端是 Rust（`meowcode-rs/`），桌面端与插件宿主是 TypeScript；熟悉这两边会轻松一些，不熟也没关系——代码里没什么魔法。
 
 ## 本地起步
 
@@ -14,42 +14,53 @@
 git clone https://github.com/MuLiuSaMa/MeowCode.git
 cd MeowCode
 pnpm install
+pnpm build:agent
+cargo build --release --manifest-path meowcode-rs/Cargo.toml
 pnpm dev:desktop
 ```
 
+`dev:desktop` 不会替你编译 Rust 服务端；改完 Rust 后重新执行 `cargo build --release` 并完全
+重启桌面端。
+
 首次启动后在设置里填服务商 API Key 与模型列表。密钥只留在 agent server 内存里，不落盘。
 
-只改内核、不想等 Electron 启动时，可以单独跑：
+只改 Rust 服务端、不想等 Electron 启动时，可以直接运行：
 
 ```powershell
-pnpm dev:server
+$env:MEOWCODE_SERVER_TOKEN="dev-token"
+$env:MEOWCODE_SESSIONS_DIR="$env:APPDATA\MeowCode\agent\sessions"
+.\meowcode-rs\target\release\meow-agent-server.exe
 ```
 
-server 起来后任何 HTTP 客户端都能接，UI 不是必需品。
+server 起来后任何 HTTP 客户端都能接，UI 不是必需品；需要插件 rpc / 动态工具时再启动薄插件宿主。
 
 ## 先搞清楚改哪一层
 
 | 想改的东西 | 去哪 |
 | --- | --- |
-| 工具定义与执行、审批、上下文压缩、缓存策略、provider 分派、运行时主循环 | `src/agent/` |
-| HTTP 路由、SSE 事件流、会话读写、工作区文件访问 | `src/server/` |
+| 回合循环、工具执行、审批、上下文压缩、缓存策略、provider | `meowcode-rs/meow-core` / `meow-loop` / `meow-tool-*` / `meow-approval` / `meow-context` / `meow-providers` |
+| HTTP 路由、SSE 事件流、会话读写、工作区文件访问 | `meowcode-rs/meow-server` |
+| 会话存储、检索、快照、Git、LSP、沙箱、MCP | `meowcode-rs/` 对应的 `meow-store` / `meow-snapshot` / `meow-git` / `meow-lsp` / `meow-sandbox` / `meow-mcp` |
 | 界面、交互、样式、i18n | `desktop/src/` |
 | 主进程、终端、浏览器宿主、托盘、通知 | `desktop/*.cjs` |
-| 插件宿主、MCP 客户端、命令与技能加载 | `src/plugins/` |
-| 语言服务反馈 | `src/lsp/` |
+| 插件执行、MCP 客户端、命令与技能加载 | `src/plugin-host/` + `src/plugins/` |
 | 市场条目、图标生成、端到端校验 | `resources/marketplace/` + `scripts/` |
 
-有一条硬边界：**渲染层不直接碰内核**，所有交互都走 server 的 HTTP + SSE。绕开它会让「内核可以单独跑」这个前提失效。
+有一条硬边界：**渲染层不直接碰内核**，所有交互都走主进程代发的 HTTP + SSE；Node 只负责插件
+JS 执行，不承担业务路由。
 
 ## 提交前必须通过
 
-与 CI 完全一致（`.github/workflows/ci.yml`），四条全绿再发 PR：
+提交 PR 前至少跑通这些检查（Rust 部分按改动范围分批跑）：
 
 ```powershell
 pnpm lint
 pnpm build:agent
 pnpm --filter @meowcode/desktop typecheck
 pnpm test
+cargo fmt --all --check --manifest-path meowcode-rs/Cargo.toml
+cargo clippy --workspace --all-targets --manifest-path meowcode-rs/Cargo.toml -- -D warnings
+cargo test -p meow-server -p meow-core -p meow-git
 ```
 
 `pnpm lint` 是零告警门禁，不是建议。
@@ -83,7 +94,7 @@ style(diff): diff 增删色换成更鲜艳的绿/红
 
 ## 分支与 PR
 
-1. 从 `main` 切分支，命名随意但能看出意图（`fix/compaction-overflow`、`feat/island-settings`）。
+1. 从 `main` 切分支，命名随意但能看出意图（`fix/compaction-overflow`、`feat/plugin-ui-slots`）。
 2. 保持小而聚焦，一个 PR 解决一个问题。
 3. PR 描述里写清楚：**问题是什么、怎么改的、怎么验证的**。UI 改动请附前后截图。
 4. 不要在一个 PR 里顺手重构无关模块，review 成本会翻倍。
@@ -129,7 +140,8 @@ style(diff): diff 增删色换成更鲜艳的绿/红
 
 ## 报告问题
 
-开 Issue 前先搜一下有没有重复。写的时候尽量包含：
+开 Issue 前先搜一下有没有重复；GitHub 上可以直接选择 Bug 报告 / 功能建议模板。更多渠道见
+[SUPPORT.md](SUPPORT.md)。写的时候尽量包含：
 
 **Bug**
 
@@ -146,7 +158,8 @@ style(diff): diff 增删色换成更鲜艳的绿/红
 
 **安全漏洞**
 
-不要开公开 Issue。请通过官网 [meowcode.cn](https://meowcode.cn) 上的联系方式私下告知，我会尽快回复。
+不要开公开 Issue。请按 [SECURITY.md](SECURITY.md) 通过 GitHub 私密漏洞报告
+（<https://github.com/MuLiuSaMa/MeowCode/security/advisories/new>）联系维护者，我会尽快回复。
 
 ## 一点约定
 

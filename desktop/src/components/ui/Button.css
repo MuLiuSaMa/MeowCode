@@ -60,13 +60,13 @@
 }
 
 .mc-btn--outline {
-  border-color: var(--border-strong);
+  border-color: var(--border-control);
   color: var(--fg);
   background: transparent;
 }
 .mc-btn--outline:hover:not(:disabled) {
   background: var(--surface-hover);
-  border-color: var(--border-hover);
+  border-color: var(--border-control-hover);
 }
 
 .mc-btn--danger {
@@ -76,4 +76,25 @@
 }
 .mc-btn--danger:hover:not(:disabled) {
   border-color: var(--danger);
+}
+
+/* ---- 按下态 ----
+   自定义按钮必须有按下反馈，否则用户会怀疑点击没被接受。
+   背景与透明度已在上面的 transition 里，会跟着过渡。 */
+.mc-btn--primary:active:not(:disabled) {
+  opacity: 0.78;
+}
+.mc-btn--ghost:active:not(:disabled),
+.mc-btn--outline:active:not(:disabled) {
+  background: var(--surface-active);
+}
+.mc-btn--danger:active:not(:disabled) {
+  background: color-mix(in oklab, var(--danger) 24%, transparent);
+}
+
+/* 内联活动指示器跟着按钮文字色走，别用页面级的 --fg */
+.mc-btn .mc-spinner {
+  flex-shrink: 0;
+  border-color: color-mix(in oklab, currentColor 30%, transparent);
+  border-top-color: currentColor;
 }

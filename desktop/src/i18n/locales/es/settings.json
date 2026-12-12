@@ -36,7 +36,6 @@
     "memory": "Memoria",
     "archive": "Archivo",
     "about": "Acerca de",
-    "island": "AI 悬浮岛",
     "projects": "Proyectos",
     "hooks": "Hooks",
     "dataImport": "Importar datos",
@@ -51,6 +50,10 @@
     "usage": "Uso",
     "webSearch": "Búsqueda web",
     "agents": "Subagentes"
+  },
+  "botContributor": {
+    "field": "Confirmar junto con MeowCode-Bot",
+    "hint": "Al activarlo se abre la página de autorización de GitHub; mientras está activo, cada commit de git hecho en MeowCode lleva una línea Co-authored-by: MeowCode-Bot, y el autor y el committer sigues siendo tú."
   },
   "close": {
     "section": "Cierre de la ventana",
@@ -359,6 +362,8 @@
       "fetchEmpty": "No se devolvió ningún modelo.",
       "fetchFailed": "No se pudo obtener la lista de modelos: {{message}}",
       "fetchAdded": "Ya añadido",
+      "fetchSelectAll": "Seleccionar todo",
+      "fetchClear": "Deseleccionar todo",
       "fetchAdd": "Añadir selección ({{count}})",
       "modelSettings": "Ajustes del modelo",
       "modelSettingsDesc": "Solo afecta a este modelo; la URL, la clave y el protocolo se configuran arriba.",
@@ -375,17 +380,6 @@
       "extraBodyObject": "El cuerpo de petición adicional debe ser un objeto JSON",
       "extraBodyJson": "El cuerpo de petición adicional no es JSON válido: {{message}}",
       "headerLine": "Línea de encabezado no válida: {{line}}"
-    }
-  },
-  "island": {
-    "section": "AI 悬浮岛",
-    "field": "启用悬浮岛",
-    "desc": "Una cápsula en la parte superior central de la pantalla muestra todas las sesiones en curso; al pasar el cursor se expande en una mini ventana de chat para responder o detener una tarea.",
-    "model": {
-      "field": "Modelo de la isla",
-      "desc": "Los mensajes enviados desde la isla flotante cambian primero la sesión de destino a este modelo (se aplica a los próximos turnos; el turno en curso no se ve afectado, el cambio de modelo en la ventana principal tiene prioridad); si está vacío o no disponible, se mantiene el modelo actual de la sesión.",
-      "followMain": "Seguir el modelo de la sesión",
-      "saveFailed": "No se pudo guardar el modelo de la isla"
     }
   },
   "hooks": {

@@ -19,11 +19,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mc-ink {
-    animation: none;
-  }
-}
 
 /*
  * 聊天正文里的「文件元素」：模型把文件路径写进行内代码时，替换成

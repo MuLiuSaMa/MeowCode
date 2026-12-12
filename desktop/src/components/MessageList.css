@@ -21,7 +21,7 @@
   /* 右内边距 = 视觉边距 20px − 滚动条槽位 12px：槽位在 padding 之外预留，
      12 + 8 正好凑成与左缘、与下方输入框一致的 20px 边距——否则消息列比输入框
      窄 12px（右缘不齐），宽屏下整列还会相对输入框左偏 6px */
-  padding: 14px 8px 8px 20px;
+  padding: var(--space-6) 8px 8px 20px;
 }
 /* 壁纸模式下的滚动容器同样常驻合成层（沿用基础规则的 will-change: scroll-position）：
    壁纸副本已搬进滚动容器内部（.mc-stream__bg），玻璃在滚动子树内就有背板可糊，
@@ -84,7 +84,7 @@
   max-width: 100%;
 }
 .mc-turn__body > .mc-toolrow + * {
-  margin-top: 14px;
+  margin-top: var(--space-6);
 }
 .mc-turn__body > .mc-toolrow + .mc-toolrow {
   margin-top: 2px;
@@ -94,7 +94,7 @@
   margin-top: 10px;
 }
 .mc-turn__body > .mc-toolgroup + * {
-  margin-top: 14px;
+  margin-top: var(--space-6);
 }
 .mc-turn__body > .mc-toolgroup + .mc-toolgroup {
   margin-top: 10px;
@@ -142,6 +142,7 @@
 .mc-erritem {
   display: flex;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 12px;
   border: 1px solid color-mix(in oklab, var(--danger) 45%, transparent);
@@ -153,7 +154,7 @@
 }
 .mc-erritem__icon {
   flex-shrink: 0;
-  margin-top: 3px;
+  margin-top: var(--space-1);
   color: var(--danger);
 }
 .mc-erritem__text {
@@ -162,12 +163,32 @@
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+/* 报错卡动作（继续 / 重试）：靠右，窄宽度换到下一行 */
+.mc-erritem__actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.mc-erritem__action {
+  padding: 2px 8px;
+  border: 1px solid color-mix(in oklab, var(--danger) 45%, transparent);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.mc-erritem__action:hover {
+  background: var(--surface-hover);
+}
 
 .mc-noticeitem {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 9px 12px;
+  padding: var(--space-4) 12px;
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-lg);
   background: var(--bg-subtle, transparent);
@@ -178,7 +199,7 @@
 }
 .mc-noticeitem__icon {
   flex-shrink: 0;
-  margin-top: 3px;
+  margin-top: var(--space-1);
   color: var(--text-tertiary);
 }
 .mc-noticeitem__text {
@@ -191,7 +212,7 @@
   margin-left: auto;
   padding: 2px 8px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--fg);
   font-family: inherit;

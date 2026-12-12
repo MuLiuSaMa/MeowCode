@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { readJsonFile, writeJsonAtomic } from "../agent/atomic-json.js";
+import { readJsonFile, writeJsonAtomic } from "../plugin-host/support/atomic-json.js";
 import { discoverSkills } from "../plugins/skills.js";
 
 // ---------------------------------------------------------------------------

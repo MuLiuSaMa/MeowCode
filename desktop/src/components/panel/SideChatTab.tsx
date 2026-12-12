@@ -288,7 +288,7 @@ export function SideChatTab({
         }
         setSideId(id);
         setRecoveredPrompts(recovered);
-        const loadedTimeline = timelineFromHistory(history, nextSideKey, compaction);
+        const loadedTimeline = timelineFromHistory(history, nextSideKey, compaction, null, null, null, id);
         if (interrupted) {
           loadedTimeline.push({
             kind: "notice",

@@ -603,7 +603,7 @@ describe("sidecar primary mode", () => {
     const body = sidecarUnavailableBody({
       requestPath: "/git/status?token=super-secret-query-token",
       init: undefined,
-      sidecar: { url: () => null, pid: () => 123, version: () => "1.6.0" },
+      sidecar: { url: () => null, pid: () => 123, version: () => "1.7.0" },
       env: { MEOWCODE_SIDECAR_PRIMARY: "1" },
       reason: "not_ready",
     });
@@ -611,7 +611,7 @@ describe("sidecar primary mode", () => {
       primary: true,
       ready: false,
       pid: 123,
-      version: "1.6.0",
+      version: "1.7.0",
     });
 
     const failure = sidecarFailureBody({

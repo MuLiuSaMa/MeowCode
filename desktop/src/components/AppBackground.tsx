@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { wallpaperUrl, type WallpaperItem, type WallpaperSettings } from "../api";
 import {
   attachWallpaperLoopFade,
@@ -74,7 +74,9 @@ export function AppBackground({ wallpaper }: { wallpaper: WallpaperSettings | nu
     return () => window.clearInterval(timer);
   }, [carouselEnabled, intervalSec]);
 
-  useEffect(() => {
+  // 用 layout effect：主界面与壁纸层同一次提交，根变量必须在首帧绘制前就位，
+  // 否则消息流里的壁纸副本会先用底色/默认参数画一帧，看起来像背景闪一下。
+  useLayoutEffect(() => {
     const root = document.documentElement;
     if (!wallpaper || !visible) {
       delete root.dataset.wallpaper;
@@ -122,26 +124,40 @@ export function AppBackground({ wallpaper }: { wallpaper: WallpaperSettings | nu
     ? null
     : pool[(activeIndex + offset) % pool.length];
 
-  /** 正在展示的两层：新的一张淡入，旧的一张垫在下面等淡出结束再卸载 */
-  const [layers, setLayers] = useState<{ current: WallpaperItem | null; previous: WallpaperItem | null }>(
-    { current: null, previous: null },
-  );
+  /**
+   * 正在展示的两层：新的一张淡入，旧的一张垫在下面等淡出结束再卸载。
+   * 初始就把当前壁纸放进去：窗口显示时第一帧就有完整背景，不再先空一帧。
+   * `instant` 跟着层一起保存：首层之后无论父组件怎么重渲染都不再摘掉 data-instant
+   * （以前用 ref 标记「首帧」，任何一次重渲染都会去掉属性并重新触发 700ms 淡入，
+   * 表现为启动时背景图闪一下）。
+   */
+  const [layers, setLayers] = useState<{
+    current: WallpaperItem | null;
+    previous: WallpaperItem | null;
+    instant: boolean;
+  }>(() => ({ current: item, previous: null, instant: Boolean(item) }));
   useEffect(() => {
     if (!item) {
-      setLayers({ current: null, previous: null });
+      setLayers({ current: null, previous: null, instant: false });
       return;
     }
     setLayers((last) =>
       last.current?.fileName === item.fileName
         ? last
-        : { current: item, previous: last.current },
+        : {
+            current: item,
+            previous: last.current,
+            // 从「没有背景层」到第一次出现（启动 / 刚开启壁纸）直接满不透明度；
+            // 已经有图时的切图仍走交叉淡化。否则用户会看到底色调淡入，像闪了一下。
+            instant: last.current === null,
+          },
     );
   }, [item]);
 
   useEffect(() => {
     if (!layers.previous) return;
     const timer = window.setTimeout(() => {
-      setLayers((last) => ({ current: last.current, previous: null }));
+      setLayers((last) => ({ ...last, previous: null }));
     }, FADE_MS);
     return () => window.clearTimeout(timer);
   }, [layers.previous]);
@@ -152,7 +168,7 @@ export function AppBackground({ wallpaper }: { wallpaper: WallpaperSettings | nu
    * 合成滚动后玻璃才有背板可糊，见 MessageList.css 蒙版块注释）。视频副本走上面的
    * activeWallpaperVideo（DOM <video>，位图放不了）。跟的是当前展示层（轮播会换图）。
    */
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     if (visible && item && item.kind === "image") {
       root.style.setProperty("--wallpaper-image", `url("${wallpaperUrl(item.fileName)}")`);
@@ -174,9 +190,18 @@ export function AppBackground({ wallpaper }: { wallpaper: WallpaperSettings | nu
 
   if (!wallpaper || !visible) return null;
 
+  /*
+   * 首层不做淡入：窗口在首屏绘制完成前是隐藏的，第一帧就应该带完整背景；
+   * 之后轮播切图仍照常交叉淡化。instant 存在 layers 里，重渲染不会把它摘掉。
+   */
   const soundOn = wallpaper.videoSound === true;
-  const renderLayer = (entry: WallpaperItem, state: "in" | "out") => (
-    <div key={entry.fileName} className="mc-appbg__layer" data-state={state}>
+  const renderLayer = (entry: WallpaperItem, state: "in" | "out", instant = false) => (
+    <div
+      key={entry.fileName}
+      className="mc-appbg__layer"
+      data-state={state}
+      data-instant={instant ? "true" : undefined}
+    >
       {entry.kind === "video" ? (
         <BackgroundVideo fileName={entry.fileName} sound={soundOn} primary={state === "in"} />
       ) : (
@@ -193,10 +218,17 @@ export function AppBackground({ wallpaper }: { wallpaper: WallpaperSettings | nu
     </div>
   );
 
+  // 没有当前层时直接渲染 item（刚开启壁纸的第一帧），别等 effect 再补一层，
+  // 否则会先露出底色一帧再出现壁纸。已有当前层时仍由 effect 负责交叉淡化。
+  const displayCurrent = layers.current ?? item;
+  const displayInstant = layers.current === null ? Boolean(item) : layers.instant;
+
   return (
     <div className="mc-appbg" aria-hidden="true">
       {layers.previous ? renderLayer(layers.previous, "out") : null}
-      {layers.current ? renderLayer(layers.current, "in") : null}
+      {displayCurrent
+        ? renderLayer(displayCurrent, "in", displayInstant && !layers.previous)
+        : null}
     </div>
   );
 }

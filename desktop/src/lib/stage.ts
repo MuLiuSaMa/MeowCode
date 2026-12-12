@@ -29,7 +29,7 @@ export type StageInput =
   | {
       kind: "plan";
       steps: ReadonlyArray<{ status: string }>;
-      /** 本回合是否还在流式输出：决定「还有 pending 步骤」时是跑还是等 */
+      /** 本回合是否还在运行：决定「还有 in_progress / pending 步骤」时是跑还是等 */
       streaming: boolean;
     }
   | { kind: "subagent"; status: string }
@@ -71,7 +71,10 @@ function derivePlan(
   streaming: boolean,
 ): StageView {
   if (!steps.length) return IDLE;
-  if (steps.some((step) => step.status === "in_progress")) return RUNNING;
+  // in_progress 只是模型的记账状态，回合结束后没有任何步骤在跑：这时还判 running，
+  // 清单就会一直转圈到下一条消息（issue #7）。运行与否由 streaming 说了算
+  // （ZCode TodoPanel showLoadingState / cc-haha sealUnfinishedTaskRows 同口径）。
+  if (steps.some((step) => step.status === "in_progress")) return streaming ? RUNNING : QUEUED;
   // 全部终结：全 completed 算完成，含 cancelled 的算放弃（都不需要人）
   if (steps.every((step) => step.status === "completed")) {
     return view({ stage: "ended", outcome: "completed" }, "计划全部完成");

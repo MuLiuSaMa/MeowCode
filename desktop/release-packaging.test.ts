@@ -123,6 +123,28 @@ describe("release packaging", () => {
     expect(pkg.build.beforePack).toBe("./brand-packaged.cjs");
     expect(pkg.build.afterPack).toBe("./brand-packaged.cjs");
     expect(pkg.build.files).toContain("*.cjs");
+    // Electron 只为应用现有语言保留 locale，未覆盖的语言在 Chromium 内建界面上回退 en-US
+    expect(pkg.build.electronLanguages).toEqual([
+      "zh-CN",
+      "zh-TW",
+      "en-US",
+      "ja",
+      "ko",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "es-419",
+      "pt-BR",
+      "pt-PT",
+      "hi",
+    ]);
+    // 根依赖只保留运行时真正被加载的：插件宿主（MCP SDK + jiti）与主进程的 godot-cli
+    expect(Object.keys(agent.dependencies).sort()).toEqual([
+      "@modelcontextprotocol/sdk",
+      "godot-cli",
+      "jiti",
+    ]);
     // 渲染层依赖由 Vite 打进 renderer/，不能再留在 dependencies：electron-builder 会
     // 自动把 production deps 复制进 asar，等于双份（实测多出 289.8MB）。只有主进程
     // 真正 require 的包才该留在这里。
@@ -266,7 +288,7 @@ describe("release packaging", () => {
     const hooks = loadHooks("darwin", { readdirSync: () => ["darwin-arm64", "darwin-x64"] });
     const appOutDir = path.join(desktop, "release", "mac-arm64");
     const appBundle = path.join(appOutDir, "MeowCode.app");
-    await hooks.afterPack({ appOutDir, packager: { appInfo: { productName: "MeowCode", version: "1.6.0" } } });
+    await hooks.afterPack({ appOutDir, packager: { appInfo: { productName: "MeowCode", version: "1.7.0" } } });
     expect(hooks.chmodSync).toHaveBeenCalledWith(
       path.join(appBundle, "Contents", "Resources", "agent-server", "ripgrep", "rg"),
       0o755,

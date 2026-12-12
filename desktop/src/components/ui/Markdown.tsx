@@ -226,9 +226,10 @@ export function Markdown({
   const stable = parts?.stable ?? "";
   const tail = parts?.tail ?? "";
   const openFence = parts?.openFence;
+  // 历史消息同样走块缓存：切回看过的会话时直接复用 HTML，不再重跑
+  // marked / DOMPurify / 语法高亮（缓存按内容做键，同文本⇒同 HTML）
   const fullHtml = useMemo(
-    () =>
-      streaming ? "" : decorateMarkdown(renderMarkdown(content ?? ""), copyLabel, interactive),
+    () => (streaming ? "" : renderMarkdownBlockCached(content ?? "", copyLabel, interactive)),
     [content, copyLabel, streaming, interactive],
   );
   const stableBlocks = useMemo(() => {

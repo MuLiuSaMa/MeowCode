@@ -742,10 +742,11 @@ fn create_fresh_session(sessions_dir: &Path, cwd: &str) -> Result<(String, PathB
     Err("Failed to create the session file.".to_owned())
 }
 
-/// Node 的 `hasPendingWork` 里 Rust 能看到的那一部分：本进程投递过 prompt 且队列里还有条目。
-fn session_has_queued_prompts(file_path: &Path) -> bool {
+/// Node 的 `hasPendingWork` 里 Rust 能看到的那一部分：本进程投递过 prompt，
+/// 且还有回合在跑或队列里还有条目（含 error 后暂停等待用户确认的队列）。
+fn session_has_pending_work(file_path: &Path) -> bool {
     crate::routes_prompt::session_queue(file_path)
-        .is_some_and(|queue| !queue.snapshots().is_empty())
+        .is_some_and(|queue| queue.in_flight() > 0 || !queue.snapshots().is_empty())
 }
 
 // ---------------------------------------------------------------------------
@@ -762,7 +763,7 @@ pub async fn sessions_delete(State(state): State<AppState>, body: Bytes) -> Resp
         return invalid_request(SESSION_FILE_REQUIRED);
     };
     // Node：findRuntimeForSessionFile + hasPendingWork → 409（Rust 只覆盖排队这一种，见模块文档）
-    if session_has_queued_prompts(&file_path) {
+    if session_has_pending_work(&file_path) {
         return error(
             StatusCode::CONFLICT,
             "session_busy",
@@ -838,7 +839,7 @@ pub async fn sessions_branch(State(state): State<AppState>, body: Bytes) -> Resp
     let Some(file_path) = resolve_session_file(&sessions_dir, value.get("filePath")) else {
         return invalid_request(SESSION_FILE_REQUIRED);
     };
-    if session_has_queued_prompts(&file_path) {
+    if session_has_pending_work(&file_path) {
         return error(
             StatusCode::CONFLICT,
             "session_busy",

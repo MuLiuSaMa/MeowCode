@@ -44,7 +44,7 @@ impl Fixture {
         let state = AppState {
             inner: Arc::new(AppInner {
                 token: TOKEN.to_owned(),
-                version: "1.6.0".to_owned(),
+                version: "1.7.0".to_owned(),
                 catalog: Arc::new(SessionCatalog::new(root.join("sessions"))),
                 events: Arc::new(EventHub::new()),
                 workspace: workspace.clone(),

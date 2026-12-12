@@ -906,6 +906,24 @@ pub async fn session_architecture_put(State(state): State<AppState>, body: Bytes
 /// 列表取 `MEOWCODE_PROVIDERS` 启动值；`model` 用请求里的值覆盖到选中项上再按
 /// `activeProvider()` 口径取「真正激活的那一家」——停用的目标会让落盘落到第一个启用的
 /// provider，与 Node 的内存行为一致。
+/// `GET /session/model`：当前会话记住的模型选择（渲染层切会话时用来恢复展示）。
+///
+/// Node 没有这条读路由；会话文件里的 `session_settings` 是事实来源。
+pub async fn session_model_get(State(state): State<AppState>) -> Response {
+    let mut object = JsObject::new();
+    let store = load_current(&state);
+    let field = |key: &str| match &store {
+        Some(store) => last_setting(store, key)
+            .map(|value| JsValue::from(value.as_str()))
+            .unwrap_or(JsValue::Null),
+        None => JsValue::Null,
+    };
+    object.set("providerId", field("providerId"));
+    object.set("model", field("model"));
+    object.set("reasoningEffort", field("reasoningEffort"));
+    json_object(StatusCode::OK, object)
+}
+
 pub async fn session_model_put(State(state): State<AppState>, body: Bytes) -> Response {
     let value = match object_body(&body, "modelId") {
         Ok(value) => value,
@@ -954,6 +972,11 @@ pub async fn session_model_put(State(state): State<AppState>, body: Bytes) -> Re
             lines.push(persist_settings(&approval, &working[active]));
         }
     }
+    // 只切服务商（无 modelId）也要记进会话：旧对话不应被新对话的选择带走。
+    // 这是有意的产品口径，刻意偏离 Node「setActiveProvider 不落盘」。
+    if !has_model && let Some(active) = resolve_active(&working, Some(index)) {
+        lines.push(persist_settings(&approval, &working[active]));
+    }
     // `setModel` 与 `setActiveProvider` 都会改 Node 的 `this.providerId`
     // （`runtime.ts:2665` / `:2680`）；只落下一条不切激活项，下一回合还会用旧模型。
     synchronize_registry(&working, index, true);
@@ -995,7 +1018,10 @@ pub fn router() -> Router<AppState> {
         .route("/session/mode", put(session_mode_put))
         .route("/session/agent-profile", put(session_agent_profile_put))
         .route("/session/architecture", put(session_architecture_put))
-        .route("/session/model", put(session_model_put))
+        .route(
+            "/session/model",
+            get(session_model_get).put(session_model_put),
+        )
 }
 
 // ---------------------------------------------------------------------------

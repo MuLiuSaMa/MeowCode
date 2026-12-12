@@ -680,7 +680,7 @@ async fn prompt_route_recovers_before_building_the_history() {
         token: TOKEN.to_owned(),
         port: 0,
         sessions_dir: sessions.clone(),
-        version: "1.6.0".to_owned(),
+        version: "1.7.0".to_owned(),
         workspace: workspace.clone(),
         home_dir: prepared.root.join("home"),
     });

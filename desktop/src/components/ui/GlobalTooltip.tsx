@@ -57,10 +57,8 @@ export function GlobalTooltip() {
       setPos(null);
     };
 
-    const onPointerOver = (event: PointerEvent) => {
-      const target = event.target as HTMLElement | null;
-      const host = target?.closest?.("[title], [data-mc-tip]") as HTMLElement | null;
-      if (!host || host === hostRef.current) return;
+    /** 指针移入与键盘聚焦共用同一套「取 title → 延迟弹出」逻辑 */
+    const show = (host: HTMLElement, point: { x: number; y: number }) => {
       const text = takeTitle(host);
       if (!text) return;
       const display =
@@ -68,11 +66,17 @@ export function GlobalTooltip() {
       clearTimer();
       hostRef.current = host;
       // 元素的视口矩形在弹出时再取一次（延迟期间可能滚动过）
-      const point = { x: event.clientX, y: event.clientY };
       timerRef.current = window.setTimeout(() => {
         setPos(null);
         setTip({ text: display, rect: host.getBoundingClientRect(), point });
       }, SHOW_DELAY);
+    };
+
+    const onPointerOver = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      const host = target?.closest?.("[title], [data-mc-tip]") as HTMLElement | null;
+      if (!host || host === hostRef.current) return;
+      show(host, { x: event.clientX, y: event.clientY });
     };
 
     const onPointerOut = (event: PointerEvent) => {
@@ -81,6 +85,25 @@ export function GlobalTooltip() {
       const related = event.relatedTarget as Node | null;
       if (related && host.contains(related)) return;
       hide();
+    };
+
+    /**
+     * 键盘焦点同样要能触发。此前只有 pointerover，而 title 又被本组件全量摘走，
+     * 键盘用户等于彻底拿不到任何提示文本。
+     */
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as HTMLElement | null;
+      const host = target?.closest?.("[title], [data-mc-tip]") as HTMLElement | null;
+      if (!host || host === hostRef.current) return;
+      const rect = host.getBoundingClientRect();
+      show(host, { x: rect.left + rect.width / 2, y: rect.bottom });
+    };
+
+    const onFocusOut = () => hide();
+
+    /** Esc 收起（WCAG 1.4.13：悬停/聚焦浮层必须可关闭，且不打断原有按键处理） */
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") hide();
     };
 
     // React 每次重渲染都会把 title 写回 DOM，这里持续剥离，保证永远不弹原生提示
@@ -103,6 +126,9 @@ export function GlobalTooltip() {
 
     document.addEventListener("pointerover", onPointerOver, true);
     document.addEventListener("pointerout", onPointerOut, true);
+    document.addEventListener("focusin", onFocusIn, true);
+    document.addEventListener("focusout", onFocusOut, true);
+    document.addEventListener("keydown", onKeyDown, true);
     // 滚动、拖拽、失焦时立刻收起，避免气泡悬在原地
     document.addEventListener("scroll", hide, true);
     document.addEventListener("pointerdown", hide, true);
@@ -152,6 +178,9 @@ export function GlobalTooltip() {
       observer.disconnect();
       document.removeEventListener("pointerover", onPointerOver, true);
       document.removeEventListener("pointerout", onPointerOut, true);
+      document.removeEventListener("focusin", onFocusIn, true);
+      document.removeEventListener("focusout", onFocusOut, true);
+      document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("scroll", hide, true);
       document.removeEventListener("pointerdown", hide, true);
       window.removeEventListener("blur", hide);

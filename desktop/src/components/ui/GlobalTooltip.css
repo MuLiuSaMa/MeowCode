@@ -1,14 +1,14 @@
 /* 全局自绘 tooltip：替代原生 title 提示气泡 */
 .mc-tip {
   position: fixed;
-  z-index: 9999;
+  z-index: var(--z-top);
   box-sizing: border-box;
   max-width: 320px;
   max-height: min(42vh, 260px);
   overflow: hidden;
-  padding: 7px 10px;
+  padding: var(--space-3) 10px;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm);
   /* 用浮层实色（--bg-elevated 是 #1e1e1e / #ffffff），不用 --surface（那是半透明） */
   background: var(--bg-elevated);
   color: var(--fg);

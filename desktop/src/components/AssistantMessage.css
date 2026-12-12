@@ -18,11 +18,6 @@
     transform: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mc-assistant {
-    animation: none;
-  }
-}
 .mc-assistant__pluginactions {
   display: flex;
   align-items: center;
@@ -47,7 +42,7 @@
 .mc-thinking__text {
   font-size: var(--fs-sm);
   line-height: 1.6;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   white-space: pre-wrap;
   word-break: break-word;
 }

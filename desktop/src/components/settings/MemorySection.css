@@ -36,7 +36,7 @@
   gap: 8px;
   margin: 0;
   padding: 26px 16px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-base);
 }
 
@@ -102,7 +102,7 @@
 
 .mc-memory__date {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
 }
 
@@ -137,6 +137,6 @@
 
 .mc-memory__error {
   margin: 0;
-  color: var(--danger, #c0392b);
+  color: var(--danger);
   font-size: var(--fs-sm);
 }

@@ -37,7 +37,7 @@
 .mc-settings__navitem {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-4);
   width: 100%;
   padding: 8px 10px;
   border: 0;
@@ -66,13 +66,13 @@
 /* 实验性分区的导航标记：小、压暗、不抢标签的视觉重量 */
 .mc-settings__navbeta {
   margin-left: auto;
-  padding: 0 5px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 9px;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
   letter-spacing: 0.04em;
   line-height: 15px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-settings__back {
   margin-top: auto;
@@ -81,7 +81,7 @@
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-family: inherit;
   font-size: var(--fs-sm);
   text-align: left;
@@ -103,6 +103,21 @@
   padding: 26px 32px 40px;
   /* 有无滚动条都保留槽位：各设置页的居中内容列不会左右跳 */
   scrollbar-gutter: stable both-edges;
+  /*
+   * 滚动性能：让正文自己成为合成器滚动层 —— 滚动只做位移，不再每帧对移动中的
+   * 设置卡片重做 superellipse 非矩形裁剪 + 重绘（同 .mc-picker__grid /
+   * AppShell.css 记录的 107→70fps 问题）。
+   * scroll-position 不建立层叠上下文 / 包含块，定位语义不变。
+   */
+  will-change: scroll-position;
+  /* 滚到底不把滚轮链给外层面板，少一次无效滚动 */
+  overscroll-behavior: contain;
+}
+/* 滚动期间行 hover 过渡改瞬切：指针压在页面上滚动时，模型行逐张从光标下经过，
+   每张都会开局一次 160ms 底色过渡 —— 滚动时等于连环重绘（data-scrolling 由
+   SettingsBody 打点，与 ProviderPickerDialog 同一套处理）。 */
+.mc-settings__body[data-scrolling="true"] .mc-models__modelrow {
+  transition: none;
 }
 .mc-settings__inner {
   max-width: 680px;

@@ -1,0 +1,24 @@
+/* 展示视频的容器与降级态：播放器本体的尺寸由 VideoPlayer.css 负责 */
+
+.mc-videos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mc-video-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: min(560px, 100%);
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.mc-video-fallback__path {
+  color: var(--text-secondary);
+  word-break: break-all;
+}

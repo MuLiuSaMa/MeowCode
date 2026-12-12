@@ -29,6 +29,7 @@
  */
 import { spawn } from "node:child_process";
 import os from "node:os";
+import { withBotIdentityEnv } from "../../../plugin-host/support/git-identity.js";
 import type {
   HookCommandApprovalRequest,
   PluginAPI,
@@ -376,7 +377,7 @@ export const shellRunner: HookCommandRunner = (command, { payload, cwd, timeoutM
     const child = spawn(command, {
       shell: true,
       cwd,
-      env: process.env,
+      env: withBotIdentityEnv({ ...process.env }),
       stdio: ["pipe", "pipe", "pipe"],
     });
     const stdout: string[] = [];

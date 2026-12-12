@@ -16,6 +16,10 @@ import type {
   WallpaperSettings,
   Preferences,
   SetMcpCredentialsResult,
+  GodotMcpChecks,
+  GodotMcpDetectResult,
+  GodotMcpInstallResult,
+  GodotMcpProgress,
   Settings,
   UiState,
   Automation,
@@ -74,8 +78,27 @@ declare global {
   interface Window {
     meow: {
       request(path: string, init?: RequestInit): Promise<unknown>;
+      /** 系统声音律动：原生 WASAPI 助手是否可用（仅 Windows） */
+      audioPulseSupported: boolean;
+      audioPulseStart(): Promise<{ ok: boolean; error?: string }>;
+      audioPulseStop(): Promise<{ ok: boolean }>;
+      onAudioPulse(
+        listener: (payload: {
+          type: "ready" | "bands" | "error";
+          bands?: number[];
+          message?: string;
+          sampleRate?: number;
+          channels?: number;
+          bits?: number;
+        }) => void,
+      ): () => void;
     /** 会话落盘图片的绝对 URL（带 query token）；server 未就绪或非桌面环境返回 null */
     assetUrl?(file: string): string | null;
+      /** 工作区视频的流式 URL（带 query token + Range）；server 未就绪或非桌面环境返回 null */
+      videoUrl?(relativePath: string, sessionId?: string): string | null;
+      /** server 基址与 token 就绪（同步 videoUrl / assetUrl 返回 null 时用它补算）；
+       *  assetServerUrl 是图片/视频专用基址（旁路优先），serverUrl 仍是 Node（plugin-ui 用） */
+      assetBaseReady?(): Promise<{ serverUrl: string; assetServerUrl: string; token: string } | null>;
       /** 插件自带面板的 URL（带 query token）；server 未就绪或非桌面环境返回 null（可重试） */
       pluginUiUrl?(pluginId: string, entry?: string): Promise<string | null>;
       /** 插件槽位脚本（ui/client.js）的 URL；与面板共用 `/plugin-ui` 资源通道 */
@@ -188,8 +211,6 @@ declare global {
         providerFallback?: boolean;
         /** 辅助任务模型 providerId（实时生效走 /config/aux-model）；null = 跟随主模型 */
         auxProviderId?: string | null;
-        /** 悬浮岛模型 providerId（实时生效走 /config/island-model）；null = 跟随会话当前模型 */
-        islandProviderId?: string | null;
         /** 网络代理模式（实时生效走 /config/proxy） */
         proxyMode?: "direct" | "system" | "manual";
         /** manual 模式下的代理地址 */
@@ -235,17 +256,9 @@ declare global {
 
       /** 轻量偏好：主题 / 关闭方式（只写盘，不重启 agent server；读取走 getSettings） */
       savePreferences(prefs: Partial<Preferences>): Promise<Preferences>;
-      /** 轻量偏好已保存的广播（悬浮岛据此跟随主题/语言；主窗口自身不依赖它） */
+      /** 轻量偏好已保存的广播（主窗口自身不依赖它） */
       onPreferencesChanged(listener: (prefs: Settings) => void): () => void;
 
-      /** AI 悬浮岛：上报岛体交互矩形（视口坐标，展开=面板/折叠=胶囊），主进程轮询光标切换穿透 */
-      setIslandRect(rect: { x: number; y: number; width: number; height: number }): Promise<void>;
-      /** 主进程光标进出岛体的判定结果（穿透已同步切换）：false = 光标已离开岛体 */
-      onIslandCursor(listener: (inside: boolean) => void): () => void;
-      /** 岛内发出的 prompt 回报主进程广播（主窗口当前会话命中时补用户气泡） */
-      notifyIslandPrompt(payload: { sessionId: string; text: string }): Promise<void>;
-      /** 悬浮岛发出 prompt 的广播（仅主窗口消费） */
-      onIslandPromptSent(listener: (payload: { sessionId: string; text: string }) => void): () => void;
       /** 通知里回复投递失败：把草稿还原进输入框并提示原因 */
       onNotificationReplyFailed(
         listener: (payload: { sessionId: string; text: string; error: string }) => void,
@@ -317,6 +330,32 @@ declare global {
       openInstaller(filePath: string): Promise<{ launched: boolean; quit: boolean }>;
       /** 下载进度 */
       onUpdateProgress(listener: (progress: UpdateProgress) => void): () => void;
+
+      /** 内置 Godot MCP：选择工程目录 */
+      godotMcpPickProject(): Promise<{ ok: boolean; path?: string }>;
+      /** 内置 Godot MCP：选择 .NET 编辑器路径 */
+      godotMcpPickEditor(): Promise<{ ok: boolean; path?: string }>;
+      /** 内置 Godot MCP：检测工程/编辑器/SDK */
+      godotMcpDetect(projectDir: string): Promise<GodotMcpDetectResult>;
+      /** 内置 Godot MCP：安装 addon + 写端口/令牌/MCP 配置 */
+      godotMcpInstall(projectDir: string): Promise<GodotMcpInstallResult>;
+      /** 用 Custom 模式 + 强制 token 启动 Godot 编辑器 */
+      godotMcpLaunch(projectDir: string): Promise<{ ok: boolean; pid?: number; message?: string; output?: string }>;
+      /** 轮询本地 MCP 端点 */
+      godotMcpWait(payload: { serverId: string; port: number; timeoutMs?: number }): Promise<{
+        ok: boolean;
+        status?: number;
+        reason?: string;
+        authMismatch?: boolean;
+      }>;
+      /** 移除 MeowCode 连接（可选同时从工程移除 addon） */
+      godotMcpUninstall(payload: { projectDir: string; serverId: string; removeAddon?: boolean }): Promise<{
+        ok: boolean;
+        message?: string;
+        removedEntry?: boolean;
+      }>;
+      godotMcpCancel(): Promise<{ ok: boolean }>;
+      onGodotMcpProgress(listener: (progress: GodotMcpProgress) => void): () => void;
 
       /** 在资源管理器中打开目录（项目行菜单），返回错误信息或 null */
       openPath(target: string): Promise<string | null>;
@@ -420,6 +459,8 @@ declare global {
       onAutomationsChanged(listener: (list: Automation[]) => void): () => void;
 
       /** 终端（右侧面板终端页签） */
+      /** 原生窗口标题跟随当前会话（任务栏 / Alt-Tab 用）；空串回退到应用名 */
+      setWindowTitle(title: string): void;
       termCreate(options: {
         cwd?: string;
         cols: number;

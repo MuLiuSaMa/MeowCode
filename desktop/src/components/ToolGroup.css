@@ -50,7 +50,7 @@
 }
 .mc-toolgroup__chev {
   flex: none;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   transition: transform var(--dur) var(--ease);
 }
 .mc-toolgroup__chev[data-open="true"] {
@@ -82,13 +82,22 @@
   min-height: 0;
   /* 明细缩进 + 左侧竖线，与头部文字形成层级 */
   margin: 4px 0 0 10px;
-  padding-left: 14px;
+  padding-left: var(--space-6);
   border-left: 1px solid var(--border);
 }
 .mc-toolgroup__inner > * + * {
   margin-top: 2px;
 }
 
+/*
+ * 这一块不能交给 base.css 的全局 reduced-motion 总闸，必须保留 transition: none。
+ *
+ * 全局总闸是把时长压到 0.01ms —— 过渡仍然会发生，transitionend 照常触发。
+ * 而 ToolGroup.tsx 的收起逻辑依赖「减弱动效下没有过渡事件」：toggle() 里直接
+ * setMounted(false)（见 ToolGroup.tsx:85 注释）。一旦总闸让 transitionend 触发，
+ * handleTransitionEnd 会在收起时把大组也卸载掉，行为与减弱动效前不一致。
+ * transition: none 是让事件不发生，不是让它变快。
+ */
 @media (prefers-reduced-motion: reduce) {
   .mc-toolgroup__collapse {
     transition: none;

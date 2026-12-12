@@ -10,7 +10,7 @@
   align-items: center;
   gap: 6px;
   height: 28px;
-  padding: 0 9px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
@@ -86,7 +86,7 @@
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   backdrop-filter: blur(18px) saturate(150%);
   box-shadow: var(--shadow-lg);
-  animation: mc-workspaceov-fade 120ms var(--ease);
+  animation: mc-workspaceov-fade var(--dur-fast) var(--ease);
 }
 
 @keyframes mc-workspaceov-fade {
@@ -205,7 +205,7 @@
 }
 
 .mc-workspaceov__count {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -227,12 +227,12 @@
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-1);
   padding: 4px 6px 4px 2px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font: inherit;
   font-size: var(--fs-xs);
   cursor: pointer;
@@ -273,19 +273,13 @@
   overflow: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mc-workspaceov__donebody,
-  .mc-workspaceov__chev {
-    transition: none;
-  }
-}
 
 .mc-workspaceov__agent {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 7px 6px;
+  padding: var(--space-3) 6px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -343,19 +337,19 @@
 }
 
 .mc-workspaceov__agentmeta {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
 }
 
 .mc-workspaceov__chevron {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-workspaceov__empty {
   margin: 4px 0 0;
   padding: 6px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
 }
 
@@ -388,7 +382,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   cursor: pointer;
   transition:
     background-color var(--dur) var(--ease),

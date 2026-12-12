@@ -35,6 +35,14 @@ async fn run() -> Result<(), String> {
         .port();
     let app = meow_server::build(&config);
 
+    // 老版本安装的社区插件没有图标 sidecar：等插件宿主的文件监听就绪后后台补齐。
+    // 只在确有缺口时访问社区源；失败下个启动再试，不影响服务就绪。
+    let repair_home = config.home_dir.clone();
+    tokio::spawn(async move {
+        tokio::time::sleep(std::time::Duration::from_secs(3)).await;
+        meow_server::routes_marketplace::repair_installed_plugin_icons(repair_home).await;
+    });
+
     let (shutdown, shutdown_signal) = oneshot::channel::<()>();
     let outbound = Outbound::default();
     tokio::spawn(control::listen(

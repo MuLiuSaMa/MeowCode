@@ -28,7 +28,7 @@
   background: transparent;
   color: var(--fg);
   border-radius: 6px;
-  padding: 3px 12px;
+  padding: var(--space-1) 12px;
   cursor: pointer;
   font-size: var(--fs-caption);
 }

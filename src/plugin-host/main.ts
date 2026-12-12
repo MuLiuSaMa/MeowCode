@@ -21,7 +21,7 @@ import {
   listDynamicToolNames,
   runRegisteredDynamicTool,
 } from "../plugins/dynamic-tools.js";
-import { truncateWithSpill } from "../agent/tool-output.js";
+import { truncateWithSpill } from "./support/tool-output.js";
 import {
   createPluginSystem,
   loadCommandIndex,
@@ -35,7 +35,7 @@ import {
   createMarketplaceStore,
 } from "../server/marketplace.js";
 
-const APP_VERSION = "1.6.0";
+const APP_VERSION = "1.7.0";
 const TOKEN = process.env.MEOWCODE_SERVER_TOKEN?.trim() ?? "";
 if (!TOKEN) {
   console.error("[plugin-host] MEOWCODE_SERVER_TOKEN is required.");
@@ -55,6 +55,7 @@ const MCP_CREDENTIAL_ENV_NAMES = new Set([
   "LUCKIN_MCP_TOKEN",
   "MEOWCODE_LARK_APP_ID",
   "MEOWCODE_LARK_APP_SECRET",
+  "MEOWCODE_GODOT_MCP_TOKEN",
 ]);
 
 function readPluginsConfigFromEnv(): { disabled: string[] } {

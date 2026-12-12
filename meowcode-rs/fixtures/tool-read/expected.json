@@ -3090,7 +3090,7 @@
         "path": "gbk.txt"
       },
       "options": {},
-      "resultText": "{\"output\":\"gbk.txt is not valid UTF-8 (possibly GBK/ANSI). Reading it would produce mojibake and writing it back would destroy the original bytes. Convert the file to UTF-8 first.\",\"ok\":false}",
+      "resultText": "{\"output\":\"1: 中文\\n2: \",\"ok\":true,\"readRange\":{\"start\":1,\"end\":2,\"total\":2}}",
       "tree": {
         "entries": [
           "a-dir",
@@ -10596,7 +10596,7 @@
         ]
       },
       "options": {},
-      "resultText": "{\"ok\":true,\"output\":\"=== not-utf8.txt ===\\nnot-utf8.txt is not valid UTF-8 (possibly GBK/ANSI). Reading it would produce mojibake and writing it back would destroy the original bytes. Convert the file to UTF-8 first.\"}",
+      "resultText": "{\"ok\":true,\"output\":\"=== not-utf8.txt ===\\n1: 中\",\"readRanges\":[{\"path\":\"not-utf8.txt\",\"start\":1,\"end\":1,\"total\":1}]}",
       "tree": {
         "entries": [
           " spaced.txt",

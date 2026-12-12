@@ -28,8 +28,8 @@ export function ConfirmDialog({
 }) {
   const { t } = useTranslation("git");
   return (
-    <Dialog open={open} onClose={onCancel} className="mc-gitdlg">
-      <h2 className="mc-gitdlg__title">{title}</h2>
+    <Dialog open={open} onClose={onCancel} className="mc-gitdlg" labelledBy="mc-gitdlg-confirm-title">
+      <h2 className="mc-gitdlg__title" id="mc-gitdlg-confirm-title">{title}</h2>
       <p className="mc-gitdlg__text">{message}</p>
       {detail ? <pre className="mc-gitdlg__detail">{detail}</pre> : null}
       <div className="mc-gitdlg__actions">

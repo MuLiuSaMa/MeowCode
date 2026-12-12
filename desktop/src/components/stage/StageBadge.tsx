@@ -8,7 +8,7 @@ import {
   LuHourglass,
   LuLoaderCircle,
 } from "react-icons/lu";
-import { stageKey, type Stage } from "../../../../src/agent/stage";
+import { stageKey, type Stage } from "../../lib/stage";
 import "./StageBadge.css";
 
 /**

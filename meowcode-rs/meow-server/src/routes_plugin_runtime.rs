@@ -66,7 +66,7 @@ use support::{
 };
 
 /// 允许热更新的 MCP 凭据 env（↔ `MCP_CREDENTIAL_ENV_NAMES`，`server.ts:618-627`）。
-const MCP_CREDENTIAL_ENV_NAMES: [&str; 8] = [
+const MCP_CREDENTIAL_ENV_NAMES: [&str; 9] = [
     "MEOWCODE_GITHUB_TOKEN",
     "MEOWCODE_GITEE_TOKEN",
     "MEOWCODE_GITCODE_TOKEN",
@@ -75,6 +75,7 @@ const MCP_CREDENTIAL_ENV_NAMES: [&str; 8] = [
     "LUCKIN_MCP_TOKEN",
     "MEOWCODE_LARK_APP_ID",
     "MEOWCODE_LARK_APP_SECRET",
+    "MEOWCODE_GODOT_MCP_TOKEN",
 ];
 
 const UI_ERROR_MESSAGE_CHARS: usize = 2000;

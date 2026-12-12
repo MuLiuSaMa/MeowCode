@@ -228,6 +228,21 @@ export function MoveFileView({ item, status, t, onOpenFile }: ToolViewProps) {
   );
 }
 
+export function ShowVideoView({ item, status, t, onOpenFile }: ToolViewProps) {
+  const path = pathOf(item);
+  return (
+    <div className="mc-tv">
+      <PathRow path={path} t={t} onOpenFile={onOpenFile} />
+      {/* 成功行的播放器挂在行下面（不进折叠区），这里只剩失败原因或运行中的空态 */}
+      {item.output ? (
+        <OutputText text={item.output} error={status === "failed"} />
+      ) : (
+        <ToolNote>{t("tool.emptyOutput")}</ToolNote>
+      )}
+    </div>
+  );
+}
+
 export function ReadVideoView({ item, t, onOpenFile }: ToolViewProps) {
   const path = pathOf(item);
   return (

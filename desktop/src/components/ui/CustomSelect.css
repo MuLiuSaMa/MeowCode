@@ -58,12 +58,12 @@
 /* 菜单经 portal 挂在 body 下，fixed 定位（坐标由组件内联样式给出） */
 .mc-customselect__menu {
   position: fixed;
-  z-index: 500;
+  z-index: var(--z-menu);
   display: flex;
   flex-direction: column;
   gap: 2px;
   max-height: 320px;
-  padding: 3px;
+  padding: var(--space-1);
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -79,7 +79,7 @@
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  padding: 5px 9px;
+  padding: var(--space-2) var(--space-4);
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -127,7 +127,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   cursor: pointer;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
@@ -147,7 +147,7 @@
   white-space: nowrap;
 }
 .mc-customselect__optiondesc {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
   line-height: var(--lh-normal);
 }

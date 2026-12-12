@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import appIcon from "../../assets/icon.webp";
 import catUrl from "../../assets/logo-cat.webp?inline";
 import {
@@ -62,8 +62,13 @@ function prefersReducedMotion(): boolean {
 /**
  * 状态行 Logo：思考球与猫头点阵按 ~8 秒周期形变轮播。
  * 只读 alpha 轮廓，颜色走 currentColor；reduced-motion 退回静态应用图标。
+ * memo：父级状态行按 100ms 刷新计时，粒子本身不随父级重渲染做无谓的协调。
  */
-export function StatusLogoParticles({ size = 16 }: { size?: number }) {
+export const StatusLogoParticles = memo(function StatusLogoParticles({
+  size = 16,
+}: {
+  size?: number;
+}) {
   const [reduced, setReduced] = useState(prefersReducedMotion);
   const [failed, setFailed] = useState(false);
   const wrapRef = useRef<HTMLSpanElement | null>(null);
@@ -166,4 +171,4 @@ export function StatusLogoParticles({ size = 16 }: { size?: number }) {
       </svg>
     </span>
   );
-}
+});

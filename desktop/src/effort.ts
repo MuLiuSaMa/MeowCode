@@ -16,7 +16,7 @@
 
 import i18n from "i18next";
 import type { TFunction } from "i18next";
-import { reasoningLevelsForModel } from "../../src/agent/reasoning-catalog";
+import { reasoningLevelsForModel } from "./lib/reasoning-catalog";
 import { remoteReasoningValues } from "./modelProfiles";
 
 /** 档位值 → composer ns 的 key（与 ZCode 的文案表一致）。表里只存 key，禁止在模块顶层取译文。 */

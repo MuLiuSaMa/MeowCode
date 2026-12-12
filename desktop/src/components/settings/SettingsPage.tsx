@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   LuArchive,
@@ -16,7 +16,6 @@ import {
   LuListChecks,
   LuPalette,
   LuBoxes,
-  LuPanelTop,
   LuSettings,
   LuShield,
   LuShieldCheck,
@@ -46,7 +45,6 @@ import { ConnectionsSection } from "./ConnectionsSection";
 import { DataImportSection } from "./DataImportSection";
 import { GeneralSection } from "./GeneralSection";
 import { HooksSection } from "./HooksSection";
-import { IslandSection } from "./IslandSection";
 import { LearningSection } from "./LearningSection";
 import { MemorySection } from "./MemorySection";
 import { ModelsSection } from "./ModelsSection";
@@ -69,7 +67,6 @@ export type CoreSettingsSectionId =
   | "general"
   | "appearance"
   | "shortcuts"
-  | "island"
   | "projects"
   | "worktree"
   | "rewind"
@@ -104,7 +101,6 @@ const SECTIONS: Array<{
   { id: "general", labelKey: "sections.general", icon: LuSettings },
   { id: "appearance", labelKey: "sections.appearance", icon: LuPalette },
   { id: "shortcuts", labelKey: "sections.shortcuts", icon: LuKeyboard },
-  { id: "island", labelKey: "sections.island", icon: LuPanelTop },
   { id: "projects", labelKey: "sections.projects", icon: LuFolder },
   { id: "storage", labelKey: "sections.storage", icon: LuHardDrive },
   { id: "connections", labelKey: "sections.connections", icon: LuCable },
@@ -138,10 +134,32 @@ export function SettingsNav({
 }) {
   const { t } = useTranslation("settings");
   const pluginSections = usePluginSlot("settings.sections");
+  /**
+   * 导航项之间用上下方向键移动焦点，Home / End 跳首尾。
+   * 只移焦点不切换：22 个分区里切一次要重渲染整块正文，箭头扫过就切换太吵。
+   */
+  const handleNavKeyDown = (event: ReactKeyboardEvent<HTMLUListElement>) => {
+    if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+    const items = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>(".mc-settings__navitem"),
+    );
+    if (!items.length) return;
+    const current = items.findIndex((item) => item === document.activeElement);
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? items.length - 1
+          : event.key === "ArrowDown"
+            ? (current + 1) % items.length
+            : (current - 1 + items.length) % items.length;
+    event.preventDefault();
+    items[next]?.focus();
+  };
   return (
     <nav className="mc-panel mc-panel--conversations mc-settings__nav" aria-label={t("nav.ariaLabel")}>
       <h1 className="mc-settings__heading">{t("nav.heading")}</h1>
-      <ul className="mc-settings__navlist">
+      <ul className="mc-settings__navlist" onKeyDown={handleNavKeyDown}>
         {SECTIONS.map((item) => (
           <Fragment key={item.id}>
             {item.divider ? <li className="mc-settings__navdivider" role="presentation" /> : null}
@@ -307,6 +325,32 @@ export function SettingsBody({
   onReloadSessions: () => void;
 }) {
   const pluginSections = usePluginSlot("settings.sections");
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const scrollIdleRef = useRef<number | null>(null);
+  /*
+   * 滚动期间给正文挂 data-scrolling：CSS 会把列表行的 hover 过渡暂时改瞬切。
+   * 指针压在页面上滚动时，模型行会逐张从光标下经过，每张都会开局一次 160ms
+   * 底色过渡 —— 滚动时等于连环重绘（与 ProviderPickerDialog 同一套处理）。
+   */
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const markScrolling = () => {
+      if (el.dataset.scrolling !== "true") el.dataset.scrolling = "true";
+      if (scrollIdleRef.current !== null) window.clearTimeout(scrollIdleRef.current);
+      scrollIdleRef.current = window.setTimeout(() => {
+        scrollIdleRef.current = null;
+        delete el.dataset.scrolling;
+      }, 140);
+    };
+    el.addEventListener("wheel", markScrolling, { passive: true });
+    el.addEventListener("scroll", markScrolling, { passive: true });
+    return () => {
+      el.removeEventListener("wheel", markScrolling);
+      el.removeEventListener("scroll", markScrolling);
+      if (scrollIdleRef.current !== null) window.clearTimeout(scrollIdleRef.current);
+    };
+  }, []);
   const updateInstructionSettings = async (
     patch: Partial<Pick<Preferences, "includeAgentsMd" | "includeClaudeMd">>,
   ) => {
@@ -343,6 +387,8 @@ export function SettingsBody({
         onNextPromptSuggestionsChange={(value) =>
           onSavePreferences({ nextPromptSuggestions: value })
         }
+        botContributor={preferences.botContributor ?? false}
+        onBotContributorChange={(value) => onSavePreferences({ botContributor: value })}
         defaultPermissionMode={preferences.defaultPermissionMode ?? "auto"}
         onDefaultPermissionModeChange={(value) =>
           onSavePreferences({ defaultPermissionMode: value })
@@ -382,14 +428,6 @@ export function SettingsBody({
         onRenameProject={onRenameProject}
         onRemoveProject={onRemoveProject}
         onRemoveProjects={onRemoveProjects}
-      />
-    ),
-    island: (
-      <IslandSection
-        floatingIsland={preferences.floatingIsland ?? false}
-        onFloatingIslandChange={(value) => onSavePreferences({ floatingIsland: value })}
-        providers={providers}
-        onToast={onToast}
       />
     ),
     worktree: (
@@ -537,7 +575,7 @@ export function SettingsBody({
 
   return (
     <PluginWrap name="settings.view" props={{ section }}>
-      <div className="mc-settings__body">
+      <div className="mc-settings__body" ref={bodyRef}>
         {pluginContribution ? (
           <PluginContribution contribution={pluginContribution} props={{}} />
         ) : (

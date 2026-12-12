@@ -66,5 +66,5 @@ jobs:
 
       - run: pnpm test:rust
 
-      # ts-rs 生成的 TS 绑定必须与 src/agent 里手写的类型同形
+      # ts-rs 生成的 TS 绑定必须与桌面客户端 / 插件宿主手写类型同形
       - run: pnpm typecheck:protocol

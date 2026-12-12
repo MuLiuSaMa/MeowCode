@@ -278,7 +278,7 @@ function reorderForEmit(full, type) {
 }
 
 const FULL = {
-  "server.connected": { type: "server.connected", version: "1.6.0" },
+  "server.connected": { type: "server.connected", version: "1.7.0" },
   git_changed: { type: "git_changed", sessionId: SESSION },
   message_start: {
     type: "message_start",

@@ -64,8 +64,8 @@ export function BranchDialog({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} className="mc-gitdlg mc-gitdlg--branch">
-      <h2 className="mc-gitdlg__title">{t("branch.switch")}</h2>
+    <Dialog open={open} onClose={onClose} className="mc-gitdlg mc-gitdlg--branch" labelledBy="mc-gitdlg-branch-title">
+      <h2 className="mc-gitdlg__title" id="mc-gitdlg-branch-title">{t("branch.switch")}</h2>
       <label className="mc-gitdlg__search">
         <input
           value={query}

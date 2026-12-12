@@ -2,7 +2,7 @@
 .mc-plandoc {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--space-3);
   margin-top: 8px;
   padding: 11px 13px;
   border: 1px solid var(--border);
@@ -10,7 +10,7 @@
   background: var(--card);
   color: var(--fg);
   cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 .mc-plandoc:hover {
   border-color: var(--border-strong);
@@ -24,7 +24,7 @@
 .mc-plandoc__head {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-3);
   min-width: 0;
 }
 .mc-plandoc__title {
@@ -41,7 +41,7 @@
   flex: none;
   color: var(--fg-subtle);
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity var(--dur-fast) var(--ease);
 }
 .mc-plandoc:hover .mc-plandoc__chev,
 .mc-plandoc:focus-visible .mc-plandoc__chev {
@@ -56,10 +56,4 @@
   white-space: pre-line;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mc-plandoc,
-  .mc-plandoc__chev {
-    transition: none;
-  }
 }

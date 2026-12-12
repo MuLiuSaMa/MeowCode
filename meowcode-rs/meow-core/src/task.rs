@@ -1057,6 +1057,20 @@ pub fn summary_usage(entries: &[JsValue], agent_id: &str) -> Option<UsageSummary
     serde_json::from_str(&value.stringify()?).ok()
 }
 
+/// `task wait` 超时但后台子 Agent 仍在跑：模型可以继续别的工作或再等一次。
+pub fn still_running_receipt(agent_id: &str, timeout_ms: u64) -> TaskResult {
+    TaskResult {
+        output: format!(
+            "Subagent \"{agent_id}\" is still running after {}s. Continue with other work, or call task mode \"wait\" again.",
+            timeout_ms / 1000
+        ),
+        ok: false,
+        status: SubagentStatus::Running,
+        error: None,
+        usage: None,
+    }
+}
+
 /// 终态 `wait` 的回执（子会话转录读得到，`readSubagentWaitResult` 的后半段）。
 pub fn wait_terminal_receipt(
     summary: &SubagentSummary,

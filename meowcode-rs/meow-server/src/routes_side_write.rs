@@ -1324,12 +1324,9 @@ fn system_messages(
     messages
 }
 
-/// 工具目录：`meow-tools` 的静态定义（宿主再补 `admit` / MCP / 插件动态工具）。
+/// 工具目录：与主回合共用过滤后的静态目录（`task`、不可用的 web、关闭的记忆不会发出去）。
 fn tool_catalog() -> Vec<Value> {
-    meow_tools::tool_definitions()
-        .as_array()
-        .cloned()
-        .unwrap_or_default()
+    crate::routes_prompt::tool_catalog()
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1357,15 +1354,29 @@ async fn run_turn_job(
         eprintln!("[meow-server] side session {session_id} has no cwd; dropping the turn");
         return;
     };
+    // 「停止」打断正在进行的流：每回合换新 token，侧栏中止路由置位
+    let cancel = {
+        let slot = crate::routes_prompt::cancel_token_for(&session_id);
+        let mut guard = slot.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        *guard = meow_providers::net::CancelToken::new();
+        guard.clone()
+    };
+    let context_usage_cell: crate::turn_host::ContextUsageCell =
+        std::sync::Arc::new(std::sync::Mutex::new(None));
+    let manual_compaction = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let host = match ServerTurnHost::new(events.clone()) {
         Ok(host) => host
             .with_abort(abort.clone())
+            .with_cancel_token(cancel)
             .with_approval(Box::new(InteractiveApproval::new(
                 approvals.clone(),
                 abort.clone(),
             )))
             .with_runtime(runtime_state.clone())
-            .with_workspace(Path::new(&workspace)),
+            .with_chat_mode(&crate::routes_prompt::chat_mode(session.store()))
+            .with_workspace(Path::new(&workspace))
+            .with_context_usage_cell(context_usage_cell.clone())
+            .with_manual_compaction_cell(manual_compaction.clone()),
         Err(error) => {
             eprintln!("[meow-server] side turn host is unavailable: {error}");
             return;
@@ -1401,10 +1412,18 @@ async fn run_turn_job(
         images: input.images,
         documents: input.documents,
     };
-    let runner = host
+    let mut runner = host
         .runner(&workspace, &approval)
         .with_chat_mode(&crate::routes_prompt::chat_mode(session.store()))
-        .with_session_id(&session.id().unwrap_or_default());
+        .with_session_id(&plan.session_id)
+        .with_context_usage_cell(context_usage_cell.clone())
+        .with_context_compaction_request(manual_compaction.clone());
+    if let Ok(sessions_dir) = std::env::var("MEOWCODE_SESSIONS_DIR") {
+        if !sessions_dir.trim().is_empty() {
+            runner = runner.with_session_search(sessions_dir, Some(plan.session_id.clone()));
+        }
+    }
+    runner = runner.with_remote_jobs_if_configured();
     let outcome = session.run_turn(&mut host, &runner, &plan).await;
     *governance = host.take_governance();
     if let Err(error) = session.store_mut().flush() {
@@ -2092,6 +2111,12 @@ pub async fn side_session_abort(State(state): State<AppState>) -> Response {
         }
     }
     sessions_state.abort.abort();
+    // 打断正在进行的流（Node：turnAbort.abort()）；读 id 失败时至少旗标已置位
+    if let Ok(store) = SessionStore::load(&path) {
+        if let Ok(session_id) = store.id() {
+            crate::routes_prompt::cancel_session(&session_id);
+        }
+    }
     success()
 }
 

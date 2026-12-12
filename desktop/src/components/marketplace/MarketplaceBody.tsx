@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuImport, LuRefreshCw, LuSparkles, LuUpload } from "react-icons/lu";
 import {
@@ -16,6 +16,7 @@ import {
   authorizeMcp,
   revokeMcp,
   MCP_ENV_PLATFORMS,
+  type GodotMcpDetectResult,
   type MarketplaceEntryLike,
   type OauthPlatform,
   type OauthPlatformStatus,
@@ -36,6 +37,8 @@ import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { MarketplaceCard } from "./MarketplaceCard";
 import { MarketplaceDetailDialog } from "./MarketplaceDetailDialog";
+import { GodotMcpInstallDialog } from "./GodotMcpInstallDialog";
+import { GodotMcpRow, GODOT_MCP_SERVER_ID } from "./GodotMcpRow";
 import { PluginDetailPage } from "./PluginDetailPage";
 import { InstalledPluginRow, McpRow } from "./McpRow";
 import type { MarketTab } from "./MarketplaceNav";
@@ -80,11 +83,14 @@ function oauthPlatformOf(entry: MarketplaceEntryLike): OauthPlatform | undefined
  */
 export function MarketplaceBody({
   tab,
+  workspace,
   onUseSkill,
   onAuthorSkill,
   onOpenPluginPanel,
 }: {
   tab: MarketTab;
+  /** 当前工作区：内置 Godot MCP 卡片用它定位 Godot 工程 */
+  workspace?: string;
   onUseSkill: (entry: MarketplaceEntryLike, iconUrl?: string) => void;
   /** 「AI 帮我写」：新建对话并引用技能与插件创作技能 */
   onAuthorSkill?: () => void;
@@ -93,9 +99,21 @@ export function MarketplaceBody({
 }) {
   const { t } = useTranslation("marketplace");
   const [channel, setChannel] = useState<MarketChannel>("official");
+  /** 当前通道的同步镜像：切通道立即更新，异步请求回来时用它判断是否已过期。 */
+  const channelRef = useRef<MarketChannel>("official");
+  /** 列表请求序号：旧请求晚到时不覆盖新通道的内容。 */
+  const refreshSeq = useRef(0);
+  const selectChannel = useCallback((next: MarketChannel) => {
+    channelRef.current = next;
+    setChannel(next);
+  }, []);
   const [items, setItems] = useState<MarketplaceEntryLike[] | null>(null);
   /** 本机已安装的全部 MCP（索引之外的那些也要进「已安装」分区） */
   const [installedMcp, setInstalledMcp] = useState<InstalledMcpEntry[]>([]);
+  /** 内置 Godot MCP：检测结果与向导开关（向导改动后重检 + 刷新 MCP 状态） */
+  const [godotInfo, setGodotInfo] = useState<GodotMcpDetectResult | null>(null);
+  const [godotDialogOpen, setGodotDialogOpen] = useState(false);
+  const [godotRevision, setGodotRevision] = useState(0);
   const [icons, setIcons] = useState<Record<string, string>>({});
   const [overview, setOverview] = useState<PluginsOverview | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -186,6 +204,10 @@ export function MarketplaceBody({
 
   const refresh = useCallback(
     async (force = false): Promise<void> => {
+      // 第三方源慢、官方/社区快：没有序号时旧请求晚到会把新通道的列表覆盖掉
+      const seq = refreshSeq.current + 1;
+      refreshSeq.current = seq;
+      const requestedChannel = channel;
       setRefreshing(true);
       try {
         // 三通道返回形状归一化：社区/官方无源健康状态与翻页游标
@@ -225,6 +247,8 @@ export function MarketplaceBody({
             // 本机已安装的 MCP：索引里没有的（手动添加 / 手写配置）也要进「已安装」分区
             listInstalledMcp().catch(() => [] as InstalledMcpEntry[]),
           ]);
+        // 过期请求（用户已切通道 / 已发起更新的一次刷新）直接丢弃
+        if (seq !== refreshSeq.current || requestedChannel !== channelRef.current) return;
         if (marketResult.sources) setTpSources(marketResult.sources);
         setTpCursors(
           marketResult.nextCursors && Object.keys(marketResult.nextCursors).length
@@ -237,7 +261,7 @@ export function MarketplaceBody({
         setOverview(pluginsResult);
         setGithubConnected(Boolean(authResult?.connected));
         setOauthStatus(oauthResult);
-        if (channel === "community") {
+        if (requestedChannel === "community") {
           try {
             const user = await window.meow.communityUser?.();
             setCommunityLogin(user?.loggedIn ? user.login : null);
@@ -249,9 +273,14 @@ export function MarketplaceBody({
         }
         setError(null);
       } catch (err) {
-        setError(err instanceof Error ? err.message : String(err));
+        if (seq === refreshSeq.current && requestedChannel === channelRef.current) {
+          setError(err instanceof Error ? err.message : String(err));
+        }
       } finally {
-        setRefreshing(false);
+        // 过期请求不能把新请求的 loading 提前关掉
+        if (seq === refreshSeq.current && requestedChannel === channelRef.current) {
+          setRefreshing(false);
+        }
       }
     },
     [channel, tpQuery, tpSource, normalizeEntries],
@@ -260,6 +289,44 @@ export function MarketplaceBody({
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  // 插件宿主重载（安装/卸载/启动时补图标）后重拉市场：`/plugins` 描述符里的
+  // iconUrl 会随 sidecar 出现，已安装列表与插件详情页不能停在旧快照。
+  useEffect(() => {
+    let timer: number | undefined;
+    const off = window.meow?.onEvent?.((event) => {
+      if (event.type !== "plugins_changed") return;
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        void refresh();
+      }, 250);
+    });
+    return () => {
+      if (timer) window.clearTimeout(timer);
+      off?.();
+    };
+  }, [refresh]);
+
+  // 内置 Godot MCP 的安装态取决于当前工作区的 mcp.json 条目
+  useEffect(() => {
+    if (tab !== "mcp" || channel !== "official" || !workspace) {
+      setGodotInfo(null);
+      return;
+    }
+    let cancelled = false;
+    window.meow
+      .godotMcpDetect(workspace)
+      .then((result) => {
+        if (!cancelled) setGodotInfo(result);
+      })
+      .catch(() => {
+        if (!cancelled) setGodotInfo(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [tab, channel, workspace, godotRevision]);
 
   // 切通道立即清空列表：旧通道内容不留屏，加载中就显示加载
   useEffect(() => {
@@ -278,6 +345,8 @@ export function MarketplaceBody({
         ...(tpSource !== "all" ? { source: tpSource } : {}),
         cursors: tpCursors,
       });
+      // 翻页回来时用户已经切走：不能再把第三方条目追加到别的通道
+      if (channelRef.current !== "thirdparty") return;
       setTpSources(result.sources);
       setTpCursors(
         Object.keys(result.nextCursors).length ? result.nextCursors : null,
@@ -292,9 +361,11 @@ export function MarketplaceBody({
       });
       setError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      if (channelRef.current === "thirdparty") {
+        setError(err instanceof Error ? err.message : String(err));
+      }
     } finally {
-      setRefreshing(false);
+      if (channelRef.current === "thirdparty") setRefreshing(false);
     }
   }, [tpCursors, tpQuery, tpSource, refreshing, normalizeEntries]);
 
@@ -307,7 +378,7 @@ export function MarketplaceBody({
 
   // 第三方通道只在技能页存在：切走页签时回落到官方，避免通道与页签错位
   useEffect(() => {
-    if (channel === "thirdparty" && tab !== "skills") setChannel("official");
+    if (channel === "thirdparty" && tab !== "skills") selectChannel("official");
   }, [channel, tab]);
 
   /** 插件启停（settings.plugins.disabled 全局合并，重启 server 生效） */
@@ -615,12 +686,24 @@ export function MarketplaceBody({
    * 本机已安装、但当前通道索引里没有的 MCP（手动添加的、直接写进 mcp.json 的）：
    * 合成一条「已安装」条目，让官方/社区通道的「已安装」分区也把它们列出来。
    */
+  /** Godot 的 MCP 条目由内置行接管，不再作为普通「本地配置」重复列出 */
+  const installedMcpForMarket = useMemo(
+    () => installedMcp.filter((entry) => !GODOT_MCP_SERVER_ID.test(entry.id)),
+    [installedMcp],
+  );
+
+  /** 内置 Godot 行的安装态 / 连接状态（检测未回来时用 mcp.json 条目兜底） */
+  const godotServerEntry = useMemo(
+    () => installedMcp.find((entry) => GODOT_MCP_SERVER_ID.test(entry.id)),
+    [installedMcp],
+  );
+
   const localMcpEntries = useMemo<MarketplaceEntryLike[]>(() => {
     // items 为 null = 正在加载：此时索引还没到手，先别把本机条目全当成「本地」闪一下
     if (tab !== "mcp" || items === null) return [];
     const indexed = new Set(items.filter((entry) => entry.type === "mcp").map((entry) => entry.id));
-    return localMcpEntryList(indexed, installedMcp, t("mcp.localNoTarget"));
-  }, [tab, items, installedMcp, t]);
+    return localMcpEntryList(indexed, installedMcpForMarket, t("mcp.localNoTarget"));
+  }, [tab, items, installedMcpForMarket, t]);
 
   const tabItems = useMemo(
     () => [
@@ -668,6 +751,20 @@ export function MarketplaceBody({
     [filtered, tab, channel],
   );
 
+  /** 内置 Godot 行：官方 MCP 通道常显，跟随搜索词 */
+  const showGodot = useMemo(() => {
+    if (tab !== "mcp" || channel !== "official") return false;
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return [t("godot.title"), t("godot.desc")].some((text) => text.toLowerCase().includes(q));
+  }, [tab, channel, query, t]);
+  // 检测与索引都没回来前不渲染，避免「可安装 → 已安装」跳位
+  const showGodotRow = showGodot && (godotInfo !== null || items !== null);
+  const godotInstalled = godotInfo ? godotInfo.installed : Boolean(godotServerEntry);
+  /** 分区计数带上内置 Godot 行（它的条目已从普通本地列表过滤掉） */
+  const installedCount = installedItems.length + (showGodotRow && godotInstalled ? 1 : 0);
+  const availableCount = availableItems.length + (showGodotRow && !godotInstalled ? 1 : 0);
+
   /** 已加载的插件 descriptor（含用户手放的非市场插件） */
   const pluginDescriptors = useMemo(() => {
     if (tab !== "plugins") return [];
@@ -696,7 +793,7 @@ export function MarketplaceBody({
         type="button"
         className="mc-mkt__chip"
         data-active={channel === "official"}
-        onClick={() => setChannel("official")}
+        onClick={() => selectChannel("official")}
       >
         {t("channel.official")}
       </button>
@@ -705,7 +802,7 @@ export function MarketplaceBody({
           type="button"
           className="mc-mkt__chip"
           data-active={channel === "thirdparty"}
-          onClick={() => setChannel("thirdparty")}
+          onClick={() => selectChannel("thirdparty")}
         >
           {t("channel.thirdParty")}
         </button>
@@ -714,7 +811,7 @@ export function MarketplaceBody({
         type="button"
         className="mc-mkt__chip"
         data-active={channel === "community"}
-        onClick={() => setChannel("community")}
+        onClick={() => selectChannel("community")}
       >
         {t("channel.community")}
       </button>
@@ -722,7 +819,7 @@ export function MarketplaceBody({
         type="button"
         className="mc-mkt__chip"
         data-active={channel === "mine"}
-        onClick={() => setChannel("mine")}
+        onClick={() => selectChannel("mine")}
       >
         {t("channel.mine")}
       </button>
@@ -934,12 +1031,19 @@ export function MarketplaceBody({
         {/* ---- MCP 页签：全部为列表行 ---- */}
         {tab === "mcp" ? (
           <>
-            {installedItems.length > 0 ? (
+            {installedCount > 0 ? (
               <p className="mc-mkt__section">
-                {t("body.section.installed", { count: installedItems.length })}
+                {t("body.section.installed", { count: installedCount })}
               </p>
             ) : null}
             <div className="mc-mkt__rows">
+              {showGodotRow && godotInstalled ? (
+                <GodotMcpRow
+                  installed
+                  state={mcpStates[godotInfo?.serverId ?? godotServerEntry?.id ?? ""]}
+                  onOpen={() => setGodotDialogOpen(true)}
+                />
+              ) : null}
               {installedItems.map((entry) => (
                 <McpRow
                   key={entry.id}
@@ -992,12 +1096,15 @@ export function MarketplaceBody({
                 />
               ))}
             </div>
-            {availableItems.length > 0 ? (
+            {availableCount > 0 ? (
               <p className="mc-mkt__section">
-                {t("body.section.installable", { count: availableItems.length })}
+                {t("body.section.installable", { count: availableCount })}
               </p>
             ) : null}
             <div className="mc-mkt__rows">
+              {showGodotRow && !godotInstalled ? (
+                <GodotMcpRow installed={false} onOpen={() => setGodotDialogOpen(true)} />
+              ) : null}
               {availableItems.map((entry) => (
                 <McpRow
                   key={entry.id}
@@ -1049,7 +1156,7 @@ export function MarketplaceBody({
                 />
               ))}
             </div>
-            {filtered.length === 0 && items !== null ? (
+            {installedCount + availableCount === 0 && items !== null ? (
               <p className="mc-mkt__empty">
                 {t(channel === "community" ? "body.empty.mcpCommunity" : "body.empty.mcpOfficial")}
               </p>
@@ -1368,6 +1475,17 @@ export function MarketplaceBody({
           }}
         />
       ) : null}
+
+      <GodotMcpInstallDialog
+        open={godotDialogOpen}
+        workspace={workspace}
+        initial={godotInfo}
+        onClose={() => setGodotDialogOpen(false)}
+        onChanged={() => {
+          setGodotRevision((value) => value + 1);
+          void refresh();
+        }}
+      />
     </div>
   );
 }

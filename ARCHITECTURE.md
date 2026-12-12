@@ -1,20 +1,25 @@
 # MeowCode 架构说明
 
-> 版本 1.6.0 · 2026-12-05 · 仓库 `D:\MeowCode`
+> 版本 1.7.0 · 2026-12-12 · 仓库 `D:\MeowCode`
 > 本文以源码为准，关键结论附 `文件:行号` 证据。行号对应撰写时的工作树。
+>
+> **2026-12-12 起 Rust 服务端（`meow-agent-server`）是唯一 Agent Server**：完整 Node 服务端
+> （`src/server/server.ts`）已删除，Node 只剩薄插件宿主（`src/plugin-host/main.ts`）。
+> §4、§5 是迁移前 Node 实现的规格记录（源码已删，行号只对当时快照有效），当前实现见
+> [`meowcode-rs/README.md`](meowcode-rs/README.md) 与 §6；其余章节已按现架构更新。
 
 ---
 
 ## 1. 总览
 
-MeowCode 是一个 Windows 优先的桌面 AI 编码 Agent。它由四个可独立描述的部分组成：
+MeowCode 是一个 Windows 优先的桌面 AI 编码 Agent。它由三个可独立描述的部分和一组契约资产组成：
 
 | 部分 | 位置 | 语言 / 运行时 | 职责 |
 | --- | --- | --- | --- |
 | 桌面外壳 | `desktop/` | Electron 44 + React 19 + Vite | 窗口、托盘、终端、浏览器/电脑控制宿主、OAuth、更新、定时任务；唯一与用户交互的界面 |
-| 本地 Agent Server | `src/server/` | Node.js（手写 `node:http`） | 会话读写、事件广播、工作区文件访问、插件/市场/配置管理；对渲染层暴露 HTTP + SSE |
-| Agent 内核 | `src/agent/`、`src/plugins/`、`src/git/`、`src/lsp/` | TypeScript（进程内） | 回合循环、工具分派、审批、上下文治理、缓存策略、故障切换、子 Agent、自我学习 |
-| Rust 只读旁路 | `crates/` | Rust 2024（axum + tokio） | 阶段 1 产物：与 Node 服务端并存，接管 2–3 条只读路由；默认关闭 |
+| Agent 服务端 | `meowcode-rs/` | Rust 2024（axum + tokio） | 唯一业务服务端：回合、工具、会话、事件流、配置、插件注册表、Git、市场、导入；对桌面端暴露 HTTP + SSE |
+| 插件宿主 | `src/plugin-host/`、`src/plugins/`、`src/server/` | Node.js + TypeScript（jiti 加载插件） | 执行插件 JS、插件 rpc、动态工具定义与执行、需要插件内存态的路由；由 Electron 主进程 fork，Rust 经回环 HTTP 转发到它 |
+| 契约资产 | `meowcode-rs/fixtures/`、`scripts/rust-*-contract.mjs` | JSON / 迁移期 Node 录制 | 76 个 fixture 目录、77 个契约脚本；Node 服务端删除后作为只读回归基线 |
 
 ```
 ┌──────────────────────── Electron 桌面端 (desktop/) ─────────────────────────┐
@@ -23,35 +28,27 @@ MeowCode 是一个 Windows 优先的桌面 AI 编码 Agent。它由四个可独�
 └───────────────────────────────────┬─────────────────────────────────────────┘
                                     │ 主进程代发 HTTP；SSE 由主进程消费后转发
 ┌───────────────────────────────────▼─────────────────────────────────────────┐
-│  本地 Agent Server (src/server/server.ts, 127.0.0.1:随机端口, Bearer token)   │
-│  路由 · 事件广播 · 多 runtime 并发 · 插件宿主 · 市场 · 配置热更新             │
-└───────────────────────────────────┬─────────────────────────────────────────┘
-                                    │ 进程内调用
-┌───────────────────────────────────▼─────────────────────────────────────────┐
-│  Agent 内核 (src/agent)                                                      │
-│  runtime 回合循环 · 工具分派 · 审批 · 上下文压缩 · 缓存策略 · 故障切换         │
+│  meow-agent-server (Rust, 127.0.0.1:随机端口, Bearer token)                 │
+│  路由 · EventHub · 会话 actor · TurnHost · 工具/审批 · 市场/配置 · Git       │
 └──────────┬──────────────────────────────────────────┬───────────────────────┘
-           │ 三种线上协议                                │ 工具
+           │ 三种线上协议                                │ stdin peer / 回环 HTTP
            ▼                                          ▼
-  Anthropic Messages                          文件 / 命令 / 搜索 / 子 Agent
-  OpenAI Chat Completions                     浏览器 / 电脑控制 / 网络与文档
-  OpenAI Responses                            MCP / 插件 / 技能 / Git / LSP
-
-┌──────────────────────────── 可选：Rust 只读旁路 ─────────────────────────────┐
-│  meow-agent-server (axum)  GET /sessions · /sessions/search · /session/messages │
-│  与 Node 服务端同环境、同会话目录、同 token；起不来即回落 Node                 │
-└──────────────────────────────────────────────────────────────────────────────┘
+  Anthropic Messages                          plugin-host (Node, 127.0.0.1)
+  OpenAI Chat Completions                     插件 rpc · /internal/* · 插件内存态
+  OpenAI Responses                            自己的 /event（中继进 Rust）
 ```
+
+迁移前「Node 服务端 + Rust 只读旁路」的双进程结构与回落逻辑已不存在：Rust 起不来时请求
+直接回 `502 sidecar_unavailable`，没有第二套服务端可接。
 
 ### 1.1 规模（便于判断「这是哪一层在膨胀」）
 
 | 单元 | 规模 |
 | --- | --- |
-| `src/agent/` | 328 个 `.ts`（含同目录测试），`runtime.ts` 10,312 行、`tools.ts` ~2,180 行、`session-store.ts` 2,187 行 |
-| `src/server/server.ts` | ~5,786 行，约 166 处路由分支 |
-| `desktop/src/` | 585 个文件（541 个非测试），`App.tsx` 6,465 行、`api.ts` 3,170 行 |
-| `desktop/main.cjs` | 6,195 行，81 个 `ipcMain.handle` |
-| `crates/` | 3 个 crate，协议 12 个线上类型 + 27 个契约用例 |
+| `meowcode-rs/` | 37 个 crate、501 个 `.rs`（含测试）、约 23.7 万行（含测试）；路由表 147 / 148 条路径（169 / 170 个方法分支），唯一缺口是 `POST /plugins/{id}/rpc` |
+| 契约资产 | 938 条路由契约 + 约 1.5 万条模块契约；76 个 fixtures 目录、77 个契约脚本 |
+| `desktop/main.cjs` | 6,742 行；渲染层 `desktop/src/` 598 个文件（275 个 TS/TSX） |
+| `src/`（插件宿主） | 51 个 `.ts`：`plugin-host/main.ts` 675 行 + `src/plugins`（加载 / MCP / 技能）+ `src/server` 两个辅助模块 |
 
 ---
 
@@ -63,73 +60,86 @@ MeowCode 是一个 Windows 优先的桌面 AI 编码 Agent。它由四个可独�
 | --- | --- | --- |
 | Electron 主进程 | `electron .`（`desktop/package.json` 的 `main: main.cjs`） | 应用级；单实例锁（`main.cjs:6014`） |
 | 渲染进程 | 主窗口 `loadURL(VITE_DEV_SERVER_URL)` 或 `loadFile(renderer/index.html)`（`main.cjs:3380`） | 随窗口 |
-| Agent Server | `child_process.fork(dist/server/server.js)`，`stdio: ["ignore","pipe","pipe","ipc"]`（`main.cjs:2377`） | 随设置保存重启；崩溃不自动拉起 |
-| Rust sidecar | `spawn(meow-agent-server.exe)`（`rust-sidecar.cjs:73`） | 与 Node 服务端同起同停；失败静默回落 |
+| meow-agent-server（Rust） | `spawn(meow-agent-server.exe)`（`rust-sidecar.cjs`） | 应用级；随设置保存重启；就绪后意外退出按 1s / 2s / 4s 退避重启，三次用完放弃 |
+| plugin-host（Node） | `child_process.fork(dist/plugin-host/main.js)`，`stdio: ["ignore","pipe","pipe","ipc"]`（`main.cjs:2457`） | 应用级；随设置保存重启；ready 之前 code 0 退出重试一次，ready 之后崩溃不自动拉起 |
 
-隐藏的 agent 浏览器窗口（`browser-host.cjs:156`）是主进程内的第二个 `BrowserWindow`，懒创建、`show:false`、`partition: persist:meow-browser-agent`。
+plugin-host 就绪后，主进程经 stdin `{"type":"peer","url":…}` 把地址注入 Rust；Rust 需要插件
+内存态时经本机回环 HTTP 转发。隐藏的 agent 浏览器窗口（`browser-host.cjs:156`）是主进程内的
+第二个 `BrowserWindow`，懒创建、`show:false`、`partition: persist:meow-browser-agent`。
 
 ### 2.2 一条请求的完整往返
 
 ```
 用户输入
-  → 渲染层 api(path, init)                     desktop/src/api.ts:2209
+  → 渲染层 api(path, init)                     desktop/src/api.ts
   → window.meow.request (IPC meow:request)     desktop/preload.cjs
-  → 主进程：选 sidecar 或 Node、origin 校验、注入 Bearer token   main.cjs:3395-3418
-  → Agent Server 路由                           src/server/server.ts:1246
-  → AgentRuntime.prompt / runPrompt / runTurn   src/agent/runtime.ts:3530 / 3709 / 4594
-  → runAgentLoop（provider 流式 + 工具批分派）   src/agent/agent-loop.ts:252
+  → 主进程 routeRequest：origin 校验、注入 Bearer token，判定 Rust / 插件宿主
+                                               desktop/rust-sidecar.cjs；main.cjs:3684
+  → meow-agent-server 路由                       meowcode-rs/meow-server/src/lib.rs
+  → routes_prompt → 会话 actor → 回合循环        meow-server/src/routes_prompt.rs；meow-core
 
 事件回流
-  → runtime.onEvent → server.broadcast（全局 seq）  server.ts:887
-  → GET /event（SSE，id+data 帧，15s 注释心跳）    server.ts:1283
-  → 主进程 startEventStream 逐行解析 + Last-Event-ID  main.cjs:2511
-  → event-batcher（16ms 微批，4 类高频事件）       desktop/event-batcher.cjs:18
-  → IPC meow:event → 渲染层 handleEvent → timeline reducer  App.tsx:2689
+  → EventHub 广播（全局 seq）                    meow-server/src/events.rs
+  → GET /event（SSE，id+data 帧，15s 注释心跳）  meow-server/src/routes.rs
+  → 主进程 startEventStream + Last-Event-ID      main.cjs:2699
+  → event-batcher（16ms 微批，4 类高频事件）      desktop/event-batcher.cjs:18
+  → IPC meow:event → 渲染层 handleEvent → timeline reducer
+
+插件路径
+  → POST /plugins/{id}/rpc 由主进程转发到插件宿主   plugin-host（main.cjs 路由判定）
+  → 动态工具 / 命令展开经 Rust 的 /internal/*     meow-server/src/node_peer.rs
+  → 插件宿主自己的 /event 经 stdin emit 并入 Rust main.cjs 中继
 ```
 
 关键约束：
 
-- **渲染层从不直连服务端，也从不自己开 SSE。** 传输全部是 IPC（`api.ts:2209` 只有 `window.meow.request`）；重连与 `Last-Event-ID` 完全在主进程（`main.cjs:2514` 的 `while` 循环 + 1s 退避）。渲染层因此永远拿不到 `serverToken`，只有 preload 造的 query-token URL（`<img>`/`<video>`/`<iframe>` 无法带 `Authorization` 头）。
-- **鉴权在主进程注入**：`main.cjs:3408` 设置 `authorization: Bearer ${serverToken}`；token 每次启动随机生成一次，跨服务端重启复用（`main.cjs:113`）。
-- **主进程与渲染层之间有一层微批**：`assistant_delta` / `thinking_delta` / `tool_output` / `tool_call_progress` 四类按 16ms 合批；终态事件（回合结束、审批、错误、resync）先 flush 再直发以保持全局顺序；未知类型默认直发。
+- **渲染层从不直连服务端，也从不自己开 SSE。** 传输全部是 IPC（`api.ts` 只有
+  `window.meow.request`）；重连与 `Last-Event-ID` 完全在主进程（`main.cjs:2699` 的循环 +
+  1s 退避）。渲染层因此永远拿不到 `serverToken`，只有 preload 造的 query-token URL
+  （`<img>`/`<video>`/`<iframe>` 无法带 `Authorization` 头）。
+- **鉴权在主进程注入**：`main.cjs:3711` 设置 `authorization: Bearer ${serverToken}`；token
+  每次启动随机生成一次，跨服务端重启复用（`main.cjs:113`）。
+- **主进程与渲染层之间有一层微批**：`assistant_delta` / `thinking_delta` / `tool_output` /
+  `tool_call_progress` 四类按 16ms 合批；终态事件（回合结束、审批、错误、resync）先 flush
+  再直发以保持全局顺序；未知类型默认直发。
 
 ### 2.3 端口与鉴权
 
 | 项 | 值 | 证据 |
 | --- | --- | --- |
-| 监听地址 | `127.0.0.1`（硬编码，不可配置） | `server.ts:5740` |
-| 端口 | `MEOWCODE_SERVER_PORT`，桌面端固定注入 `"0"`（系统分配） | `main.cjs:1811`；`server.ts:5737` |
-| 就绪握手 | 子进程 `process.send({type:"ready",url,version})` | `server.ts:5747`；`main.cjs:2388` |
-| 鉴权 | `Authorization: Bearer <token>`，`timingSafeEqual` 常量时间比较 | `server.ts:519` |
-| query token 例外 | 仅 `/session/asset`、`/workspace/stream`、`/plugin-ui/*` | `server.ts:1262` |
-| 密钥卫生 | `MEOWCODE_SERVER_TOKEN` / `MEOWCODE_PROVIDERS` / `MEOWCODE_MAGPIE_FILE` / `MEOWCODE_PROVIDER_PREFS` / `MEOWCODE_BROWSER_HOST_TOKEN` 读取后立即 `delete process.env` | `server.ts:706`、`710-712`、`881` |
+| 监听地址 | `127.0.0.1`（两端都硬编码，不可配置） | `meow-server/src/main.rs`；`plugin-host/main.ts` |
+| 端口 | `MEOWCODE_SERVER_PORT`，桌面端固定注入 `"0"`（系统分配）；两个进程各拿一个随机端口 | `main.cjs:1907`；`config.rs` |
+| 就绪握手 | Rust：stdout 一行 `{"type":"ready",url,version}`；插件宿主：`process.send({type:"ready"})` | `control.rs`；`plugin-host/main.ts` |
+| 鉴权 | `Authorization: Bearer <token>`，整串逐字节相等 + 常量时间比较 | `auth.rs`；`plugin-host/main.ts` |
+| query token 例外 | 仅 `/session/asset`、`/workspace/stream`、`/plugin-ui/*` | `auth.rs` |
+| 密钥卫生 | 敏感键经环境变量注入两个子进程；`run_command` 的子进程环境由 `meow-tool-exec` 过滤（`SENSITIVE_WORDS` / 前缀） | `meow-tool-exec/src/env.rs` |
 
-鉴权失败统一 `401`，且在所有路由之前，包括 `/global/health`（`server.ts:1271`）。
+鉴权失败统一 `401`，且在所有路由之前，包括 `/global/health`（`auth.rs` 的全局中间件）。
 
 ---
 
 ## 3. 目录结构
 
 ```
-src/agent            Agent 内核：runtime 循环、工具、provider、压缩、缓存、会话存储、审批、沙箱
-src/agent/learning   自我学习：信号观察 → 蒸馏 → 守卫 → 写入 → 召回 → 试用期评估
-src/agent/sandbox    命令沙箱：策略、runner 客户端、Windows ACL/受限令牌/job 对象（koffi FFI）
-src/agent/exec       命令执行：shell、PowerShell 探测、环境过滤、进程树、ANSI、编码
-src/server           本地 HTTP/SSE 服务：路由、事件流、rewind、worktree、市场、数据导入
-src/plugins          进程内插件宿主、MCP 客户端、命令/技能加载、UI 槽位定义
-src/plugins/builtin  内置插件：电脑控制、Claude Code hooks 桥接、技能与插件创作
-src/git              Git 操作（仅 spawn，不经 shell）
-src/lsp              语言服务反馈（tsserver 协议 + LSP JSON-RPC）
-crates/              Rust 工作区：meow-protocol / meow-store / meow-server
+src/plugin-host      薄 Node 插件宿主：main.ts（rpc / internal / 插件内存态）+ support/
+src/plugins          插件加载（jiti）、动态工具、MCP 客户端、命令/技能、内置插件
+src/server           插件宿主共用的 extensions / marketplace 存储实现
+meowcode-rs/         Rust 工作区：37 个 crate（meow-protocol / meow-store / meow-providers /
+                     meow-core / meow-server / meow-tool-* / meow-mcp / meow-git / meow-lsp …）
 desktop              Electron 应用：主进程 *.cjs、preload、React 渲染层
 resources/marketplace 内置市场 bundles（168 技能 / 8 插件 / 10 MCP / 275 图标）
-scripts              构建、图标生成、市场构建、契约录制、发布冒烟
+scripts              构建、图标生成、市场构建、契约脚本、发布冒烟
 docs                 本文档、plan/、reference/
 ```
 
 ---
 
-## 4. Agent 内核（`src/agent`）
+## 4. Agent 内核规格（迁移前 Node 实现，源码已删除）
+
+> 2026-12-12 的删源批次删除了 `src/agent/`。以下 4.x 是该实现的规格记录，Rust 侧按这些
+> 语义逐字节复刻（代码与测试见 `meowcode-rs/` 各 crate，特别是 `meow-core` / `meow-loop` /
+> `meow-context` / `meow-approval` / `meow-tools`）。引用的 `runtime.ts` 等行号只对迁移前
+> 快照有效，作为契约 fixture 的口径参考。
 
 ### 4.1 回合生命周期
 
@@ -533,7 +543,12 @@ juror 无裁决 → JUROR_MISSING_VERDICT  juror 判 FAIL → JUROR_FAILED_CANNO
 
 ---
 
-## 5. 本地 Agent Server（`src/server`）
+## 5. HTTP API 规格（迁移前 Node 实现；现由 `meow-agent-server` 提供）
+
+> `src/server/server.ts` 已删除。当前服务端是 Rust 的 `meow-agent-server`（§6）：路由表、
+> SSE、鉴权、错误体与响应头均按下面的规格复刻；引用的 `server.ts` 行号只对迁移前快照有效，
+> 用于对照契约 fixture。插件宿主只保留 `src/server/` 下 `extensions.ts` / `marketplace.ts`
+> 两个辅助模块。
 
 ### 5.1 框架与约定
 
@@ -613,60 +628,130 @@ juror 无裁决 → JUROR_MISSING_VERDICT  juror 判 FAIL → JUROR_FAILED_CANNO
 
 ---
 
-## 6. Rust 只读旁路（`crates/`）
+## 6. Rust 服务端（`meowcode-rs/`）
 
 ### 6.1 定位
 
-来自 `crates/README.md:1-6`：「阶段 1 的产物：一个**只读的 Rust 旁路进程**，与 Node 服务端并存，接管少量已验证一致的只读路由。」
+`meow-agent-server` 是唯一业务服务端。按迁移期 Node 路由表的口径（148 条路径 / 170 个方法
+分支），Rust 实现 147 / 169 条；唯一缺口是 `POST /plugins/{id}/rpc`，由薄插件宿主执行。
+此后补的子 Agent、审批、审查等路由也都在 `meow-server/src/routes_*.rs`。
 
-`docs/plan/rust-migration-feasibility.md` 的决策：**不做一次性重写，不迁 Electron 主进程**，按可回退的分阶段替换推进，每阶段用契约测试守住一致性。动机实测偏弱（agent server 稳态约 85MB，渲染层占整机常驻约 80%），但闸门「空闲 RSS」以 5MB 之差勉强达标，用户决定继续。
+进程关系：
 
-阶段划分：阶段 0 基线与闸门（已完成）→ 阶段 1 骨架+协议+只读旁路（1a 已落地，1b `/session/messages` 待做）→ 阶段 2 无状态模块 → 阶段 3 Agent 核心。目标架构里的 `meow-providers` / `meow-core` / `meow-tools` / `meow-mcp` / `meow-sandbox` / `meow-code-mode` / `meow-hooks` **目前都不存在**。
+- 桌面端同时拉起 Rust 与插件宿主，共用同一份 env 与 cwd；Rust 20–40ms 就绪，插件宿主更慢
+  （加载插件 + MCP）。
+- 首屏请求最多等 Rust 300ms；`strict` 下等不到直接 `502 sidecar_unavailable`，没有回落。
+- 插件宿主就绪后，主进程经 stdin `{"type":"peer","url":…}` 注入地址；需要插件内存态的请求
+  由 Rust 回环转发，宿主离线时退回磁盘口径。
+- 写操作的失效钩子由 Rust 发 stdout `{"type":"hook","kind":…}`，主进程转给插件宿主
+  （`plugins_changed` 重载、`git_changed` 广播）。
+
+迁移历史（阶段划分、决策与踩坑）见
+[`docs/plan/rust-migration-feasibility.md`](docs/plan/rust-migration-feasibility.md)、
+[`docs/plan/rust-migration-status.md`](docs/plan/rust-migration-status.md)、
+[`docs/plan/rust-deletion-plan.md`](docs/plan/rust-deletion-plan.md)。
 
 ### 6.2 crate 划分
 
-| crate | 内容 |
+| 层 | crate |
 | --- | --- |
-| `meow-protocol` | 12 个线上类型（`SessionSummary`、`SessionsResponse`、`SearchResult`、`SessionSearchHit`、`SearchSnippet`、`HealthResponse`、`ErrorBody`…），同时 derive `Serialize/Deserialize/JsonSchema/TS`；常量与 Node 端逐一对应（`INDEX_VERSION=1`、`MAX_QUERY_CHARS=200`、`DEFAULT_LIMIT=20`、`MAX_LIMIT=50`、SSE 缓冲与心跳）；`serde_json` 开 `preserve_order`（事件键序与 Node 一致）；整数一律 `u32`（ts-rs 会把 64 位映射成 `bigint`，而 Node 是 `number`）；可选字段用 `skip_serializing_if`，**不能输出 `null`** |
-| `meow-server` | axum 0.8（只开 http1/json/tokio）；全局 `require_token` 中间件（含 `/global/health`）；`json_response` 手写以对齐 Node 的 charset + `cache-control`；`auth.rs` 整串逐字节相等 + 常量时间；`config.rs` 只读三个 env，其余 `MEOWCODE_*` **原样忽略**（同一份环境同时交给两个进程，不认识的键不该导致启动失败）；`events.rs` 的 `EventHub` 语义逐条对齐 Node；`control.rs` stdin/stdout 行 JSON 控制协议；`routes.rs` 实现 health / event / sessions / search / session_messages |
-| `meow-store` | 只读取口：`summary.rs`（`listSessions` 增量解析，`BACK_WINDOW_BYTES = 64KiB`）、`search.rs`（1205 行，偏移按 UTF-16 码元）、`history.rs`（`/session/messages` 的 8 个投影）、`js.rs`（`utf16_len`/`trim_js`/`toLowerCase` 含希腊词尾 sigma、`mtimeMs` 用 libuv 同款算式——存在的唯一理由是「结果要和 Node 逐字节一样」） |
+| 契约与事件 | `meow-protocol`、`meow-events` |
+| 存储与数据 | `meow-store`、`meow-session`、`meow-snapshot`、`meow-learning`、`meow-fs` |
+| 模型与网络 | `meow-providers`、`meow-cache` |
+| 回合与工具 | `meow-core`、`meow-loop`、`meow-context`、`meow-tools`、`meow-tool-*`（7 个执行器）、`meow-approval`、`meow-hooks`、`meow-prompt`、`meow-agents` |
+| 能力域 | `meow-git`、`meow-lsp`、`meow-sandbox`、`meow-mcp`、`meow-marketplace`、`meow-import`、`meow-plugin`、`meow-workflow`、`meow-edit`、`meow-patch`、`meow-mentions` |
+| 服务 | `meow-server`（可执行文件）、`meow-audio-pulse`（Windows 原生声音律动助手） |
 
-**只读**：不写 `index.json`、不写 `.search/` 影子索引、不删任何东西——「同一个缓存文件不该有两个写入方」（`meow-store/src/lib.rs:9-11`）。
+逐 crate 的职责、已知偏差与契约数量见 [`meowcode-rs/README.md`](meowcode-rs/README.md)
+「布局」。
 
-### 6.3 接管与未接管
+**会话索引只读**：不维护 `index.json`、不写 `.search/` 影子索引；缓存全在进程内（检索上限
+5000 条），旧安装留下的索引只读复用。记忆 / 规则 / 架构图 / 技能的写路径是这条规则之外的
+部分：Rust 是这些文件的唯一 HTTP 写入方，写完发 hook 帧让插件宿主失效内存态。
 
-| 路由 | Rust 状态 | 桌面端路由表 |
-| --- | --- | --- |
-| `GET /sessions` | ✅ | 接管 |
-| `GET /sessions/search` | ✅ | 接管 |
-| `GET /session/messages` | 实现了 | 接管，但带 `unless: params.has("sessionId")`（带 sessionId 的查询要在 Node 活跃 runtime 里找，Rust 无从判断） |
-| `GET /global/health` | 实现了 | **未接管**（桌面端不调用） |
-| `GET /event` | 语义完整 | **未接管**（事件源仍在 Node，`publish` 目前只有测试在用） |
+### 6.3 路由覆盖
 
-Rust 侧带 `sessionId` 的 `/session/messages` **明确回 400**（「路由表写错时应该在这里报出来，而不是悄悄给出另一段历史」，`routes.rs:187-200`）。
+| 域 | 路由（代表） |
+| --- | --- |
+| 健康与事件 | `GET /global/health`、`GET /event` |
+| 会话与回合 | `POST /session/prompt`、`GET /session/messages`、`/session/{plan,checkpoints,changes,context,tools,checkpoint}` |
+| 会话写侧 | `/session/{new,switch,title,abort,export,answer,steer,recovered/discard}`、`/sessions/{delete,branch}`、`/session/queue/*` |
+| 回滚与压缩 | `/session/{rewind,rewind/undoable,rewind/undo,compact}`、`/session/checkpoints/restore` |
+| 侧栏会话 | `/side/session*` |
+| 子 Agent 与审批 | `/session/subagents/{id}/{messages,abort,prompt,steer}`、`/approval/response`、`/approval-rules` |
+| 配置 | `/config/*`（17 条）、`/config/providers`、`/provider/models` |
+| 记忆 / 规则 / 技能 / 架构图 / 学习 | `/memory*`、`/rules*`、`/skills`、`/harness*`、`/learning/*` |
+| 市场 / 导入 / 插件 | `/marketplace*`、`/import/*`、`/plugins*`、`/plugin-ui/*`、`/hooks/config` |
+| Git / 工作区 / 资源 | `/git/*`（15 条，含 `commit-message`）、`/workspace/{dir,file,raw,files}`、`/session/asset`、`/workspace/stream` |
+| 诊断 / 一次性调用 / 审查 | `/diagnostics/{summary,traces,prompt}`、`/session/suggestion`、`/prompt/polish`、`/learning/consolidate`、`/review/start` |
 
-### 6.4 与 Node 的刻意差异
+`GET /session/messages` 只服务 `state.json` 指向的当前会话；带非空 `sessionId` 仍回
+`400 invalid_request`。所有路由都要 Bearer token，只有 `/session/asset`、`/workspace/stream`、
+`/plugin-ui/*` 认 query token；JSON body 上限 10MB；方法不匹配回 404 而不是 405。
 
-- **背压**：Rust 用 mpsc 64 帧 + broadcast 1024 帧；`Lagged` 时发 `server.resync(gap)` 让客户端整流，而不是悄悄缺一段（Node 是无限缓冲）。
-- **订阅原子性**：`subscribe()` 在同一把锁里取 `(last_seq, replay, receiver)`，补发最后一帧与订阅第一帧之间不漏不重。
-- **进程内缓存上限 5000 条**（Node 200）——Rust 不写影子索引、无磁盘兜底，上限必须容得下全部会话。
-- 排序并列时用字节序而非 ICU `localeCompare`；片段边界切开代理对时输出 U+FFFD；带未配对代理项转义的行整行跳过；残缺会话头按坏文件跳过；`Last-Event-ID: 0x10` 按 NaN。
-- 关停宽限 200ms 后直接 `process::exit(0)`（长连接 SSE 不会自己断）。
+### 6.4 进程协议、鉴权与差异
+
+- stdout 一行一条 JSON：`ready`、`perf`、`hook`；其余输出走 stderr。
+- stdin 一行一条 JSON：`perf`、`peer`（注入 / 撤销插件宿主，`null` / 空串 = 无宿主）、
+  `emit`（宿主事件进 `/event`）、`shutdown`；stdin 关闭等同 shutdown。
+- 鉴权见 §2.3；资源路由的 query token 由 `auth.rs` 的路径白名单等价校验。
+- **背压**：Rust 用 mpsc 64 帧 + broadcast 1024 帧；`Lagged` 时发 `server.resync(gap)` 让
+  客户端整流，而不是悄悄缺一段。**订阅原子性**：`subscribe()` 在同一把锁里取
+  `(last_seq, replay, receiver)`，补发最后一帧与订阅第一帧之间不漏不重。
+- **进程内检索缓存上限 5000 条**——不写影子索引，上限必须容得下全部会话。
+- 关停宽限 200ms 后直接 `std::process::exit(0)`（长连接 SSE 不会自己断）。
 - `PerfProbe` 用 Win32 `GetProcessTimes` + `GetProcessMemoryInfo`。
+- 与迁移前 Node 实现刻意不同的边界（排序并列用字节序、UTF-16 截断切到代理对时输出
+  U+FFFD、未配对代理项整行跳过、残缺会话头按坏文件跳过、`Last-Event-ID: 0x10` 按 NaN、
+  416 的 content-length、`current_cwd` 启动偏差、`/harness/*` 没有工作区边界等）集中列在
+  [`meowcode-rs/README.md`](meowcode-rs/README.md)「与迁移前 Node 实现刻意不同的地方」。
+- **「无活动会话」的回落**：`meow-store` 的 `active_cwd(sessions_dir, workspace)` 复刻
+  迁移前 `state.json` 不可用时取工作区最近会话的行为，规则 / 架构图 / Git / 资源流 /
+  工作区五条路由族统一用它。
 
-### 6.5 契约同步的三层防漂移
+### 6.5 契约资产
 
-1. **类型层**：`meow-protocol/tests/snapshots.rs` 对 12 个类型逐一导出到临时目录再与 `bindings/`、`schema/` 比对（直接导出到仓库会变成「每次跑测试都悄悄更新快照」）；`UPDATE_SNAPSHOTS=1` 才写；两边按 LF 归一。`bindings/parity.ts` 用 `SameShape<A,B>` 双向子类型断言生成的 TS 与手写 TS 同形（落在 `false` 而不是 `never`，否则失败会被静默放过）。方向是 Rust → TS 绑定 + Rust → JSON Schema，再由 parity 反向要求与手写 TS 同形——**手写 TS 类型不是生成的**。
-2. **契约层**：`crates/fixtures/cases.json` 27 个用例，Node 录制（`node scripts/rust-contract.mjs record`）与 Rust 测试共用；每个用例一份全新会话副本（`reindexed` 这类计数只有首次调用才可比）；8 个合成 `.jsonl`（含 CRLF + 撕裂尾行，`.gitattributes` 对 `crates/fixtures/**` 关闭行尾转换）。失败信息给出第一处不同的 JSON 路径与两边值。
-3. **真实数据**：`scripts/rust-parity.mjs` 把会话文件复制到两个临时目录各用一份（避免 Node 写下的索引替 Rust 挡掉「自己解析」这条路径），比对 `/sessions` 与一组检索词；首次落地 302 个会话全部一致。
+- **类型层**：`meow-protocol/tests/snapshots.rs` 对线上类型导出 TS 绑定与 JSON Schema，并与
+  `bindings/`、`schema/` 比对（`UPDATE_SNAPSHOTS=1` 才写）；方向是 Rust → TS + JSON Schema。
+- **路由与磁盘契约**：`fixtures/` 是迁移期从真实 Node 服务端录制的期望值（76 个目录、
+  77 个脚本），逐字节比对状态码、响应头、响应体与请求之后的文件树；写路径还比逐帧钩子，
+  资源比逐字节 body，Git 用「动作 + 紧随其后的 status/diff」钉住盘上效果。
+- **模型流契约**：137 条 replay 用例（入站 41 / 出站 68 / 缓存计划 21 / 工具目录 7），键序
+  与 `JSON.stringify` 文本就是契约——键序变了，模型请求与缓存前缀都会变。
+- **模块契约**：各 crate 自带的 Node 录制 fixtures 约 1.5 万条（工具定义、上下文治理、
+  hook 合并、角色档位、审批、补丁/编辑、MCP、沙箱、LSP、loop 护栏、缓存诊断等）。
+- **冻结**：Node 服务端源码删除后，`scripts/rust-*-contract.mjs` 的 `record` 入口不能再运行
+  （它们 fork 的 `dist/server/server.js` 已不存在），fixtures 保持只读；有意改变行为时按
+  普通 PR 修改 fixture 并写明理由，不要悄悄放宽断言。
+- **历史验收**：迁移期 `rust-parity.mjs` 303 个会话 / 29 个用例全部一致，
+  `rust-dev-parity.mjs` 27/27 一致；脚本保留作历史参考。
 
-**CI 未接入 Rust**（`build:rust` / `test:rust` / `typecheck:protocol` 需手动跑）；**打包未带 exe**；**旁路内存未接入 perf 采样**。
+### 6.6 桌面端如何监督服务端
 
-### 6.6 桌面端如何监督 sidecar
+`desktop/rust-sidecar.cjs`（文件名沿用迁移期）是 Rust 的启动器与路由判定：按
+「`MEOWCODE_RUST_SERVER` > 打包内 `resources/agent-server-rust/` > 开发态
+`meowcode-rs/target/release/`」查找可执行文件；`start()` 不抛错，`urlOrWait(300)` 供首屏
+等待；就绪后意外退出按 1s / 2s / 4s 退避重启，三次用完放弃；`READY_TIMEOUT_MS = 15_000`、
+`STOP_TIMEOUT_MS = 3_000`；stdout 只认 `ready` / `perf` / `hook` 协议行，其余当噪音 warn；
+`hook` 帧转给 `setHookSink()` 注册的出口（主进程 `serverProcess.send()` 给插件宿主）。
 
-`desktop/rust-sidecar.cjs`：默认关闭，只有 `MEOWCODE_RUST_SERVER` 指向可执行文件才启用；`SIDECAR_ROUTES` 方法与路径精确匹配；`start()` **从不抛错**（返回 `null`），`url()` 变 null 后请求自动回落 Node；`READY_TIMEOUT_MS = 15_000`、`STOP_TIMEOUT_MS = 3_000`；stdout 只认 `ready`/`perf` 协议行，其余当噪音 warn。
+`MEOWCODE_SIDECAR_PRIMARY` 不设置就是 `strict`；`graceful` / `off` 与 `SIDECAR_ROUTES`
+清单是迁移期档位，完整 Node 服务端删除后已无意义，正常使用不要设置。
+`MEOWCODE_RUST_SERVER=off` 只会让业务 API 全部 502，只适合确认启动器行为。
 
-`main.cjs` 接线：Node fork 之后 `void rustSidecar.start(serverEnv)` 并行 fire-and-forget（不阻塞 Node ready）；`stopServer()` **先停 sidecar 再停 Node**；`meow:request` 仅在 `rustSidecar.url()` 非 null 时走旁路。实测：旁路就绪 17–38ms（Node 802–856ms）、常驻 8–9MB（Node 85MB）、exe 1.9MB。
+资源基址：`meow:asset-base` 返回 `assetServerUrl`（Rust，图片 / 视频 / plugin-ui 首选）与
+`serverUrl`（插件宿主地址，供直连宿主的资源兜底）；`auth.rs` 对 query token 的白名单与
+迁移前一致。
+
+`main.cjs` 接线：`bootServerOnce()` 先 `void rustSidecar.start(serverEnv, { cwd: serverCwd })`、
+再 fork 插件宿主；两者共用 `serverCwd = devRepoRoot() ?? process.resourcesPath`，否则
+`manual/import` 的相对路径与 `MEOWCODE_WORKSPACE` 的缺省值会解析到不同目录；启动期可路由的
+请求用 `urlOrWait(300)`；`stopServer()` 先摘 peer、停 Rust，再停插件宿主。迁移期实测：
+Rust 就绪 17–38ms、常驻 8–9MB、exe 2.0MB；旧 Node 服务端 694–856ms / 85MB。
+
+perf 采样：`perf-monitor.cjs` 的 `procs` 里按 `type` 区分 `agent-server`（插件宿主）与
+`rust-sidecar`；Rust 的 perf 回包由唯一的 stdout 行处理器记账（`perfSeq` 递增），探针只等
+序号变化——挂第二个 `data` 监听会因两个消费者各自维护缓冲而在分片边界互相丢行。
 
 ---
 
@@ -697,16 +782,16 @@ Rust 侧带 `sessionId` 的 `/session/messages` **明确回 400**（「路由表
 
 窗口状态：`agent/window-state.json`，最小尺寸按主显示器自适应（`minWidth = max(1100, min(workArea.width, round(workArea.width*1600/2560)))`），resize/move 500ms 防抖；关闭行为遵循 `settings.closeAction`（`ask` / `tray` / `quit`）。渲染层 UI 状态另存 `agent/ui-state.json`（上限 32 页签、200 草稿、4,000,000 字符）。
 
-### 7.3 Agent Server 生命周期
+### 7.3 服务进程生命周期
 
-`bootServerOnce()`（`main.cjs:2341`）：`ensureDirs` → 刷新 OAuth token（best-effort）→ 默认工作区 → **先 `stopServer()`** → 解析 `serverScriptPath()`（缺失则抛「Agent server is not built」）→ **先 `jobHost.start()` 再 fork**（agent 从 env 读 `MEOWCODE_JOB_HOST`，控制面必须已在监听）→ `buildServerEnv(settings)` → `fork`（cwd 用 `devRepoRoot() ?? process.resourcesPath`，因为打包后 `app.getAppPath()` 是 `app.asar` 文件路径不能当 cwd）→ 等 `{type:"ready",url}` → `startEventStream()` + 刷新托盘会话。
+`bootServerOnce()`（`main.cjs:2417`）：`ensureDirs` → 刷新 OAuth token（best-effort）→ 默认工作区 → **先 `stopServer()`** → 解析 `serverScriptPath()`（现在是 `dist/plugin-host/main.js`，缺失则抛「Agent server is not built」）→ **先 `jobHost.start()` 再 fork**（agent 从 env 读 `MEOWCODE_JOB_HOST`，控制面必须已在监听）→ `buildServerEnv(settings)` → 并行：`rustSidecar.start(serverEnv, { cwd })` + `fork(plugin-host)`（cwd 用 `devRepoRoot() ?? process.resourcesPath`，因为打包后 `app.getAppPath()` 是 `app.asar` 文件路径不能当 cwd）→ Rust 从 stdout `ready`、插件宿主从 IPC `{type:"ready",url}` → 插件宿主的 URL 经 `setPeer()` 注入 Rust → `startEventStream()` + 刷新托盘会话。
 
-- **端口**：`MEOWCODE_SERVER_PORT: "0"`，真实 URL 只从子进程 `ready` 消息得知；没有固定端口、没有端口文件。
-- **重启**：`meow:save-settings` 走重路径（重启服务端）；`meow:save-providers` / `meow:set-plugins-state` / `meow:save-hooks-settings` 走轻路径（`PUT /config/providers`、推禁用列表、推 hooks 配置，**不重启**，因为重启会杀掉运行中的回合与后台会话）；`meow:save-preferences` / `meow:save-provider-prefs` 只写盘。
-- **崩溃处理**：只在「ready 之前以 code 0 退出」（通常是关停竞态）时重试一次；**ready 之后崩溃不自动拉起**，`serverUrl` 置 null，后续 `meow:request` 15s 超时。
-- **优雅停止**（`main.cjs:2436`）：先停 sidecar → 中止 SSE → **重置 `lastEventId = 0`**（新服务端序号从 0 重开）→ 发 `{type:"shutdown"}` IPC（Windows 上 `child.kill()` 是 `TerminateProcess`，服务端无法 flush；IPC 路径让它中止回合、写 `turn_end`、关会话文件）→ 3s 后 `kill()` 兜底 → 再等 500ms。
+- **端口**：`MEOWCODE_SERVER_PORT: "0"`，两个进程各拿一个系统分配端口；真实 URL 只从各自的 `ready` 得知；没有固定端口、没有端口文件。
+- **重启**：`meow:save-settings` 走重路径（两个进程一起重启）；`meow:save-providers` / `meow:set-plugins-state` / `meow:save-hooks-settings` 走轻路径（`PUT /config/providers`、推禁用列表、推 hooks 配置，**不重启**，因为重启会杀掉运行中的回合与后台会话）；`meow:save-preferences` / `meow:save-provider-prefs` 只写盘。
+- **崩溃处理**：Rust 就绪后意外退出按 1s / 2s / 4s 退避重启，三次用完放弃；strict 下请求直接 502。插件宿主只在「ready 之前以 code 0 退出」（通常是关停竞态）时重试一次；ready 之后崩溃不自动拉起，`serverUrl` 置 null、Rust 的 peer 被摘掉，插件能力退回本地兜底。
+- **优雅停止**（`main.cjs:2520`）：先摘 peer、停 Rust（stdin `{"type":"shutdown"}`，3s 后 kill）→ 中止 SSE → **重置 `lastEventId = 0`**（新服务端序号从 0 重开）→ 插件宿主发 `{type:"shutdown"}` IPC（Windows 上 `child.kill()` 是 `TerminateProcess`，服务端无法 flush；IPC 路径让它中止回合、写 `turn_end`、关会话文件）→ 3s 后 `kill()` 兜底 → 再等 500ms。
 
-### 7.4 环境变量注入（`buildServerEnv`，`main.cjs:1776-1904`）
+### 7.4 环境变量注入（`buildServerEnv`，`main.cjs:1872-2004`）
 
 约 45 个变量，可归为几类：
 
@@ -722,9 +807,12 @@ Rust 侧带 `sessionId` 的 `/session/messages` **明确回 400**（「路由表
 
 密钥静态存储用 Electron `safeStorage`（不可用时 base64 兜底并告警，`main.cjs:1082`）。
 
+同一份 env 同时注入 Rust 服务端与插件宿主；Rust 的 `config.rs` 只读取令牌、端口、会话目录、
+workspace、home，其余键原样忽略。
+
 ### 7.5 IPC 面
 
-`preload.cjs` 暴露**单个扁平对象** `window.meow`（无命名空间），类型手写在 `desktop/src/global.d.ts`（22KB）。全仓约 **93 个唯一通道**（`main.cjs` 81 个 handle + 3 个 on，`terminals.cjs` 7 个，`community-submit.cjs` 3 个）。
+`preload.cjs` 暴露**单个扁平对象** `window.meow`（无命名空间），类型手写在 `desktop/src/global.d.ts`（22KB）。全仓约 **104 个唯一通道**（`main.cjs` 91 个 handle + 3 个 on，`terminals.cjs` 7 个，`community-submit.cjs` 3 个）。
 
 渲染层 → 主进程（按组）：
 
@@ -779,7 +867,7 @@ Webview guest 约束：拒绝一切新窗口（http/https 转 `shell.openExterna
 | `magpie-overlay.cjs` | magpie 插件只能写一个文件（`agent/magpie.json`），MeowCode 把它当**启动时合并进服务商列表、写回时剥离**的覆盖层，不触碰用户自己的服务商与加密密钥；只允许回环 URL |
 | `community-submit.cjs` | 社区市场提交/删除（GitCode API v5）；单文件 1MB 上限、路径片段正则校验、429 按 `Retry-After` 退避 |
 | `main-i18n.cjs` | 主进程原生 UI 文案（托盘 + 文件对话框），11 语，回落 `zh-CN` |
-| `brand-packaged.cjs` | electron-builder `beforePack`（`pnpm deploy --prod` 产出 agent server 载荷）与 `afterPack`（重写 `MeowCode.exe` 版本资源 + 跑发布冒烟） |
+| `brand-packaged.cjs` | electron-builder `beforePack`（`pnpm deploy --prod` 产出薄插件宿主载荷 + `cargo build --release` 产出 Rust 服务端与声音助手）与 `afterPack`（重写 `MeowCode.exe` 版本资源 + 跑发布冒烟） |
 
 ### 7.7 渲染层
 
@@ -794,7 +882,7 @@ Webview guest 约束：拒绝一切新窗口（http/https 转 `shell.openExterna
 - **流式 Markdown**（`streaming-markdown.ts`）：把文本切成 `stable` 前缀与增长的 `tail`，每帧只重解析 tail（避免每个 delta 都跑全量 `marked` + DOMPurify + hljs）。边界取保守位置（已闭合围栏的收尾行，或围栏外空行且下一非空行是「安全顶层块」），列表与引用绝不被临时切开。
 - **文档级 Markdown**（`markdown-document.ts`）：独立于聊天渲染器，markdown-it + 16 个插件 + KaTeX + DOMPurify；**额外禁止 `style`/`link`/`meta`/`base`**（文档 CSS 不得重塑整个应用）。
 - **用量计量**（`usage-meter.ts`）：同一 `roundId` 会被流多次上报，所以样本**替换而非累加**；缺失字段表示「未上报」而非 0。
-- **跨包引用是常态**：`StageBadge.tsx` 引 `src/agent/stage`、`effort.ts` 引 `src/agent/reasoning-catalog`、`plugins/slot-registry.ts` 引 `src/plugins/ui-slots`——渲染层与内核共享同一份纯数据定义，避免两处漂移。
+- **跨包引用只剩槽位目录**：`desktop/src/plugins/slot-registry.ts` 引 `src/plugin-host/support/ui-slots`；其余内核定义在 Rust，渲染层使用本地展示副本（`lib/reasoning-catalog`、`agentProfiles` / `agentRoles` 等），靠契约测试防漂移。
 
 ### 7.8 组件分区
 
@@ -847,6 +935,12 @@ Webview guest 约束：拒绝一切新窗口（http/https 转 `shell.openExterna
 ---
 
 ## 8. 插件、MCP、技能与市场
+
+> 插件执行仍留在 Node：`src/plugins` 现在由薄插件宿主（`src/plugin-host/main.ts`）加载，
+> 不再是完整 Node 服务端的一部分。Rust 负责 `/plugins` 注册表、`/plugin-ui/*` 静态资源与
+> 落盘类运行态路由；需要插件内存态时由 Rust 回环转发给宿主。市场的 HTTP 路由与安装落盘在
+> Rust（`meow-marketplace`、`routes_marketplace*`），插件宿主保留 `src/server/marketplace.ts`
+> 供 `/marketplace/mine` 与 backfill 使用。
 
 ### 8.1 插件宿主（`src/plugins`）
 
@@ -957,6 +1051,10 @@ Webview guest 约束：拒绝一切新窗口（http/https 转 `shell.openExterna
 
 ## 9. Git 与 worktree
 
+> `src/git/` 与 `src/server/worktree.ts` 已随 Node 源删除；Git 服务在
+> `meowcode-rs/meow-git`，路由在 `meow-server/src/routes_git*.rs`，worktree 管理也在
+> `meow-git::worktree`。以下 9.1 / 9.3 是迁移前实现记录，9.2 / 9.4 的工具与渲染层行为仍适用。
+
 ### 9.1 `src/git/git.ts`（1,328 行）
 
 **只用 `spawn(git, [args])`，永不经过 shell**；统一 `--` 分隔；一次 `status --porcelain=v2 -z --branch`；`core.quotepath=false`；`GIT_TERMINAL_PROMPT=0`；写操作经 `withLock` 串行，读不加锁。环境固定 `GIT_PAGER=cat`、`GIT_EDITOR=true`、`GIT_MERGE_AUTOEDIT=no`、`GIT_OPTIONAL_LOCKS=0`。
@@ -979,7 +1077,7 @@ Webview guest 约束：拒绝一切新窗口（http/https 转 `shell.openExterna
 - `pruneSessionWorktrees`：保留被引用（含归档）与 dirty 的 worktree（dirty 判定忽略 `node_modules`/`.meowcode`）；**删除前把 HEAD 写入 `refs/meowcode-backup/<dirname>`**（用户可随时恢复），再删 `meowcode/` 前缀分支。
 - 桌面端可配 worktree 根目录；`POST /session/new` 带 `worktree: true` 时创建，可选 `autoCleanup` + `maxKeep` 剪枝。
 
-**备份 ref 只存在于 worktree 剪枝**——`src/git/git.ts` 本身没有任何备份 ref 机制。
+**备份 ref 只存在于 worktree 剪枝**——Git 服务本身（`meow-git`）没有备份 ref 机制。
 
 ### 9.4 渲染层 Git
 
@@ -987,7 +1085,10 @@ Webview guest 约束：拒绝一切新窗口（http/https 转 `shell.openExterna
 
 ---
 
-## 10. LSP（`src/lsp`）
+## 10. LSP
+
+> `src/lsp/` 已随 Node 源删除；LSP 分帧、配置、语言服务器进程管理与工具封装在
+> `meowcode-rs/meow-lsp`。下表的协议与反馈语义仍适用，模块名按 `meow-lsp` 对应理解。
 
 | 模块 | 要点 |
 | --- | --- |
@@ -1028,7 +1129,7 @@ Webview guest 约束：拒绝一切新窗口（http/https 转 `shell.openExterna
 | `git-hooks/`、`fonts/`、`wallpapers/`、`perf/` | 机器人贡献者钩子、用户字体与壁纸、性能采样 |
 | `Local State` | Chromium profile + safeStorage 密钥 |
 
-Server 独立运行时的默认会话目录是硬编码 Windows 路径 `~/AppData/Roaming/MeowCode/agent/sessions`（`server.ts:212`），不走 `app.getPath`。
+独立运行 `meow-agent-server` 时必须提供 `MEOWCODE_SESSIONS_DIR`（Rust 侧必填），没有旧 Node 服务端的硬编码默认路径。
 
 ### 11.2 `~/.meowcode`（应用数据根，可被 `MEOWCODE_HOME_DIR` 覆盖）
 
@@ -1053,7 +1154,7 @@ Server 独立运行时的默认会话目录是硬编码 Windows 路径 `~/AppDat
 
 | 用途 | 变量 |
 | --- | --- |
-| 服务端必填 | `MEOWCODE_SERVER_TOKEN`（读取后从 env 删除）、`MEOWCODE_SESSIONS_DIR`（server 端必填） |
+| 服务端必填 | `MEOWCODE_SERVER_TOKEN`、`MEOWCODE_SESSIONS_DIR`（Rust 侧必填）；同一份 env 同时交给 Rust 与插件宿主 |
 | 路径覆盖 | `MEOWCODE_HOME_DIR`、`MEOWCODE_LOG_DIR`、`MEOWCODE_WORKTREES_DIR`、`MEOWCODE_MARKETPLACE_DIR`、`MEOWCODE_BUILTIN_PLUGINS_DIR`、`MEOWCODE_CC_HOOKS_HOME` |
 | 模型 | `MEOWCODE_PROVIDERS`、`MEOWCODE_MAGPIE_FILE`、`MEOWCODE_PROVIDER_PREFS`、`MEOWCODE_PROVIDER_ID`、`MEOWCODE_AUX_PROVIDER_ID`、`MEOWCODE_PROVIDER_FALLBACK` |
 | 能力 | `MEOWCODE_MEMORY` / `MEOWCODE_MEMORY_EXTRACTION`、`MEOWCODE_SELF_LEARNING`、`MEOWCODE_EXPERIMENTAL`、`MEOWCODE_AGENT_LIMITS`、`MEOWCODE_SPEECH_STYLE`、`MEOWCODE_INCLUDE_AGENTS_MD`、`MEOWCODE_INCLUDE_CLAUDE_MD`、`MEOWCODE_WEB_*`、`MEOWCODE_REWIND*`、`MEOWCODE_BOT_CONTRIBUTOR`、`MEOWCODE_GIT_HOOKS_DIR` |
@@ -1072,12 +1173,12 @@ Server 独立运行时的默认会话目录是硬编码 Windows 路径 `~/AppDat
 | --- | --- |
 | `pnpm build:agent` | `tsc -p tsconfig.json` → `dist/`（ES2022 / NodeNext / strict，`declaration:false`、`sourceMap:true`，排除 `*.test.ts`） |
 | `pnpm build` | `build:agent` + 桌面端 `vite build`（单入口 `desktop/index.html`，输出 `desktop/renderer/`） |
-| `pnpm dev:server` / `start:server` | `tsx watch src/server/server.ts` / `node dist/server/server.js` |
-| `pnpm dev:desktop` | `concurrently`：Vite（端口 5273，`strictPort`）+ `brand-electron --soft` + `wait-on` + `dev-electron.mjs`（过滤 Chromium 的 libpng iCCP 警告） |
-| `pnpm test` | `vitest run`（`src/**/*.test.ts` + `desktop/**/*.test.ts`，node 环境，4 workers，15s/20s/10s 超时，CI 重试 1 次） |
+| `cargo build --release --manifest-path meowcode-rs/Cargo.toml` | 构建 `meow-agent-server`（及声音助手）；`.cargo/config.toml` 固定 `jobs=8` / `debug=0` / `incremental=false`（省盘优先） |
+| `pnpm dev:desktop` | `concurrently`：Vite（端口 5273，`strictPort`）+ `brand-electron --soft` + `wait-on` + `dev-electron.mjs`（过滤 Chromium 的 libpng iCCP 警告）；**不会自动构建 Rust** |
+| `pnpm test` | `vitest run`（`src/**/*.test.ts` + `desktop/**/*.test.ts`，node 环境，4 workers，15s/20s/10s 超时，CI 重试 1 次；只覆盖 Node 侧） |
 | `pnpm lint` | `oxlint src desktop/src`（**无配置文件，用默认规则**） |
-| `pnpm build:rust` / `test:rust` / `typecheck:protocol` | Rust 构建、工作区测试、协议绑定类型检查（均需手动跑，CI 未接入） |
-| `pnpm package` / `package:msix` | 构建后 electron-builder 打 NSIS / MSIX |
+| `cargo test -p meow-server -p meow-core -p meow-git` | Rust 测试；本机建议按 crate 分批，`--workspace` 慢且占盘 |
+| `pnpm package` / `package:msix` | 构建后 electron-builder 打 NSIS / MSIX；`beforePack` 会编译 Rust 并暂存 |
 | `pnpm test:release` | `scripts/release-smoke.mjs` |
 
 `vitest.setup.ts` 强制 `MEOWCODE_MEMORY=1`、`MEOWCODE_MEMORY_DISTILL=0`、`MEOWCODE_SELF_LEARNING=0`，避免后台蒸馏/学习吃掉排队的 mock 响应或写进真实 `~/.meowcode`。
@@ -1088,9 +1189,11 @@ Server 独立运行时的默认会话目录是硬编码 Windows 路径 `~/AppDat
 pnpm build  →  dist/ + desktop/renderer/
 electron-builder --win --x64 --dir
    beforePack:  rm .tmp/agent-release → pnpm --filter meowcode deploy --prod --inject-workspace-packages --node-linker=hoisted
+                cargo build --release → .tmp/agent-rust（meow-agent-server + meow-audio-pulse）
    extraResources:
      .tmp/agent-release                → resources/agent-server
      .tmp/agent-release/node_modules   → resources/agent-server/node_modules
+     .tmp/agent-rust                   → resources/agent-server-rust
      @vscode/ripgrep-win32-x64/bin/rg.exe → resources/agent-server/ripgrep/rg.exe
      ../resources (排除 marketplace)   → resources/icons
      ../resources/marketplace          → resources/marketplace
@@ -1104,9 +1207,9 @@ ISCC.exe installer.iss  →  installer-output/MeowCode-<版本>-setup.exe   （�
 - **版本号来源唯一**：Inno Setup 从打包后的 `MeowCode.exe` 读版本（`installer.iss:17`），不在脚本里重复。
 - 安装器：`PrivilegesRequired=admin`、`ArchitecturesAllowed=x64compatible`、`MinVersion=10.0`、lzma2/ultra64、简体中文；`[Run]` 用 `runasoriginaluser` 启动，避免 asInvoker 应用跟着管理员安装器被提权；`IsAppRunning` 用 `tasklist` 而不是 AppMutex（Electron 单实例锁名不稳定）。
 - MSIX：`electron-builder.msix.config.cjs` 继承基础配置，`identityName`/`publisher`/`publisherDisplayName` 可用 `MEOWCODE_MSIX_*` 覆盖；产物**保持未签名**上传 Partner Center。
-- **发布冒烟**（`release-smoke.mjs`）：在打包后的 Electron Node 运行时里自举（清空 `NODE_OPTIONS`/`NODE_PATH`，避免 V8 IPC 序列化错配）；Low 完整性下拒绝运行；把 `resources/agent-server` 解引用复制到临时目录，用 `MeowCode.exe` fork `dist/server/server.js`，等 30s 内的 `ready` IPC，断言版本一致、无 token 401、有 token 200 + `{healthy:true}`，finally 发 `shutdown`。
+- **发布冒烟**（`release-smoke.mjs`）：在打包产物的 Electron Node 运行时里自举（清空 `NODE_OPTIONS`/`NODE_PATH`，避免 V8 IPC 序列化错配）；Low 完整性下拒绝运行；起 Rust 服务端 + 薄插件宿主，断言版本一致、无 token 401、有 token 200 + `{healthy:true}`、整张业务路由无 502、`/plugins` 能列出内置插件、`/session/tools` 带插件创作三件套，finally 发 `shutdown`。
 - `pnpm-workspace.yaml`：`packages: [desktop]`；electron/electron-builder 走 npmmirror；`overrides: {"@electron/get": "5.1.0"}`（electron-builder 26.17 声明 ^3.0.0 但用了 4.x 才有的 `ElectronDownloadCacheMode`）；`patchedDependencies: node-pty@1.1.0`（给 `conpty_console_list_agent.js` 的 `getConsoleProcessList` 与 `process.send` 加 try/catch）。
-- `.gitattributes` 只有两条：`resources/marketplace/** linguist-vendored`、`crates/fixtures/** -text`（契约 fixture 的行尾是测试内容的一部分，含 CRLF 与撕裂尾行）。本地 `core.autocrlf=false`。
+- `.gitattributes` 只有两条：`resources/marketplace/** linguist-vendored`、`meowcode-rs/fixtures/** -text`（契约 fixture 的行尾是测试内容的一部分，含 CRLF 与撕裂尾行）。本地 `core.autocrlf=false`。
 
 ---
 
@@ -1120,8 +1223,8 @@ ISCC.exe installer.iss  →  installer-output/MeowCode-<版本>-setup.exe   （�
 6. **能力与权限是「声明 + 门禁」双层。** 插件 manifest 声明权限（宿主强制）、客户端 ctx 按权限门禁（渲染层强制）、MCP `trust` 控制逐次审批、沙箱是最后一道执行边界——任何一层都不能单独当作安全保证。
 7. **轻量偏好走轻量写入。** 会重启 agent server 的保存路径（`meow:save-settings`）只用于真正需要重启的配置；插件同意、偏好、hooks、服务商、插件禁用都有热更新通道，因为重启会杀掉运行中的回合与后台会话。
 8. **观测不得影响主流程。** 日志队列有上限、写失败只警告一次；perf 采样每次 try/catch 且不 fsync；插件 UI 错误进环形缓冲不阻断其他插件。
-9. **跨层共享定义靠 import 而非复制。** UI 槽位目录、stage、reasoning 目录、tool 契约都从 `src/` 被 `desktop/src/` 直接引用，避免两处漂移。
-10. **只读与写入方分离。** Rust 旁路对会话目录完全只读（不写索引、不写影子索引、不删），因为同一份缓存文件不该有两个写入方。
+9. **跨层共享定义靠 import 而非复制。** 插件 UI 槽位目录由 `desktop/src/plugins/slot-registry.ts` 直接从 `src/plugin-host/support/ui-slots` 引用；其余内核定义在 Rust，渲染层保留与协议同步的展示副本（如 `agentProfiles` / `agentRoles`），靠契约测试守齐。
+10. **写入方唯一。** 会话文件、`state.json`、快照与索引只由 Rust 服务端写；会话索引（`index.json` / `.search/`）不维护，缓存全在进程内。插件宿主只写自己的插件目录、storage 与市场标记。
 
 ---
 
@@ -1131,21 +1234,18 @@ ISCC.exe installer.iss  →  installer-output/MeowCode-<版本>-setup.exe   （�
 
 | 项 | 现状 |
 | --- | --- |
-| Agent server 崩溃后不自动拉起 | 只对「ready 之前 code 0 退出」重试一次；ready 之后崩溃 → `serverUrl = null` → 请求 15s 超时（`main.cjs:2422`） |
-| Node 端 SSE 无背压 | 直接 `response.write`，无限缓冲；Rust 侧才有 mpsc/broadcast 背压 + `resync(gap)` |
+| 插件宿主崩溃后不自动拉起 | Rust 就绪后意外退出按 1s / 2s / 4s 退避重启；插件宿主只在「ready 之前 code 0 退出」重试一次，ready 之后崩溃则摘掉 peer，插件能力退回本地兜底 |
+| 插件宿主 `/event` 无背压 | 只用于插件广播、量小；Rust 的 `/event` 有 mpsc 64 + broadcast 1024 背压与 `resync(gap)` |
+| CI 脚本与 package.json 不一致 | CI 已跑 `cargo fmt` / `clippy`，并调用 `pnpm test:rust` / `pnpm typecheck:protocol`；根 `package.json` 目前未定义这两个脚本，需要补齐 |
+| 迁移期录制脚本不可再生 | `scripts/rust-*-contract.mjs` 的 `record` 依赖已删除的 `dist/server/server.js`；fixtures 只读保留，新行为只能手改 fixture 并写明理由 |
 | `errors` i18n 命名空间 | 声明了但 11 语都没有资源文件，回落 `common` |
-| 渲染层状态管理 | 无外部 store 库，状态集中在单个 6,465 行 `App.tsx`（28 state / 42 effect） |
-| CI 未接入 Rust | `build:rust` / `test:rust` / `typecheck:protocol` 需手动跑；打包未带 sidecar exe；旁路内存未接入 perf 采样 |
-| `/session/messages` 的 Rust 实现 | 代码与契约用例已存在，文档仍标为「1b 待做」——文档与代码状态略有出入 |
-| 文档内部数字不一致 | `crates/README.md` 写 26 个检索用例、可行性文档写 25 个、`cases.json` 实际 27 个用例（其中 18 个 `search.*`） |
+| 渲染层状态管理 | 无外部 store 库，状态集中在单个 6,737 行 `App.tsx`（`api.ts` 3,222 行） |
 | `scripts/plugins-e2e-check.ts` | 引用了不存在的 `examples/plugins/hello-tool.ts` 与 `guard.ts`，当前已失效 |
-| `dist/plugins/builtin/computer-control/{client,overlay}.js` | 旧版本残留产物（`dist/` 已 gitignore），`src/` 无对应源文件 |
-| 多个「只有测试没有实现」的模块名 | `prompt-cache-prefix` / `prompt-budget` / `tool-sets` / `read-coverage-persistence` / `web-tools` / `mcp-lifecycle` / `magpie-providers` / `restart` / `sandbox-routes` / `concurrency`——行为实现在别处（见各章） |
 | oxlint 配置 | 仓库根与 `desktop/` 都没有 `.oxlintrc*`，`pnpm lint` 用默认规则 |
 
 ### 14.2 刻意不做
 
-- **不做一次性 Rust 重写**，不为内存/冷启动迁 Electron 主进程，不照搬 codex 的声明式插件模型（`docs/plan/rust-migration-feasibility.md` §6）。
+- **不迁 Electron 主进程、不照搬 codex 的声明式插件模型**；插件执行继续留在 Node（jiti），没有改成 Rust 原生扩展（迁移期「不做一次性重写」的约束已完成，记录见 `docs/plan/rust-migration-feasibility.md` §6）。
 - **学习产物绝不产出可执行工具/hook**，因为插件经 jiti 加载、让学习器写代码等于提权。
 - **插件客户端不做强沙箱**（只做遮蔽），真正的隔离靠面板走 iframe。
 - **渲染层不开 SSE、不直连服务端**，鉴权与重连都由主进程承担。

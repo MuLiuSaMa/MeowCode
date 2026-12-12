@@ -6,12 +6,12 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { McpOAuthProvider } from "./mcp-oauth.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { hasDynamicTool, registerDynamicTool, unregisterDynamicTool } from "./dynamic-tools.js";
-import type { ToolContract } from "../agent/tool-contract.js";
+import type { ToolContract } from "../plugin-host/support/tool-contract.js";
 import {
   persistToolOutput,
   persistToolOutputBytes,
-} from "../agent/tool-output.js";
-import type { ToolDefinition, ToolImage, ToolResult } from "../agent/types.js";
+} from "../plugin-host/support/tool-output.js";
+import type { ToolDefinition, ToolImage, ToolResult } from "../plugin-host/support/types.js";
 
 // ---------------------------------------------------------------------------
 // 配置
@@ -975,7 +975,7 @@ export const createStdioOrHttpClient: McpClientFactory = async (config, serverNa
         .catch(() => undefined);
       if (tokens?.access_token) headers.Authorization = `Bearer ${tokens.access_token}`;
     }
-    const client = new Client({ name: "meowcode", version: "1.6.0" });
+    const client = new Client({ name: "meowcode", version: "1.7.0" });
     const transport = new StreamableHTTPClientTransport(url, { requestInit: { headers } });
     try {
       // 裸连：Firecrawl 这类免 key HTTP MCP 直接通

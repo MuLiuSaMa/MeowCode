@@ -8,9 +8,9 @@ use std::path::Path;
 
 use serde_json::Value;
 
-use meow_patch::{ReadTextOutcome, TextFailure, shape_for_write};
+use meow_patch::{ReadTextOutcome, TextFailure, encode_text, shape_for_write};
 
-use crate::atomic::write_file_atomic;
+use crate::atomic::write_file_bytes_atomic;
 use crate::hints::{rewrite_guard, text_file_problem};
 use crate::js::{field, js_string, js_string_or, js_truthy};
 use crate::mkdir::mkdir_recursive;
@@ -54,12 +54,22 @@ pub fn write_file(
     }
 
     let next = shape_for_write(&content, existing_file);
+    let encoding = existing_file.map(|file| file.encoding).unwrap_or_default();
+    let encoded = match encode_text(&next, encoding) {
+        Ok(bytes) => bytes,
+        Err(message) => {
+            return Ok(ToolResult {
+                output: message,
+                ok: false,
+            });
+        }
+    };
     let parent = file.parent().unwrap_or_else(|| Path::new("."));
     mkdir_recursive(parent)?;
-    write_file_atomic(&file, &next)?;
+    write_file_bytes_atomic(&file, &encoded)?;
     read_state::record_write(&file);
 
-    let bytes = next.len();
+    let bytes = encoded.len();
     let head = if existing_file.is_some() {
         format!("Wrote {name} ({bytes} bytes)")
     } else {

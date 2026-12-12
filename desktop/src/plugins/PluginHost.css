@@ -3,7 +3,7 @@
 .mc-plugin-overlay {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-dialog);
   /* 插件自行给交互元素开 pointer-events:auto；整层不拦截鼠标 */
   pointer-events: none;
 }

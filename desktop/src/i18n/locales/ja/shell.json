@@ -13,7 +13,9 @@
     "dismiss": "通知を閉じる",
     "restart": "再起動して更新をインストール",
     "failedAria": "更新の自動ダウンロードに失敗しました。クリックで手動ダウンロード",
-    "failedTitle": "自動ダウンロードに失敗しました。クリックで手動ダウンロード"
+    "failedTitle": "自動ダウンロードに失敗しました。クリックで手動ダウンロード",
+    "changelogTitle": "{{version}} の更新内容",
+    "changelogEmpty": "このバージョンの更新内容はありません"
   },
   "window": {
     "minimize": "最小化",
@@ -86,6 +88,7 @@
   },
   "notice": {
     "interrupted": "前回の生成はアプリの終了で中断されました。生成済みの内容は保持されているので、会話を続けられます。",
+    "audioPulseFailed": "サウンド連動ナビは利用できません：現在の既定の再生デバイスがループバック録音をブロックしています。別の出力デバイスに切り替えるか、ヘッドセットのドライバーを更新してから再試行してください。",
     "updateAvailable": "新しいバージョン {{version}} があります",
     "updateNow": "今すぐ更新",
     "subagentInterrupted": "このサブエージェントのターンは中断されました。生成済みの内容は保持されています。",
@@ -111,6 +114,10 @@
     "noticeWithReport": "サブエージェント「{{name}}」{{status}}：{{report}}"
   },
   "error": {
+    "continue": "続行",
+    "retry": "再試行",
+    "continuePrompt": "中断したタスクを続けてください。途中から再開し、完了済みの内容を繰り返さないでください。",
+    "retryPrompt": "前回のリクエストは完了しませんでした。最後のユーザーメッセージにもう一度回答してください。この再試行には触れないでください。",
     "reason": {
       "timeout": "リクエストがタイムアウトしました",
       "rateLimit": "レート制限に達しました",
@@ -219,25 +226,6 @@
   },
   "bootSplash": {
     "aria": "MeowCode を起動中"
-  },
-  "island": {
-    "connecting": "接続中…",
-    "running": "{{n}} 件のセッションが実行中",
-    "waitingApproval": "承認待ち",
-    "idle": "アイドル",
-    "approvalHint": "承認待ち",
-    "thinking": "思考中…",
-    "working": "処理中…",
-    "hadError": "エラーが発生しました",
-    "untitled": "無題のセッション",
-    "empty": "メッセージはまだありません",
-    "stop": "停止",
-    "send": "送信",
-    "inputPlaceholder": "メッセージを入力、Enter で送信",
-    "inputIdle": "このセッションは実行中ではありません。メインウィンドウで続行してください。",
-    "dropHint": "ドロップで添付",
-    "staged": "ファイルを保留",
-    "stagedCount": "{{n}} 件のファイルを保留"
   },
   "star": {
     "title": "MeowCode にスターをください",

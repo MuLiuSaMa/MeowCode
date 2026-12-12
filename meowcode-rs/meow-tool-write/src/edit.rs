@@ -8,9 +8,11 @@ use std::path::Path;
 
 use serde_json::Value;
 
-use meow_patch::{EditFailure, EditOutcome, ReadTextOutcome, apply_text_edit, with_bom};
+use meow_patch::{
+    EditFailure, EditOutcome, ReadTextOutcome, apply_text_edit, encode_text, with_bom,
+};
 
-use crate::atomic::write_file_atomic;
+use crate::atomic::write_file_bytes_atomic;
 use crate::hints::{edit_receipt, not_found_hint, not_unique_hint, text_file_problem};
 use crate::js::{field, js_string, js_string_or, js_truthy};
 use crate::read_state;
@@ -64,7 +66,17 @@ pub fn edit_file(
         } => (content, count, level),
     };
 
-    write_file_atomic(&file, &with_bom(&content, text.bom))?;
+    let shaped = with_bom(&content, text.bom);
+    let encoded = match encode_text(&shaped, text.encoding) {
+        Ok(bytes) => bytes,
+        Err(message) => {
+            return Ok(ToolResult {
+                output: message,
+                ok: false,
+            });
+        }
+    };
+    write_file_bytes_atomic(&file, &encoded)?;
     read_state::record_write(&file);
 
     let receipt = edit_receipt(&name, &text.content, &content, count, level);

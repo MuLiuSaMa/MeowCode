@@ -32,7 +32,6 @@
     "general": "General",
     "appearance": "Appearance",
     "shortcuts": "Shortcuts",
-    "island": "AI Floating Island",
     "projects": "Projects",
     "worktree": "Worktrees",
     "rules": "Rules",
@@ -52,16 +51,9 @@
     "webSearch": "Web search",
     "agents": "Subagents"
   },
-  "island": {
-    "section": "AI Floating Island",
-    "field": "Enable floating island",
-    "desc": "A capsule at the top center of your screen shows every running session; hover to expand it into a mini chat window where you can reply or stop a task.",
-    "model": {
-      "field": "Island model",
-      "desc": "Messages sent from the floating island switch the target session to this model first (applies to upcoming turns; the model picker in the main window can override it); falls back to the session's current model when empty or unavailable.",
-      "followMain": "Follow session model",
-      "saveFailed": "Failed to save the island model"
-    }
+  "botContributor": {
+    "field": "Co-author commits with MeowCode-Bot",
+    "hint": "Turning it on opens the GitHub authorization page; while on, every git commit made in MeowCode carries a Co-authored-by: MeowCode-Bot trailer, while the author and committer stay you."
   },
   "close": {
     "section": "Window close behaviour",
@@ -441,6 +433,8 @@
       "fetchEmpty": "No models were returned.",
       "fetchFailed": "Failed to fetch models: {{message}}",
       "fetchAdded": "Already added",
+      "fetchSelectAll": "Select all",
+      "fetchClear": "Deselect all",
       "fetchAdd": "Add selected ({{count}})",
       "modelSettings": "Model settings",
       "modelSettingsDesc": "Applies to this model only; endpoint, key and protocol are configured above.",

@@ -30,7 +30,7 @@
 | 观测 | 全项目零 `getAppMetrics` / 零崩溃处理，无法验证任何优化 | —— | **P0 前置** | 已修 |
 | 主进程 | `readSettings()` 同步读盘 44 处、`broadcast()` 无差别推全部窗口、悬浮岛 60ms 轮询 | 中高 | P0 | 已修（广播路由待做） |
 | 渲染层 | 6006 行单体 App × 每秒 20 次全树重渲染、消息列表无虚拟化、流式 Markdown 近似 O(n²) | **高** | P0 | 部分（Markdown 已修） |
-| agent server | 会话 entries 图片常驻、每轮 6–10 次全历史 token 扫描、idle timer 不清理 | 中高 | P0/P1 | 部分（token / timer 已修） |
+| agent server | 会话 entries 图片常驻、每轮 6–10 次全历史 token 扫描、idle timer 不清理、索引 2s 全量重解析 | 中高 | P0/P1 | 部分（token / timer / 会话索引已修；entries 载荷待定） |
 | 打包 | asar 315MB，其中 289.8MB 是被 Vite 已内联的 `node_modules` | 体积确定收益 | P0（低成本） | 已修（35.2MB） |
 
 **最初列出的「最值得先做的 5 件事」，现在的实际状态：**
@@ -53,6 +53,7 @@
 
 - `app.getAppMetrics()` 每 **10s** 一次。不要 1s —— API 的 `percentCPUUsage` 语义是「距上次调用区间的均值」，10s 即 10s 窗口，且自身不成为噪音。
 - 采集字段：`pid / type / cpu.percentCPUUsage / memory.workingSetSize`，按 `Browser | Tab | Utility | GPU | agent-server(fork)` 聚合。
+- agent server 是 `child_process.fork` 出来的 Node 进程，不在 `getAppMetrics()` 里。2026-12-05 起 `main.cjs` 每 10s 经 IPC 让它自报 `process.memoryUsage()` 与区间 CPU（`src/server/perf-probe.ts`），以 `type:"agent-server"` 并进 `procs` 与合计；`kind:"server-ready"` 行记录每次 fork→ready 的毫秒数。
 - 输出：内存环形缓冲 360 点（1 小时），每 60s **异步 append** 一行 JSONL 到 `userData/perf/YYYY-MM-DD.jsonl`。**禁止 `writeJsonAtomic`** —— 它带 `fsync`，采样器自己会制造 IO 毛刺。
 - 阈值触发：CPU > 30% 持续 30s 或 RSS 越阈时，追加 `process.getProcessMemoryInfo()` + 渲染层上报的 `PerformanceObserver('longtask')` 计数，打 `cause` 标记以便归因到具体操作。
 - 生产默认开、仅本地、保留 7 天，`settings.performanceTelemetry` 可关。
@@ -168,7 +169,9 @@
 
 ## 五、agent server（`src/agent` + `src/server`）
 
-### P0-7 会话 entries 的图片/文档常驻 —— 待做
+### P0-7 会话 entries 的图片/文档常驻 —— 待做（2026-12-05 暂缓）
+
+> **实测后暂缓**：这台机器上最大的 12 个会话（共 23MB）base64 合计 **0 字节**，全是纯文本；打开 5.3MB 会话后稳态只比空闲多约 8MB 堆。本项在这里量不到收益，等采样日志里出现带图片的重会话再做。
 
 **事实**：`SessionStore.entries` 只 append（`session-store.ts:91, 1819`），压缩只改「重放视图」`effectiveMessages`，从不删除 entries；`hydrateImages()`（`:170-171, 642-687`）把 `imageRefs` 的 base64 **全量读回内存条目**（单图 ≤4MB、单文档 ≤28MB）。落盘层本来只有 refs（`:569-605`），是内存层把它撑起来的。
 
@@ -193,9 +196,9 @@
 - `estimateTokens` 用 `text.match(/[CJK]/g)?.length`（`context.ts:8-15`）—— 中文长会话下**每个汉字分配一个数组槽位**，50 万汉字 = 50 万元素，是长跑 GC 抖动主源 → 改 `for` 循环计数，结果按 message 缓存。
 - `estimateContextTokens`（`context.ts:268-288`）在锚点分支之前先无条件跑一次全量 `estimateMessagesTokens`（`:273`），锚点优化形同虚设 → 把全量计算延迟到 fallback 分支内。
 
-### P1 agent server 杂项 —— 待做
+### P1 agent server 杂项 —— 部分（会话索引已做）
 
-- 会话索引：每次 append 触发 2s 防抖 → `listSessions` 对目录内**每个** `.jsonl` stat，变化的整文件 `readFile + split + 逐行 JSON.parse`，再 `writeJsonAtomic(index.json)`（`session-store.ts:1964, 1973-1982, 2022-2086`）。流式回合中每 2s 解析一次正在增长的文件，且会话无保留策略 → 2s 窗口内多次 append 合并为一次对账；索引条目加 `{size, mtime}` 命中即跳过（已有雏形）；补会话保留策略（子 agent 会话也落同一目录）。
+- 会话索引：**已做（2026-12-05，改为增量解析，见 §十一 阶段 0）**。原问题：每次 append 触发 2s 防抖 → `listSessions` 对目录内**每个** `.jsonl` stat，变化的整文件 `readFile + split + 逐行 JSON.parse`，再 `writeJsonAtomic(index.json)`。流式回合中每 2s 解析一次正在增长的文件。未做：会话保留策略（子 agent 会话也落同一目录）。
 - `read_file` 给了 `offset/limit` 仍从文件头读最多 4MB 再切片（`edit-content.ts:25, 370-405`）→ 用 `fs.read` 定位。
 - `grep/glob` 每次 spawn 新 rg 子进程（`search.ts:141-160`），无常驻索引 —— 可接受，不建议上索引（收益/复杂度不划算）。
 
@@ -261,7 +264,8 @@
 | P0-5 块级 Markdown | 已完成 | `splitMarkdownBlocks` + 每块 `memo` + HTML LRU |
 | P0-4 `UserBubble` | 已完成 | `parseUserMessage` 改 `useMemo([content])` |
 | P0-4 input 下沉 | 待做 | `Composer` 2849 行、30+ props，需要单独一轮 UI 回归 |
-| P0-7 entries 载荷降级 | 待做 | 只降级内存载荷，**不从头部裁剪** |
+| P0-7 entries 载荷降级 | 暂缓 | 只降级内存载荷，**不从头部裁剪**；实测大会话无 base64，量不到收益 |
+| P1 会话索引 | 已完成 | 增量解析：对账只读尾部 64KB（见执行记录） |
 
 ### 阶段三（结构性）—— 待做
 
@@ -300,6 +304,31 @@ P0-6 虚拟化（**前置：MessageNavigator 索引化**）→ P0-2 事件路由
 ---
 
 ## 十一、执行记录
+
+### 阶段 0（2026-12-05）：agent server 纳入采样与基线
+
+起因是评估后端转向 Rust（`docs/plan/rust-migration-feasibility.md`）：先量清楚 agent server 自己占多少，再决定值不值得。
+
+| 项 | 改动 | 结果 |
+|---|---|---|
+| agent server 采样 | `desktop/perf-monitor.cjs` 支持注入子进程探针（`pollChild`，pid 变了即丢弃旧快照，3s 超时，遥测关闭时不探）；`main.cjs` 的 `requestAgentPerf()` 经既有 IPC 通道要快照；`src/server/perf-probe.ts` 在服务端自报内存与区间 CPU；`note("server-ready")` 记 fork→ready 耗时 | 采样日志的 `rssMB` 合计首次包含后端；之前整个 agent server 不在采样内 |
+| 基线脚本 | `scripts/agent-server-baseline.mjs`：按桌面端方式 fork `dist/server/server.js`，隔离目录，`--electron` 与打包后运行时一致（父子进程须同一份 Node，否则 V8 序列化握手失败） | 见下表 |
+| P1 会话索引 | `listSessions` 的摘要解析改增量：会话文件只追加，从上次索引到的字节偏移继续读（回读 64KB 窗口找分界），只对含 `"type":"title"` / `"type":"message"` 的行做 `JSON.parse`；文件变小、头部 id 对不上、窗口里找不到换行时回退全量 | 5.3MB 真实会话：单次对账 **27.9ms → 0.9ms**；不再每 2s 读入整个文件 |
+| P0-7 | 暂缓 | 实测大会话无 base64，见 §五 |
+
+**agent server 基线**（Electron 44.7.0 自带 Node，隔离目录，无模型配置）：
+
+| 指标 | 数值 |
+|---|---|
+| fork → ready | 445–492ms |
+| 空闲 RSS / 堆 | 85MB / 20MB，空闲 CPU 0 |
+| 首次列会话后 1.5s | 130–147MB / 68–87MB（首次建索引的瞬时分配） |
+| 打开 5.3MB 会话（1616 条消息）后 1.5s | 128–229MB / 74–149MB |
+| 同一状态 10s 后 | 80MB / 28MB |
+
+读法：稳态只有约 85MB；大会话真正留住的只有约 8MB，峰值是加载 / 建索引产生的垃圾，V8 在 10–20 秒后才回收。
+
+**验证**：全量 `pnpm vitest run` 2674 通过 / 7 跳过；`tsc` 两套工程通过；`pnpm lint` 0 错误。
 
 ### 阶段一（2026-11-21）
 

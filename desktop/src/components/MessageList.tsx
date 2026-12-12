@@ -25,6 +25,7 @@ import { CheckpointMarker } from "./CheckpointMarker";
 import { CompactionBanner } from "./CompactionBanner";
 import { MessageNavigator } from "./MessageNavigator";
 import { PromptSuggestion } from "./PromptSuggestion";
+import { InlineVideo } from "./ui/InlineVideo";
 import { ShotGallery } from "./ui/ShotGallery";
 import { Spinner } from "./ui/Spinner";
 import { ToolGroup } from "./ToolGroup";
@@ -92,6 +93,29 @@ function lastStatusAnchor(items: TimelineItem[]): TimelineItem | undefined {
   return undefined;
 }
 
+/**
+ * 贴底判定容差。scrollHeight/clientHeight 按整数报告、scrollTop 却是小数：
+ * 贴底后两者可能永远差 0~1px。阈值若只留 0.5px，每个流式增量都会重开一次
+ * 吸底追帧，钉底的状态行被反复抬起再放下 —— 思考期间内容静止，看起来就是
+ * 整条状态行一直在轻微上下抖。真实文本增长以行为单位（≥ 一行行高），
+ * 2px 容差不会漏跟。
+ */
+const BOTTOM_EPSILON = 2;
+
+/**
+ * 切换会话的平滑渲染：首帧只挂最近的若干回合。
+ *
+ * 长会话（真实数据 1.7k–4k 条记录）如果整段历史同步挂载，每条助手消息都要
+ * 现场跑 marked + DOMPurify + 代码高亮，主线程会冻结数百毫秒到数秒。先渲染
+ * 尾部一屏多的内容，用户往上滚时再分片展开更早的回合，切换即可立即出内容。
+ * 窗口按「时间线首项 key」认领：切会话时 key 全换，窗口同帧回到尾部，
+ * 不会先整段挂载再回收。
+ */
+const INITIAL_RENDER_TURNS = 12;
+const EXPAND_RENDER_TURNS = 12;
+/** 距顶部多近时补一帧更早的回合（约一屏半） */
+const EXPAND_TRIGGER_PX = 1200;
+
 function EmptyState({ canUse }: { canUse: boolean }) {
   const { t } = useTranslation("chat");
   const text = canUse ? t("empty.title") : t("empty.setup");
@@ -151,8 +175,8 @@ export function MessageList({
   loading?: boolean;
   /** 消息流是否已滚离底部（用于显示「返回底部」按钮） */
   onScrolledAwayChange?: (away: boolean) => void;
-  /** 暴露给宿主的滚动操作（返回底部） */
-  scrollApiRef?: RefObject<{ scrollToBottom: () => void } | null>;
+  /** 暴露给宿主的滚动操作（返回底部；instant = 发送消息时立即到位，不走平滑动画） */
+  scrollApiRef?: RefObject<{ scrollToBottom: (instant?: boolean) => void } | null>;
   /** 主对话 task 工具行 → 子 Agent 状态（按 callId） */
   subagentsByCallId?: Record<string, SubagentRun>;
   /** 续聊 task 行没有新 callId：按输入里的 agent_id 回落到原子 Agent */
@@ -192,6 +216,8 @@ export function MessageList({
   const stickRef = useRef(true);
   /** 缓存的滚动上限（scrollHeight - clientHeight）：滚动回调里读它，避免每个 scroll 事件都强制布局 */
   const maxScrollRef = useRef(0);
+  /** 上次提交后的内容高度：向上展开更早回合时用它算出上方长高了多少，补偿 scrollTop */
+  const contentHeightRef = useRef(0);
 
   /** 稳定引用：ToolRow 已 memo，这个回调必须保持不变，否则每批增量都会让历史行重渲染 */
   const onOpenFileRef = useRef(onOpenFile);
@@ -310,7 +336,7 @@ export function MessageList({
     if (followRafRef.current !== null) return;
     smoothFollowRef.current = true;
     let pos = el.scrollTop;
-    applyStatusPin(el, pos - maxScrollRef.current);
+    applyStatusPin(el, Math.round(pos) - maxScrollRef.current);
     /** 速度：一阶追帧每来一行字速度会从 0 跳变，看起来“顿”一下；这里带速度积分 */
     let velocity = 0;
     const step = () => {
@@ -341,9 +367,15 @@ export function MessageList({
       pos += velocity;
       // 永不超过目标（浏览器越界钳位会造成一次硬跳）
       if (pos > target) pos = target;
-      el.scrollTop = pos;
-      markProgrammaticScroll(pos);
-      applyStatusPin(el, pos - target);
+      /*
+       * 滚动与钉位必须用同一个整像素对齐值：滚动偏移实际按整像素应用，
+       * 钉位若保留小数，两者相抵后每帧都会剩一个亚像素残差 —— 钉住的
+       * 状态行在流式追赶期间会持续微颤。对齐后残差归零，视觉完全静止。
+       */
+      const aligned = Math.round(pos);
+      el.scrollTop = aligned;
+      markProgrammaticScroll(aligned);
+      applyStatusPin(el, aligned - target);
       followRafRef.current = requestAnimationFrame(step);
     };
     followRafRef.current = requestAnimationFrame(step);
@@ -434,6 +466,46 @@ export function MessageList({
   const turns = useMemo(() => groupIntoTurns(items), [items]);
 
   /**
+   * 已渲染窗口的起点（turns 下标），anchor 是窗口建立时的时间线首项 key。
+   * 切会话时时间线整体换新（key 全局递增），anchor 不匹配就在渲染期直接
+   * 回落到「只挂尾部」——同帧生效，不会先整段挂载再回收。
+   */
+  const firstItemKey = items[0]?.key ?? "";
+  const [renderWindow, setRenderWindow] = useState<{ anchor: string; from: number } | null>(null);
+  const renderFrom = useMemo(() => {
+    const tail = Math.max(0, turns.length - INITIAL_RENDER_TURNS);
+    if (!renderWindow || renderWindow.anchor !== firstItemKey) return tail;
+    return Math.max(0, Math.min(renderWindow.from, Math.max(0, turns.length - 1)));
+  }, [renderWindow, firstItemKey, turns.length]);
+  const renderedTurns = useMemo(() => turns.slice(renderFrom), [turns, renderFrom]);
+  /** 检索跳转 effect 不随流式增量重跑，窗口即时值用 ref 读 */
+  const renderFromRef = useRef(0);
+  renderFromRef.current = renderFrom;
+  const turnsRef = useRef<TimelineItem[][]>([]);
+  turnsRef.current = turns;
+  const anchorKeyRef = useRef("");
+  anchorKeyRef.current = firstItemKey;
+  /** 向上补一片更早的回合（滚动到接近顶部时） */
+  const expandOlderTurns = useCallback(() => {
+    if (!anchorKeyRef.current) return;
+    const anchor = anchorKeyRef.current;
+    setRenderWindow((window) => {
+      const current = window && window.anchor === anchor ? window.from : renderFromRef.current;
+      const next = Math.max(0, current - EXPAND_RENDER_TURNS);
+      return next === current ? window : { anchor, from: next };
+    });
+  }, []);
+  /** 浏览条点到尚未渲染的更早消息：先把窗口撑到包含它的那一轮 */
+  const revealMessageKey = useCallback((key: string) => {
+    const turnIndex = turnsRef.current.findIndex((turn) => turn.some((item) => item.key === key));
+    if (turnIndex < 0) return false;
+    if (turnIndex < renderFromRef.current) {
+      setRenderWindow({ anchor: anchorKeyRef.current, from: turnIndex });
+    }
+    return true;
+  }, []);
+
+  /**
    * 落在流末尾的压缩提示：渲染到建议行下方（规则见 pickTrailingCompactions）。
    */
   const trailingCompactions = useMemo(() => pickTrailingCompactions(items), [items]);
@@ -452,6 +524,7 @@ export function MessageList({
     if (!el) return;
     // 内容变了才重新量一次滚动上限；滚动回调随后只读缓存，不再强制布局
     const max = syncScrollBounds(el);
+    contentHeightRef.current = el.scrollHeight;
     // 新建/切换会话时时间线会先清空：吸底状态必须回到「贴底」，
     // 否则上一个会话里往上滚过的状态会带进新会话，第一句话都不跟底。
     if (!items.length) {
@@ -462,7 +535,7 @@ export function MessageList({
     }
     if (!stickRef.current) return;
     const delta = max - el.scrollTop;
-    if (delta <= 0.5) {
+    if (delta <= BOTTOM_EPSILON) {
       stopFollow();
       el.scrollTop = max;
       markProgrammaticScroll(max);
@@ -481,6 +554,23 @@ export function MessageList({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, waiting, preparing, suggestion]);
 
+  // 向上展开更早的回合：内容在视口上方长高，把 scrollTop 补上同样的差值，
+  // 用户正在看的位置保持不动（已贴底时不用补偿，交给吸底逻辑跟到底部）。
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const height = el.scrollHeight;
+    const previous = contentHeightRef.current;
+    contentHeightRef.current = height;
+    if (previous > 0 && height > previous && !stickRef.current) {
+      el.scrollTop += height - previous;
+      markProgrammaticScroll(el.scrollTop);
+      syncScrollBounds(el);
+      reportScrolledAway(el);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [renderFrom]);
+
   // 检索跳转：滚到命中消息并触发描边。deps 只放 focus——
   // 放 items 会在流式输出期间每帧重滚，和用户抢滚动条。
   useEffect(() => {
@@ -490,12 +580,23 @@ export function MessageList({
     stickRef.current = false;
     stopFollow();
     releaseStatusPin(el);
+    // 目标可能在尚未渲染的更早回合里：先把窗口撑到包含它的那一轮，再等它挂上
+    const targetTurn = turnsRef.current.findIndex((turn) =>
+      turn.some((item) => item.kind === "message" && item.messageIndex === focus.messageIndex),
+    );
+    if (targetTurn >= 0 && targetTurn < renderFromRef.current) {
+      setRenderWindow({ anchor: anchorKeyRef.current, from: targetTurn });
+    }
     let raf = 0;
-    const locate = (allowRetry: boolean) => {
+    let tries = 0;
+    const locate = () => {
       const anchor = el.querySelector<HTMLElement>(`[data-message-index="${focus.messageIndex}"]`);
       if (!anchor) {
-        // 会话内容可能还在按需渲染：下一帧再找一次
-        if (allowRetry) raf = requestAnimationFrame(() => locate(false));
+        // 会话内容可能还在按需渲染：再等几帧
+        if (tries < 20) {
+          tries += 1;
+          raf = requestAnimationFrame(locate);
+        }
         return;
       }
       // 只滚消息流自己（scrollIntoView 会连带滚动 overflow:hidden 的祖先）
@@ -510,13 +611,15 @@ export function MessageList({
         if (anchor.dataset.flash === token) delete anchor.dataset.flash;
       }, 1800);
     };
-    raf = requestAnimationFrame(() => locate(true));
+    raf = requestAnimationFrame(locate);
     return () => cancelAnimationFrame(raf);
   }, [focus, markProgrammaticScroll, releaseStatusPin, stopFollow]);
 
   const handleScroll = () => {
     const el = scrollRef.current;
     if (!el) return;
+    // 窗口化渲染：滚到接近顶部时补一片更早的回合（sticky 贴底时补不影响视口）
+    if (renderFrom > 0 && el.scrollTop < EXPAND_TRIGGER_PX) expandOlderTurns();
     // 追帧循环自己写的滚动不算用户操作；用户拖动/滚轮拖走它时停掉跟随
     if (smoothFollowRef.current) {
       if (Math.abs(el.scrollTop - autoScrollTopRef.current) < 2) return;
@@ -591,7 +694,7 @@ export function MessageList({
       // 追帧循环在跑时不用管，它会读最新上限
       if (followRafRef.current !== null) return;
       const delta = max - el.scrollTop;
-      if (delta <= 0.5) {
+      if (delta <= BOTTOM_EPSILON) {
         applyStatusPin(el, 0);
         return;
       }
@@ -613,13 +716,22 @@ export function MessageList({
   useEffect(() => {
     if (!scrollApiRef) return;
     scrollApiRef.current = {
-      scrollToBottom: () => {
+      scrollToBottom: (instant = false) => {
         const el = scrollRef.current;
         if (!el) return;
+        // 主动回到底部即恢复吸底：之后的流式增长继续跟随。
+        // handleScroll 在平滑动画途中会因离底 >2px 暂置 false，动画结束贴底后自动回真。
+        stickRef.current = true;
         stopFollow();
         applyStatusPin(el, 0);
-        markProgrammaticScroll();
-        el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+        if (instant) {
+          const max = Math.max(0, el.scrollHeight - el.clientHeight);
+          el.scrollTop = max;
+          markProgrammaticScroll(max);
+        } else {
+          markProgrammaticScroll();
+          el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+        }
       },
     };
     return () => {
@@ -654,12 +766,10 @@ export function MessageList({
         onReview={onOpenReview}
       />
     ) : item.kind === "turn-shots" ? (
-      <ShotGallery
-        key={item.key}
-        images={item.images}
-        label={t("user.imageAlt")}
-        className="mc-turnshots"
-      />
+      <Fragment key={item.key}>
+        <ShotGallery images={item.images} label={t("user.imageAlt")} className="mc-turnshots" />
+        {item.videos?.length ? <InlineVideo videos={item.videos} className="mc-turnshots" /> : null}
+      </Fragment>
     ) : item.kind === "tool" ? (
       (() => {
         const args =
@@ -694,6 +804,20 @@ export function MessageList({
       <div key={item.key} className="mc-erritem" role="alert">
         <LuCircleAlert size={15} className="mc-erritem__icon" />
         <span className="mc-erritem__text">{item.message}</span>
+        {item.actions?.length ? (
+          <span className="mc-erritem__actions">
+            {item.actions.map((action) => (
+              <button
+                key={action.label}
+                type="button"
+                className="mc-erritem__action"
+                onClick={action.run}
+              >
+                {action.label}
+              </button>
+            ))}
+          </span>
+        ) : null}
       </div>
     ) : item.kind === "turn-info" ? null : item.role === "user" ? (
       <UserBubble
@@ -773,7 +897,8 @@ export function MessageList({
             )
           ) : (
             <div className="mc-stream__list">
-              {turns.map((turn, turnIndex) => {
+              {renderedTurns.map((turn, offset) => {
+                const turnIndex = renderFrom + offset;
                 const isLast = turnIndex === turns.length - 1;
                 const info = turn.find((item) => item.kind === "turn-info");
                 const markdown = turn
@@ -929,7 +1054,12 @@ export function MessageList({
         </div>
       </div>
       {userNavItems.length >= 2 ? (
-        <MessageNavigator scrollRef={scrollRef} messages={userNavItems} />
+        <MessageNavigator
+          scrollRef={scrollRef}
+          messages={userNavItems}
+          onReveal={revealMessageKey}
+          renderKey={renderFrom}
+        />
       ) : null}
     </div>
   );

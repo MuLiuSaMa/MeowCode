@@ -132,6 +132,105 @@ mod tests {
         std::fs::canonicalize(&dir).unwrap()
     }
 
+    fn gbk_bytes(text: &str) -> Vec<u8> {
+        meow_patch::encode_text(text, meow_patch::TextEncoding::Gb18030).expect("gbk encodable")
+    }
+
+    #[test]
+    fn gbk_files_are_edited_and_written_back_in_gbk() {
+        let dir = workspace("gbk");
+        let file = dir.join("gbk.txt");
+        std::fs::write(
+            &file,
+            gbk_bytes(
+                "第一行
+第二行
+",
+            ),
+        )
+        .unwrap();
+
+        let edited = execute_tool(
+            "edit_file",
+            Some(&serde_json::json!({
+                "path": "gbk.txt",
+                "oldString": "第二行",
+                "newString": "改过的行"
+            })),
+            &dir,
+            ToolRunOptions::default(),
+        );
+        assert!(edited.ok, "{}", edited.output);
+        assert_eq!(
+            std::fs::read(&file).unwrap(),
+            gbk_bytes(
+                "第一行
+改过的行
+"
+            ),
+            "编辑必须按原 GBK 编码写回"
+        );
+
+        let rewritten = execute_tool(
+            "write_file",
+            Some(&serde_json::json!({
+                "path": "gbk.txt",
+                "content": "整份重写
+还是 GBK
+"
+            })),
+            &dir,
+            ToolRunOptions::default(),
+        );
+        assert!(rewritten.ok, "{}", rewritten.output);
+        assert_eq!(
+            std::fs::read(&file).unwrap(),
+            gbk_bytes(
+                "整份重写
+还是 GBK
+"
+            )
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn gbk_files_survive_apply_patch() {
+        let dir = workspace("gbk-patch");
+        let file = dir.join("gbk.txt");
+        std::fs::write(
+            &file,
+            gbk_bytes(
+                "旧行
+保留
+",
+            ),
+        )
+        .unwrap();
+        let patch = "*** Begin Patch
+*** Update File: gbk.txt
+@@
+-旧行
++新行
+*** End Patch";
+        let result = execute_tool(
+            "apply_patch",
+            Some(&serde_json::json!({ "patch": patch })),
+            &dir,
+            ToolRunOptions::default(),
+        );
+        assert!(result.ok, "{}", result.output);
+        assert_eq!(
+            std::fs::read(&file).unwrap(),
+            gbk_bytes(
+                "新行
+保留
+"
+            )
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     #[test]
     fn unknown_tools_are_reported_verbatim() {
         let dir = workspace("unknown");

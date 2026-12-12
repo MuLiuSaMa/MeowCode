@@ -11,7 +11,7 @@
 .mc-field__input {
   height: 34px;
   padding: 0 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
   background: var(--input-fill);
@@ -21,23 +21,23 @@
   transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 .mc-field__input::placeholder {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-field__input:hover {
-  border-color: var(--border-hover);
+  border-color: var(--border-control-hover);
 }
 .mc-field__input:focus {
-  border-color: var(--border-hover);
+  border-color: var(--border-control-hover);
   background: color-mix(in oklab, #fff 8%, var(--bg));
 }
 .mc-field__hint {
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-field__textarea {
   min-height: 64px;
   padding: 8px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
   background: var(--input-fill);
@@ -50,16 +50,16 @@
   transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 .mc-field__textarea::placeholder {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-field__textarea:hover {
-  border-color: var(--border-hover);
+  border-color: var(--border-control-hover);
 }
 .mc-field__textarea:focus {
-  border-color: var(--border-hover);
+  border-color: var(--border-control-hover);
   background: color-mix(in oklab, #fff 8%, var(--bg));
 }
 .mc-field__error {
   font-size: var(--fs-xs);
-  color: var(--danger, #e02f2f);
+  color: var(--danger);
 }

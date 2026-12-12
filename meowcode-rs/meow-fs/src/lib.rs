@@ -25,12 +25,17 @@ static UNIQUE: AtomicU64 = AtomicU64::new(0);
 
 /// 同目录 tmp + `sync_data` + rename，rename 被锁时退避重试。
 pub fn write_text_atomic(file_path: &Path, text: &str) -> io::Result<()> {
+    write_bytes_atomic(file_path, text.as_bytes())
+}
+
+/// 字节版：按原编码（GBK/GB18030）写回时用。
+pub fn write_bytes_atomic(file_path: &Path, data: &[u8]) -> io::Result<()> {
     let directory = file_path.parent().unwrap_or_else(|| Path::new("."));
     fs::create_dir_all(directory)?;
     let tmp_path = temp_path(file_path);
     {
         let mut handle = fs::File::create(&tmp_path)?;
-        handle.write_all(text.as_bytes())?;
+        handle.write_all(data)?;
         handle.sync_data()?;
     }
     for attempt in 0..=RENAME_ATTEMPTS {

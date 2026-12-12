@@ -26,7 +26,7 @@
   font-size: var(--fs-sm);
   line-height: var(--lh-normal);
   color: var(--fg-subtle);
-  background: color-mix(in srgb, var(--warning, #d97706) 8%, transparent);
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
 }
 
 .mc-hooks__muted {
@@ -35,7 +35,7 @@
   border-top: 1px solid var(--border);
   font-size: var(--fs-sm);
   line-height: var(--lh-normal);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-hooks__empty {
@@ -45,14 +45,14 @@
   border-radius: var(--radius-md);
   text-align: center;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-hooks__events {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 14px 16px;
+  padding: var(--space-6) 16px;
 }
 
 .mc-hooks__event {
@@ -68,7 +68,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 12px;
+  padding: var(--space-4) 12px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -81,7 +81,7 @@
 
 .mc-hooks__count {
   font-size: var(--fs-caption);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-hooks__commands {
@@ -92,8 +92,8 @@
 .mc-hooks__commandrow {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 9px 12px;
+  gap: var(--space-2);
+  padding: var(--space-4) 12px;
 }
 
 .mc-hooks__commandrow + .mc-hooks__commandrow {
@@ -117,15 +117,15 @@
 }
 
 .mc-hooks__badge {
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 1px var(--space-3);
+  border-radius: var(--radius-full);
   background: var(--surface-hover);
   font-size: var(--fs-caption);
   color: var(--fg-subtle);
 }
 
 .mc-hooks__badge--excluded {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   background: transparent;
   border: 1px dashed var(--border);
 }
@@ -171,7 +171,7 @@
 
 .mc-hooks__filemeta {
   font-size: var(--fs-caption);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-hooks__fileerror {

@@ -125,6 +125,9 @@ pub async fn session_abort(State(state): State<AppState>, body: Bytes) -> Respon
         },
     };
     if routes_prompt::abort_session(&target) {
+        // 子 Agent 的流只认自己的 CancelToken：父回合停止时一并取消，
+        // 否则界面看起来「主回合停了，子 Agent 还在输出」。
+        crate::turn_host::cancel_children_of(&target);
         success()
     } else {
         error(
@@ -864,7 +867,7 @@ fn queued_prompts(queue: &routes_prompt::SessionQueue) -> serde_json::Value {
 
 /// `recoveredQueue` getter（`session-store.ts:504`）：未被移除、也未被 `turn_start`
 /// 交付的排队消息。与 `routes_side` 的同名投影同一口径。
-fn recovered_queue(entries: &[JsValue]) -> Vec<JsValue> {
+pub(crate) fn recovered_queue(entries: &[JsValue]) -> Vec<JsValue> {
     let removed: Vec<&JsValue> = entries
         .iter()
         .filter(|entry| entry_kind(entry).as_deref() == Some("queued_prompt_removed"))
@@ -908,17 +911,18 @@ fn recovered_queue(entries: &[JsValue]) -> Vec<JsValue> {
 /// 否则 404；然后 `steerQueuedPrompt` 在内存队列里找 id，找不到抛
 /// `Queued prompt not found.` → 409 `not_steerable`。
 ///
-/// Rust 的回合队列没有可寻址的排队项（`routes_prompt` 不维护 promptQueue），所以校验与
-/// `/session/queue/*` 同口径：`sessionId` 缺失时 Node 仍解析到当前 runtime（即使没有会话），
-/// 因此没有会话也是 409；`sessionId` 不指向当前会话 → 404。这条路由没进旁路路由表。
+/// Rust 的排队项在进程内 `SessionQueue` 里：命中且会话有回合在跑时把该项移到队首并中止
+/// 当前回合（与侧栏 steer 同口径，回合线程看到 `steer_pending` 后保留队列从队首继续）；
+/// 找不到 / 没有活动回合时仍是 409。`sessionId` 不指向当前会话 → 404。
 pub async fn session_steer(State(state): State<AppState>, body: Bytes) -> Response {
     let value = match parse_body(&body) {
         Ok(value) => value,
         Err(response) => return response,
     };
-    if let Err(response) = required_id(&value) {
-        return response;
-    }
+    let id = match required_id(&value) {
+        Ok(id) => id,
+        Err(response) => return response,
+    };
     let session_id = match value.get("sessionId") {
         None => None,
         Some(serde_json::Value::String(text)) => {
@@ -935,11 +939,32 @@ pub async fn session_steer(State(state): State<AppState>, body: Bytes) -> Respon
             return not_found_error("session_not_found", "That session is not running.");
         }
     }
-    error(
-        StatusCode::CONFLICT,
-        "not_steerable",
-        "Queued prompt not found.",
-    )
+    let Some(path) = meow_store::history::current_session_file(state.inner.catalog.sessions_dir())
+    else {
+        return error(
+            StatusCode::CONFLICT,
+            "not_steerable",
+            "Queued prompt not found.",
+        );
+    };
+    let Some(queue) = routes_prompt::session_queue(&path) else {
+        return error(
+            StatusCode::CONFLICT,
+            "not_steerable",
+            "Queued prompt not found.",
+        );
+    };
+    match queue.steer(&id) {
+        Ok(()) => {
+            // 插话 = 中止当前回合、把这条移到队首立刻执行；子 Agent 一并中止。
+            if let Some(session_id) = current_session_id(&state) {
+                routes_prompt::abort_session(&session_id);
+                crate::turn_host::cancel_children_of(&session_id);
+            }
+            success()
+        }
+        Err(message) => error(StatusCode::CONFLICT, "not_steerable", message),
+    }
 }
 
 /// `POST /session/recovered/discard { id }`（`server.ts:3303`）。

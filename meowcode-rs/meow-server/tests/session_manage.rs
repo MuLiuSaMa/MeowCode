@@ -50,7 +50,7 @@ fn app(root: &Path) -> Router {
     let state = AppState {
         inner: Arc::new(AppInner {
             token: TOKEN.to_owned(),
-            version: "1.6.0".to_owned(),
+            version: "1.7.0".to_owned(),
             catalog: Arc::new(meow_store::SessionCatalog::new(root.join("sessions"))),
             events: Arc::new(meow_server::events::EventHub::new()),
             workspace: root.join("workspace"),

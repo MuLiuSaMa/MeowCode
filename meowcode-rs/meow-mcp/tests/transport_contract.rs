@@ -764,7 +764,7 @@ async fn sse_transport_round_trip() {
             ))
         },
         "meowcode",
-        "1.6.0",
+        "1.7.0",
     )
     .await
     .expect("SSE 握手");

@@ -33,14 +33,14 @@
   border: none;
   background: transparent;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   font-size: var(--fs-xs);
   color: var(--accent);
   cursor: pointer;
 }
 
 .mc-checkpoint__restore:hover {
-  background: var(--accent-soft, rgba(120, 160, 255, 0.12));
+  background: var(--accent-soft);
 }
 
 .mc-checkpoint__restore:disabled {

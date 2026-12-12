@@ -50,7 +50,7 @@ export function MarketplaceDetailDialog({
   }, [entry]);
 
   return (
-    <Dialog open={entry !== null} onClose={onClose} className="mc-mkt__dialog">
+    <Dialog open={entry !== null} onClose={onClose} className="mc-mkt__dialog" labelledBy="mc-mkt-detail-title">
       {entry ? (
         <div className="mc-mkt__dwrap">
           <button

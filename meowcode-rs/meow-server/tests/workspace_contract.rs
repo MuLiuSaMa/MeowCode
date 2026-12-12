@@ -133,7 +133,7 @@ async fn workspace_file_routes_match_the_node_server() {
             token: table.token.clone(),
             port: 0,
             sessions_dir: root.join("sessions"),
-            version: "1.6.0".to_owned(),
+            version: "1.7.0".to_owned(),
             workspace: root.join("ws"),
             home_dir: root.clone(),
         })

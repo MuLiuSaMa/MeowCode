@@ -534,7 +534,7 @@ async fn rewind_routes_match_the_node_recording_byte_for_byte() {
             token: table.token.clone(),
             port: 0,
             sessions_dir: root.join("sessions"),
-            version: "1.6.0".to_owned(),
+            version: "1.7.0".to_owned(),
             workspace: root.join("workspace"),
             home_dir: root.clone(),
         })

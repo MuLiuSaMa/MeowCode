@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   LuAlarmClock,
@@ -15,6 +15,7 @@ import {
 import { PluginPageIcon } from "../plugins/PluginPage";
 import { PluginSlot } from "../plugins/PluginSlot";
 import { usePluginSlot } from "../plugins/runtime";
+import { ReleaseNotes } from "./ReleaseNotes";
 import "./Rail.css";
 
 /** 左下角更新图标的呈现状态：downloading=圆环进度 done=可重启安装 error=失败 */
@@ -37,6 +38,8 @@ export function Rail({
   onOpenAutomation,
   onOpenView,
   update = null,
+  updateVersion = "",
+  updateNotes = "",
   onUpdateClick,
 }: {
   /** 当前主视图：chat / settings / plugin:<pluginId>:<pageId> … */
@@ -51,11 +54,37 @@ export function Rail({
   onOpenView: (view: string) => void;
   /** 静默下载更新的状态：null 时左下角不渲染任何东西 */
   update?: { status: RailUpdateStatus; percent: number } | null;
+  /** 更新日志（GitCode release notes）：悬停更新图标时展示 */
+  updateVersion?: string;
+  updateNotes?: string;
   /** 点击图标：done=重启安装 error=打开更新弹窗重试；downloading 时无需响应 */
   onUpdateClick?: () => void;
 }) {
   // 引导气泡只在下载期间出现一次：用户关掉后就不再打扰（圆环还在，进度不丢）
   const [popDismissed, setPopDismissed] = useState(false);
+  // 更新日志悬停卡：延迟弹出，移开留一点时间让指针滑到卡片上
+  const [notesOpen, setNotesOpen] = useState(false);
+  const notesShowTimer = useRef<number | null>(null);
+  const notesHideTimer = useRef<number | null>(null);
+  const clearNotesTimers = () => {
+    if (notesShowTimer.current !== null) {
+      window.clearTimeout(notesShowTimer.current);
+      notesShowTimer.current = null;
+    }
+    if (notesHideTimer.current !== null) {
+      window.clearTimeout(notesHideTimer.current);
+      notesHideTimer.current = null;
+    }
+  };
+  const showNotesSoon = () => {
+    clearNotesTimers();
+    notesShowTimer.current = window.setTimeout(() => setNotesOpen(true), 260);
+  };
+  const hideNotesSoon = () => {
+    clearNotesTimers();
+    notesHideTimer.current = window.setTimeout(() => setNotesOpen(false), 160);
+  };
+  useEffect(() => clearNotesTimers, []);
   const { t } = useTranslation("shell");
   const pluginPages = usePluginSlot("pages");
 
@@ -148,14 +177,27 @@ export function Rail({
       <PluginSlot name="rail.footer.actions" props={{}} />
 
       {update ? (
-        <div className="mc-rail__update">
+        <div
+          className="mc-rail__update"
+          onMouseEnter={showNotesSoon}
+          onMouseLeave={hideNotesSoon}
+          onFocus={showNotesSoon}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              hideNotesSoon();
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setNotesOpen(false);
+          }}
+        >
           {update.status === "downloading" ? (
             <>
               <span
                 className="mc-rail__btn mc-rail__updatebtn"
                 data-kind="downloading"
                 role="status"
-                title={t("update.downloadingPercent", { percent: update.percent })}
+                aria-label={t("update.downloadingPercent", { percent: update.percent })}
               >
                 <svg className="mc-rail__ring" viewBox="0 0 24 24" aria-hidden="true">
                   <circle className="mc-rail__ringtrack" cx="12" cy="12" r="9" />
@@ -190,7 +232,6 @@ export function Rail({
               className="mc-rail__btn mc-rail__updatebtn"
               data-kind="done"
               aria-label={t("update.restart")}
-              title={t("update.restart")}
               onClick={onUpdateClick}
             >
               <LuRotateCw size={18} />
@@ -201,12 +242,21 @@ export function Rail({
               className="mc-rail__btn mc-rail__updatebtn"
               data-kind="error"
               aria-label={t("update.failedAria")}
-              title={t("update.failedTitle")}
               onClick={onUpdateClick}
             >
               <LuCircleAlert size={18} />
             </button>
           )}
+          {notesOpen ? (
+            <div className="mc-rail__updatenotes" role="tooltip">
+              <div className="mc-rail__updatenoteshead">
+                {t("update.changelogTitle", { version: updateVersion })}
+              </div>
+              <div className="mc-rail__updatenotesbody">
+                <ReleaseNotes notes={updateNotes} empty={t("update.changelogEmpty")} />
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
       </div>

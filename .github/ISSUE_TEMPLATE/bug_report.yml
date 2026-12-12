@@ -1,0 +1,83 @@
+name: Bug report
+description: Report a reproducible problem
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Search existing issues first. Do not disclose security
+        vulnerabilities in a public issue — report them privately as described in
+        [SECURITY.md](https://github.com/MuLiuSaMa/MeowCode/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: MeowCode version
+      description: Settings page, installer filename, or package.json
+      placeholder: 1.7.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options:
+        - Windows installer (Inno Setup)
+        - Microsoft Store (MSIX)
+        - Running from source
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11 24H2 x64
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Provider and model
+      description: If the issue is related to model requests
+      placeholder: DeepSeek / deepseek-chat
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Logs are in %APPDATA%\MeowCode\agent\logs. Redact tokens, API keys, session content, and personal paths.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+        - label: I have read README / ARCHITECTURE / SUPPORT
+          required: true

@@ -12,11 +12,10 @@ export default defineConfig({
   build: {
     outDir: "renderer",
     emptyOutDir: true,
-    // 双入口：主窗口 index.html + AI 悬浮岛 island.html（各自独立 document/React 树）
+    // 单入口：主窗口 index.html
     rollupOptions: {
       input: {
         main: resolve(thisDir, "index.html"),
-        island: resolve(thisDir, "island.html"),
       },
     },
   },

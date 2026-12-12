@@ -46,7 +46,7 @@
       "content-type": "application/json",
       "x-session-id": "affinity-1",
       "x-request-id": "<request-id>",
-      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+      "user-agent": "MeowCode/1.7.0 (+https://github.com/MuLiuSaMa/MeowCode)"
     }
   ]
 }

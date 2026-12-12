@@ -33,7 +33,7 @@
 
 .mc-approvals__kind {
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--surface-sunken, var(--bg-chrome));
   color: var(--fg-subtle);
   font-size: var(--fs-caption);

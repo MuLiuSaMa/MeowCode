@@ -22,7 +22,7 @@
 }
 .mc-sliderfield__input::-webkit-slider-runnable-track {
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--surface-strong, var(--border));
 }
 .mc-sliderfield__input::-webkit-slider-thumb {
@@ -31,10 +31,10 @@
   height: 13px;
   margin-top: -4.5px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--accent);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  transition: transform 120ms var(--ease);
+  transition: transform var(--dur-fast) var(--ease);
 }
 .mc-sliderfield__input:active::-webkit-slider-thumb {
   transform: scale(1.08);

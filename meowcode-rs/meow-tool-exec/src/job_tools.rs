@@ -89,6 +89,46 @@ fn format_job_line(id: &str, command: &str, exited: bool, code: Option<i64>) -> 
 }
 
 /// `Number(input.max_chars)`：键缺失时是 `Number(undefined)` = NaN，不是 0。
+enum WaitOutcome {
+    Chunk(JobChunk),
+    Missing,
+    Aborted,
+}
+
+/// `job wait` 的中止感知轮询：总超时不变，每 100ms 看一次停止旗标。
+fn wait_with_abort(
+    manager: &dyn JobManager,
+    job_id: &str,
+    offset: Option<usize>,
+    until: WaitUntil,
+    deadline: std::time::Instant,
+    should_abort: &dyn Fn() -> bool,
+) -> WaitOutcome {
+    loop {
+        if should_abort() {
+            return WaitOutcome::Aborted;
+        }
+        let remaining = deadline.saturating_duration_since(std::time::Instant::now());
+        let slice_ms = remaining.as_millis().min(100) as u64;
+        let Some(chunk) = manager.wait(
+            job_id,
+            JobWaitOptions {
+                offset,
+                timeout_ms: slice_ms as i64,
+                until,
+            },
+        ) else {
+            return WaitOutcome::Missing;
+        };
+        if chunk.exited
+            || (until == WaitUntil::Output && !chunk.data.is_empty())
+            || std::time::Instant::now() >= deadline
+        {
+            return WaitOutcome::Chunk(chunk);
+        }
+    }
+}
+
 fn max_chars_of(input: &Map<String, Value>) -> f64 {
     let raw = input.get("max_chars").map(to_number).unwrap_or(f64::NAN);
     if raw.is_finite() {
@@ -198,6 +238,23 @@ pub fn start_background_command(manager: &dyn JobManager, command: &str, cwd: &s
 
 /// `executeJobTool(manager, input)`
 pub fn execute_job_tool(manager: &dyn JobManager, input: &Map<String, Value>) -> ToolResult {
+    execute_job_tool_impl(manager, input, None)
+}
+
+/// 带中止信号的版本：`job wait` 按 100ms 轮询，用户点停止后立刻返回。
+pub fn execute_job_tool_with_abort(
+    manager: &dyn JobManager,
+    input: &Map<String, Value>,
+    should_abort: &dyn Fn() -> bool,
+) -> ToolResult {
+    execute_job_tool_impl(manager, input, Some(should_abort))
+}
+
+fn execute_job_tool_impl(
+    manager: &dyn JobManager,
+    input: &Map<String, Value>,
+    should_abort: Option<&dyn Fn() -> bool>,
+) -> ToolResult {
     let action = input.get("action").map(js_string_of).unwrap_or_default();
     let job_id = match input.get("job_id").and_then(Value::as_str) {
         Some(value) => trim_js(value).to_string(),
@@ -242,15 +299,38 @@ pub fn execute_job_tool(manager: &dyn JobManager, input: &Map<String, Value>) ->
                 WaitUntil::Exit
             };
             let started_at = std::time::Instant::now();
-            let Some(chunk) = manager.wait(
-                &job_id,
-                JobWaitOptions {
-                    offset: offset_of(input),
-                    timeout_ms: timeout_ms as i64,
+            let deadline = started_at + std::time::Duration::from_millis(timeout_ms as u64);
+            let outcome = match should_abort {
+                Some(should_abort) => wait_with_abort(
+                    manager,
+                    &job_id,
+                    offset_of(input),
                     until,
+                    deadline,
+                    should_abort,
+                ),
+                None => match manager.wait(
+                    &job_id,
+                    JobWaitOptions {
+                        offset: offset_of(input),
+                        timeout_ms: timeout_ms as i64,
+                        until,
+                    },
+                ) {
+                    Some(chunk) => WaitOutcome::Chunk(chunk),
+                    None => WaitOutcome::Missing,
                 },
-            ) else {
-                return Ok(ToolResult::fail(format!("Job {job_id} was not found.")));
+            };
+            let chunk = match outcome {
+                WaitOutcome::Chunk(chunk) => chunk,
+                WaitOutcome::Missing => {
+                    return Ok(ToolResult::fail(format!("Job {job_id} was not found.")));
+                }
+                WaitOutcome::Aborted => {
+                    return Ok(ToolResult::fail(
+                        "Tool call not executed: the turn was aborted.".to_string(),
+                    ));
+                }
             };
             let waited = (started_at.elapsed().as_secs_f64() / 1.0).round();
             let note = if chunk.exited {

@@ -235,8 +235,8 @@ export function ModelsSection({
         </div>
       </Section>
 
-      <Dialog open={deleteTarget !== null} onClose={() => setPendingDelete(null)}>
-        <h2 className="mc-dialog__title">{t("models.deleteTitle")}</h2>
+      <Dialog open={deleteTarget !== null} onClose={() => setPendingDelete(null)} labelledBy="mc-models-delete-title">
+        <h2 className="mc-dialog__title" id="mc-models-delete-title">{t("models.deleteTitle")}</h2>
         <p className="mc-dialog__desc">
           {t("models.deleteMessage", { name: deleteTarget?.displayName || deleteTarget?.model || "" })}
         </p>
@@ -248,8 +248,8 @@ export function ModelsSection({
         </div>
       </Dialog>
 
-      <Dialog open={pendingDeleteGroup !== null} onClose={() => setPendingDeleteGroup(null)}>
-        <h2 className="mc-dialog__title">{t("models.deleteGroupTitle")}</h2>
+      <Dialog open={pendingDeleteGroup !== null} onClose={() => setPendingDeleteGroup(null)} labelledBy="mc-models-delete-group-title">
+        <h2 className="mc-dialog__title" id="mc-models-delete-group-title">{t("models.deleteGroupTitle")}</h2>
         <p className="mc-dialog__desc">
           {t("models.deleteGroupMessage", {
             name: deleteGroupTarget[0]?.name ?? "",
@@ -267,8 +267,8 @@ export function ModelsSection({
         </div>
       </Dialog>
 
-      <Dialog open={pendingCommit !== null} onClose={() => setPendingCommit(null)}>
-        <h2 className="mc-dialog__title">{t("models.restartTitle")}</h2>
+      <Dialog open={pendingCommit !== null} onClose={() => setPendingCommit(null)} labelledBy="mc-models-restart-title">
+        <h2 className="mc-dialog__title" id="mc-models-restart-title">{t("models.restartTitle")}</h2>
         <p className="mc-dialog__desc">{t("models.restartMessage")}</p>
         <div className="mc-dialog__footer">
           <Button onClick={() => setPendingCommit(null)}>{t("actions.cancel")}</Button>

@@ -8,11 +8,11 @@
 
 /* 等人：最需要被看见的一档 */
 .mc-stage[data-stage^="person/"] {
-  color: var(--warning, #d97706);
+  color: var(--warning);
 }
 
 .mc-stage[data-stage="working/running"] {
-  color: var(--accent, #2563eb);
+  color: var(--accent);
 }
 
 .mc-stage[data-stage^="machine/"] {
@@ -20,11 +20,11 @@
 }
 
 .mc-stage[data-stage="ended/completed"] {
-  color: var(--success, #16a34a);
+  color: var(--success);
 }
 
 .mc-stage[data-stage="ended/failed"] {
-  color: var(--danger, #dc2626);
+  color: var(--danger);
 }
 
 .mc-stage[data-stage="ended/aborted"],
@@ -46,8 +46,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mc-stage__spin {
-    animation: none;
-  }
-}

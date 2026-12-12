@@ -36,7 +36,7 @@
 .mc-rules__intro {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .mc-rules__hint {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
   line-height: var(--lh-normal);
 }
@@ -64,7 +64,7 @@
   justify-content: center;
   gap: 6px;
   padding: 32px 16px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-rules__empty p {
@@ -137,7 +137,7 @@
 
 .mc-rules__date {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
 }
 
@@ -172,6 +172,6 @@
 
 .mc-rules__error {
   margin: 0;
-  color: var(--danger, #c0392b);
+  color: var(--danger);
   font-size: var(--fs-sm);
 }

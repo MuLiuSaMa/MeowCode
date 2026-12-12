@@ -458,6 +458,36 @@ impl CommunitySource {
         Ok(Some(url))
     }
 
+    /// 单个已安装社区插件的图标字节（启动修复 / 安装器用；只取这一条的 icon，
+    /// 不把整个社区条目的图标都拉一遍）。
+    pub async fn plugin_icon(&self, id: &str, ctx: &Context) -> Result<Option<(String, Vec<u8>)>> {
+        if !is_safe_id(id) {
+            return Ok(None);
+        }
+        let items = self.load_items(false, &ctx.home_dir).await?;
+        let Some(entry) = items.iter().find(|entry| {
+            entry.item.get("type").and_then(Value::as_str) == Some("plugin")
+                && entry.item.get("id").and_then(Value::as_str) == Some(id)
+        }) else {
+            return Ok(None);
+        };
+        let Some(icon_name) = entry
+            .item
+            .get("icon")
+            .filter(|value| js_truthy(value))
+            .map(|value| js_string(Some(value)))
+        else {
+            return Ok(None);
+        };
+        let Some(url) = self.icon_data_url(entry).await? else {
+            return Ok(None);
+        };
+        let Some(bytes) = meow_store::icon::decode_data_url(&url) else {
+            return Ok(None);
+        };
+        Ok(Some((icon_name, bytes)))
+    }
+
     // ---- 对外 --------------------------------------------------------------
 
     /// 社区条目列表：installed/envReady/updateAvailable + 图标 dataUrl 表（key = `"<type>:<id>"`）。
@@ -477,8 +507,12 @@ impl CommunitySource {
             .collect();
 
         let mut entries = Vec::with_capacity(visible.len());
+        let mut installed_plugins: HashSet<String> = HashSet::new();
         for entry in &visible {
             let installed = self.is_installed(&entry.item, ctx)?;
+            if installed && entry.item.get("type").and_then(Value::as_str) == Some("plugin") {
+                installed_plugins.insert(js_string(entry.item.get("id")));
+            }
             let env_ready = env_ready_for(&entry.item)?;
             // 更新比对：安装标记里记的 version 与远端不同（MCP 同样适用，重装=覆盖配置）
             let installed_version = if installed {
@@ -520,6 +554,19 @@ impl CommunitySource {
                 js_string(entry.item.get("id"))
             );
             if let Some(url) = self.icon_data_url(entry).await? {
+                // 已安装插件的图标落到本地 sidecar：老版本安装的插件没有图标文件，
+                // 打开社区列表时顺手补齐；插件宿主监听到文件变化会重载描述符。
+                let id = js_string(entry.item.get("id"));
+                if installed_plugins.contains(&id)
+                    && let Some(bytes) = meow_store::icon::decode_data_url(&url)
+                {
+                    meow_store::icon::write_plugin_icon(
+                        &ctx.meow_root().join("plugins"),
+                        &id,
+                        &js_string(entry.item.get("icon")),
+                        &bytes,
+                    );
+                }
                 icons.insert(key, Value::String(url));
             }
         }

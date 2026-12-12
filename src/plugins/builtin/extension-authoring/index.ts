@@ -7,7 +7,7 @@
  * 落盘、校验、覆盖策略与热更新都由宿主（api.host → src/server/extensions.ts）负责，
  * 插件本身不碰文件系统。插件是任意代码，create_plugin 每次调用先走审批流。
  */
-import type { ToolResult } from "../../../agent/types.js";
+import type { ToolResult } from "../../../plugin-host/support/types.js";
 import type { PluginAPI, PluginFactory } from "../../types.js";
 import { pluginAuthoringGuide, type GuideSection } from "./guide.js";
 

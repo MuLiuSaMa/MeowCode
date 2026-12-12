@@ -44,7 +44,7 @@ use crate::anthropic_outbound::{CacheLevel, DegradeState};
 /// 网关（如 magpie）按 User-Agent 认 agent，用量统计要能认成 MeowCode。
 ///
 /// 版本号跟着 workspace 的 `version` 走；Node 侧 `src/agent/http.ts` 是硬编码的
-/// `"MeowCode/1.6.0 (...)"`，发版时两边要一起改。
+/// `"MeowCode/1.7.0 (...)"`，发版时两边要一起改。
 pub const MEOWCODE_USER_AGENT: &str = concat!(
     "MeowCode/",
     env!("CARGO_PKG_VERSION"),
@@ -61,10 +61,15 @@ pub const DEFAULT_RESPONSE_TIMEOUT_MS: u64 = 45_000;
 /// `readSseFrames` 的三层预算。
 ///
 /// - 首帧预算：响应头已到、但第一个**内容**帧还没来的阶段（加密思考 / 长 prefill）。
-/// - 流中空闲预算：首个内容帧之后，只用来发现半死连接。
-/// - 无进展上限：每产出一帧新内容就重置；只抓「一直有帧、但没有新内容、也永远不结束」的滴漏流。
+/// - 流中空闲预算：首个内容帧之后，只用来发现半死连接；收到任何字节（含 keepalive
+///   注释）都会续期——推理模型思考阶段可能长时间没有内容增量，但连接仍活着。
+/// - 无进展上限：每产出一帧新内容才重置；只抓「一直有帧、但没有新内容、也永远不结束」
+///   的滴漏流。
+///
+/// 空闲预算与 Codex 的默认 stream idle timeout 对齐（300s）：90s 会把 GLM 这类
+/// 思考中途停顿超过一分半的上游误判成断流。
 pub const DEFAULT_FIRST_TOKEN_TIMEOUT_MS: u64 = 300_000;
-pub const DEFAULT_IDLE_TIMEOUT_MS: u64 = 90_000;
+pub const DEFAULT_IDLE_TIMEOUT_MS: u64 = 300_000;
 pub const DEFAULT_NO_PROGRESS_TIMEOUT_MS: u64 = 600_000;
 
 /// `src/agent/anthropic.ts` 的两个协议头常量（协议层组装请求头时用）。
@@ -962,6 +967,7 @@ where
     let mut splitter = LineSplitter::default();
     let mut chunks: Vec<Vec<u8>> = Vec::new();
     let mut budget_ms = options.first_token_timeout_ms;
+    let mut content_started = false;
     let mut data_deadline = tokio::time::Instant::now() + Duration::from_millis(budget_ms);
     let progress_cap = options.progress_cap_ms();
     let mut progress_deadline = (progress_cap > 0)
@@ -990,18 +996,25 @@ where
         let Some(item) = item else { break };
         let bytes = item.map_err(|error| NetError::Transport(error.to_string()))?;
         chunks.push(bytes.clone());
+        // 首个内容帧之后，任何字节都证明连接还活着（keepalive 注释、半行帧都算）；
+        // 首帧阶段仍只认 data 帧，避免 bookkeeping 把首帧预算无限拖长。
+        if content_started {
+            data_deadline =
+                tokio::time::Instant::now() + Duration::from_millis(options.idle_timeout_ms);
+        }
         for line in splitter.push(&bytes) {
             let Some(data) = frame_data(&line) else {
                 continue;
             };
             if on_frame(data) {
+                content_started = true;
                 budget_ms = options.idle_timeout_ms;
                 if progress_cap > 0 {
                     progress_deadline =
                         Some(tokio::time::Instant::now() + Duration::from_millis(progress_cap));
                 }
             }
-            // 只有真正的 data: 帧才续期；keepalive 注释不能让「模型永远没开始响应」无限拖下去
+            // 真正的 data: 帧同样续期（首帧阶段唯一的续期来源）
             data_deadline = tokio::time::Instant::now() + Duration::from_millis(budget_ms);
             if is_done_frame(data) {
                 // 有些网关不主动关连接，不能等它超时

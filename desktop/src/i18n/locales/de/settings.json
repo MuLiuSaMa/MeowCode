@@ -36,7 +36,6 @@
     "memory": "Speicher",
     "archive": "Archiv",
     "about": "Info",
-    "island": "AI 悬浮岛",
     "projects": "Projekte",
     "hooks": "Hooks",
     "dataImport": "Datenimport",
@@ -51,6 +50,10 @@
     "usage": "Nutzung",
     "webSearch": "Websuche",
     "agents": "Subagenten"
+  },
+  "botContributor": {
+    "field": "Commits gemeinsam mit MeowCode-Bot",
+    "hint": "Beim Einschalten öffnet sich die GitHub-Autorisierungsseite; solange aktiv, bekommt jeder git-Commit in MeowCode eine Co-authored-by: MeowCode-Bot-Zeile, Autor und Committer bleiben du."
   },
   "close": {
     "section": "Fenster schließen",
@@ -359,6 +362,8 @@
       "fetchEmpty": "Keine Modelle erhalten.",
       "fetchFailed": "Modellliste konnte nicht abgerufen werden: {{message}}",
       "fetchAdded": "Bereits enthalten",
+      "fetchSelectAll": "Alle auswählen",
+      "fetchClear": "Auswahl aufheben",
       "fetchAdd": "Auswahl hinzufügen ({{count}})",
       "modelSettings": "Modelleinstellungen",
       "modelSettingsDesc": "Gilt nur für dieses Modell; Endpunkt, Schlüssel und Protokoll werden oben festgelegt.",
@@ -375,17 +380,6 @@
       "extraBodyObject": "Der zusätzliche Anfragebody muss ein JSON-Objekt sein",
       "extraBodyJson": "Der zusätzliche Anfragebody ist kein gültiges JSON: {{message}}",
       "headerLine": "Ungültige Header-Zeile: {{line}}"
-    }
-  },
-  "island": {
-    "section": "AI 悬浮岛",
-    "field": "启用悬浮岛",
-    "desc": "Eine Kapsel oben in der Bildschirmmitte zeigt alle laufenden Sitzungen; beim Überfahren klappt sie zu einem Mini-Chat auf, in dem du antworten oder eine Aufgabe stoppen kannst.",
-    "model": {
-      "field": "Insel-Modell",
-      "desc": "Beim Senden einer Nachricht über die schwebende Insel wechselt die Zielsitzung zuerst zu diesem Modell (gilt für kommende Turns; laufende Turns bleiben unberührt, die Modellauswahl im Hauptfenster hat Vorrang); ohne Auswahl oder bei Nichtverfügbarkeit gilt das aktuelle Modell der Sitzung.",
-      "followMain": "Aktuellem Sitzungsmodell folgen",
-      "saveFailed": "Insel-Modell konnte nicht gespeichert werden"
     }
   },
   "hooks": {

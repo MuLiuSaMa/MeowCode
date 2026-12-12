@@ -27,8 +27,8 @@ export function ModelFormDialog({
   const template = findTemplate(draft.templateId);
 
   return (
-    <Dialog open onClose={onClose} className="mc-dialog--wide">
-      <h2 className="mc-dialog__title">
+    <Dialog open onClose={onClose} className="mc-dialog--wide" labelledBy="mc-models-form-title">
+      <h2 className="mc-dialog__title" id="mc-models-form-title">
         {template ? t("models.form.addTitle", { name: template.name }) : t("models.form.editTitle")}
       </h2>
       <p className="mc-dialog__desc">{t("models.form.desc")}</p>

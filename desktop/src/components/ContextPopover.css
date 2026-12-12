@@ -8,20 +8,14 @@
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 60;
+  z-index: var(--z-popover);
   width: 260px;
-  padding: 13px 14px 12px;
+  padding: 13px var(--space-6) 12px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--bg-elevated);
   box-shadow: var(--shadow-lg);
-  animation: mc-ctxpop-in 140ms var(--ease);
-  /* 分类色：与分段条、来源列表圆点一一对应 */
-  --ctx-cat-system: #8a69fd;
-  --ctx-cat-tools: #52b788;
-  --ctx-cat-skills: #5b9cf0;
-  --ctx-cat-messages: #d4a24e;
-  --ctx-cat-other: #9aa0a6;
+  animation: mc-ctxpop-in var(--dur-fast) var(--ease);
 }
 
 /* 只动 opacity：keyframes 里写 transform 会覆盖居中用的 translateX(-50%) */
@@ -90,7 +84,7 @@
 
 .mc-ctxpop__nums {
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -184,12 +178,12 @@
 }
 
 .mc-ctxpop__dot[data-key="warn"] {
-  background: var(--warning, #d97706);
+  background: var(--warning);
 }
 
 .mc-ctxpop__row[data-warn="true"] .mc-ctxpop__label,
 .mc-ctxpop__row[data-warn="true"] .mc-ctxpop__val {
-  color: var(--warning, #d97706);
+  color: var(--warning);
 }
 
 .mc-ctxpop__label {
@@ -206,7 +200,7 @@
   margin: 12px 0 10px;
   font-size: var(--fs-xs);
   line-height: 1.6;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-ctxpop__compact {
@@ -222,7 +216,7 @@
   color: var(--fg-subtle);
   font-size: var(--fs-sm);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
 .mc-ctxpop__compact:hover:not(:disabled) {
@@ -233,4 +227,10 @@
 .mc-ctxpop__compact:disabled {
   opacity: 0.55;
   cursor: default;
+}
+
+/* 浮层根节点接收程序化焦点（usePopoverFocus），它是容器不是控件，不要焦点环 */
+.mc-ctxpop:focus,
+.mc-ctxpop:focus-visible {
+  outline: none;
 }

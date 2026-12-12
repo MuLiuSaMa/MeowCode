@@ -10,7 +10,7 @@
      之间的空档里，不压到卡片边缘——right:8px 会让刻度横穿卡片右缘 4px */
   right: 2px;
   transform: translateY(-50%);
-  z-index: 20;
+  z-index: var(--z-sticky);
   display: flex;
   width: 22px;
   max-height: min(60vh, 440px);
@@ -80,8 +80,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 7px;
-  padding: 0 7px 0 8px;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) 0 8px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -115,7 +115,7 @@
   flex-shrink: 0;
   font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   transition: color 200ms var(--ease);
 }
 .mc-nav__label {
@@ -171,15 +171,5 @@
   to {
     opacity: 0.85;
     transform: translateY(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mc-nav,
-  .mc-nav__meta,
-  .mc-nav__tick,
-  .mc-nav__index,
-  .mc-nav__label {
-    transition: none;
-    animation: none;
   }
 }

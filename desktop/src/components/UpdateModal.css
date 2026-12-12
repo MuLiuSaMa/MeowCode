@@ -6,9 +6,9 @@
 
 .mc-updatemodal__current {
   margin-left: 8px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-normal);
 }
 
 /* 仅在发布没带当前平台安装包时出现的一行警示 */
@@ -30,33 +30,28 @@
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--fg-subtle);
-  font-family: var(--font-mono);
   font-size: var(--fs-xs);
   line-height: 1.6;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.mc-updatemodal__nonotes {
-  color: var(--fg-subtlest);
+  overflow-wrap: anywhere;
 }
 
 .mc-updatemodal__progress {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--space-2);
   margin-bottom: 12px;
 }
 .mc-updatemodal__bar {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--surface-hover);
   overflow: hidden;
 }
 .mc-updatemodal__fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--fg);
-  transition: width 0.15s linear;
+  transition: width var(--dur) linear;
 }
 .mc-updatemodal__progresstext {
   color: var(--fg-subtle);

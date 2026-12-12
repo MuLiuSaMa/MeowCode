@@ -109,6 +109,10 @@ if (process.platform === "darwin") {
   assert.equal(existsSync(path.join(resourcesDir, "agent-server", "node_modules", "koffi")), false);
 }
 
+// Godot MCP 安装器依赖随包分发的官方 CLI（root dependencies → pnpm deploy）
+const godotCli = path.join(resourcesDir, "agent-server", "node_modules", "godot-cli", "bin", "godot-cli.js");
+assert.ok(existsSync(godotCli), `Release is missing godot-cli: ${godotCli}`);
+
 function startPluginHost(runtimeDir, env) {
   const script = path.join(runtimeDir, "dist", "plugin-host", "main.js");
   assert.ok(existsSync(script), `Release is missing the plugin host: ${script}`);

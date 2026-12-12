@@ -13,7 +13,9 @@
     "dismiss": "Fechar aviso",
     "restart": "Reiniciar e instalar a atualização",
     "failedAria": "Falha no download automático, clique para baixar manualmente",
-    "failedTitle": "Falha no download automático, clique para baixar manualmente"
+    "failedTitle": "Falha no download automático, clique para baixar manualmente",
+    "changelogTitle": "Novidades da {{version}}",
+    "changelogEmpty": "Sem notas para esta versão"
   },
   "window": {
     "minimize": "Minimizar",
@@ -86,6 +88,7 @@
   },
   "notice": {
     "interrupted": "A geração anterior foi interrompida quando o aplicativo fechou. O conteúdo gerado foi mantido, você pode continuar a conversa.",
+    "audioPulseFailed": "A navegação reativa ao som não está disponível: o dispositivo de reprodução padrão bloqueia a captura loopback. Troque a saída de áudio ou atualize o driver do headset.",
     "updateAvailable": "Nova versão {{version}} disponível",
     "updateNow": "Atualizar agora",
     "subagentInterrupted": "O turno deste subagente foi interrompido. O conteúdo gerado foi mantido.",
@@ -111,6 +114,10 @@
     "noticeWithReport": "Subagente \"{{name}}\": {{status}} — {{report}}"
   },
   "error": {
+    "continue": "Continuar",
+    "retry": "Tentar novamente",
+    "continuePrompt": "Continue a tarefa interrompida de onde parou. Não repita o que já foi feito.",
+    "retryPrompt": "A solicitação anterior não terminou. Responda novamente à última mensagem do usuário e não mencione esta nova tentativa.",
     "reason": {
       "timeout": "tempo limite da solicitação esgotado",
       "rateLimit": "limite de requisições atingido",
@@ -219,25 +226,6 @@
   },
   "bootSplash": {
     "aria": "Iniciando o MeowCode"
-  },
-  "island": {
-    "connecting": "Conectando…",
-    "running": "{{n}} sessão(ões) em andamento",
-    "waitingApproval": "Aguardando aprovação",
-    "idle": "Ocioso",
-    "approvalHint": "Aguardando aprovação",
-    "thinking": "Pensando…",
-    "working": "Trabalhando…",
-    "hadError": "Algo deu errado",
-    "untitled": "Sessão sem título",
-    "empty": "Ainda não há mensagens",
-    "stop": "Parar",
-    "send": "Enviar",
-    "inputPlaceholder": "Digite uma mensagem, Enter para enviar",
-    "inputIdle": "Esta sessão não está em execução. Continue na janela principal.",
-    "dropHint": "Solte para anexar",
-    "staged": "Arquivo preparado",
-    "stagedCount": "{{n}} arquivos preparados"
   },
   "star": {
     "title": "Dê uma estrela ao MeowCode",

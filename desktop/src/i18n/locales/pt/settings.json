@@ -36,7 +36,6 @@
     "memory": "Memória",
     "archive": "Arquivo",
     "about": "Sobre",
-    "island": "AI 悬浮岛",
     "projects": "Projetos",
     "hooks": "Hooks",
     "dataImport": "Importar dados",
@@ -51,6 +50,10 @@
     "usage": "Uso",
     "webSearch": "Pesquisa web",
     "agents": "Subagentes"
+  },
+  "botContributor": {
+    "field": "Fazer commit junto com o MeowCode-Bot",
+    "hint": "Ao ativar, abre a página de autorização do GitHub; enquanto estiver ativo, cada commit git feito no MeowCode leva uma linha Co-authored-by: MeowCode-Bot, e o autor e o committer continuam sendo você."
   },
   "close": {
     "section": "Fechamento da janela",
@@ -359,6 +362,8 @@
       "fetchEmpty": "Nenhum modelo retornado.",
       "fetchFailed": "Falha ao buscar a lista de modelos: {{message}}",
       "fetchAdded": "Já adicionado",
+      "fetchSelectAll": "Selecionar tudo",
+      "fetchClear": "Desmarcar tudo",
       "fetchAdd": "Adicionar seleção ({{count}})",
       "modelSettings": "Configurações do modelo",
       "modelSettingsDesc": "Aplica-se apenas a este modelo; URL, chave e protocolo são definidos acima.",
@@ -375,17 +380,6 @@
       "extraBodyObject": "O corpo extra da requisição deve ser um objeto JSON",
       "extraBodyJson": "O corpo extra da requisição não é um JSON válido: {{message}}",
       "headerLine": "Linha de cabeçalho inválida: {{line}}"
-    }
-  },
-  "island": {
-    "section": "AI 悬浮岛",
-    "field": "启用悬浮岛",
-    "desc": "Uma cápsula no topo central da tela mostra todas as sessões em execução; passe o cursor para expandi-la em uma mini janela de chat e responder ou parar uma tarefa.",
-    "model": {
-      "field": "Modelo da ilha",
-      "desc": "Mensagens enviadas da ilha flutuante mudam primeiro a sessão de destino para este modelo (vale para os próximos turnos; o turno em curso não é afetado, a troca de modelo na janela principal tem precedência); quando vazio ou indisponível, mantém o modelo atual da sessão.",
-      "followMain": "Seguir o modelo da sessão",
-      "saveFailed": "Falha ao salvar o modelo da ilha"
     }
   },
   "hooks": {

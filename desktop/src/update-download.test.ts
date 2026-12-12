@@ -30,8 +30,37 @@ const {
     target: string;
     onProgress?: (progress: { received: number; total: number; percent: number }) => void;
     fetchImpl?: typeof fetch;
+    connections?: number;
+    minPartBytes?: number;
+    signal?: AbortSignal;
   }) => Promise<{ path: string; received: number; total: number }>;
 };
+
+/** 构造 fetch 的 Response 形状（够 downloadToFile 用：ok/status/url/headers/body） */
+function fakeResponse(options: {
+  status: number;
+  body: Uint8Array | null;
+  headers?: Record<string, string>;
+  url?: string;
+}) {
+  const headers = options.headers || {};
+  return {
+    ok: options.status >= 200 && options.status < 300,
+    status: options.status,
+    url: options.url || "",
+    headers: {
+      get: (name: string) => headers[name.toLowerCase()] ?? null,
+    },
+    body: options.body
+      ? new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(options.body as Uint8Array);
+            controller.close();
+          },
+        })
+      : null,
+  } as unknown as Response;
+}
 
 const tempDirs: string[] = [];
 
@@ -142,5 +171,98 @@ describe("downloadToFile", () => {
     await expect(
       downloadToFile({ url: "https://gitcode.com/a.exe", target: path.join(dir, "x.exe"), fetchImpl }),
     ).rejects.toThrow(/HTTP 404/);
+  });
+
+  it("支持 Range 时并行分片下载并按序拼回完整文件", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "meowcode-dl-"));
+    tempDirs.push(dir);
+    const target = path.join(dir, "MeowCode-Setup.exe");
+    const payload = new TextEncoder().encode("0123456789abcdef".repeat(4));
+    const requestRanges: string[] = [];
+
+    const fetchImpl = (async (_url: string, init?: RequestInit) => {
+      const range = (init?.headers as Record<string, string> | undefined)?.Range;
+      requestRanges.push(range || "GET");
+      if (range === "bytes=0-0") {
+        return fakeResponse({
+          status: 206,
+          body: payload.slice(0, 1),
+          headers: { "content-range": `bytes 0-0/${payload.length}` },
+          url: "https://cdn.example.com/final.exe",
+        });
+      }
+      const match = /bytes=(\d+)-(\d+)/.exec(range || "");
+      if (!match) return fakeResponse({ status: 200, body: payload, headers: { "content-length": String(payload.length) } });
+      const start = Number(match[1]);
+      const end = Number(match[2]);
+      return fakeResponse({
+        status: 206,
+        body: payload.slice(start, end + 1),
+        headers: { "content-range": `bytes ${start}-${end}/${payload.length}` },
+      });
+    }) as unknown as typeof fetch;
+
+    const progress: number[] = [];
+    const result = await downloadToFile({
+      url: "https://gitcode.com/a/Setup.exe",
+      target,
+      fetchImpl,
+      connections: 2,
+      minPartBytes: 8,
+      onProgress: (event) => progress.push(event.percent),
+    });
+
+    expect(requestRanges).toEqual([
+      "bytes=0-0",
+      "bytes=0-31",
+      "bytes=32-63",
+    ]);
+    expect(result.received).toBe(payload.length);
+    expect(result.total).toBe(payload.length);
+    expect(await readFile(target)).toEqual(Buffer.from(payload));
+    expect(progress.at(-1)).toBe(100);
+  });
+
+  it("分片失败时回退单连接重下，最终文件完整", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "meowcode-dl-"));
+    tempDirs.push(dir);
+    const target = path.join(dir, "MeowCode-Setup.exe");
+    const payload = new TextEncoder().encode("fallback installer payload");
+    const requests: string[] = [];
+
+    const fetchImpl = (async (_url: string, init?: RequestInit) => {
+      const range = (init?.headers as Record<string, string> | undefined)?.Range;
+      requests.push(range || "GET");
+      if (range === "bytes=0-0") {
+        return fakeResponse({
+          status: 206,
+          body: payload.slice(0, 1),
+          headers: { "content-range": `bytes 0-0/${payload.length}` },
+          url: "https://cdn.example.com/final.exe",
+        });
+      }
+      if (range) {
+        return fakeResponse({ status: 500, body: null });
+      }
+      return fakeResponse({
+        status: 200,
+        body: payload,
+        headers: { "content-length": String(payload.length) },
+      });
+    }) as unknown as typeof fetch;
+
+    const result = await downloadToFile({
+      url: "https://gitcode.com/a/Setup.exe",
+      target,
+      fetchImpl,
+      connections: 2,
+      minPartBytes: 8,
+    });
+
+    expect(result.received).toBe(payload.length);
+    expect(await readFile(target)).toEqual(Buffer.from(payload));
+    // 分片请求全部失败后，最后一定有一条不带 Range 的单连接请求
+    expect(requests.at(-1)).toBe("GET");
+    expect(requests.filter((range) => range === "GET")).toHaveLength(1);
   });
 });

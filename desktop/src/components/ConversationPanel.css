@@ -8,14 +8,14 @@
 .mc-convpanel__top {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
   padding-bottom: 8px;
 }
 
 .mc-convpanel__new {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-4);
   width: 100%;
   padding: 8px 10px;
   border: 0;
@@ -50,7 +50,7 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
   letter-spacing: 0.04em;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-convpanel__group {
@@ -80,7 +80,7 @@
   gap: 6px;
   flex: 1;
   min-width: 0;
-  padding: 3px 0;
+  padding: var(--space-1) 0;
   border: 0;
   background: transparent;
   font-family: inherit;
@@ -94,7 +94,7 @@
 /* 折叠箭头：收起时转向右 */
 .mc-convpanel__chevron {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   transition: transform var(--dur) var(--ease);
 }
 .mc-convpanel__groupname[data-collapsed="true"] .mc-convpanel__chevron {
@@ -105,8 +105,8 @@
 .mc-convpanel__groupcount {
   flex-shrink: 0;
   min-width: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
   background: var(--surface-hover);
   color: var(--fg-subtle);
   font-size: var(--fs-xs);
@@ -174,7 +174,7 @@
   position: absolute;
   top: calc(100% + 6px);
   right: 4px;
-  z-index: 40;
+  z-index: var(--z-dropdown);
   width: 196px;
   padding: 4px;
   background: var(--bg-elevated);
@@ -214,7 +214,7 @@
 }
 .mc-convpanel__menusep {
   height: 1px;
-  margin: 3px 4px;
+  margin: var(--space-1) 4px;
   background: var(--border);
 }
 
@@ -222,7 +222,7 @@
 .mc-convpanel__nochats {
   padding: 6px 10px 6px 32px;
   font-size: var(--fs-caption);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* 折叠容器：grid-rows 动画展开 / 收起 */
@@ -258,7 +258,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-3);
   width: 100%;
   padding: 6px 10px 6px 32px;
   border: 0;
@@ -311,13 +311,13 @@
 .mc-convpanel__branch {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-1);
   flex: none;
   max-width: 46%;
-  padding: 1px 5px;
+  padding: 1px var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--surface-hover);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-caption);
   overflow: hidden;
 }
@@ -387,11 +387,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mc-convpanel__statusdot {
-    animation: none;
-  }
-}
 
 .mc-convpanel__itemrow {
   position: relative;
@@ -457,7 +452,7 @@ body.mc-convpanel-dragging {
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   cursor: pointer;
   opacity: 0;
   transition: opacity var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
@@ -479,7 +474,7 @@ body.mc-convpanel-dragging {
 .mc-convpanel__empty {
   padding: 10px;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* 会话行操作菜单：默认向上；靠近顶部时由 data-dir="down" 改为向下，避免被文件夹行裁切 */
@@ -498,7 +493,7 @@ body.mc-convpanel-dragging {
   position: fixed;
   right: auto;
   bottom: auto;
-  z-index: 60;
+  z-index: var(--z-popover);
   max-height: calc(100vh - 16px);
   overflow-y: auto;
 }
@@ -529,7 +524,7 @@ body.mc-convpanel-dragging {
 }
 .mc-convpanel__selectall {
   flex-shrink: 0;
-  padding: 3px 5px;
+  padding: var(--space-1) var(--space-2);
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;

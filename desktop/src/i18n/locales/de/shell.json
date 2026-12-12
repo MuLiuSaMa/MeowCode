@@ -13,7 +13,9 @@
     "dismiss": "Hinweis schließen",
     "restart": "Neu starten und Update installieren",
     "failedAria": "Automatischer Download fehlgeschlagen, klicken zum manuellen Herunterladen",
-    "failedTitle": "Automatischer Download fehlgeschlagen, klicken zum manuellen Herunterladen"
+    "failedTitle": "Automatischer Download fehlgeschlagen, klicken zum manuellen Herunterladen",
+    "changelogTitle": "Neues in {{version}}",
+    "changelogEmpty": "Für diese Version gibt es keine Versionshinweise"
   },
   "window": {
     "minimize": "Minimieren",
@@ -86,6 +88,7 @@
   },
   "notice": {
     "interrupted": "Die vorherige Generierung wurde beim Beenden der App unterbrochen. Der erzeugte Inhalt bleibt erhalten, Sie können das Gespräch fortsetzen.",
+    "audioPulseFailed": "Die soundreaktive Navigation ist nicht verfügbar: Das aktuelle Standard-Wiedergabegerät blockiert die Loopback-Aufnahme. Wechseln Sie das Ausgabegerät oder aktualisieren Sie den Headset-Treiber.",
     "updateAvailable": "Neue Version {{version}} verfügbar",
     "updateNow": "Jetzt aktualisieren",
     "subagentInterrupted": "Der Durchlauf dieses Subagenten wurde unterbrochen. Der erzeugte Inhalt bleibt erhalten.",
@@ -111,6 +114,10 @@
     "noticeWithReport": "Subagent „{{name}}“: {{status}} — {{report}}"
   },
   "error": {
+    "continue": "Fortsetzen",
+    "retry": "Wiederholen",
+    "continuePrompt": "Setze die unterbrochene Aufgabe an der Stelle fort, an der sie gestoppt wurde. Wiederhole nicht, was bereits erledigt ist.",
+    "retryPrompt": "Die vorherige Anfrage wurde nicht abgeschlossen. Beantworte die letzte Benutzernachricht erneut und erwähne diesen Wiederholungsversuch nicht.",
     "reason": {
       "timeout": "Zeitüberschreitung der Anfrage",
       "rateLimit": "Ratenlimit erreicht",
@@ -219,25 +226,6 @@
   },
   "bootSplash": {
     "aria": "MeowCode wird gestartet"
-  },
-  "island": {
-    "connecting": "Verbinde…",
-    "running": "{{n}} Sitzung(en) aktiv",
-    "waitingApproval": "Wartet auf Freigabe",
-    "idle": "Bereit",
-    "approvalHint": "Wartet auf Freigabe",
-    "thinking": "Denkt nach…",
-    "working": "Arbeitet…",
-    "hadError": "Etwas ist schiefgelaufen",
-    "untitled": "Unbenannte Sitzung",
-    "empty": "Noch keine Nachrichten",
-    "stop": "Stopp",
-    "send": "Senden",
-    "inputPlaceholder": "Nachricht tippen, Enter zum Senden",
-    "inputIdle": "Diese Sitzung läuft nicht. Im Hauptfenster fortsetzen.",
-    "dropHint": "Zum Anhängen ablegen",
-    "staged": "Datei vorgemerkt",
-    "stagedCount": "{{n}} Dateien vorgemerkt"
   },
   "star": {
     "title": "Gib MeowCode einen Star",

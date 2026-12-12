@@ -132,6 +132,28 @@ describe("discoverPlugins", () => {
 });
 
 describe("loadPlugins", () => {
+  it("给市场安装的插件读入口旁的 sidecar 图标", async () => {
+    const workspace = await makeTempRoot();
+    const home = await makeTempRoot();
+    const pluginsDir = path.join(home, ".meowcode", "plugins");
+    await fs.mkdir(pluginsDir, { recursive: true });
+    await fs.writeFile(path.join(pluginsDir, "with-icon.ts"), "export default () => {}");
+    await fs.writeFile(path.join(pluginsDir, "with-icon.icon.svg"), "<svg/>");
+    await fs.writeFile(path.join(pluginsDir, "too-big.ts"), "export default () => {}");
+    await fs.writeFile(
+      path.join(pluginsDir, "too-big.icon.png"),
+      Buffer.alloc(64 * 1024 + 1),
+    );
+
+    const registry = new PluginRegistry();
+    const { descriptors } = await loadPlugins({ workspace, homeDir: home, registry });
+    const item = descriptors.find((descriptor) => descriptor.id === "with-icon");
+    expect(item?.iconUrl).toBe("data:image/svg+xml;base64,PHN2Zy8+");
+    const tooBig = descriptors.find((descriptor) => descriptor.id === "too-big");
+    expect(tooBig?.iconUrl).toBeUndefined();
+    registry.unregisterAll();
+  });
+
   it("成功插件完成注册并产出 descriptor，坏插件被隔离", async () => {
     const root = await makeTempRoot();
     const pluginsDir = path.join(root, ".meowcode", "plugins");

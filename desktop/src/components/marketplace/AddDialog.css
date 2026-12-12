@@ -10,11 +10,14 @@
   width: min(92vw, 560px);
   max-width: min(92vw, 560px);
 }
+/* 面板自身不滚动（正文区自己滚），不预留滑槽：四边内边距统一，
+   右下角按钮的下/右边距才相等 */
 .mc-adddlg .mc-dialog__panel {
   height: min(520px, 82vh);
   max-height: min(520px, 82vh);
   overflow: hidden;
-  padding: 20px 22px 16px;
+  padding: var(--dialog-inset);
+  scrollbar-gutter: auto;
 }
 
 /* ---- 头部：标题 + 一句话说明 ---- */
@@ -31,7 +34,7 @@
 /* ---- 小导航（分段控件）：切换 MCP 的三种接入方式 ---- */
 .mc-adddlg__nav {
   flex: none;
-  margin-top: 14px;
+  margin-top: var(--space-6);
 }
 .mc-adddlg__nav .mc-segmented {
   display: flex;
@@ -72,7 +75,7 @@
 .mc-adddlg__form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-6);
   /* 内容超出正文时不压缩（min-height:auto），交给正文滚动 */
   flex: 1 1 auto;
   margin: 0;
@@ -92,7 +95,7 @@
 /* 字段：覆盖 .mc-oauth__field 的 margin-top */
 .mc-adddlg .mc-oauth__field {
   margin-top: 0;
-  gap: 7px;
+  gap: var(--space-3);
 }
 /* 输入框：覆盖 .mc-dialog__input 的 margin-top（否则和 CustomSelect 同行时错位） */
 .mc-adddlg .mc-dialog__input {
@@ -101,7 +104,7 @@
 /* CustomSelect 触发器对齐输入框的字号与高度 */
 .mc-adddlg .mc-customselect__button {
   height: auto;
-  padding: 9px 12px;
+  padding: var(--space-4) 12px;
   font-size: var(--fs-base);
 }
 
@@ -122,7 +125,7 @@
   gap: 10px;
   margin: 2px 0 -4px;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-adddlg__group::after {
   content: "";
@@ -139,8 +142,8 @@
 /* ---- 底部按钮 ---- */
 .mc-adddlg__foot {
   flex: none;
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border);
 }
 
@@ -190,7 +193,7 @@
   align-items: center;
   gap: 8px;
   margin: 12px 0 0;
-  padding: 9px 12px;
+  padding: var(--space-4) 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);

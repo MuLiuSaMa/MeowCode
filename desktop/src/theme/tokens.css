@@ -30,10 +30,14 @@
   --bg-panel: #131313;        /* 对话列表 / 检查器面板 */
   --bg-elevated: #1e1e1e;     /* 弹窗 / 浮层 */
 
-  /* ---- foreground ---- */
+  /* ---- foreground ----
+     四档：主 / 次 / 第三 / 禁用装饰。--fg-tertiary 是承载语义的第三级文字
+     （时间戳、路径、设置说明、工具行元信息），按 WCAG 4.5:1 校准；
+     --fg-subtlest 只留给禁用态、装饰线与 SVG 填充，不承载信息。 */
   --fg: #f5f5f5;                             /* primary text (neutral near-white) */
   --fg-subtle: rgba(245 245 245 / 0.60);     /* secondary text */
-  --fg-subtlest: rgba(245 245 245 / 0.34);   /* tertiary / placeholder / disabled */
+  --fg-tertiary: rgba(245 245 245 / 0.49);   /* tertiary text —— 对 --bg/--bg-panel/--bg-elevated 均 ≥4.5:1 */
+  --fg-subtlest: rgba(245 245 245 / 0.34);   /* disabled / decorative / svg fill only */
   --fg-inverse: #0a0a0a;                     /* text on light fills */
   --ink: #1a1a1a;                            /* neutral ink */
 
@@ -43,21 +47,26 @@
   --overlay: color-mix(in oklab, #ffffff 7%, var(--bg));
   --surface: rgba(255 255 255 / 0.05);
   --surface-hover: rgba(255 255 255 / 0.10);
+  --surface-active: rgba(255 255 255 / 0.14);
 
   --line-soft: var(--border);
   --bg-panel-soft: var(--card);
   --text-secondary: var(--fg-subtle);
-  --text-tertiary: var(--fg-subtlest);
+  --text-tertiary: var(--fg-tertiary);
   --accent-soft: color-mix(in oklab, var(--accent) 22%, transparent);
 
   /* ---- user bubble / composer fill: background overlaid with white ---- */
   --user-fill: color-mix(in oklab, #ffffff 12%, var(--bg));
   --input-fill: color-mix(in oklab, #ffffff 6%, var(--bg));
 
-  /* ---- borders: semi-transparent white overlay ---- */
+  /* ---- borders: semi-transparent white overlay ----
+     --border 是卡片/分隔线这类装饰性发丝线；--border-control 专给「只靠边框表达
+     可交互」的控件（输入框、复选框、开关轨道、outline 按钮），默认约 2:1。 */
   --border: rgba(255 255 255 / 0.10);
   --border-strong: rgba(255 255 255 / 0.16);
   --border-hover: rgba(255 255 255 / 0.16);
+  --border-control: rgba(255 255 255 / 0.24);
+  --border-control-hover: rgba(255 255 255 / 0.34);
 
   /* ---- brand = pure white (ZCode) ---- */
   --brand: #ffffff;
@@ -96,6 +105,21 @@
   --code-tok-type: #e5c07b;
   --code-tok-tag: #e06c75;
   --code-tok-attr: #cccccc;
+
+  /*
+   * 图表分类色：上下文用量分段（system/tools/skills/messages/other）与轨迹泳道
+   * （input/model/tool）。原先只写在各自组件里且没有浅色变体，浅色主题下 7/8 个
+   * 只有 2.3~2.8:1，撑不起非文字 3:1（当文字用时要 4.5:1）。浅色值保持色相、
+   * 压暗到对 #ffffff 仍 4.5:1。
+   */
+  --ctx-cat-system: #8a69fd;
+  --ctx-cat-tools: #52b788;
+  --ctx-cat-skills: #5b9cf0;
+  --ctx-cat-messages: #d4a24e;
+  --ctx-cat-other: #9aa0a6;
+  --traj-input: #63b36b;
+  --traj-model: #a78bfa;
+  --traj-tool: #e0913f;
 
   /*
    * Codex 风蓝紫强调色 —— 只用在「思考强度」滑杆上。
@@ -153,15 +177,57 @@
   --lh-normal: 1.55;
   --lh-tight: 1.30;
 
+  /* ---- icon scale：与相邻文字字号对齐，不要再写散装 px ---- */
+  --icon-xs: 12px;   /* 与 --fs-sm 同行 */
+  --icon-sm: 14px;   /* 与 --fs-base 同行 */
+  --icon-md: 16px;   /* 与 --fs-lg 同行 */
+  --icon-lg: 18px;   /* 导航轨 / 强调位 */
+
+  /* ---- spacing scale ----
+     现状统计：8px×127 / 6px×121 / 10px×66 / 4px×56 / 12px×41 / 16px×13 是主流，
+     1/2/3/5/7/9/14px 是离群值。新代码一律用本表；存量只在收敛离群值时改动。 */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+
   /* ---- layout ---- */
   --rail-w: 64px;
   --list-w: 300px;
   --inspector-w: 360px;
   --content-max: 860px;
 
+  /* 自定义滚动条占位宽度（base.css 的 *::-webkit-scrollbar 消费）。
+     弹窗用 scrollbar-gutter: stable 预留槽位，右侧视觉内缩 = padding-right + 这个值，
+     所以内边距要按它反推，见 ui/Dialog.css。 */
+  --scrollbar-w: 12px;
+
+  /* ---- z-index：全局语义层 ----
+     只令牌化跨组件的主层级，值与原先的字面量逐一相同（零行为变化）。
+     层叠顺序（低 → 高）：sticky < dropdown < popover < dialog < toast < menu < top
+     原生 <dialog> 走 top layer，不受这些值影响。
+
+     仍有 21 / 25 / 30 / 31 / 70 / 80 / 550 / 600 / 2000 这类中间值保持字面量：
+     它们是两个元素之间刻意排出的相对顺序（如对话浏览条 20 压聊天头 21），
+     合并进同一个令牌会把这层顺序交给 DOM 顺序决定。组件内部的微层叠
+     （-2 / -1 / 0 / 1 / 2 / 5 / 6）同理。新代码请用本表，不要再引入新的裸值。 */
+  --z-sticky: 20;     /* 吸顶/吸底条、对话浏览条 */
+  --z-dropdown: 40;   /* 组件内下拉 */
+  --z-popover: 60;    /* 锚定浮层（分支菜单、上下文用量） */
+  --z-dialog: 100;    /* 全屏覆盖层（插件宿主） */
+  --z-toast: 200;     /* 提示条 */
+  --z-menu: 500;      /* portal 到 body 的菜单（CustomSelect 等） */
+  --z-top: 9999;      /* tooltip：必须压过一切 */
+
   /* ---- motion ---- */
   --ease: cubic-bezier(0.2, 0, 0.2, 1);
+  --dur-fast: 120ms;
   --dur: 160ms;
+  --dur-slow: 240ms;
 }
 
 /* Optional light theme (dark remains the primary). */
@@ -176,6 +242,7 @@
 
   --fg: #141414;
   --fg-subtle: rgba(20 20 20 / 0.62);
+  --fg-tertiary: rgba(20 20 20 / 0.60);
   --fg-subtlest: rgba(20 20 20 / 0.40);
   --fg-inverse: #ffffff;
   --ink: #141414;
@@ -185,11 +252,12 @@
   --overlay: #ffffff;
   --surface: rgba(20 20 20 / 0.04);
   --surface-hover: rgba(20 20 20 / 0.07);
+  --surface-active: rgba(20 20 20 / 0.10);
 
   --line-soft: var(--border);
   --bg-panel-soft: var(--card);
   --text-secondary: var(--fg-subtle);
-  --text-tertiary: var(--fg-subtlest);
+  --text-tertiary: var(--fg-tertiary);
   --accent-soft: color-mix(in oklab, var(--accent) 22%, transparent);
 
   --user-fill: color-mix(in oklab, #141414 8%, var(--bg));
@@ -198,6 +266,8 @@
   --border: rgba(20 20 20 / 0.10);
   --border-strong: rgba(20 20 20 / 0.16);
   --border-hover: rgba(20 20 20 / 0.16);
+  --border-control: rgba(20 20 20 / 0.32);
+  --border-control-hover: rgba(20 20 20 / 0.46);
 
   --brand: #141414;
   --brand-fg: #ffffff;
@@ -228,6 +298,16 @@
   --code-tok-type: #c18401;
   --code-tok-tag: #e45649;
   --code-tok-attr: #383a42;
+
+  /* 图表分类色的浅色变体：保持色相，压暗到对 #ffffff 仍 ≥4.5:1 */
+  --ctx-cat-system: #7d58fd;
+  --ctx-cat-tools: #378561;
+  --ctx-cat-skills: #1773ea;
+  --ctx-cat-messages: #9a6f25;
+  --ctx-cat-other: #70787f;
+  --traj-input: #418548;
+  --traj-model: #8058f8;
+  --traj-tool: #ad661c;
   --accent: #0c77ff;
   --accent-violet: #8a69fd;
   --accent-gradient: linear-gradient(
@@ -243,10 +323,61 @@
   );
   --running: rgba(20 20 20 / 0.40);
 
-  --ring: rgba(20 20 20 / 0.45);
-  --ring-strong: rgba(20 20 20 / 0.70);
+  --ring: rgba(20 20 20 / 0.70);
+  --ring-strong: rgba(20 20 20 / 0.92);
 
   --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 0.10);
   --shadow-md: 0 6px 24px -8px rgb(0 0 0 / 0.14);
   --shadow-lg: 0 16px 48px -12px rgb(0 0 0 / 0.18);
+}
+
+/* ==========================================================================
+ * 高对比度模式（系统「增加对比度」）。
+ *
+ * 默认档刻意克制：面 5% / 边框 10% 只有 1.1~1.3:1，够不上非文字对比度 3:1。
+ * 这里在系统开启高对比度时把面、边框、第三级文字、焦点环整体推到达标，
+ * 平时不改变观感。
+ *
+ * 用 !important：palettes.css 的配色选择器特异性是 (0,3,0)，要压过它只能这样，
+ * 而「系统无障碍设置压过应用主题」正是这里需要的语义。
+ * ========================================================================== */
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme="dark"] {
+    --fg-subtle: rgba(245 245 245 / 0.78) !important;
+    --fg-tertiary: rgba(245 245 245 / 0.72) !important;
+    --fg-subtlest: rgba(245 245 245 / 0.55) !important;
+
+    --surface: rgba(255 255 255 / 0.10) !important;
+    --surface-hover: rgba(255 255 255 / 0.16) !important;
+    --surface-active: rgba(255 255 255 / 0.22) !important;
+
+    --border: rgba(255 255 255 / 0.36) !important;
+    --border-strong: rgba(255 255 255 / 0.48) !important;
+    --border-hover: rgba(255 255 255 / 0.48) !important;
+    --border-control: rgba(255 255 255 / 0.36) !important;
+    --border-control-hover: rgba(255 255 255 / 0.48) !important;
+
+    --ring: rgba(255 255 255 / 0.90) !important;
+    --ring-strong: #ffffff !important;
+  }
+
+  :root[data-theme="light"] {
+    --fg-subtle: rgba(20 20 20 / 0.80) !important;
+    --fg-tertiary: rgba(20 20 20 / 0.74) !important;
+    --fg-subtlest: rgba(20 20 20 / 0.64) !important;
+
+    --surface: rgba(20 20 20 / 0.08) !important;
+    --surface-hover: rgba(20 20 20 / 0.12) !important;
+    --surface-active: rgba(20 20 20 / 0.16) !important;
+
+    --border: rgba(20 20 20 / 0.47) !important;
+    --border-strong: rgba(20 20 20 / 0.58) !important;
+    --border-hover: rgba(20 20 20 / 0.58) !important;
+    --border-control: rgba(20 20 20 / 0.47) !important;
+    --border-control-hover: rgba(20 20 20 / 0.58) !important;
+
+    --ring: rgba(20 20 20 / 0.90) !important;
+    --ring-strong: #000000 !important;
+  }
 }

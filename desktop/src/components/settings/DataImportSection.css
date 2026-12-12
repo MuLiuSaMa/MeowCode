@@ -109,7 +109,7 @@
 .mc-dataimport__appmeta {
   margin-left: auto;
   font-size: var(--fs-caption);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   white-space: nowrap;
 }
 
@@ -150,7 +150,7 @@
 .mc-dataimport__group {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-4);
   padding: 6px 8px;
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -169,7 +169,7 @@
 .mc-dataimport__groupcount {
   margin-left: auto;
   font-size: var(--fs-caption);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-dataimport__result {
@@ -184,7 +184,7 @@
 .mc-dataimport__failed {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
 }
 
 .mc-dataimport__failedtoggle {
@@ -192,7 +192,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--warning, #d97706);
+  color: var(--warning);
   font-size: var(--fs-caption);
   cursor: pointer;
 }
@@ -214,5 +214,5 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }

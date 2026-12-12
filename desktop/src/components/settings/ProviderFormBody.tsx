@@ -11,6 +11,7 @@ import { ProviderIcon } from "../ui/ProviderIcon";
 import { Select } from "../ui/Select";
 import { TextField } from "../ui/TextField";
 import { ModelSettingsDialog } from "./ModelSettingsDialog";
+import { ModelFetchDialog } from "./ModelFetchDialog";
 import {
   API_FORMATS,
   applyDetectedCapabilities,
@@ -100,6 +101,8 @@ export function useProviderForm({
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [fetching, setFetching] = useState(false);
+  /** 拉到但还没加入表单的模型候选：非 null 时打开勾选弹窗 */
+  const [fetchChoices, setFetchChoices] = useState<string[] | null>(null);
   /** 每行容量/模态是否由自动补全填入：只覆盖自动填的值，不动用户手填的 */
   const autoRef = useRef(new Map<string, ModelCapabilityAuto>());
   /** 协议与鉴权是否仍由请求地址自动识别：用户手选过就不再被 URL 覆盖 */
@@ -123,6 +126,7 @@ export function useProviderForm({
     setEditingKey(null);
     setError(null);
     setFetching(false);
+    setFetchChoices(null);
     autoRef.current = new Map();
     protocolAutoRef.current = true;
     authAutoRef.current = true;
@@ -208,35 +212,21 @@ export function useProviderForm({
           ...(base.extraHeaders ? { extraHeaders: base.extraHeaders } : {}),
         }),
       });
-      const models = result?.models ?? [];
+      // 服务商返回的数据可能是 null / 数字 / 空白串：先清洗，别让渲染层崩在 toLowerCase 上
+      const models = Array.from(
+        new Set(
+          (Array.isArray(result?.models) ? result.models : [])
+            .filter((id): id is string => typeof id === "string")
+            .map((id) => id.trim())
+            .filter(Boolean),
+        ),
+      );
       if (!models.length) {
         setError(t("models.form.fetchEmpty"));
         return;
       }
-      // 拉到的模型全部进列表，但默认不勾选：没勾选的保存时不落库，
-      // 不会出现在设置页的模型列表里。还没填内容的空行直接丢掉。
-      setRows((prev) => {
-        const kept = prev.filter((row) => row.form.model.trim().length > 0);
-        const known = new Set(kept.map((row) => row.form.model.trim()));
-        const additions = models
-          .filter((id) => !known.has(id))
-          .map((id) => {
-            // 拉到的模型也按模型规则补容量/模态：与手输模型 ID 保持一致
-            const detected = applyDetectedCapabilities(
-              { ...base, model: id, enabled: false },
-              "",
-              "",
-              { context: false, max: false, image: false },
-            );
-            return {
-              key: rowKey(),
-              form: detected.form,
-              contextInput: detected.contextInput,
-              maxInput: detected.maxInput,
-            };
-          });
-        return [...kept, ...additions];
-      });
+      // 先弹勾选清单，不把几百个模型直接塞进表单行（那一排输入框会直接卡死）。
+      setFetchChoices(models);
     } catch (err) {
       setError(
         t("models.form.fetchFailed", {
@@ -246,6 +236,32 @@ export function useProviderForm({
     } finally {
       setFetching(false);
     }
+  };
+
+  /** 勾选清单确认：只把选中的模型加进表单，默认启用（勾选本身就是加入意图）。 */
+  const applyFetchedModels = (ids: string[]) => {
+    setFetchChoices(null);
+    setRows((prev) => {
+      const kept = prev.filter((row) => row.form.model.trim().length > 0);
+      const known = new Set(kept.map((row) => row.form.model.trim()));
+      const additions = ids
+        .filter((id) => !known.has(id))
+        .map((id) => {
+          const detected = applyDetectedCapabilities(
+            { ...base, model: id, enabled: true },
+            "",
+            "",
+            { context: false, max: false, image: false },
+          );
+          return {
+            key: rowKey(),
+            form: detected.form,
+            contextInput: detected.contextInput,
+            maxInput: detected.maxInput,
+          };
+        });
+      return [...kept, ...additions];
+    });
   };
 
   const submit = () => {
@@ -334,6 +350,9 @@ export function useProviderForm({
     markContextManual,
     updateRowModel,
     fetchModels,
+    fetchChoices,
+    applyFetchedModels,
+    dismissFetchModels: () => setFetchChoices(null),
     submit,
   };
 }
@@ -367,7 +386,15 @@ export function ProviderFormBody({ controller }: { controller: ProviderFormContr
     markContextManual,
     updateRowModel,
     fetchModels,
+    fetchChoices,
+    applyFetchedModels,
+    dismissFetchModels,
   } = controller;
+
+  const existingModelIds = useMemo(
+    () => new Set(rows.map((row) => row.form.model.trim()).filter(Boolean)),
+    [rows],
+  );
 
   const authOptions = useMemo(
     () => [
@@ -493,6 +520,7 @@ export function ProviderFormBody({ controller }: { controller: ProviderFormContr
             />
             <TextField
               className="mc-modelrow__id"
+              id={`model-id-${row.key}`}
               label=""
               value={row.form.model}
               onChange={(event) => updateRowModel(row.key, event.target.value, row)}
@@ -500,6 +528,7 @@ export function ProviderFormBody({ controller }: { controller: ProviderFormContr
             />
             <TextField
               className="mc-modelrow__context"
+              id={`model-context-${row.key}`}
               label=""
               value={row.contextInput}
               onChange={(event) => {
@@ -527,6 +556,15 @@ export function ProviderFormBody({ controller }: { controller: ProviderFormContr
       </div>
 
       {error ? <p className="mc-modelform__error">{error}</p> : null}
+
+      {fetchChoices ? (
+        <ModelFetchDialog
+          models={fetchChoices}
+          existing={existingModelIds}
+          onClose={dismissFetchModels}
+          onAdd={applyFetchedModels}
+        />
+      ) : null}
 
       {editingRow ? (
         <ModelSettingsDialog

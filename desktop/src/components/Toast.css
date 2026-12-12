@@ -30,7 +30,7 @@
   word-break: break-word;
   pointer-events: none;
   will-change: transform, opacity;
-  animation: mc-toast-drop 420ms cubic-bezier(0.22, 1.1, 0.36, 1) both;
+  animation: mc-toast-drop 420ms var(--ease) both;
 }
 
 /* 带操作按钮的通知需要点得到；窗口顶部在标题栏拖拽区内，按钮要显式退出拖拽 */
@@ -46,7 +46,7 @@
 
 .mc-toast__action {
   flex-shrink: 0;
-  padding: 3px 10px;
+  padding: var(--space-1) 10px;
   border: 1px solid var(--border-strong, var(--border));
   border-radius: var(--radius-sm);
   background: transparent;

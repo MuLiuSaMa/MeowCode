@@ -109,7 +109,7 @@
   /* 进度从正上方开始顺时针走 */
   transform: rotate(-90deg);
   transform-origin: center;
-  transition: stroke-dashoffset 0.2s linear;
+  transition: stroke-dashoffset var(--dur-slow) linear;
 }
 .mc-rail__ringicon {
   color: var(--fg-subtle);
@@ -123,7 +123,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 8px 7px 12px;
+  padding: var(--space-3) 8px var(--space-3) 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg-elevated);
@@ -131,7 +131,7 @@
   color: var(--fg);
   font-size: var(--fs-xs);
   white-space: nowrap;
-  z-index: 40;
+  z-index: var(--z-dropdown);
   animation: mc-rail-pop-in var(--dur) var(--ease);
 }
 .mc-rail__updatepop::before {
@@ -166,11 +166,52 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   cursor: pointer;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .mc-rail__updatepopclose:hover {
   background: var(--surface-hover);
   color: var(--fg);
+}
+
+/* 更新日志悬停卡：锚在更新图标上方，超长时可滚动 */
+.mc-rail__updatenotes {
+  position: absolute;
+  left: -4px;
+  bottom: calc(100% + 12px);
+  z-index: var(--z-dropdown);
+  box-sizing: border-box;
+  width: 320px;
+  max-height: min(48vh, 360px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  box-shadow: var(--shadow-lg);
+  animation: mc-rail-notes-in 120ms var(--ease);
+}
+.mc-rail__updatenoteshead {
+  margin-bottom: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--fg);
+}
+.mc-rail__updatenotesbody {
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--fg-subtle);
+}
+@keyframes mc-rail-notes-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

@@ -28,6 +28,7 @@ import {
   renameHarnessArchitecture,
   setSpeechStyle,
   setAgentLimits,
+  setBotContributor,
   setWebOptions,
   type AppInfo,
   type ChatMessage,
@@ -86,6 +87,7 @@ import {
 import { planDocPathOf } from "./plan-doc";
 import { setAudioPulseEnabled } from "./audio-level";
 import { AppBackground } from "./components/AppBackground";
+import { preloadBootVisuals } from "./boot-assets";
 import { PluginPage } from "./plugins/PluginPage";
 import { PluginPageNav } from "./plugins/PluginPageNav";
 import { PluginWrap } from "./plugins/PluginSlot";
@@ -142,7 +144,7 @@ import {
   timelineFromHistory,
 } from "./timeline";
 import { applyTimelineEvent, applyTimelineEvents, finalizeStreamingAssistants } from "./timeline-events";
-import { collectTurnImages } from "./timeline-shots";
+import { collectTurnImages, collectTurnVideos } from "./timeline-shots";
 import { baseName } from "./util";
 import { applyLanguage, getStoredPreference, syncLanguageFromSettings } from "./i18n";
 import {
@@ -157,7 +159,6 @@ import {
 } from "./usage-meter";
 import { reconcileProviderEcho } from "./provider-save";
 import { partitionArchivedTargets } from "./archive-paths";
-import i18n from "./i18n";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 
@@ -190,6 +191,21 @@ let timelineCounter = 0;
 function nextKey(prefix: string): string {
   timelineCounter += 1;
   return `${prefix}-${timelineCounter}`;
+}
+
+/**
+ * 本轮内容的结束下标（不含）：强制插话时，下一回合的用户消息先于上一回合的
+ * turn_complete 乐观入列并停在时间线尾部。上一回合的收尾项（操作行 / 截图画廊 /
+ * 已编辑卡片）要插在这个位置之前，否则渲染按 user 消息分组时会算进下一回合。
+ */
+function turnTailEnd(items: TimelineItem[]): number {
+  let end = items.length;
+  while (end > 0) {
+    const prev = items[end - 1];
+    if (prev.kind === "message" && prev.role === "user" && prev.interjected) end -= 1;
+    else break;
+  }
+  return end;
 }
 
 /** 模型流式生成工具参数时的进度文案（主对话与子 Agent 共用）。 */
@@ -300,6 +316,15 @@ const EMPTY_CACHE_DIAGNOSTICS: CacheDiagnostics = {
 
 /** 主聊天区最小宽度：左右栏拖拽再大也不能把它压没 */
 const CHAT_MIN_WIDTH = 360;
+/**
+ * 窗口窄于这个宽度时自动收起右侧检查器。
+ *
+ * 按默认左右栏宽（300 + 360）算，聊天区 = innerWidth − 748。低于 1400 时聊天区
+ * 会掉到 652px 以下，代码块和 diff 开始难读；再窄到窗口下限（1100）时现有钳制会
+ * 把聊天区压到 CHAT_MIN_WIDTH = 360，基本不可用。收起检查器能把它还给聊天区。
+ * 只在跨过阈值那一刻切换，窄窗口里手动打开后小幅拖动不会又被收起。
+ */
+const INSPECTOR_AUTO_HIDE_WIDTH = 1400;
 /** 侧栏之外的固定占位：rail 64 + 右侧留白 8 + 列间距/拖拽条约 16 */
 const LAYOUT_CHROME_WIDTH = 88;
 const INSPECTOR_MIN_WIDTH = 240;
@@ -353,8 +378,8 @@ export default function App() {
   const { t, i18n } = useTranslation("shell");
   const pluginPages = usePluginSlot("pages");
   const [ready, setReady] = useState(false);
-  /** 启动画面至少展示约 1 秒，避免数据秒回时 Logo 一闪而过 */
-  const [splashDone, setSplashDone] = useState(false);
+  /** 字体与当前壁纸已预加载：启动画面要到这时才切主界面，避免首屏背景分块补上 */
+  const [bootVisualsReady, setBootVisualsReady] = useState(false);
   /** 首次启动引导是否打开（设置页也可重新打开） */
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -370,6 +395,8 @@ export default function App() {
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const sessionsRef = useRef<SessionSummary[]>([]);
   sessionsRef.current = sessions;
+  /** 报错卡「继续 / 重试」的出口（sendPrompt 定义之后再接线，避免声明顺序问题） */
+  const turnRecoveryRef = useRef<(mode: "continue" | "retry") => void>(() => {});
   const conversationOrderRef = useRef<ConversationOrder>({});
   conversationOrderRef.current = settings?.conversationOrder ?? {};
   const savePreferencesRef = useRef<(prefs: Partial<Preferences>) => Promise<boolean>>(
@@ -381,17 +408,46 @@ export default function App() {
   const [sessionSwitching, setSessionSwitching] = useState(false);
   /** 新对话的 worktree 意图：首次发送时才真正创建，避免空 worktree 残留 */
   const [worktreeIntent, setWorktreeIntent] = useState(false);
+  /** 新建会话请求中的目标工作区：输入框先按它显示，避免闪出上一个会话的项目/分支 */
+  const [pendingNewChatCwd, setPendingNewChatCwd] = useState<string | null>(null);
   /** 打开 worktree 开关前的 git 预检中 */
   const [worktreeBusy, setWorktreeBusy] = useState(false);
-  /** 当前会话 cwd 的 git 分支：null = 不是仓库 / 还没查到，不显示分支胶囊 */
-  const [gitBranch, setGitBranch] = useState<{ name: string; detached: boolean } | null>(null);
+  /** 当前会话 cwd 的 git 分支（连同它属于哪个工作区）：切会话瞬间不能沿用上一个目录的分支 */
+  const [gitBranchState, setGitBranchState] = useState<{
+    workspace: string;
+    branch: { name: string; detached: boolean } | null;
+  } | null>(null);
   /** git 动作计数（暂存/提交/切分支）：变了就重新拉一次分支名 */
   const [gitRevision, setGitRevision] = useState(0);
+  /** 会话级数据（分支 / 模型）手动重读：新建会话失败回退到原会话时用 */
+  const [sessionMetaRevision, setSessionMetaRevision] = useState(0);
   /** 当前会话标题：AI 生成（session_title 事件）或手动设置；null = 还没生成 */
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
+  /** 当前对话记住的模型选择（切回旧会话时恢复；新会话跟随全局 settings.providerId） */
+  const [sessionModelState, setSessionModelState] = useState<{
+    sessionId: string;
+    providerId: string;
+    model?: string | null;
+    reasoningEffort?: string | null;
+  } | null>(null);
+  /** 只认当前会话自己的记录：切会话同帧丢弃上一个会话的模型，不等异步读回 */
+  const sessionModel =
+    !pendingNewChatCwd &&
+    sessionModelState &&
+    session?.id &&
+    sessionModelState.sessionId === session.id
+      ? sessionModelState
+      : null;
+  /**
+   * 原生窗口标题跟随当前会话：任务栏与 Alt-Tab 里能认出是哪个对话。
+   * 自绘标题栏画的字标不动，那仍是品牌位。
+   */
+  useEffect(() => {
+    window.meow.setWindowTitle?.(sessionTitle?.trim() || "");
+  }, [sessionTitle]);
   const [plan, setPlan] = useState<PlanState | null>(null);
-  /** 消息流滚动操作（返回底部按钮用）与「已滚离底部」状态 */
-  const chatScrollApiRef = useRef<{ scrollToBottom: () => void } | null>(null);
+  /** 消息流滚动操作（返回底部按钮 / 发送后回底用）与「已滚离底部」状态 */
+  const chatScrollApiRef = useRef<{ scrollToBottom: (instant?: boolean) => void } | null>(null);
   const [chatScrolledAway, setChatScrolledAway] = useState(false);
   /** 输入框悬浮胶囊：本会话已修改文件（只取统计，不含 diff；渲染前按 git status 过滤已提交） */
   const [sessionChanges, setSessionChanges] = useState<SessionChangeSummary[]>([]);
@@ -471,14 +527,14 @@ export default function App() {
   }, [settings?.nextPromptSuggestions]);
 
   useEffect(() => {
-    if (!ready || !splashDone || onboardingOpen || starPromptHandledRef.current) return;
+    if (!ready || !bootVisualsReady || onboardingOpen || starPromptHandledRef.current) return;
     if (!shouldShowStarPrompt()) return;
     const timer = window.setTimeout(() => {
       starPromptHandledRef.current = true;
       setStarPromptOpen(true);
     }, 3500);
     return () => window.clearTimeout(timer);
-  }, [ready, splashDone, onboardingOpen]);
+  }, [ready, bootVisualsReady, onboardingOpen]);
 
   const dismissStarPrompt = useCallback(() => {
     starPromptHandledRef.current = true;
@@ -587,6 +643,10 @@ export default function App() {
   const pendingDeltaEvents = useRef<MeowEvent[]>([]);
   const pendingDeltaSession = useRef<string | null>(null);
   const deltaFlushTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** 各主会话正在流式生成的草稿：切走再切回时补上思考/正文，不再从零开始。 */
+  const liveDrafts = useRef<
+    Map<string, { content: string; thinking: string; thinkingMs?: number }>
+  >(new Map());
   /** 每个会话的输入草稿；切走/重启后按会话恢复 */
   const [drafts, setDrafts] = useState<Record<string, { text: string; updatedAt: string }>>({});
   const activeDraftKey = session?.id ?? null;
@@ -778,6 +838,31 @@ export default function App() {
     chatModeRef.current = chatMode;
   }, [chatMode]);
   const [showInspector, setShowInspector] = useState(true);
+  /**
+   * 窄窗口自动收起标记。与 showInspector（用户意图，会落盘）分开：
+   * 任何显式打开都会清掉它，窗口重新跨过阈值时再置位。
+   */
+  const [inspectorAutoCollapsed, setInspectorAutoCollapsed] = useState(
+    () => window.innerWidth < INSPECTOR_AUTO_HIDE_WIDTH,
+  );
+  useEffect(() => {
+    let wasNarrow = window.innerWidth < INSPECTOR_AUTO_HIDE_WIDTH;
+    const onResize = () => {
+      const narrow = window.innerWidth < INSPECTOR_AUTO_HIDE_WIDTH;
+      if (narrow === wasNarrow) return;
+      wasNarrow = narrow;
+      setInspectorAutoCollapsed(narrow);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  /** 实际是否展开：用户意图 && 没被窄窗口自动收起 */
+  const inspectorOpen = showInspector && !inspectorAutoCollapsed;
+  /** 显式打开检查器（页签、面板按钮、快捷键等）：同时清掉窄窗口自动收起标记 */
+  const openInspector = useCallback(() => {
+    setShowInspector(true);
+    setInspectorAutoCollapsed(false);
+  }, []);
   const [collapsedProjects, setCollapsedProjects] = useState<ReadonlySet<string>>(() => new Set());
   const toggleCollapsedProject = useCallback((cwd: string) => {
     setCollapsedProjects((current) => {
@@ -788,7 +873,7 @@ export default function App() {
     });
   }, []);
   /** 右侧检查器实际占位：设置/插件/架构页不渲染它，不应为它预留宽度 */
-  const inspectorOccupied = view === "chat" && showInspector;
+  const inspectorOccupied = view === "chat" && inspectorOpen;
   /** 会话全文检索弹窗（Ctrl+K / 聊天头搜索按钮） */
   const [searchOpen, setSearchOpen] = useState(false);
   /** 检索跳转意图：滚到这条消息并短暂描边；token 每次递增以重播同一命中 */
@@ -798,8 +883,13 @@ export default function App() {
   const [inspectorAnimated, setInspectorAnimated] = useState(false);
   const toggleInspector = useCallback(() => {
     setInspectorAnimated(true);
-    setShowInspector((value) => !value);
-  }, []);
+    if (inspectorOpen) {
+      setShowInspector(false);
+    } else {
+      // 窄窗口下手动打开：清掉自动收起标记，此后小幅拖动不会又被收起
+      openInspector();
+    }
+  }, [inspectorOpen, openInspector]);
 
   // 离开聊天页时把动画开关关掉：侧栏在设置/插件/架构页是整块卸载的，
   // 切回来重新挂载时若还带着 data-animated，会重播一次「收起」动画（看起来就是闪一下）。
@@ -841,7 +931,7 @@ export default function App() {
   const openJobTerminalById = useCallback(
     (termId: string, command: string) => {
       sideTabs.openJobTerminal(termId, command);
-      setShowInspector(true);
+      openInspector();
     },
     [sideTabs],
   );
@@ -1066,7 +1156,7 @@ export default function App() {
   const openSideTab = useCallback(
     (request: SideTabOpen) => {
       sideTabs.open(request);
-      setShowInspector(true);
+      openInspector();
     },
     [sideTabs],
   );
@@ -1094,7 +1184,7 @@ export default function App() {
       }
       if (event.key.toLowerCase() === "p" && !event.altKey && !event.shiftKey) {
         event.preventDefault();
-        setShowInspector(true);
+        openInspector();
         sideTabs.setPaletteOpen(true);
         return;
       }
@@ -1355,21 +1445,17 @@ export default function App() {
    */
   const [themePalette, setThemePalette] = useState<ThemePalette>(readStoredPalette);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSplashDone(true), 1000);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  // 启动画面结束前保持黑底（index.html 的 data-booting），避免露出主题底色
-  useEffect(() => {
-    if (!ready || !splashDone) return;
-    delete document.documentElement.dataset.booting;
-  }, [ready, splashDone]);
-
   // ---- 派生：当前生效的模型（按 providerId 解析，而不是死用 providers[0]）----
   const providers = useMemo(() => settings?.providers ?? [], [settings]);
   /** 当前生效的工作区：优先跟随会话 cwd，没有会话时用设置里的工作区 */
   const activeWorkspace = session?.cwd ?? settings?.workspace;
+  /** 分支胶囊只认当前工作区那次查询的结果：切到别的会话时同帧归零，不等异步刷新 */
+  const gitBranch =
+    !pendingNewChatCwd &&
+    gitBranchState &&
+    gitBranchState.workspace === activeWorkspace
+      ? gitBranchState.branch
+      : null;
   /** 插件槽位拿到的明暗：system 跟系统偏好，其余直接用用户选择 */
   const pluginTheme: "light" | "dark" =
     themePreference === "system"
@@ -1409,41 +1495,88 @@ export default function App() {
       window.removeEventListener("focus", check);
     };
   }, [activeWorkspace]);
-  // worktree 意图只属于当前这次新对话：切会话/换项目/新建后自动失效
+  // 每条对话自己的模型：切会话时读回该会话存的 session_settings（新会话无记录 → 全局默认）
   useEffect(() => {
+    let cancelled = false;
+    if (!session?.id) return;
+    const sessionId = session.id;
+    void api<{
+      providerId?: string | null;
+      model?: string | null;
+      reasoningEffort?: string | null;
+    }>("/session/model")
+      .then((stored) => {
+        if (cancelled || !stored?.providerId) return;
+        setSessionModelState({
+          sessionId,
+          providerId: stored.providerId,
+          model: stored.model ?? null,
+          reasoningEffort: stored.reasoningEffort ?? null,
+        });
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [session?.id, sessionMetaRevision]);
+  // worktree 意图只属于当前这次新对话：切会话/换项目/新建后自动失效；
+  // 用 layout effect 在绘制前清掉，避免新会话首帧还带着上一个会话的开关状态
+  useLayoutEffect(() => {
     setWorktreeIntent(false);
   }, [session?.id]);
   // 分支胶囊：跟着当前会话的 cwd 走（worktree 会话显示 worktree 自己的分支），非 git 仓库不显示
   useEffect(() => {
     let cancelled = false;
     if (!activeWorkspace) {
-      setGitBranch(null);
+      setGitBranchState(null);
       return;
     }
+    const workspace = activeWorkspace;
     void (async () => {
       try {
         const status = await gitStatus();
         if (cancelled) return;
         const name = status.isRepo ? (status.branch ?? "").trim() : "";
         if (!status.isRepo || (!name && !status.detached)) {
-          setGitBranch(null);
+          setGitBranchState({ workspace, branch: null });
           return;
         }
-        setGitBranch({ name, detached: Boolean(status.detached) || !name });
+        setGitBranchState({
+          workspace,
+          branch: { name, detached: Boolean(status.detached) || !name },
+        });
       } catch {
-        if (!cancelled) setGitBranch(null);
+        if (!cancelled) setGitBranchState({ workspace, branch: null });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [activeWorkspace, session?.id, gitRevision]);
+  }, [activeWorkspace, session?.id, gitRevision, sessionMetaRevision]);
   const activeProvider = useMemo(() => {
-    // 停用的模型不在选择器里，也不能继续当激活模型（旧设置可能残留这种状态）
-    const configured = providers.find((item) => item.id === settings?.providerId);
-    if (configured && configured.enabled !== false) return configured;
-    return providers.find((item) => item.enabled !== false) ?? providers[0];
-  }, [providers, settings?.providerId]);
+    // 会话记住的选择优先于全局设置：切回旧对话不能跟着新对话的模型走
+    if (sessionModel?.providerId) {
+      const remembered = providers.find((item) => item.id === sessionModel.providerId);
+      // 这条对话的模型/服务商已被删除或停用：如实显示“未配置”，不要悄悄换成别的模型
+      if (!remembered || remembered.enabled === false) return undefined;
+    }
+    const configured = providers.find(
+      (item) => item.id === (sessionModel?.providerId ?? settings?.providerId),
+    );
+    const base =
+      configured && configured.enabled !== false
+        ? configured
+        : (providers.find((item) => item.enabled !== false) ?? providers[0]);
+    if (!base || !sessionModel?.model) return base;
+    // 会话里可能改过该服务商的模型 id / 思考强度
+    return {
+      ...base,
+      model: sessionModel.model,
+      ...(sessionModel.reasoningEffort != null
+        ? { reasoningEffort: sessionModel.reasoningEffort }
+        : {}),
+    };
+  }, [providers, settings?.providerId, sessionModel]);
   const activeProviderId = activeProvider?.id ?? "";
   /** 子 Agent 页签只属于发起它的父会话；其他父会话的页签保留但隐藏。 */
   const visibleSideTabs = useMemo(
@@ -1485,8 +1618,8 @@ export default function App() {
       announcements: settings?.announcements ?? true,
       showViewTabs: settings?.showViewTabs ?? true,
       navAudioPulse: settings?.navAudioPulse ?? false,
-      floatingIsland: settings?.floatingIsland ?? false,
       nextPromptSuggestions: settings?.nextPromptSuggestions ?? false,
+      botContributor: settings?.botContributor ?? false,
       defaultPermissionMode: settings?.defaultPermissionMode ?? "auto",
       interjectMode: settings?.interjectMode ?? "queue",
       worktreeFetchUpstream: settings?.worktreeFetchUpstream ?? false,
@@ -1514,7 +1647,7 @@ export default function App() {
       settings?.announcements,
       settings?.showViewTabs,
       settings?.navAudioPulse,
-      settings?.floatingIsland,
+      settings?.botContributor,
       settings?.nextPromptSuggestions,
       settings?.defaultPermissionMode,
       settings?.interjectMode,
@@ -1633,6 +1766,21 @@ export default function App() {
       return usageTotalsRef.current;
     },
     [],
+  );
+
+  /** 报错卡动作：继续（断点续跑）/ 重试（重发最后一条用户消息）。 */
+  const turnErrorActions = useCallback(
+    () => [
+      {
+        label: i18n.t("shell:error.continue"),
+        run: () => turnRecoveryRef.current("continue"),
+      },
+      {
+        label: i18n.t("shell:error.retry"),
+        run: () => turnRecoveryRef.current("retry"),
+      },
+    ],
+    [i18n],
   );
 
   const loadCurrentSession = useCallback(async () => {
@@ -1783,20 +1931,50 @@ export default function App() {
         messages.checkpoints,
         messages.turnChanges,
         messages.turnDurations,
+        current.id,
       );
       if (current.lastTurn?.status === "interrupted") {
         history.push({
           kind: "notice",
           key: nextKey("notice"),
           message: i18n.t("shell:notice.interrupted"),
+          action: {
+            label: i18n.t("shell:error.continue"),
+            run: () => turnRecoveryRef.current("continue"),
+          },
         });
       }
       if (current.lastError) {
-        history.push({ kind: "error", key: nextKey("error"), message: current.lastError });
+        history.push({
+          kind: "error",
+          key: nextKey("error"),
+          message: current.lastError,
+          actions: turnErrorActions(),
+        });
       }
       // 切回仍在压缩的会话时补一条运行中分隔线；完成后由事件原地改写
       if (compactingSessionIdsRef.current.has(current.id)) {
         history.push({ kind: "compaction", key: nextKey("compaction"), running: true });
+      }
+      // 切回仍在生成的会话：把期间的流式草稿补回时间线（思考/正文都不丢）
+      const live = liveDrafts.current.get(current.id);
+      if (live && (live.content || live.thinking)) {
+        const runningNow =
+          (current.runningSessionIds ?? []).includes(current.id) ||
+          runningSessionIdsRef.current.has(current.id);
+        if (runningNow) {
+          history.push({
+            kind: "message",
+            key: nextKey("assistant"),
+            role: "assistant",
+            content: live.content,
+            ...(live.thinking ? { thinking: live.thinking } : {}),
+            ...(live.thinkingMs !== undefined ? { thinkingMs: live.thinkingMs } : {}),
+            streaming: true,
+          });
+        } else {
+          liveDrafts.current.delete(current.id);
+        }
       }
       setTimeline(history);
       setReconnectView(null);
@@ -1812,6 +1990,8 @@ export default function App() {
     setCompactingSessions,
     syncPendingAsk,
     mergeSubagentSummaries,
+    turnErrorActions,
+    i18n,
   ]);
 
   /** 拉取当前会话的上下文占用（输入框圆圈与弹层的数据源）。 */
@@ -1832,6 +2012,17 @@ export default function App() {
   const pushError = useCallback((message: string) => {
     setTimeline((items) => [...items, { kind: "error", key: nextKey("error"), message }]);
   }, []);
+
+  /** 回合级报错：带「继续 / 重试」动作，用户可直接从断点续跑。 */
+  const pushTurnError = useCallback(
+    (message: string) => {
+      setTimeline((items) => [
+        ...items,
+        { kind: "error", key: nextKey("error"), message, actions: turnErrorActions() },
+      ]);
+    },
+    [turnErrorActions],
+  );
 
   /** 拖动排序：本地先动，服务端失败再回滚 */
   const reorderQueuedPrompt = useCallback(
@@ -1868,6 +2059,13 @@ export default function App() {
     setToast({ key: Date.now(), text });
   }, []);
   const hideToast = useCallback(() => setToast(null), []);
+  // 系统声音律动：Chromium 的 loopback 被当前播放设备/耳机驱动挡住时给一次明确提示，
+  // 而不是让开关看起来「没反应」；audio-level 在设备切换后会自动重试。
+  useEffect(() => {
+    const onFailed = () => showToast(i18n.t("shell:notice.audioPulseFailed"));
+    window.addEventListener("meow:audio-pulse-failed", onFailed);
+    return () => window.removeEventListener("meow:audio-pulse-failed", onFailed);
+  }, [i18n, showToast]);
 
   /** 设置 → 连接：开一个跑 ssh 的终端页签（密码在终端里交互输入，不落盘）。 */
   const connectSsh = useCallback(
@@ -1884,7 +2082,7 @@ export default function App() {
             command: prepared.command,
           });
           setView("chat");
-          setShowInspector(true);
+          openInspector();
           sideTabs.openJobTerminal(
             id,
             prepared.command,
@@ -2103,7 +2301,7 @@ export default function App() {
           nextKey,
           data.compactions?.length ? data.compactions : (data.compaction ?? null),
         );
-        if (data.status === "interrupted" || data.openTurn) {
+        if (data.status === "interrupted") {
           timeline.push({
             kind: "notice",
             key: nextKey("notice"),
@@ -2181,7 +2379,7 @@ export default function App() {
         callId: run.callId,
         description: run.description,
       });
-      setShowInspector(true);
+      openInspector();
       void hydrateSubagent(agentId);
     },
     [hydrateSubagent, sideTabs],
@@ -2811,6 +3009,30 @@ export default function App() {
         ),
       );
     }
+    // 流式草稿按会话累计（包括当前正在看的会话）：切到别的对话期间事件会被下面的
+    // 分流丢掉，但草稿必须留下来，切回来时补进时间线。
+    if (!event.side && event.sessionId) {
+      const sid = event.sessionId;
+      if (event.type === "thinking_delta" || event.type === "assistant_delta") {
+        const draft = liveDrafts.current.get(sid) ?? { content: "", thinking: "" };
+        if (event.type === "thinking_delta") {
+          draft.thinking += event.delta ?? "";
+        } else {
+          draft.content += event.delta ?? "";
+          if (event.thinkingMs !== undefined) draft.thinkingMs = event.thinkingMs;
+        }
+        liveDrafts.current.set(sid, draft);
+      } else if (
+        event.type === "message_start" ||
+        event.type === "message_complete" ||
+        event.type === "tool_started" ||
+        event.type === "turn_complete" ||
+        event.type === "error"
+      ) {
+        // 这些节点之后内容已经落盘或进入下一轮，草稿不再代表“正在生成”
+        liveDrafts.current.delete(sid);
+      }
+    }
     // 关键分流：主/侧边会话共用一条 SSE——这里只处理主会话事件，
     // 侧边聊天页签自行订阅并按自己的 sessionId 过滤，避免流式增量互相污染。
     if (
@@ -2860,7 +3082,8 @@ export default function App() {
       } else if (phase === "started" || phase === "recovered") {
         setReconnectView({
           phase,
-          attempt: event.attempt ?? 1,
+          // 后端编号是「总尝试次数」（首发失败后从 2 开始），界面不显示超过上限的 6/5
+          attempt: Math.min(event.attempt ?? 1, event.maxAttempts ?? 5),
           maxAttempts: event.maxAttempts ?? 5,
         });
         if (reconnectClearTimer.current) clearTimeout(reconnectClearTimer.current);
@@ -2883,7 +3106,7 @@ export default function App() {
         setPlanWriting({ callId: event.callId ?? "", path: docPath });
         setPlanTabPath(docPath);
         sideTabsRef.current.open({ kind: "plan" });
-        setShowInspector(true);
+        openInspector();
       }
     }
     if (event.type === "tool_finished") {
@@ -2915,7 +3138,7 @@ export default function App() {
         }));
         setPlanWriting(null);
         sideTabsRef.current.open({ kind: "plan" });
-        setShowInspector(true);
+        openInspector();
       }
       return;
     }
@@ -3057,12 +3280,21 @@ export default function App() {
                 const mimeType = image.mimeType || "image/png";
                 return { mimeType, dataUrl: `data:${mimeType};base64,${image.data}` };
               });
+            // 视频只带路径：流地址每次现算（server 重启会换 token）
+            const videos = (event.videos ?? [])
+              .filter((video) => video && typeof video.path === "string" && video.path)
+              .map((video) => ({
+                ...video,
+                sessionId: event.sessionId,
+                src: window.meow.videoUrl?.(video.path, event.sessionId) ?? undefined,
+              }));
             next[index] = {
               ...item,
               output: event.output ?? "",
               truncated: event.truncated,
               ...(event.spilled ? { spilled: event.spilled } : {}),
               ...(images.length ? { images } : {}),
+              ...(videos.length ? { videos } : {}),
             };
           }
           break;
@@ -3084,10 +3316,20 @@ export default function App() {
         case "turn_complete": {
           // 兜底：中止 / 报错 / 协议异常时也要让所有流式条目收尾
           finalizeStreamingAssistants(next);
+          // 强制插话时，下一回合的用户消息先于本回合 turn_complete 乐观入列：
+          // 本轮收尾项（操作行 / 截图视频画廊）要落在它之前，否则按 user 消息分组时
+          // 会被算进下一回合，渲染到新回合末尾（复制行提前出现、画廊收集不到）
+          const turnEnd = turnTailEnd(next);
+          // 本回合工具产出的截图 / 视频：整组收到正文末尾，
+          // 工具组回合结束后默认折叠，留在组里用户就看不到了。
+          const turnImages = collectTurnImages(next, turnEnd);
+          const turnVideos = collectTurnVideos(next, turnEnd);
           // 本轮运行耗时定格：优先服务端 durationMs，旧服务端用墙钟兜底；按 turnId upsert 避免重连重复
           const wallStart = turnWallStartAtRef.current;
           const durationMs =
             event.durationMs ?? (wallStart != null ? Date.now() - wallStart : null);
+          // 画廊排在操作行之后；操作行没落时（旧服务端无耗时）直接放边界处
+          let tailAt = turnEnd;
           if (durationMs != null && durationMs >= 0) {
             // turn_complete 的 status 是 TurnStatus；MeowEvent.status 与子 Agent 共用宽类型，
             // 后端可能发 "error"，子 Agent 侧叫 "failed"，统一归一为 "error" 供样式使用
@@ -3113,20 +3355,23 @@ export default function App() {
               endedAt: event.endedAt ?? new Date().toISOString(),
               ...(event.turnUsage ? { usage: event.turnUsage } : {}),
             };
-            if (existing >= 0) next[existing] = info;
-            else next.push(info);
+            if (existing >= 0) {
+              next[existing] = info;
+              tailAt = existing + 1;
+            } else {
+              next.splice(turnEnd, 0, info);
+              tailAt = turnEnd + 1;
+            }
           }
-          // 本回合工具产出的截图（浏览器截图等）：整组收到正文末尾，
-          // 工具组回合结束后默认折叠，留在组里用户就看不到了。
-          const turnImages = collectTurnImages(next);
-          if (turnImages.length) {
+          if (turnImages.length || turnVideos.length) {
             const key = event.turnId ? `turn-shots-${event.turnId}` : nextKey("turn-shots");
             if (!next.some((item) => item.kind === "turn-shots" && item.key === key)) {
-              next.push({
+              next.splice(tailAt, 0, {
                 kind: "turn-shots",
                 key,
                 ...(event.turnId ? { turnId: event.turnId } : {}),
                 images: turnImages,
+                ...(turnVideos.length ? { videos: turnVideos } : {}),
               });
             }
           }
@@ -3334,7 +3579,7 @@ export default function App() {
       setToolProgress(null);
     }
     if (event.type === "error") {
-      pushError(event.message ?? "Agent error");
+      pushTurnError(event.message ?? "Agent error");
     }
     if (event.type === "session_title" && event.title) {
       setSessionTitle(event.title);
@@ -3393,7 +3638,7 @@ export default function App() {
       if (!event.sessionId || event.sessionId === sessionIdRef.current) {
         scheduleSessionChangesRefresh();
       }
-      if (sideTabsRef.current.openIfAbsent("review")) setShowInspector(true);
+      if (sideTabsRef.current.openIfAbsent("review")) openInspector();
     }
     if (
       event.type === "turn_complete" &&
@@ -3405,21 +3650,24 @@ export default function App() {
       const files = event.files ?? [];
       if (files.length) {
         const key = `turn-changes-${event.turnId ?? Date.now()}`;
-        setTimeline((items) =>
-          items.some((item) => item.kind === "turn-changes" && item.key === key)
-            ? items
-            : [
-                ...items,
-                {
-                  kind: "turn-changes" as const,
-                  key,
-                  ...(event.turnId ? { turnId: event.turnId } : {}),
-                  ...(event.checkpointId ? { checkpointId: event.checkpointId } : {}),
-                  ...(event.canRewind !== undefined ? { canRewind: event.canRewind } : {}),
-                  files,
-                },
-              ],
-        );
+        setTimeline((items) => {
+          if (items.some((item) => item.kind === "turn-changes" && item.key === key)) {
+            return items;
+          }
+          const at = turnTailEnd(items);
+          return [
+            ...items.slice(0, at),
+            {
+              kind: "turn-changes" as const,
+              key,
+              ...(event.turnId ? { turnId: event.turnId } : {}),
+              ...(event.checkpointId ? { checkpointId: event.checkpointId } : {}),
+              ...(event.canRewind !== undefined ? { canRewind: event.canRewind } : {}),
+              files,
+            },
+            ...items.slice(at),
+          ];
+        });
       }
     }
     if (event.type === "plan_updated") {
@@ -3435,6 +3683,7 @@ export default function App() {
     scheduleSessionChangesRefresh,
     refreshContextUsage,
     pushError,
+    pushTurnError,
     reloadSessions,
     updateUsageSample,
     completeQueuedPrompt,
@@ -3558,15 +3807,6 @@ export default function App() {
 
     void boot();
     const unsubscribe = window.meow.onEvent(handleEvent);
-    // 悬浮岛发出的 prompt：服务端事件不携带用户消息文本，当前会话命中时在这里补气泡。
-    // 排队场景（回合进行中）气泡会先于执行出现——悬浮岛侧已有同款展示，可接受。
-    const unsubscribeIslandPrompt = window.meow.onIslandPromptSent(({ sessionId, text }) => {
-      if (disposed || !sessionId || sessionId !== mainSessionIdRef.current || !text) return;
-      setTimeline((items) => [
-        ...items,
-        { kind: "message", key: nextKey("user"), role: "user", content: text },
-      ]);
-    });
     // 通知里回复发送失败：把原文还原进输入框，别让用户白打一遍
     const unsubscribeReplyFailed = window.meow.onNotificationReplyFailed(
       ({ sessionId, text, error }) => {
@@ -3597,7 +3837,6 @@ export default function App() {
       pendingDeltaEvents.current = [];
       pendingDeltaSession.current = null;
       unsubscribe();
-      unsubscribeIslandPrompt();
       unsubscribeReplyFailed();
       unsubscribeSettings();
       unsubscribeClose();
@@ -3615,12 +3854,17 @@ export default function App() {
     overrideText?: string,
     recoveredId?: string,
     images?: ComposerImage[],
+    options?: { bare?: boolean },
   ) => {
+    // bare：报错卡「继续 / 重试」这类系统续跑，不携带输入框里的 chip/图片，也不清空草稿
+    const bare = options?.bare === true;
+    const activeChips = bare ? [] : chips;
+    const activeImages = bare ? undefined : images;
     // 附件 chip：绝对路径（不限工作区），作为首部【附件】行交给运行时注入文件内容
     // 新问题不再沿用上一轮的计划：否则旧计划会一直挂在输入框上方，
     // 看起来像「当前的 todo」；新的计划文档到达时会由 plan_documented 重新设置。
-    setPlanDocPath(null);
-    const fileAttachmentLines = chips
+    if (!bare) setPlanDocPath(null);
+    const fileAttachmentLines = activeChips
       .filter((chip) => chip.kind === "file")
       .map((chip) => {
         // 尾斜杠只作为协议里的「文件夹」标记，界面展示不带它
@@ -3629,7 +3873,7 @@ export default function App() {
         return `【附件】${name} · ${chip.path}`; // i18n-allow 消息首部协议标记，与 src/agent 解析约定一致
       });
     // 拖入/选择的图片带原始路径：同样给模型一行路径引用；剪贴板图片没有来源路径
-    const imageAttachmentLines = (images ?? [])
+    const imageAttachmentLines = (activeImages ?? [])
       .filter((image) => image.path?.trim())
       .map((image) => {
         const path = image.path!.trim();
@@ -3639,14 +3883,14 @@ export default function App() {
     const attachmentLines = [...new Set([...fileAttachmentLines, ...imageAttachmentLines])];
     // 技能/插件引用 chip：首部叠加多行标记；插件命令独占，展开后是一整段指令
     const rawInput = overrideText ?? input;
-    const commandChip = chips.find((chip) => chip.kind === "command");
+    const commandChip = activeChips.find((chip) => chip.kind === "command");
     // 手输 `/命令` 时 Composer 已构造好命令标记，不能再把技能引用前缀叠到它前面
     const inputIsCommandMarker = rawInput.trimStart().startsWith("【插件命令】"); // i18n-allow 消息首部协议标记，与 src/agent 解析约定一致
     const referenceLines = inputIsCommandMarker
       ? []
       : [
           ...attachmentLines,
-          ...chips
+          ...activeChips
             .filter((chip) => chip.kind === "skill" || chip.kind === "plugin")
             .map((chip) =>
               chip.kind === "skill"
@@ -3682,10 +3926,10 @@ export default function App() {
           ? withAttachments(rawInput)
           : referencePrefix + rawInput
     ).trim();
-    if (!text && !images?.length) return;
+    if (!text && !activeImages?.length) return;
     if (compacting || sessionSwitching || worktreeBusy) return;
     // 编辑排队消息：原位替换，不产生新回合/新队列项；目标已不在队列就按普通新消息发送
-    const editing = queuedEditRef.current;
+    const editing = bare ? null : queuedEditRef.current;
     if (editing && editing.sessionId === activeDraftKey) {
       if (queuedPromptsRef.current.some((item) => item.id === editing.id)) {
         try {
@@ -3767,8 +4011,8 @@ export default function App() {
         ?.getBoundingClientRect();
       if (from) pendingComposerDrop.current = from;
     }
-    if (overrideText === undefined) setInput("");
-    if (chips.length) setChips([]);
+    if (!bare && overrideText === undefined) setInput("");
+    if (!bare && chips.length) setChips([]);
     let queueId: string | undefined;
     let userKey: string | undefined;
     if (queued && !interrupt) {
@@ -3778,7 +4022,7 @@ export default function App() {
       const key = nextKey("user");
       userKey = key;
       // 缩略图只在前端时间线里用，发给后端的是纯 base64
-      const timelineImages = images?.map(({ mimeType, dataUrl, name }) => ({
+      const timelineImages = activeImages?.map(({ mimeType, dataUrl, name }) => ({
         mimeType,
         dataUrl,
         ...(name ? { name } : {}),
@@ -3790,9 +4034,13 @@ export default function App() {
           key,
           role: "user",
           content: text,
+          ...(interrupt ? { interjected: true as const } : {}),
           ...(timelineImages?.length ? { images: timelineImages } : {}),
         },
       ]);
+      // 发送即回到最新：即使此前滚上去看过历史，也要立刻看到自己的消息。
+      // 此刻新气泡还没提交，这里先把吸底状态置真，提交后的布局效应会按新高度直接落到真实底部。
+      chatScrollApiRef.current?.scrollToBottom(true);
     }
     // 乐观入列：发送即出现在左侧列表，不等 message_start / 标题生成
     if (targetSessionId) {
@@ -3826,8 +4074,8 @@ export default function App() {
           message: text,
           ...(queueId ? { queueId } : {}),
           ...(interrupt ? { interrupt: true } : {}),
-          ...(images?.length
-            ? { images: images.map(({ mimeType, data }) => ({ mimeType, data })) }
+          ...(activeImages?.length
+            ? { images: activeImages.map(({ mimeType, data }) => ({ mimeType, data })) }
             : {}),
         }),
       });
@@ -3851,7 +4099,7 @@ export default function App() {
     } catch (err) {
       if (queueId) dropQueuedPrompt(queueId);
       // 请求没被受理：撤掉乐观消息/队列项，输入还给用户
-      setInput((current) => (current ? current : text));
+      if (!bare) setInput((current) => (current ? current : text));
       if (!queued) {
         setTimeline((items) => items.filter((item) => item.key !== userKey));
         if (targetSessionId) removeRunningSession(targetSessionId);
@@ -3887,6 +4135,20 @@ export default function App() {
     activeDraftKey,
     updateQueuedEdit,
   ]);
+
+  /** 报错卡动作：继续 = 从断点接着跑；重试 = 重新回答最后一条用户消息。 */
+  const runTurnRecovery = useCallback(
+    (mode: "continue" | "retry") => {
+      const text = i18n.t(
+        mode === "retry" ? "shell:error.retryPrompt" : "shell:error.continuePrompt",
+      );
+      void sendPrompt(text, undefined, undefined, { bare: true });
+    },
+    [i18n, sendPrompt],
+  );
+  useEffect(() => {
+    turnRecoveryRef.current = runTurnRecovery;
+  }, [runTurnRecovery]);
 
   /** 发送上次未交付的排队消息：走正常 prompt，并把它从恢复列表移除。 */
   const sendRecoveredPrompt = useCallback(
@@ -3997,6 +4259,12 @@ export default function App() {
     if (nextNavAudioPulse !== undefined) {
       setSettings((prev) => (prev ? { ...prev, navAudioPulse: nextNavAudioPulse } : prev));
     }
+    // 机器人贡献者：开关立刻反映，落盘后再热切换 server
+    const nextBotContributor = prefs.botContributor;
+    const previousBotContributor = settings?.botContributor ?? false;
+    if (nextBotContributor !== undefined) {
+      setSettings((prev) => (prev ? { ...prev, botContributor: nextBotContributor } : prev));
+    }
     // 网页搜索/抓取：下拉/开关立即反映，落盘失败再回滚
     const nextWebSearchProvider = prefs.webSearchProvider;
     const previousWebSearchProvider = settings?.webSearchProvider ?? "auto";
@@ -4044,12 +4312,14 @@ export default function App() {
                 typeof saved?.notifications === "boolean"
                   ? saved.notifications
                   : prev.notifications,
-              floatingIsland:
-                typeof saved?.floatingIsland === "boolean" ? saved.floatingIsland : prev.floatingIsland,
               nextPromptSuggestions:
                 typeof saved?.nextPromptSuggestions === "boolean"
                   ? saved.nextPromptSuggestions
                   : prev.nextPromptSuggestions,
+              botContributor:
+                typeof saved?.botContributor === "boolean"
+                  ? saved.botContributor
+                  : prev.botContributor,
               defaultPermissionMode:
                 saved?.defaultPermissionMode ?? prev.defaultPermissionMode,
               interjectMode: saved?.interjectMode ?? prev.interjectMode,
@@ -4153,6 +4423,16 @@ export default function App() {
           );
         }
       }
+      // 机器人贡献者：运行中热切换；失败不回滚偏好（下次启动仍会生效）
+      if (nextBotContributor !== undefined) {
+        try {
+          await setBotContributor(nextBotContributor);
+        } catch (err) {
+          pushError(
+            `机器人贡献者已保存，重启 MeowCode 后生效：${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      }
       return true;
     } catch (err) {
       if (nextSpeechStyle !== undefined) {
@@ -4169,6 +4449,9 @@ export default function App() {
       }
       if (nextNavAudioPulse !== undefined) {
         setSettings((prev) => (prev ? { ...prev, navAudioPulse: previousNavAudioPulse } : prev));
+      }
+      if (nextBotContributor !== undefined) {
+        setSettings((prev) => (prev ? { ...prev, botContributor: previousBotContributor } : prev));
       }
       if (nextWebSearchProvider !== undefined) {
         setSettings((prev) =>
@@ -4196,6 +4479,7 @@ export default function App() {
     settings?.announcements,
     settings?.showViewTabs,
     settings?.palette,
+    settings?.botContributor,
     settings?.webSearchProvider,
     settings?.webFetchProvider,
     settings?.webSearchSendOriginalQuestion,
@@ -4286,6 +4570,26 @@ export default function App() {
   /** 滑杆连发时用的是最新值，不依赖闭包里的 settings */
   const wallpaperRef = useRef<WallpaperSettings | null>(null);
   wallpaperRef.current = wallpaper;
+
+  // 首屏预加载：字体 + 当前壁纸；窗口在渲染层发出 boot-ready 前保持隐藏。
+  useEffect(() => {
+    if (!ready) return;
+    let cancelled = false;
+    void preloadBootVisuals(wallpaper).finally(() => {
+      if (!cancelled) setBootVisualsReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, wallpaper]);
+
+  // 启动画面结束前保持黑底（index.html 的 data-booting），避免露出主题底色。
+  // splash 会一直留到主界面与壁纸都预加载完，切换后第一帧就是完整背景。
+  // 必须在首帧绘制前摘掉黑底：useEffect 晚一帧，主界面会先黑一下再出壁纸。
+  useLayoutEffect(() => {
+    if (!ready || !bootVisualsReady) return;
+    delete document.documentElement.dataset.booting;
+  }, [ready, bootVisualsReady]);
   const wallpaperSaveTimer = useRef<number | null>(null);
   const cancelWallpaperSave = () => {
     if (wallpaperSaveTimer.current === null) return;
@@ -4417,6 +4721,7 @@ export default function App() {
   const createSession = useCallback(
     async (cwd?: string) => {
       setSessionSwitching(true);
+      const previousPermissionMode = permissionMode;
       try {
         const target = cwd ?? settings?.workspace;
         if (!target) {
@@ -4426,6 +4731,15 @@ export default function App() {
         clearQueuedPrompts();
         setRecoveredPrompts([]);
         setLastTurn(null);
+        // 新会话 id 要等 loadCurrentSession 才到：输入框先按目标工作区显示，
+        // 并清掉上一个会话的分支 / worktree 意图 / 模型，避免首帧闪出旧会话的信息
+        setPendingNewChatCwd(target);
+        setGitBranchState(null);
+        setWorktreeIntent(false);
+        setSessionModelState(null);
+        // 新会话的权限模式 = 默认档位（/session/new 下发的 approvalMode）：
+        // 同帧切过去，别让空态输入框先闪一下上一个会话的「工作区内自动/完全访问」
+        setPermissionMode(defaultPermissionMode);
         const created = await api<{ id?: string }>("/session/new", {
           method: "POST",
           body: JSON.stringify({ cwd: target, approvalMode: defaultPermissionMode }),
@@ -4451,9 +4765,13 @@ export default function App() {
         void refreshContextUsage();
         await reloadSessions();
       } catch (err) {
+        // 新建失败仍留在原会话：把点击时清掉的分支 / 模型 / 权限模式恢复回来
+        setSessionMetaRevision((value) => value + 1);
+        setPermissionMode(previousPermissionMode);
         pushError(err instanceof Error ? err.message : String(err));
       } finally {
         setSessionSwitching(false);
+        setPendingNewChatCwd(null);
       }
     },
     [
@@ -4466,6 +4784,7 @@ export default function App() {
       reloadSessions,
       pushError,
       clearQueuedPrompts,
+      permissionMode,
     ],
   );
 
@@ -5197,13 +5516,20 @@ export default function App() {
             method: "PUT",
             body: JSON.stringify({ provider: activeId }),
           });
+          const target = nextProviders.find((item) => item.id === activeId);
+          setSessionModelState({
+            sessionId: session?.id ?? "",
+            providerId: activeId,
+            model: target?.model ?? null,
+            reasoningEffort: target?.reasoningEffort ?? null,
+          });
         }
       } catch (err) {
         if (providersEpochRef.current === epoch) setSettings(previous);
         pushError(err instanceof Error ? err.message : String(err));
       }
     },
-    [settings, pushError],
+    [settings, pushError, session?.id],
   );
 
   /** 引导完成：先落盘完成标记；没有工作区时落到设置 → 通用，避免停在不可用的输入框 */  const finishOnboarding = useCallback(async () => {
@@ -5501,6 +5827,13 @@ export default function App() {
       if (!settings || !providers.some((item) => item.id === providerId)) return;
       const nextSettings: Settings = { ...settings, providerId };
       setSettings(nextSettings);
+      const target = providers.find((item) => item.id === providerId);
+      setSessionModelState({
+        sessionId: session?.id ?? "",
+        providerId,
+        model: target?.model ?? null,
+        reasoningEffort: target?.reasoningEffort ?? null,
+      });
       // 换模型只是换请求目标，不清会话统计（把缓存写入/输出抹掉是 bug）；
       // 只重置本轮测速起点，避免把旧模型的速度算到新模型头上。
       roundFirstTokenAtRef.current = null;
@@ -5522,7 +5855,7 @@ export default function App() {
         pushError(err instanceof Error ? err.message : String(err));
       }
     },
-    [settings, providers, pushError],
+    [settings, providers, pushError, session?.id],
   );
 
   /** 调节某个模型的思考强度（Composer 里调的是当前模型）。 */
@@ -5552,11 +5885,17 @@ export default function App() {
               }
             : prev,
         );
+        setSessionModelState({
+          sessionId: session?.id ?? "",
+          providerId: target.id,
+          model: target.model,
+          reasoningEffort: value || null,
+        });
       } catch (err) {
         pushError(err instanceof Error ? err.message : String(err));
       }
     },
-    [providers, pushError],
+    [providers, pushError, session?.id],
   );
 
   const canUse = useMemo(
@@ -5660,7 +5999,7 @@ export default function App() {
     return { ...info, ...(fallbackPath ? { fallbackPath } : {}) };
   }, [streaming, toolProgress, chatMode, planTabPath, lastTouchedFile]);
 
-  if (!ready || !splashDone) {
+  if (!ready || !bootVisualsReady) {
     return (
       <ThemeProvider
         preference={themePreference}
@@ -5727,7 +6066,7 @@ export default function App() {
           },
           openFile: (path) => {
             sideTabs.openFile(path);
-            setShowInspector(true);
+            openInspector();
           },
           openPluginTab: ({ pluginId, tabId, title, icon }) => {
             sideTabs.open({
@@ -5739,7 +6078,7 @@ export default function App() {
             });
             // 检查器只在 chat 视图挂载；从插件页/设置页打开页签时切回对话
             setView("chat");
-            setShowInspector(true);
+            openInspector();
           },
           toast: showToast,
           openExternal: async (url) => {
@@ -5803,6 +6142,8 @@ export default function App() {
                     percent: silentUpdate.status === "downloading" ? silentUpdate.percent : 0,
                   }
             }
+            updateVersion={updateRelease?.version ?? ""}
+            updateNotes={updateRelease?.notes ?? ""}
             onUpdateClick={
               silentUpdate.status === "done"
                 ? () => void restartUpdate()
@@ -5883,7 +6224,7 @@ export default function App() {
           /* 右侧面板：宽度可拖拽（280–720）；容器常驻挂载做展开/收起滑动动画，设置视图下整个不渲染 */
           view === "chat" ? (
             <>
-              {showInspector ? (
+              {inspectorOpen ? (
                 <div
                   className="mc-inspresize"
                   role="separator"
@@ -5897,7 +6238,7 @@ export default function App() {
               <div
                 ref={inspWrapRef}
                 className="mc-inspwrap"
-                data-collapsed={!showInspector}
+                data-collapsed={!inspectorOpen}
                 data-animated={inspectorAnimated}
                 style={{ "--inspector-w": `${inspectorWidthLive.current}px` } as CSSProperties}
               >
@@ -5909,7 +6250,7 @@ export default function App() {
                   onClose={sideTabs.close}
                   onOpen={openSideTab}
                   onOpenPalette={() => {
-                    setShowInspector(true);
+                    openInspector();
                     sideTabs.setPaletteOpen(true);
                   }}
                   onOpenSearch={() => setSearchOpen(true)}
@@ -5949,7 +6290,7 @@ export default function App() {
             title={sessionTitle}
             workspace={headerWorkspace}
             workspaceTitle={headerWorkspaceTitle}
-            inspectorOpen={showInspector}
+            inspectorOpen={inspectorOpen}
             onToggleInspector={toggleInspector}
             onOpenSearch={() => setSearchOpen(true)}
             {...(session?.id ? { sessionId: session.id } : {})}
@@ -6038,14 +6379,14 @@ export default function App() {
               onOpenSubagent={openSubagentById}
               onOpenFile={(path) => {
                 sideTabs.openFile(path);
-                setShowInspector(true);
+                openInspector();
               }}
               onRestoreCheckpoint={(checkpointId) => void restoreCheckpoint(checkpointId)}
               onRewindCheckpoint={(checkpointId, mode) => void rewindCheckpoint(checkpointId, mode)}
               onEditUserMessage={(checkpointId, content) => void editUserMessage(checkpointId, content)}
               onOpenReview={() => {
                 sideTabs.open({ kind: "review" });
-                setShowInspector(true);
+                openInspector();
               }}
               onBranchSession={() => {
                 const path = session?.filePath;
@@ -6055,7 +6396,7 @@ export default function App() {
                 setPlanTabPath(path);
                 setPlanDocVersion((current) => current + 1);
                 sideTabs.open({ kind: "plan" });
-                setShowInspector(true);
+                openInspector();
               }}
               planRevision={planDocRevision}
               focus={messageFocus}
@@ -6119,8 +6460,8 @@ export default function App() {
               onSendRecovered={sendRecoveredPrompt}
               onDiscardRecovered={(id) => void discardRecoveredPrompt(id)}
               canUse={canUse}
-              workspace={session?.cwd ?? settings?.workspace}
-              projectCwd={projectCwd}
+              workspace={pendingNewChatCwd ?? session?.cwd ?? settings?.workspace}
+              projectCwd={pendingNewChatCwd ?? projectCwd}
               gitBranch={gitBranch}
               onOpenGit={() => setView("git")}
               worktreeEnabled={worktreeIntent || Boolean(session?.worktree)}
@@ -6311,6 +6652,7 @@ export default function App() {
         {view === "plugins" ? (
           <MarketplaceBody
             tab={marketTab}
+            workspace={projectCwd}
             onUseSkill={(entry, iconUrl) => {
               // 输入框内追加技能引用 chip（可同时引用多个），跳回对话补任务
               addChip({ kind: "skill", id: entry.id, name: entry.name, iconUrl });
@@ -6377,7 +6719,7 @@ export default function App() {
         onClose={() => sideTabs.setPaletteOpen(false)}
         onPick={(path) => {
           sideTabs.openFile(path);
-          setShowInspector(true);
+          openInspector();
         }}
       />
 

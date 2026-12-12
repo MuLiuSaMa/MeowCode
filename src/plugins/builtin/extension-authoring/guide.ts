@@ -3,7 +3,7 @@
  * 内容只描述 create_plugin 能产出的形态，不暴露宿主内部实现。
  * UI 槽位表从 src/plugins/ui-slots.ts 生成，和渲染层共用同一份目录。
  */
-import { PLUGIN_UI_SLOTS } from "../../ui-slots.js";
+import { PLUGIN_UI_SLOTS } from "../../../plugin-host/support/ui-slots.js";
 
 const BACKEND = `## 后端插件（code）
 

@@ -23,6 +23,7 @@ pub mod control;
 pub mod diagnostics_writer;
 pub mod events;
 pub mod hooks;
+pub mod jobs_remote;
 pub mod mcp_tools;
 pub mod node_peer;
 pub mod pdf_engine;
@@ -505,7 +506,7 @@ mod tests {
             token: "secret".to_owned(),
             port: 0,
             sessions_dir: std::env::temp_dir().join("meow-server-lib-tests-do-not-exist"),
-            version: "1.6.0".to_owned(),
+            version: "1.7.0".to_owned(),
             workspace: std::env::temp_dir().join("meow-server-lib-tests-workspace"),
             home_dir: std::env::temp_dir().join("meow-server-lib-tests-home"),
         })
@@ -556,7 +557,7 @@ mod tests {
         assert_eq!(status, StatusCode::OK);
         assert_eq!(
             json,
-            serde_json::json!({ "healthy": true, "version": "1.6.0" })
+            serde_json::json!({ "healthy": true, "version": "1.7.0" })
         );
         assert_eq!(
             headers[header::CONTENT_TYPE],

@@ -223,6 +223,9 @@
 | 子 Agent 续聊 | `POST /session/subagents/{id}/prompt` 投递父会话 actor，`task mode=resume` 真实续聊 | `cargo test -p meow-server --test subagents` 契约不变通过 |
 | magpie 覆盖层 | `provider_registry` 合并 `MEOWCODE_MAGPIE_FILE`，激活项不再静默回落 | `cargo test -p meow-server --test provider_magpie` |
 | 会话列表缓存 | `Arc` 快照 + 目录指纹快路径，去掉并发串行化；实测 4.3k QPS / p50 4ms（Node 2–2.9k / 9ms） | `meow-store` 单测 + 基准 |
+| 每条对话记住模型 | 新增 `GET /session/model`；只切服务商也落盘；回合按会话设置解析 provider/model/effort；切会话 UI 恢复 | `session_settings` 15 条 |
+| ask_user 选项丢失 | Anthropic `content_block_start.input` 保留；兜底保留 options/descriptions | `ask_user_e2e` + 回放用例 |
+| 停止中断流 | `CancelToken` 接到三处回合装配；中止立即断流并以 `aborted` 收尾（不再报 error） | `tests/session_abort.rs` |
 | 首字 / 速度口径 | 首个增量计时 + decode 段分母，对齐 `agent-loop.ts` | `task_turn_contract` / `turn_contract` 通过 |
 | Anthropic / Responses 流式 | 帧采集器补 `content_block_delta` / `response.*.delta` 映射（正文、思考、工具参数）；`TurnHost::live_events()` 每帧即时发布（此前攒到流结束统一 emit，任何协议都不流式） | `tests/prompt_anthropic.rs`（首个增量比结束早 ≥60ms） |
 | `/session/model` 切模型 | `setModel` / `setActiveProvider` 都同步切运行时激活项（此前只切 provider 时仍用旧模型） | `tests/session_model_switch.rs` |
@@ -236,7 +239,7 @@
 `meow-events` 的 `wire_shapes.rs` 与 §1.2.1 用真实回合契约改写的线上形状——三处都各自带契约且测试全绿，
 但**是否重复需要人工判定**，重复的应择一保留。
 
-**删源进度（2026-12-12）**：批次 0 已提交（meowcode-rs/fixtures/scripts/侧车/CI）；批次 1（4 个死代码文件）已删；批次 2（import / marketplace community·thirdparty / rewind 四模块 3,488 行 + server.ts 分支）代码已删，默认档已切 strict；批次 3 已落：动态工具注册表抽到 `plugins/dynamic-tools`，strict fork 薄宿主 `dist/plugin-host/main.js`。**批次 4/5 同步完成**：`runtime.ts`、`agent-loop.ts`、provider 栈、`tools.ts`、B2 agent 树、`server.ts` 全部删除；Node 只剩薄插件宿主 + 桌面端。全量 vitest 891/891、桌面 typecheck 通过、宿主探针端点全通。剩真机 strict 冒烟、打包冒烟与 release-smoke 重写。
+**删源进度（2026-12-12）**：批次 0 已提交（meowcode-rs/fixtures/scripts/侧车/CI）；批次 1（4 个死代码文件）已删；批次 2（import / marketplace community·thirdparty / rewind 四模块 3,488 行 + server.ts 分支）代码已删，默认档已切 strict；批次 3 已落：动态工具注册表抽到 `plugins/dynamic-tools`，strict fork 薄宿主 `dist/plugin-host/main.js`。**批次 4/5 同步完成**：`runtime.ts`、`agent-loop.ts`、provider 栈、`tools.ts`、B2 agent 树、`server.ts` 全部删除；Node 只剩薄插件宿主 + 桌面端。全量 vitest 891/891、桌面 typecheck 通过、宿主探针端点全通。**批次 6 共享件已搬迁**：stage/reasoning 进 `desktop/src/lib`，ui-slots 进 `src/plugin-host/support`（宿主与渲染层共用），`src/agent` 目录已删除，`src/` 只剩 `plugin-host` / `plugins` / `server`。剩真机 strict 冒烟与打包冒烟。
 
 > **2026-12-12 收口闸门已全部通过**：全量 `cargo test --workspace` 0 失败、`cargo clippy --workspace --all-targets -- -D warnings`
 > 干净、`cargo fmt --all --check` 干净、`pnpm test` 全绿。之后动 Node 源码前仍建议再跑一遍全量。

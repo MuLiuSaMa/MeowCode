@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BUILTIN_TOOL_CONTRACTS } from "../../../../src/agent/tool-contract";
+import { BUILTIN_TOOL_CONTRACTS } from "../../../../src/plugin-host/support/tool-contract";
 import { GenericActionView } from "./GenericView";
 import { TOOL_VIEWS, hasToolBody, resolveToolView } from "./registry";
 import type { TimelineTool } from "../../api";

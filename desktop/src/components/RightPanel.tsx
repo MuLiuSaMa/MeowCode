@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -48,6 +49,11 @@ import { SubagentsTab } from "./panel/SubagentsTab";
 import { TerminalTab } from "./panel/TerminalTab";
 import { WorkspaceTab } from "./panel/WorkspaceTab";
 import "./RightPanel.css";
+
+/** 页签 id 可能含 `:`（如 plugin:xxx），转成合法的 DOM id */
+const domSafe = (id: string) => id.replace(/[^A-Za-z0-9_-]/g, "_");
+const tabDomId = (id: string) => `mc-rtp-tab-${domSafe(id)}`;
+const panelDomId = (id: string) => `mc-rtp-panel-${domSafe(id)}`;
 
 /** 页签图标 */
 function tabIcon(tab: SideTab): ReactNode {
@@ -239,6 +245,30 @@ export function RightPanel({
     event.stopPropagation();
   };
 
+  /**
+   * 页签栏的方向键：左右在页签间移动焦点，Home / End 跳首尾。
+   * 只移焦点不切换（手动激活）—— 页签内容有浏览器/终端这类重资源，
+   * 箭头扫过就加载会很难受；Enter / Space 由按钮自己处理。
+   */
+  const handleTabsKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    const buttons = Array.from(
+      tabsRef.current?.querySelectorAll<HTMLButtonElement>(".mc-rtp__tabmain") ?? [],
+    );
+    if (!buttons.length) return;
+    const current = buttons.findIndex((button) => button === document.activeElement);
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? buttons.length - 1
+          : event.key === "ArrowRight"
+            ? (current + 1) % buttons.length
+            : (current - 1 + buttons.length) % buttons.length;
+    event.preventDefault();
+    buttons[next]?.focus();
+  };
+
   /** 新标签页的搜索栏提交：新开浏览器页签（地址栏随后由浏览器页签自带） */
   const submitAddress = () => {
     const value = address.trim();
@@ -263,6 +293,7 @@ export function RightPanel({
         role="tablist"
         aria-label={t("rightPanel.tabsAria")}
         data-dragging={tabsDragging ? "true" : undefined}
+        onKeyDown={handleTabsKeyDown}
         onPointerDown={startTabsDrag}
         onPointerMove={moveTabsDrag}
         onPointerUp={endTabsDrag}
@@ -279,8 +310,7 @@ export function RightPanel({
             className="mc-rtp__tab"
             data-active={tab.id === activeId}
             data-tab={tab.kind}
-            role="tab"
-            aria-selected={tab.id === activeId}
+            role="presentation"
             onMouseDown={(event) => {
               // 中键按在标签上会触发 Chromium 自动滚动；先按住默认行为
               if (event.button === 1) event.preventDefault();
@@ -291,7 +321,18 @@ export function RightPanel({
               onClose(tab.id);
             }}
           >
-            <button type="button" className="mc-rtp__tabmain" title={tab.title} onClick={() => onActivate(tab.id)}>
+            <button
+              type="button"
+              className="mc-rtp__tabmain"
+              id={tabDomId(tab.id)}
+              role="tab"
+              aria-selected={tab.id === activeId}
+              aria-controls={panelDomId(tab.id)}
+              // roving tabindex：整个页签栏只占一个 Tab 停靠点，方向键在页签间移动
+              tabIndex={tab.id === activeId ? 0 : -1}
+              title={tab.title}
+              onClick={() => onActivate(tab.id)}
+            >
               <span className="mc-rtp__tabicon">{tabIcon(tab)}</span>
               <span className="mc-rtp__tabtitle mc-truncate">{tab.title}</span>
             </button>
@@ -339,7 +380,15 @@ export function RightPanel({
       {/* 内容：页签常挂载，非激活隐藏（webview / 终端保活） */}
       <div className="mc-rtp__body" data-home={isHome}>
         {tabs.map((tab) => (
-          <div key={tab.id} className="mc-rtp__tabbody" data-kind={tab.kind} data-hidden={tab.id !== activeId}>
+          <div
+            key={tab.id}
+            className="mc-rtp__tabbody"
+            data-kind={tab.kind}
+            data-hidden={tab.id !== activeId}
+            id={panelDomId(tab.id)}
+            role="tabpanel"
+            aria-labelledby={tabDomId(tab.id)}
+          >
             {tab.kind === "home" ? (
               <HomeTab
                 onOpen={onOpen}

@@ -126,6 +126,12 @@ pub fn replay(chunks: &[Vec<u8>]) -> Result<StreamOutcome, ReplayError> {
                     );
                 }
                 Some("tool_use") => {
+                    // 有的网关把完整参数直接放在 content_block.input（不再发
+                    // input_json_delta）；`{}` 是流式开头的占位，留给增量拼。
+                    let initial = block.and_then(|b| b.get("input")).filter(|input| {
+                        input.as_object().is_some_and(|map| !map.is_empty())
+                            || input.as_array().is_some_and(|list| !list.is_empty())
+                    });
                     tool_calls.insert(
                         index,
                         ToolCall {
@@ -141,7 +147,9 @@ pub fn replay(chunks: &[Vec<u8>]) -> Result<StreamOutcome, ReplayError> {
                                     .and_then(Value::as_str)
                                     .unwrap_or_default()
                                     .to_owned(),
-                                arguments: String::new(),
+                                arguments: initial
+                                    .map(|input| input.to_string())
+                                    .unwrap_or_default(),
                             },
                         },
                     );
@@ -400,6 +408,22 @@ mod tests {
         assert_eq!(calls[1].function.arguments, "");
         // 有工具调用时 content 是 null
         assert_eq!(outcome.message.content, None);
+    }
+
+    #[test]
+    fn tool_use_input_without_deltas_is_kept() {
+        // 有的网关不发 input_json_delta，直接把完整 input 放在 content_block_start
+        let outcome = replay(&chunks_of(&[
+            r#"data: {"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"a","name":"ask_user","input":{"questions":[{"question":"q","options":["A","B"]}]}}}"#,
+            r#"data: {"type":"message_delta","delta":{"stop_reason":"tool_use"},"usage":{"output_tokens":2}}"#,
+            r#"data: {"type":"message_stop"}"#,
+        ]))
+        .unwrap();
+        let calls = outcome.message.tool_calls.unwrap();
+        assert_eq!(
+            calls[0].function.arguments,
+            r#"{"questions":[{"question":"q","options":["A","B"]}]}"#
+        );
     }
 
     #[test]

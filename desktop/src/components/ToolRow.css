@@ -46,7 +46,7 @@
   color: var(--success-strong);
 }
 .mc-toolrow[data-status="running"] .mc-toolrow__icon {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-toolrow[data-status="failed"] .mc-toolrow__icon {
   color: var(--danger);
@@ -69,11 +69,11 @@
 .mc-toolrow__chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   flex: 0 1 auto;
   min-width: 0;
   max-width: 320px;
-  padding: 1px 7px;
+  padding: 1px var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-xs);
   background: var(--surface);
@@ -99,7 +99,7 @@
 .mc-toolrow__note {
   flex: none;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   white-space: nowrap;
 }
 .mc-toolrow[data-status="failed"] .mc-toolrow__note {
@@ -108,7 +108,7 @@
 .mc-toolrow__dot {
   flex: none;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-toolrow__detail {
   flex: 1 1 auto;
@@ -131,7 +131,7 @@
 }
 .mc-toolrow__chev {
   flex: none;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   opacity: 0;
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
@@ -164,15 +164,6 @@
   padding: 2px 8px 10px 24px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mc-toolrow__collapse {
-    transition: none;
-  }
-  .mc-toolrow__spin {
-    animation: none;
-  }
-}
-
 /* 写/改文件的增删行数：跟在内容后面，不再靠 margin 推到行尾 */
 .mc-toolrow__stats {
   display: inline-flex;
@@ -191,5 +182,10 @@
 
 /* 工具行里的截图：缩进对齐工具行文字，其余尺寸由 ShotGallery.css 统一负责 */
 .mc-toolrow__shots {
+  margin: 2px 0 8px 24px;
+}
+
+/* 工具行里的视频：与截图同一缩进，尺寸由 InlineVideo.css 负责 */
+.mc-toolrow__videos {
   margin: 2px 0 8px 24px;
 }

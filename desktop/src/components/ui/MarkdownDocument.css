@@ -94,8 +94,8 @@
 .mc-md-doc .markdown-alert,
 .mc-md-doc .admonition {
   --alert-color: var(--fg-subtle);
-  margin: 14px 0;
-  padding: 10px 14px;
+  margin: var(--space-6) 0;
+  padding: 10px var(--space-6);
   border-left: 3px solid var(--alert-color);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: color-mix(in oklab, var(--alert-color) 9%, transparent);
@@ -152,7 +152,7 @@
   font-size: var(--fs-caption);
 }
 .mc-md-doc figure {
-  margin: 14px 0;
+  margin: var(--space-6) 0;
 }
 .mc-md-doc figcaption {
   margin-top: 6px;

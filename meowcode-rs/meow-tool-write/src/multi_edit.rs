@@ -14,11 +14,11 @@ use std::path::{Path, PathBuf};
 use serde_json::Value;
 
 use meow_patch::{
-    EditFailure, EditLevel, EditOutcome, MultiEditOutcome, ReadTextOutcome, apply_text_edit,
-    read_multi_edit_groups, with_bom,
+    EditFailure, EditLevel, EditOutcome, MultiEditOutcome, ReadTextOutcome, TextEncoding,
+    apply_text_edit, encode_text, read_multi_edit_groups, with_bom,
 };
 
-use crate::atomic::write_file_atomic;
+use crate::atomic::write_file_bytes_atomic;
 use crate::hints::{edit_receipt, not_found_hint, not_unique_hint, text_file_problem};
 use crate::read_state;
 use crate::{ToolResult, basename, read_text, tool_result};
@@ -30,6 +30,7 @@ struct Plan {
     target: String,
     before: String,
     bom: bool,
+    encoding: TextEncoding,
     after: String,
     count: usize,
     level: EditLevel,
@@ -144,6 +145,7 @@ pub fn multi_edit(
             target: group.path.clone(),
             before: text.content.clone(),
             bom: text.bom,
+            encoding: text.encoding,
             after: content,
             count,
             level,
@@ -159,11 +161,27 @@ pub fn multi_edit(
     // 第二阶段：逐文件原子写。中途失败就把已写的恢复原样。
     let mut written: Vec<&Plan> = Vec::new();
     for plan in &plans {
-        if let Err(message) = write_file_atomic(&plan.file, &with_bom(&plan.after, plan.bom)) {
+        let next = match encode_text(&with_bom(&plan.after, plan.bom), plan.encoding) {
+            Ok(bytes) => bytes,
+            Err(message) => {
+                let prefix = if written.is_empty() {
+                    "multi_edit aborted; nothing was written."
+                } else {
+                    "multi_edit aborted after writing earlier files."
+                };
+                return Ok(ToolResult {
+                    output: format!("{prefix} {message}"),
+                    ok: false,
+                });
+            }
+        };
+        if let Err(message) = write_file_bytes_atomic(&plan.file, &next) {
             let mut restored: Vec<&str> = Vec::new();
             let mut failed_restore: Vec<&str> = Vec::new();
             for done in written.iter().rev() {
-                match write_file_atomic(&done.file, &with_bom(&done.before, done.bom)) {
+                let restore = encode_text(&with_bom(&done.before, done.bom), done.encoding)
+                    .unwrap_or_default();
+                match write_file_bytes_atomic(&done.file, &restore) {
                     Ok(()) => {
                         read_state::record_write(&done.file);
                         restored.push(&done.name);

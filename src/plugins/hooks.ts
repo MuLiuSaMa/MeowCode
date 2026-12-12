@@ -1,4 +1,4 @@
-import type { ChatMessage } from "../agent/types.js";
+import type { ChatMessage } from "../plugin-host/support/types.js";
 import type {
   PluginHookContext,
   PluginHookEventMap,

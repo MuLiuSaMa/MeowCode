@@ -9,22 +9,82 @@
 }
 .mc-dialog::backdrop {
   background: rgb(0 0 0 / 0.55);
-  backdrop-filter: blur(4px);
+  /* 刻意不用 backdrop-filter：Chromium 对任何非 none 的 backdrop-filter 每帧都要做
+     一次全屏离屏回读 + 合成 pass —— ::backdrop 盖的是整个窗口，弹窗内容滚动的每一帧
+     都重跑一次全窗模糊，实测把服务商选择弹窗压到 30-60fps（聊天流的玻璃只糊卡片
+     大小的区域，所以不受影响）。要更强的遮罩请调高 alpha，不要再加 blur。 */
+  backdrop-filter: none;
 }
-.mc-dialog__panel {
+/*
+ * 外框负责视觉与玻璃，面板只负责滚动：
+ * 面板是滚动容器，backdrop-filter 挂在它身上时每滚一帧都要重算整块大背景模糊
+ * （团队已有的 144Hz 实测：107→70fps）。外框不随内容滚动，模糊只做一次。
+ */
+.mc-dialog__frame {
   display: flex;
   flex-direction: column;
+  width: 100%;
   max-height: 88vh;
-  overflow: auto;
-  /* 有无滚动条都预留槽位：否则滚动条一出现内容宽度少 12px，弹窗里的表单被横向挤压 */
-  scrollbar-gutter: stable;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
   background: var(--bg-elevated);
   color: var(--fg);
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
-  corner-shape: superellipse(1.5);
+  /* 外框是内部滚动列表的裁剪祖先：superellipse 会让滚动内容每帧走非矩形裁剪，
+     与 .mc-panel / .mc-picker__item 同一条实测结论（144Hz 下 107→70fps）。
+     普通圆角走快速路径，优先保证跟手。 */
+  corner-shape: round;
   box-shadow: var(--shadow-lg);
-  padding: 22px 24px;
+}
+
+/*
+ * 壁纸模式：外框玻璃必须挂在伪元素上，不能挂元素自身。
+ * 元素自身带 backdrop-filter 会让整个弹窗成为「背板根」，内部的滚动列表
+ * （服务商选择器等）因此丢掉合成器滚动、退化为主线程逐帧重绘 —— 实测只能
+ * ~60fps（聊天面板的玻璃一直走伪元素，所以不受影响）。模糊配方不变。
+ */
+:root[data-wallpaper="true"] .mc-dialog__frame {
+  background-color: transparent;
+}
+:root[data-wallpaper="true"] .mc-dialog__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background-color: var(--wpg-glass);
+  -webkit-backdrop-filter: var(--wpg-filter);
+  backdrop-filter: var(--wpg-filter);
+  pointer-events: none;
+}
+
+.mc-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 88vh;
+  overflow: auto;
+  /* 面板是纯滚动层：常驻合成器滚动，模糊层固定在不滚动外框上，互不拖累 */
+  will-change: scroll-position;
+  /* 有无滚动条都预留槽位：否则滚动条一出现内容宽度少 12px，弹窗里的表单被横向挤压 */
+  scrollbar-gutter: stable;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  /*
+   * 四边视觉内缩统一成 --dialog-inset。
+   * 右侧还要加上 scrollbar-gutter 预留的滑槽，所以 padding-right 要减去它 ——
+   * 否则右下角按钮的右边距（内边距 + 滑槽）会比下边距大一圈。
+   * max(0px, …) 兜住 inset 小于滑槽宽的情况（padding 不能为负）。
+   * 想整体收紧/放松只改这一个值。
+   */
+  --dialog-inset: 20px;
+  padding: var(--dialog-inset) max(0px, calc(var(--dialog-inset) - var(--scrollbar-w)))
+    var(--dialog-inset) var(--dialog-inset);
 }
 
 .mc-dialog__title {
@@ -43,7 +103,7 @@
 
 /* 审批弹窗的危险命令提示：仅在小面积使用语义红 */
 .mc-dialog__risk {
-  margin-top: 14px;
+  margin-top: var(--space-6);
   padding: 10px 12px;
   border: 1px solid color-mix(in oklab, var(--danger) 40%, var(--border));
   border-radius: var(--radius-md);
@@ -83,7 +143,7 @@
 .mc-dialog__input {
   width: 100%;
   margin-top: 16px;
-  padding: 9px 12px;
+  padding: var(--space-4) 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
@@ -109,4 +169,7 @@
 /* 宽版弹窗固定高度：内容变化（如模型表单展开「高级设置」）时弹窗不再忽高忽低，超出部分内部滚动 */
 .mc-dialog--wide .mc-dialog__panel {
   height: min(720px, 86vh);
+}
+.mc-dialog--wide .mc-dialog__frame {
+  max-height: none;
 }

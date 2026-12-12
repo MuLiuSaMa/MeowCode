@@ -40,11 +40,11 @@ button.mc-tv__path:hover {
   align-items: center;
   gap: 4px;
   margin-left: auto;
-  padding: 2px 7px;
+  padding: 2px var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-xs);
   background: var(--surface);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
   white-space: nowrap;
   cursor: pointer;
@@ -73,14 +73,14 @@ button.mc-tv__path:hover {
   border-color: color-mix(in oklab, var(--diff-del) 35%, var(--border));
 }
 .mc-tv__badge[data-tone="muted"] {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-tv__note {
   margin: 0;
   font-size: var(--fs-xs);
   line-height: 1.5;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   word-break: break-word;
 }
 .mc-tv__note[data-error="true"] {
@@ -143,22 +143,22 @@ button.mc-tv__path:hover {
 }
 .mc-tv__row[data-kind="hunk"] {
   background: var(--surface);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__row[data-kind="meta"] {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__ln {
   flex: 0 0 42px;
   padding-right: 8px;
   text-align: right;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   user-select: none;
 }
 .mc-tv__gutter {
   flex: 0 0 16px;
   text-align: center;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   user-select: none;
 }
 .mc-tv__linetext {
@@ -173,7 +173,7 @@ button.mc-tv__path:hover {
 .mc-tv__difflabel {
   margin: 0;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-tv__section {
@@ -217,7 +217,7 @@ button.mc-tv__path:hover {
 .mc-tv__icon {
   flex: none;
   align-self: center;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__icon[data-tone="ok"] {
   color: var(--success-strong);
@@ -233,14 +233,14 @@ button.mc-tv__path:hover {
   color: var(--fg-subtle);
 }
 .mc-tv__entryname[data-done="true"] {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__entrydir {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
 }
 .mc-tv__toolname {
@@ -261,7 +261,7 @@ button.mc-tv__path:hover {
 }
 .mc-tv__arrow {
   flex: none;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-tv__count {
@@ -320,12 +320,12 @@ button.mc-tv__path:hover {
 }
 .mc-tv__cardicon {
   flex: none;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__cardhost {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__cardtext {
   font-size: var(--fs-xs);
@@ -377,11 +377,11 @@ button.mc-tv__path:hover {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 1px 7px;
+  padding: 1px var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-xs);
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__optiondesc {
   line-height: 1.35;
@@ -397,10 +397,10 @@ button.mc-tv__path:hover {
 }
 .mc-tv__answer::before {
   content: "→ ";
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__answer[data-empty="true"] {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-tv__plan .mc-tv__entry {
@@ -427,7 +427,7 @@ button.mc-tv__path:hover {
   flex: none;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   user-select: none;
 }
 .mc-tv__cmd {
@@ -459,7 +459,7 @@ button.mc-tv__path:hover {
   white-space: nowrap;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-tv__paramvalue {
   min-width: 0;
@@ -488,8 +488,3 @@ button.mc-tv__path:hover {
   overflow: auto;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mc-tv__spin {
-    animation: none;
-  }
-}

@@ -86,7 +86,7 @@ use meow_protocol::ErrorBody;
 use meow_session::SessionError;
 use meow_session::SessionStore;
 use meow_session::json::{JsString, JsValue};
-use meow_session::{IdSource, RandomIds, SessionWriteSpool, SpooledWrite};
+use meow_session::{Clock, IdSource, RandomIds, SessionWriteSpool, SpooledWrite};
 use serde_json::{Map, Value};
 
 use crate::approvals::{ApprovalBroker, InteractiveApproval};
@@ -622,6 +622,10 @@ enum TurnJob {
     Queued { id: String },
     /// 「继续子 Agent」：在父会话线程里跑一条合成的 `task mode="resume"` 调用。
     SubagentResume { agent_id: String, message: String },
+    /// 后台子 Agent 完成：父会话线程统一落盘并广播。
+    BackgroundDone {
+        completion: Box<meow_core::turn::BackgroundCompletion>,
+    },
 }
 
 /// 一条会话的排队状态：HTTP 线程与该会话的回合线程共享。
@@ -636,6 +640,12 @@ pub struct SessionQueue {
     in_flight: std::sync::atomic::AtomicUsize,
     /// 代写槽：排队条目由会话线程写进会话文件（见 [`SpooledWrite`]）。
     spool: SessionWriteSpool,
+    /// 上一回合以 error 结束时暂停自动交付；用户下次主动发消息时恢复。
+    paused: std::sync::atomic::AtomicBool,
+    /// 这条会话的回合线程正在跑一个回合（`/session/steer` 判定「有没有可插话的回合」）。
+    running: std::sync::atomic::AtomicBool,
+    /// 这次「中止」是插话引起的：跑完当前回合后保留队列，从队首继续。
+    steer_pending: std::sync::atomic::AtomicBool,
 }
 
 impl SessionQueue {
@@ -644,10 +654,48 @@ impl SessionQueue {
             items: Mutex::new(std::collections::VecDeque::new()),
             in_flight: std::sync::atomic::AtomicUsize::new(0),
             spool: SessionWriteSpool::default(),
+            paused: std::sync::atomic::AtomicBool::new(false),
+            running: std::sync::atomic::AtomicBool::new(false),
+            steer_pending: std::sync::atomic::AtomicBool::new(false),
         }
     }
 
-    fn in_flight(&self) -> usize {
+    fn set_running(&self, running: bool) {
+        self.running
+            .store(running, std::sync::atomic::Ordering::SeqCst);
+    }
+
+    fn running(&self) -> bool {
+        self.running.load(std::sync::atomic::Ordering::SeqCst)
+    }
+
+    /// `steerQueuedPrompt` 的队列部分（`runtime.ts:3616-3641`）：把指定排队项移到队首，
+    /// 由调用方随后中止当前回合；回合线程看到 `steer_pending` 后保留队列继续跑。
+    pub(crate) fn steer(&self, id: &str) -> Result<(), String> {
+        let mut items = self
+            .items
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let Some(index) = items.iter().position(|item| item.id == id) else {
+            return Err("Queued prompt not found.".to_owned());
+        };
+        if !self.running() {
+            return Err("No active turn to steer.".to_owned());
+        }
+        let item = items.remove(index).expect("index was just found");
+        items.push_front(item);
+        self.steer_pending
+            .store(true, std::sync::atomic::Ordering::SeqCst);
+        Ok(())
+    }
+
+    /// 消费「插话中止」标记：true = 这次 aborted 不要清空队列。
+    fn take_steer_pending(&self) -> bool {
+        self.steer_pending
+            .swap(false, std::sync::atomic::Ordering::SeqCst)
+    }
+
+    pub(crate) fn in_flight(&self) -> usize {
         self.in_flight.load(std::sync::atomic::Ordering::SeqCst)
     }
 
@@ -659,6 +707,33 @@ impl SessionQueue {
     fn untrack(&self) {
         self.in_flight
             .fetch_sub(1, std::sync::atomic::Ordering::SeqCst);
+    }
+
+    fn paused(&self) -> bool {
+        self.paused.load(std::sync::atomic::Ordering::SeqCst)
+    }
+
+    fn set_paused(&self, paused: bool) {
+        self.paused
+            .store(paused, std::sync::atomic::Ordering::SeqCst);
+    }
+
+    /// 清空队列（用户停止回合时）：逐条写 `queued_prompt_removed`，返回被清掉的条目。
+    fn clear(&self, reason: &str) -> Vec<QueuedPrompt> {
+        let removed: Vec<QueuedPrompt> = {
+            let mut items = self
+                .items
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner());
+            items.drain(..).collect()
+        };
+        for item in &removed {
+            self.spool.push(SpooledWrite::QueuedPromptRemoved {
+                queue_id: item.id.clone(),
+                reason: reason.to_owned(),
+            });
+        }
+        removed
     }
 
     /// `prompt()` 的入队分支（`runtime.ts:3549-3566`）：登记排队项并投递代写。
@@ -773,6 +848,15 @@ impl SessionQueue {
         let index = items.iter().position(|item| item.id == id)?;
         items.remove(index)
     }
+
+    /// 轮到一条排队项：取**队首**。队列的唤醒 job 只在入队时投递一次、不随 `reorder` /
+    /// `steer` 重发，所以执行顺序必须以队列本身为准；`take(id)` 只用于按 id 撤回。
+    fn take_front(&self) -> Option<QueuedPrompt> {
+        self.items
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .pop_front()
+    }
 }
 
 /// 每条会话的中止旗标：`POST /session/abort` 从这里拿。
@@ -782,6 +866,30 @@ impl SessionQueue {
 fn aborts() -> &'static Mutex<HashMap<String, AbortFlag>> {
     static ABORTS: OnceLock<Mutex<HashMap<String, AbortFlag>>> = OnceLock::new();
     ABORTS.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// 每条会话的传输层取消信号（可换新：中止是一次性的，下一回合重新建）。
+fn cancels() -> &'static Mutex<HashMap<String, Arc<Mutex<meow_providers::net::CancelToken>>>> {
+    static CANCELS: OnceLock<Mutex<HashMap<String, Arc<Mutex<meow_providers::net::CancelToken>>>>> =
+        OnceLock::new();
+    CANCELS.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+pub(crate) fn cancel_token_for(session_id: &str) -> Arc<Mutex<meow_providers::net::CancelToken>> {
+    cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .entry(session_id.to_owned())
+        .or_insert_with(|| Arc::new(Mutex::new(meow_providers::net::CancelToken::new())))
+        .clone()
+}
+
+/// 新回合开始：换一枚未取消的 token（上一次中止不能带进新回合）。
+fn fresh_cancel_token(session_id: &str) -> meow_providers::net::CancelToken {
+    let slot = cancel_token_for(session_id);
+    let mut guard = slot.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    *guard = meow_providers::net::CancelToken::new();
+    guard.clone()
 }
 
 /// 登记一条会话的中止旗标（回合线程启动时调用，重复登记覆盖）。
@@ -795,15 +903,34 @@ pub fn register_abort(session_id: &str, flag: AbortFlag) {
 /// 置位一条会话的中止旗标。返回 `false` 表示这个会话没在这个进程里跑过回合
 /// （↔ Node 的 `resolveRuntime` 找不到 runtime → 404）。
 pub fn abort_session(session_id: &str) -> bool {
-    let table = aborts()
-        .lock()
-        .unwrap_or_else(|poisoned| poisoned.into_inner());
-    match table.get(session_id) {
-        Some(flag) => {
-            flag.abort();
-            true
+    let hit = {
+        let table = aborts()
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        match table.get(session_id) {
+            Some(flag) => {
+                flag.abort();
+                true
+            }
+            None => false,
         }
-        None => false,
+    };
+    // 中止正在进行的流式请求（Node 的 AbortSignal）；没跑过回合时只是空操作
+    cancel_session(session_id);
+    hit
+}
+
+/// 只取消传输层（不动中止旗标）：侧栏会话用它打断自己的流。
+pub(crate) fn cancel_session(session_id: &str) {
+    if let Some(token) = cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(session_id)
+    {
+        token
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .cancel();
     }
 }
 
@@ -811,12 +938,35 @@ pub fn abort_session(session_id: &str) -> bool {
 struct ActorHandle {
     tx: mpsc::Sender<TurnJob>,
     queue: Arc<SessionQueue>,
+    /// 会话头里的 id：`/session` 的 runningSessionIds 按它报。
+    session_id: Arc<Mutex<Option<String>>>,
 }
 
 /// 一条会话的入口。条目在进程生命周期内常驻；会话文件被删掉后重新建会话会得到新路径。
 fn actors() -> &'static Mutex<HashMap<PathBuf, Arc<ActorHandle>>> {
     static ACTORS: OnceLock<Mutex<HashMap<PathBuf, Arc<ActorHandle>>>> = OnceLock::new();
     ACTORS.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// 当前正在跑回合的会话 id（`GET /session` 的 `runningSessionIds`）。
+pub(crate) fn running_session_ids() -> Vec<String> {
+    let table = actors()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    let mut ids: Vec<String> = table
+        .values()
+        .filter(|handle| handle.queue.running())
+        .filter_map(|handle| {
+            handle
+                .session_id
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner())
+                .clone()
+        })
+        .collect();
+    ids.sort();
+    ids.dedup();
+    ids
 }
 
 /// 某条会话的排队状态；这条会话在本进程里还没投递过 prompt 时是 `None`。
@@ -889,9 +1039,26 @@ fn enqueue(
                 Arc::new(spawn_actor(path.clone(), events.clone(), approvals.clone()))
             })
             .clone();
+        let resuming = fresh.queue.paused() && fresh.queue.in_flight() == 0;
         let job = submit(&fresh, queue_id, text, images, documents);
+        let direct = matches!(&job, TurnJob::Direct { .. });
+        if direct && fresh.queue.paused() {
+            fresh.queue.set_paused(false);
+        }
         match fresh.tx.send(job) {
-            Ok(()) => return,
+            Ok(()) => {
+                // 上一回合失败后暂停的排队消息：用户这次主动发消息即恢复，按原顺序跟在后面。
+                if direct && resuming {
+                    for item in fresh.queue.snapshots() {
+                        fresh.queue.track();
+                        if fresh.tx.send(TurnJob::Queued { id: item.id }).is_err() {
+                            fresh.queue.untrack();
+                            break;
+                        }
+                    }
+                }
+                return;
+            }
             // 线程已经退出（理论上只会在启动失败时发生）：撤掉这次登记，重建一次再投。
             Err(mpsc::SendError(returned)) if attempt == 0 => {
                 let resend = take_for_resend(&fresh.queue, returned);
@@ -904,6 +1071,7 @@ fn enqueue(
             }
             Err(_) => {
                 eprintln!("[meow-server] turn actor for {} is gone", path.display());
+                fresh.queue.untrack();
                 return;
             }
         }
@@ -951,6 +1119,8 @@ fn take_for_resend(queue: &SessionQueue, job: TurnJob) -> Option<Resend> {
             .map(|item| (Some(item.id), item.text, item.images, item.documents)),
         // 续聊不走排队项，没有可重投的正文。
         TurnJob::SubagentResume { .. } => None,
+        // 后台结算不是投递，不会出现在重投路径里。
+        TurnJob::BackgroundDone { .. } => None,
     }
 }
 
@@ -965,13 +1135,27 @@ fn spawn_actor(
     let queue = Arc::new(SessionQueue::new());
     let label = format!("meow-turn-{index}");
     let actor_queue = queue.clone();
-    if let Err(error) = std::thread::Builder::new()
-        .name(label)
-        .spawn(move || actor_loop(path, events, approvals, actor_queue, rx))
-    {
+    let actor_tx = tx.clone();
+    let session_id = Arc::new(Mutex::new(None));
+    let actor_session_id = session_id.clone();
+    if let Err(error) = std::thread::Builder::new().name(label).spawn(move || {
+        actor_loop(
+            path,
+            events,
+            approvals,
+            actor_queue,
+            actor_tx,
+            actor_session_id,
+            rx,
+        )
+    }) {
         eprintln!("[meow-server] failed to spawn a turn actor: {error}");
     }
-    ActorHandle { tx, queue }
+    ActorHandle {
+        tx,
+        queue,
+        session_id,
+    }
 }
 
 fn actor_loop(
@@ -979,6 +1163,8 @@ fn actor_loop(
     events: Arc<EventHub>,
     approvals: Arc<ApprovalBroker>,
     queue: Arc<SessionQueue>,
+    actor_tx: mpsc::Sender<TurnJob>,
+    session_id_cell: Arc<Mutex<Option<String>>>,
     jobs: Receiver<TurnJob>,
 ) {
     let runtime = match tokio::runtime::Builder::new_current_thread()
@@ -998,6 +1184,10 @@ fn actor_loop(
     let runtime_state: crate::turn_host::SharedRuntime =
         std::sync::Arc::new(std::sync::Mutex::new(Default::default()));
     for job in jobs {
+        if matches!(&job, TurnJob::Queued { .. }) && queue.paused() {
+            queue.untrack();
+            continue;
+        }
         if session.is_none() {
             match load_recovered_session(&path) {
                 Ok(loaded) => session = Some(loaded),
@@ -1015,6 +1205,11 @@ fn actor_loop(
             queue.untrack();
             continue;
         };
+        if let Ok(session_id) = loaded.id() {
+            *session_id_cell
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(session_id);
+        }
         // 排队条目由本线程代写：挂上代写槽，先把回合之外积压的条目落盘
         // （会话刚加载、或上一轮结束后入队的）。
         loaded.store_mut().set_write_spool(queue.spool.clone());
@@ -1028,40 +1223,125 @@ fn actor_loop(
                 images,
                 documents,
             } => {
-                runtime.block_on(run_job(
+                queue.set_running(true);
+                let status = runtime.block_on(run_job(
                     loaded,
                     &events,
                     &approvals,
                     &mut governance,
                     &runtime_state,
                     &sessions_dir,
+                    &actor_tx,
                     TurnInput::new(queue_id, text, images, documents),
                 ));
+                queue.set_running(false);
+                match status {
+                    // 失败不自动交付后面的排队消息：保留队列，等用户下一次主动发送。
+                    "error" => {
+                        // 回合没走到插话中止点：清掉可能残留的标记。
+                        let _ = queue.take_steer_pending();
+                        queue.set_paused(true);
+                    }
+                    "aborted" => {
+                        // 插话引起的中止要保留队列（队首就是刚插进来的那条）；
+                        // 用户点「停止」则按 Node 清空剩余排队项。
+                        if !queue.take_steer_pending() {
+                            queue.clear("discarded");
+                        }
+                        queue.set_paused(false);
+                    }
+                    _ => {
+                        let _ = queue.take_steer_pending();
+                        queue.set_paused(false);
+                    }
+                }
             }
-            TurnJob::Queued { id } => {
-                // 排队项在这里才算离开队列：此前被 `queue/remove` 移除的不再执行。
-                if let Some(item) = queue.take(&id) {
-                    runtime.block_on(run_job(
+            TurnJob::Queued { .. } => {
+                // 队列的唤醒 job 只在入队时投递一次；执行顺序以队列本身为准
+                //（`reorder` / `steer` 改的是队列顺序，不会重发 job）。
+                if let Some(item) = queue.take_front() {
+                    queue.set_running(true);
+                    let status = runtime.block_on(run_job(
                         loaded,
                         &events,
                         &approvals,
                         &mut governance,
                         &runtime_state,
                         &sessions_dir,
+                        &actor_tx,
                         TurnInput::new(Some(item.id), item.text, item.images, item.documents),
                     ));
+                    queue.set_running(false);
+                    match status {
+                        "error" => {
+                            let _ = queue.take_steer_pending();
+                            queue.set_paused(true);
+                        }
+                        "aborted" => {
+                            if !queue.take_steer_pending() {
+                                queue.clear("discarded");
+                            }
+                            queue.set_paused(false);
+                        }
+                        _ => {
+                            let _ = queue.take_steer_pending();
+                            queue.set_paused(false);
+                        }
+                    }
                 }
             }
+            TurnJob::BackgroundDone { completion } => {
+                if let Some(loaded) = session.as_mut() {
+                    loaded.store_mut().set_write_spool(queue.spool.clone());
+                    // `task stop` 先写了带 stoppedAt 的墓碑；后台完成条目后来居上时
+                    // 必须把 stoppedAt 带上，否则 resume 会误判「还能续聊」。
+                    let stopped_at = loaded
+                        .store()
+                        .subagents()
+                        .iter()
+                        .find(|summary| summary.agent_id == completion.agent_id)
+                        .and_then(|summary| summary.stopped_at.clone());
+                    let entry = match stopped_at {
+                        Some(stopped_at) => {
+                            let mut value: serde_json::Value = completion
+                                .entry
+                                .stringify()
+                                .and_then(|text| serde_json::from_str(&text).ok())
+                                .unwrap_or(serde_json::Value::Null);
+                            if let Some(object) = value.as_object_mut() {
+                                object.insert(
+                                    "stoppedAt".to_owned(),
+                                    serde_json::Value::String(stopped_at),
+                                );
+                            }
+                            meow_session::json::JsValue::parse(&value.to_string())
+                                .unwrap_or(completion.entry.clone())
+                        }
+                        None => completion.entry.clone(),
+                    };
+                    if loaded.store_mut().append_subagent(&entry).is_ok() {
+                        let _ = loaded
+                            .store_mut()
+                            .append_context_note(completion.note.clone(), "subagent");
+                        let _ = loaded.store_mut().flush();
+                    }
+                }
+                crate::turn_host::forget_background_completion(&completion.agent_id);
+                continue;
+            }
             TurnJob::SubagentResume { agent_id, message } => {
+                queue.set_running(true);
                 runtime.block_on(run_subagent_resume_job(
                     loaded,
                     &events,
                     &approvals,
                     &runtime_state,
                     &sessions_dir,
+                    &actor_tx,
                     &agent_id,
                     &message,
                 ));
+                queue.set_running(false);
             }
         }
         queue.untrack();
@@ -1128,6 +1408,89 @@ impl TurnInput {
     }
 }
 
+/// 把 core 的强类型事件按线上 JSON 形状广播（与 `ServerTurnHost::emit` 同一口径）。
+fn publish_event(events: &EventHub, event: meow_events::MeowEvent) {
+    if let Ok(value) = serde_json::from_str::<Value>(&event.to_json_string()) {
+        events.publish(&value);
+    }
+}
+
+/// 回合还没真正跑起来就失败（无 provider / transport 建不起来 / 无 cwd）。
+///
+/// 路由已经回过 202，所以这里必须把「用户消息 + turn_start + turn_end(error)」落盘，
+/// 并广播 error / turn_complete；否则界面会永远停在「运行中」，用户也不知道原因。
+#[allow(clippy::too_many_arguments)]
+fn reject_turn(
+    session: &mut HostSession,
+    events: &Arc<EventHub>,
+    text: &str,
+    queue_id: Option<&str>,
+    images: &[Value],
+    documents: &[Value],
+    provider: Option<&Value>,
+    reason: &str,
+) {
+    let Ok(session_id) = session.id() else {
+        eprintln!("[meow-server] rejecting a turn without a session id: {reason}");
+        return;
+    };
+    let mut ids = RandomIds::default();
+    let turn_id = ids.next_uuid();
+    let mut clock = meow_session::SystemClock;
+    let approval_mode = approval_mode(session.store());
+    let provider_id = provider
+        .and_then(|value| value.get("id"))
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_owned();
+    let model = provider
+        .and_then(|value| value.get("model"))
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_owned();
+    let checkpoint_id = {
+        let mut log = meow_core::SessionLog::new(session.store_mut());
+        let checkpoint = log.checkpoint(&turn_id, text).ok().map(|item| item.id);
+        let _ = log.turn_start(&meow_core::TurnStartInput {
+            turn_id: &turn_id,
+            text: if queue_id.is_some() { None } else { Some(text) },
+            queued_id: queue_id,
+            provider_id: &provider_id,
+            model: &model,
+            approval_mode: &approval_mode,
+        });
+        let _ = log.user_message_with(text, images, documents);
+        let _ = log.turn_end(&turn_id, "error", Some(reason));
+        let _ = log.flush();
+        checkpoint
+    };
+    publish_event(
+        events,
+        meow_events::MeowEvent::new(meow_events::EventPayload::ErrorEvent(
+            meow_events::ErrorEvent {
+                session_id: session_id.clone(),
+                message: reason.to_owned(),
+            },
+        )),
+    );
+    publish_event(
+        events,
+        meow_core::events::turn_complete(
+            &session_id,
+            meow_events::TurnStatus::Error,
+            &turn_id,
+            0.0,
+            &clock.now_iso(),
+            None,
+            None,
+            checkpoint_id.as_deref(),
+            false,
+        ),
+    );
+    eprintln!("[meow-server] turn for {session_id} rejected: {reason}");
+}
+
+#[allow(clippy::too_many_arguments)]
 async fn run_job(
     session: &mut HostSession,
     events: &Arc<EventHub>,
@@ -1135,8 +1498,9 @@ async fn run_job(
     governance: &mut Option<Governance>,
     runtime_state: &crate::turn_host::SharedRuntime,
     sessions_dir: &std::path::Path,
+    actor_tx: &mpsc::Sender<TurnJob>,
     input: TurnInput,
-) {
+) -> &'static str {
     let TurnInput {
         queue_id,
         text,
@@ -1150,14 +1514,26 @@ async fn run_job(
     let policy = InteractiveApproval::new(approvals.clone(), abort.clone());
     let Ok(session_id) = session.id() else {
         eprintln!("[meow-server] session header has no id; dropping the turn");
-        return;
+        return "error";
     };
+    // 「停止」要能打断正在进行的流：本轮换新 token，/session/abort 置位后传输层立刻返回
+    let cancel = fresh_cancel_token(&session_id);
     // 与 Node 一样：没有可用 provider 时 `prompt()` 的 Promise 直接拒绝，路由已经回过 202。
-    let Some(provider) = active_provider() else {
-        eprintln!(
-            "[meow-server] turn for {session_id} skipped: no configured model provider (MEOWCODE_PROVIDERS)"
+    // 但这里必须落一条失败的 `turn_end` 并广播 error/turn_complete：只打日志会让界面
+    // 永远停在「运行中」，用户还不知道是配置问题。
+    let Some(provider) = turn_provider(session.store()) else {
+        let reason = conversation_provider_error(session.store());
+        reject_turn(
+            session,
+            events,
+            &text,
+            queue_id.as_deref(),
+            &images,
+            &documents,
+            None,
+            &reason,
         );
-        return;
+        return "error";
     };
     // `task` 生产装配：档位 / 并发上限 / 角色 / 子会话目录（见 task_runtime 模块文档）。
     let task_runtime =
@@ -1179,22 +1555,63 @@ async fn run_job(
     let transport = match meow_providers::net::ReqwestTransport::new(proxy.as_deref()) {
         Ok(transport) => transport,
         Err(error) => {
-            eprintln!("[meow-server] turn transport is unavailable: {error}");
-            return;
+            reject_turn(
+                session,
+                events,
+                &text,
+                queue_id.as_deref(),
+                &images,
+                &documents,
+                Some(&provider),
+                &format!("Model transport is unavailable: {error}"),
+            );
+            return "error";
         }
     };
+    let context_usage_cell: crate::turn_host::ContextUsageCell =
+        std::sync::Arc::new(std::sync::Mutex::new(None));
+    let manual_compaction = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let host = ServerTurnHost::with_client(
         events.clone(),
         meow_providers::net::Client::new(Arc::new(transport)),
     )
     .with_abort(abort)
+    .with_cancel_token(cancel)
     .with_approval(Box::new(policy))
     .with_runtime(runtime_state.clone())
-    .with_task_runtime(task_runtime.clone());
+    .with_chat_mode(&chat_mode(session.store()))
+    .with_task_runtime(task_runtime.clone())
+    .with_session_id(&session_id)
+    .with_context_usage_cell(context_usage_cell.clone())
+    .with_manual_compaction_cell(manual_compaction.clone())
+    .with_background_context(crate::turn_host::BackgroundContext {
+        approvals: approvals.clone(),
+        runtime_state: runtime_state.clone(),
+        sink: {
+            let tx = actor_tx.clone();
+            Arc::new(move |completion| {
+                let _ = tx.send(TurnJob::BackgroundDone {
+                    completion: Box::new(completion),
+                });
+            })
+        },
+        foreground: false,
+    });
     let approval_mode = approval_mode(session.store());
     let Some(workspace) = session_cwd(session.store()) else {
-        eprintln!("[meow-server] session {session_id} has no cwd; dropping the turn");
-        return;
+        reject_turn(
+            session,
+            events,
+            &text,
+            queue_id.as_deref(),
+            &images,
+            &documents,
+            Some(&provider),
+            &format!(
+                "Session {session_id} has no working directory. Reopen the session with a valid cwd and retry."
+            ),
+        );
+        return "error";
     };
     // 治理状态活在 actor 循环里（Node 的 runtime 常驻、`workflow` 跨回合；这里的宿主每回合
     // 重建，所以回合开始时交给宿主、结束时取回）。模式 = `options.governance ?? "goal"`
@@ -1276,7 +1693,11 @@ async fn run_job(
     let runner = host
         .runner(&workspace, &approval_mode)
         .with_chat_mode(&chat_mode(session.store()))
-        .with_session_id(&session.id().unwrap_or_default());
+        .with_session_id(&plan.session_id)
+        .with_session_search(sessions_dir, Some(plan.session_id.clone()))
+        .with_context_usage_cell(context_usage_cell.clone())
+        .with_context_compaction_request(manual_compaction.clone())
+        .with_remote_jobs_if_configured();
     let outcome = session.run_turn(&mut host, &runner, &plan).await;
     // 治理状态交回 actor 循环：admit 之后下一回合仍续同一张图
     *governance = host.take_governance();
@@ -1295,15 +1716,18 @@ async fn run_job(
                 .unwrap_or_default()
         );
     }
+    outcome.status
 }
 
 /// 续聊一个已结束的子 Agent：装配与 [`run_job`] 同源，直接以合成 `task` 调用进 core。
+#[allow(clippy::too_many_arguments)]
 async fn run_subagent_resume_job(
     session: &mut HostSession,
     events: &Arc<EventHub>,
     approvals: &Arc<ApprovalBroker>,
     runtime_state: &crate::turn_host::SharedRuntime,
     sessions_dir: &std::path::Path,
+    actor_tx: &mpsc::Sender<TurnJob>,
     agent_id: &str,
     message: &str,
 ) {
@@ -1314,9 +1738,11 @@ async fn run_subagent_resume_job(
         eprintln!("[meow-server] session header has no id; dropping the subagent resume");
         return;
     };
-    let Some(provider) = active_provider() else {
+    let cancel = fresh_cancel_token(&session_id);
+    let Some(provider) = turn_provider(session.store()) else {
         eprintln!(
-            "[meow-server] subagent resume for {agent_id} skipped: no configured model provider (MEOWCODE_PROVIDERS)"
+            "[meow-server] subagent resume for {agent_id} skipped: {}",
+            conversation_provider_error(session.store())
         );
         return;
     };
@@ -1341,14 +1767,34 @@ async fn run_subagent_resume_job(
             return;
         }
     };
+    let context_usage_cell: crate::turn_host::ContextUsageCell =
+        std::sync::Arc::new(std::sync::Mutex::new(None));
+    let manual_compaction = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let host = ServerTurnHost::with_client(
         events.clone(),
         meow_providers::net::Client::new(Arc::new(transport)),
     )
     .with_abort(abort)
+    .with_cancel_token(cancel)
     .with_approval(Box::new(policy))
     .with_runtime(runtime_state.clone())
-    .with_task_runtime(task_runtime);
+    .with_task_runtime(task_runtime)
+    .with_session_id(&session_id)
+    .with_context_usage_cell(context_usage_cell.clone())
+    .with_manual_compaction_cell(manual_compaction.clone())
+    .with_background_context(crate::turn_host::BackgroundContext {
+        approvals: approvals.clone(),
+        runtime_state: runtime_state.clone(),
+        sink: {
+            let tx = actor_tx.clone();
+            Arc::new(move |completion| {
+                let _ = tx.send(TurnJob::BackgroundDone {
+                    completion: Box::new(completion),
+                });
+            })
+        },
+        foreground: false,
+    });
     let approval_mode = approval_mode(session.store());
     let Some(workspace) = session_cwd(session.store()) else {
         eprintln!("[meow-server] session {session_id} has no cwd; dropping the subagent resume");
@@ -1394,7 +1840,11 @@ async fn run_subagent_resume_job(
     let runner = host
         .runner(&workspace, &approval_mode)
         .with_chat_mode(&chat_mode(session.store()))
-        .with_session_id(&plan.session_id);
+        .with_session_id(&plan.session_id)
+        .with_session_search(sessions_dir, Some(plan.session_id.clone()))
+        .with_context_usage_cell(context_usage_cell.clone())
+        .with_context_compaction_request(manual_compaction.clone())
+        .with_remote_jobs_if_configured();
     let mut log = meow_core::SessionLog::new(session.store_mut());
     let outcome = meow_core::turn::run_task_call(
         &mut host,
@@ -1404,8 +1854,10 @@ async fn run_subagent_resume_job(
         &config,
         &mut task_state,
         &call,
+        false,
     )
-    .await;
+    .await
+    .map(meow_core::turn::TaskCallOutcome::into_done);
     if let Err(error) = log.flush() {
         eprintln!("[meow-server] failed to flush the session: {error}");
     }
@@ -1468,6 +1920,58 @@ fn normalize_approval_mode(value: &str) -> String {
 /// 「跟随档位」，要能覆盖更早的选择。
 fn last_setting(store: &SessionStore, key: &str) -> Option<String> {
     last_setting_in(store.entries(), key)
+}
+
+/// 本会话记住的模型选择：`session_settings` 里最后一条 `providerId` + `model` +
+/// `reasoningEffort`。每条对话自己的模型，不跟别的会话切换走。
+fn session_provider(store: &SessionStore) -> Option<Value> {
+    let stored = last_setting(store, "providerId")?;
+    let mut provider = crate::provider_registry::providers()
+        .into_iter()
+        .find(|provider| provider.get("id").and_then(Value::as_str) == Some(stored.as_str()))?;
+    let object = provider.as_object_mut()?;
+    if let Some(model) = last_setting(store, "model").filter(|model| !model.is_empty()) {
+        object.insert("model".to_owned(), Value::from(model));
+    }
+    match last_setting(store, "reasoningEffort") {
+        Some(effort) if !effort.is_empty() => {
+            object.insert("reasoningEffort".to_owned(), Value::from(effort));
+        }
+        Some(_) => {
+            object.remove("reasoningEffort");
+        }
+        None => {}
+    }
+    Some(provider)
+}
+
+/// 回合实际使用的服务商：会话里记住的优先，没有才用运行时激活项。
+///
+/// 会话记住了 providerId 但该服务商已被删除时**不回落**到激活项：那会把旧对话
+/// 悄悄路由到另一个模型（用户删除 howtofix 后跑到了 ZCode 就是这样）。
+fn turn_provider(store: &SessionStore) -> Option<Value> {
+    match last_setting(store, "providerId") {
+        Some(_) => session_provider(store),
+        None => active_provider(),
+    }
+}
+
+/// 回合拿不到服务商时的可读原因：区分「从没配过」与「这条对话的模型被删了」。
+fn conversation_provider_error(store: &SessionStore) -> String {
+    match (
+        last_setting(store, "providerId"),
+        last_setting(store, "model"),
+    ) {
+        (Some(id), model) => format!(
+            "This conversation's model provider is no longer configured (provider {id}{}). Open Settings → Models and choose a model for this conversation.",
+            model
+                .filter(|model| !model.is_empty())
+                .map(|model| format!(", model {model}"))
+                .unwrap_or_default()
+        ),
+        _ => "No configured model provider. Open Settings → Models and add one, then retry."
+            .to_owned(),
+    }
 }
 
 /// 同一套口径，但直接吃条目切片（`/session/context` 只有条目、没有 store）。
@@ -1639,13 +2143,31 @@ pub(crate) fn system_parts_with_settings(
 fn history_messages(store: &SessionStore) -> Vec<Value> {
     let mut messages = Vec::new();
     for entry in store.entries() {
-        let is_message = entry
+        let kind = entry
             .get("type")
             .and_then(JsValue::as_string)
             .map(JsString::to_string_lossy)
-            .as_deref()
-            == Some("message");
-        if !is_message {
+            .unwrap_or_default();
+        if kind == "context_note" {
+            // 后台子 Agent 的完成注记：Node 的 effectiveMessages 会把 context_note
+            // 投影成 user 消息；Rust 的历史重建不投影（style/plan 是手动补的），这里只补
+            // 后台完成这一类——不投影的话模型永远看不到后台结果。
+            let source = entry
+                .get("source")
+                .and_then(JsValue::as_string)
+                .map(JsString::to_string_lossy);
+            if source.as_deref() == Some("subagent") {
+                if let Some(content) = entry
+                    .get("content")
+                    .and_then(JsValue::as_string)
+                    .map(JsString::to_string_lossy)
+                {
+                    messages.push(serde_json::json!({ "role": "user", "content": content }));
+                }
+            }
+            continue;
+        }
+        if kind != "message" {
             continue;
         }
         let Some(message) = entry.get("message") else {
@@ -1861,6 +2383,23 @@ WORKSPACE RULE MARKER"
     }
 
     #[test]
+    fn background_subagent_context_notes_are_projected_into_history() {
+        let (dir, mut store) = session_with_settings("background-note", &[]);
+        store
+            .append_context_note("Background subagent done", "subagent")
+            .expect("append subagent note");
+        store
+            .append_context_note("style note", "style")
+            .expect("append style note");
+        let messages = history_messages(&store);
+        assert_eq!(messages.len(), 1, "{messages:?}");
+        assert_eq!(messages[0]["role"], "user");
+        assert_eq!(messages[0]["content"], "Background subagent done");
+        let _ = store.close();
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn tool_catalog_only_contains_tools_with_executors() {
         let catalog = tool_catalog();
         // web 工具只在当前 env 的 provider 真有能力时出现，其余静态工具恒在。
@@ -1936,6 +2475,84 @@ WORKSPACE RULE MARKER"
     }
 
     #[test]
+    fn a_removed_conversation_model_reports_the_stored_choice() {
+        let (dir, store) = session_with_settings(
+            "removed-provider",
+            &[serde_json::json!({
+                "providerId": "provider-gone",
+                "model": "zcode/GLM-5.3-Flash"
+            })],
+        );
+        let reason = conversation_provider_error(&store);
+        assert!(reason.contains("provider-gone"), "{reason}");
+        assert!(reason.contains("zcode/GLM-5.3-Flash"), "{reason}");
+        assert!(reason.contains("no longer configured"), "{reason}");
+        let _ = std::fs::remove_dir_all(&dir);
+
+        let (dir, store) = session_with_settings("no-provider", &[]);
+        assert!(
+            conversation_provider_error(&store).contains("No configured model provider"),
+            "new sessions keep the generic message"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_rejected_turn_persists_the_user_message_and_emits_a_terminal_error() {
+        let dir = std::env::temp_dir().join(format!("meow-reject-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("ws")).expect("create workspace");
+        let path = dir.join("session.jsonl");
+        let workspace = dir.join("ws");
+        let mut session =
+            HostSession::create(&path, workspace.to_str().expect("workspace is UTF-8"))
+                .expect("create session");
+        let events = Arc::new(EventHub::new());
+        reject_turn(
+            &mut session,
+            &events,
+            "hello",
+            None,
+            &[],
+            &[],
+            None,
+            "No configured model provider.",
+        );
+        session.close().expect("close session");
+
+        let text = std::fs::read_to_string(&path).expect("read session");
+        assert!(
+            text.lines().any(|line| {
+                let entry: Value = serde_json::from_str(line).expect("session line");
+                entry["type"] == "turn_end" && entry["status"] == "error"
+            }),
+            "a failed turn must have a terminal turn_end"
+        );
+        assert!(
+            text.contains("\"content\":\"hello\""),
+            "user message is kept"
+        );
+
+        let frames: Vec<String> = events
+            .subscribe()
+            .replay
+            .iter()
+            .map(|frame| frame.frame.to_string())
+            .collect();
+        assert!(
+            frames
+                .iter()
+                .any(|frame| frame.contains("\"type\":\"error\""))
+        );
+        assert!(
+            frames
+                .iter()
+                .any(|frame| frame.contains("\"type\":\"turn_complete\""))
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn a_completed_run_rearms_the_gate_but_an_active_run_carries_over() {
         let mut governance = Governance::new(GovernanceMode::Goal, "goal");
         assert!(governance.needs_admission(), "fresh runtime is gated");
@@ -2006,6 +2623,26 @@ WORKSPACE RULE MARKER"
         assert!(!queue.reorder("missing", None));
         assert!(!queue.reorder("a", Some("missing")));
         assert_eq!(ids(&queue), ["c", "b", "a"]);
+    }
+
+    #[test]
+    fn steer_moves_the_item_to_the_front_and_keeps_the_queue() {
+        let queue = SessionQueue::new();
+        queued(&queue, "a");
+        queued(&queue, "b");
+        assert_eq!(queue.steer("b"), Err("No active turn to steer.".to_owned()));
+        queue.set_running(true);
+        assert_eq!(
+            queue.steer("missing"),
+            Err("Queued prompt not found.".to_owned())
+        );
+        assert!(queue.steer("b").is_ok());
+        assert_eq!(ids(&queue), ["b", "a"]);
+        assert!(queue.take_steer_pending());
+        assert!(!queue.take_steer_pending());
+        assert_eq!(queue.take_front().map(|item| item.id), Some("b".to_owned()));
+        // 普通停止没有插话标记，仍会清空队列。
+        assert!(!queue.take_steer_pending());
     }
 
     #[test]

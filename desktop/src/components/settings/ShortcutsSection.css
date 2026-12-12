@@ -13,14 +13,14 @@
 }
 
 .mc-shortcuts__plus {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
 }
 
 .mc-shortcuts__kbd {
   display: inline-block;
   min-width: 22px;
-  padding: 2px 7px;
+  padding: 2px var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   corner-shape: superellipse(1.5);

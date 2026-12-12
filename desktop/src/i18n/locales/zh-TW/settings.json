@@ -36,7 +36,6 @@
     "memory": "記憶",
     "archive": "歸檔",
     "about": "關於",
-    "island": "AI 悬浮岛",
     "projects": "專案",
     "hooks": "Hooks",
     "dataImport": "資料匯入",
@@ -51,6 +50,10 @@
     "usage": "使用統計",
     "webSearch": "網頁搜尋",
     "agents": "子 Agent"
+  },
+  "botContributor": {
+    "field": "與 MeowCode-Bot 共同提交",
+    "hint": "開啟後自動開啟 GitHub 授權頁；開啟期間 MeowCode 裡的 git 提交都會帶上 Co-authored-by: MeowCode-Bot，作者與提交者仍是你自己。"
   },
   "close": {
     "section": "關閉方式",
@@ -359,6 +362,8 @@
       "fetchEmpty": "沒有取得任何模型。",
       "fetchFailed": "取得模型清單失敗：{{message}}",
       "fetchAdded": "已在清單",
+      "fetchSelectAll": "全選",
+      "fetchClear": "取消全選",
       "fetchAdd": "加入選取（{{count}}）",
       "modelSettings": "模型設定",
       "modelSettingsDesc": "只影響這一個模型；端點、金鑰與協定在上方統一設定。",
@@ -375,17 +380,6 @@
       "extraBodyObject": "額外請求主體必須是 JSON 物件",
       "extraBodyJson": "額外請求主體不是有效的 JSON：{{message}}",
       "headerLine": "請求標頭格式不正確：{{line}}"
-    }
-  },
-  "island": {
-    "section": "AI 悬浮岛",
-    "field": "启用悬浮岛",
-    "desc": "在螢幕頂部置中顯示所有執行中對話的狀態膠囊；滑鼠移上去可展開成對話小窗，直接輸入或停止任務。",
-    "model": {
-      "field": "懸浮島模型",
-      "desc": "從懸浮島傳送訊息時，目標對話會先切換到這個模型（對後續回合生效，正在生成的回合不受影響，主視窗的模型切換會覆蓋它）；留空或該模型不可用時跟隨對話目前模型。",
-      "followMain": "跟隨對話模型",
-      "saveFailed": "儲存懸浮島模型失敗"
     }
   },
   "hooks": {

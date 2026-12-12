@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuArrowUpRight, LuCheck, LuGitBranch, LuLoaderCircle, LuSearch } from "react-icons/lu";
 import { gitBranches, gitSwitchBranch, type GitBranch } from "../api";
+import { usePopover } from "./ui/usePopover";
 import "./BranchMenu.css";
 
 const errorText = (err: unknown) => (err instanceof Error ? err.message : String(err));
@@ -30,24 +31,8 @@ export function BranchMenu({
   const [failure, setFailure] = useState<{ name: string; message: string } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const onPointerDown = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (ref.current?.contains(target)) return;
-      // 分支胶囊自己负责开关，别在这里重复关
-      if ((event.target as HTMLElement).closest?.(".mc-composer__branch")) return;
-      onClose();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [onClose]);
+  // 分支胶囊自己负责开关，别在这里重复关
+  usePopover(ref, true, onClose, { ignoreSelectors: [".mc-composer__branch"] });
 
   useEffect(() => {
     let cancelled = false;
@@ -87,7 +72,7 @@ export function BranchMenu({
   );
 
   return (
-    <div className="mc-branchmenu" ref={ref}>
+    <div className="mc-branchmenu" ref={ref} tabIndex={-1}>
       <label className="mc-branchmenu__search">
         <LuSearch size={13} />
         <input

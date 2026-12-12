@@ -7,7 +7,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-3);
   cursor: pointer;
   user-select: none;
 }
@@ -46,7 +46,7 @@
   justify-content: center;
   width: 14px;
   height: 14px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: 4px;
   background: transparent;
   color: var(--checkbox-fg, var(--brand-fg));
@@ -74,7 +74,7 @@
 .mc-checkbox__label {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-4);
   flex: 1;
   min-width: 0;
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import { usePopover } from "../ui/usePopover";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
@@ -65,16 +66,11 @@ export function DatePicker({
         bottom: below > 340 ? undefined : window.innerHeight - rect.top + 6,
       });
     }
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      // 菜单可能挂在 dialog 元素上（不在 rootRef 子树内），要一起豁免
-      if (!rootRef.current?.contains(target) && !menuRef.current?.contains(target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open, value]);
+
+  // 浮层不是模态，但焦点要进得去、关闭后还回来，Esc 也要能关。
+  // 菜单挂在 dialog 元素上（不在 rootRef 子树内），所以触发器要单独豁免。
+  usePopover(menuRef, open, () => setOpen(false), { ignoreRefs: [rootRef] });
 
   const grid = monthGrid(view.year, view.month);
   const today = new Date();
@@ -107,7 +103,13 @@ export function DatePicker({
       </button>
       {open
         ? createPortal(
-            <div ref={menuRef} className="mc-datepicker__menu" style={menuStyle ?? undefined} role="dialog">
+            <div
+              ref={menuRef}
+              className="mc-datepicker__menu"
+              style={menuStyle ?? undefined}
+              role="dialog"
+              tabIndex={-1}
+            >
               <div className="mc-datepicker__head">
                 <button
                   type="button"

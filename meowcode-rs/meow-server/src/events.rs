@@ -215,11 +215,11 @@ mod tests {
         let hub = EventHub::new();
         publish_many(&hub, 3);
         let subscription = hub.subscribe();
-        let frames = frames_after_connect(&subscription, "1.6.0", None);
+        let frames = frames_after_connect(&subscription, "1.7.0", None);
         assert_eq!(frames.len(), 1);
         assert_eq!(
             frames[0].as_ref(),
-            "data: {\"type\":\"server.connected\",\"version\":\"1.6.0\",\"lastSeq\":3}\n\n",
+            "data: {\"type\":\"server.connected\",\"version\":\"1.7.0\",\"lastSeq\":3}\n\n",
         );
     }
 
@@ -228,7 +228,7 @@ mod tests {
         let hub = EventHub::new();
         publish_many(&hub, 5);
         let subscription = hub.subscribe();
-        let frames = frames_after_connect(&subscription, "1.6.0", Some(2));
+        let frames = frames_after_connect(&subscription, "1.7.0", Some(2));
         assert_eq!(frames.len(), 4);
         assert!(
             frames[0]
@@ -239,7 +239,7 @@ mod tests {
         assert!(frames[3].as_ref().starts_with("id: 5\n"));
         // 游标正好是最新序号：没有需要补发的
         assert_eq!(
-            frames_after_connect(&subscription, "1.6.0", Some(5)).len(),
+            frames_after_connect(&subscription, "1.7.0", Some(5)).len(),
             1
         );
     }
@@ -249,7 +249,7 @@ mod tests {
         let hub = EventHub::new();
         publish_many(&hub, 2);
         let subscription = hub.subscribe();
-        let frames = frames_after_connect(&subscription, "1.6.0", Some(9));
+        let frames = frames_after_connect(&subscription, "1.7.0", Some(9));
         assert_eq!(frames.len(), 2);
         assert_eq!(
             frames[1].as_ref(),
@@ -265,11 +265,11 @@ mod tests {
         assert_eq!(subscription.replay.len(), SSE_REPLAY_MAX_EVENTS);
         assert_eq!(subscription.replay[0].seq, 11);
         // 游标 3：它之后的 4..=10 已被淘汰
-        let frames = frames_after_connect(&subscription, "1.6.0", Some(3));
+        let frames = frames_after_connect(&subscription, "1.7.0", Some(3));
         assert_eq!(frames.len(), 2);
         assert!(frames[1].as_ref().contains("\"reason\":\"gap\""));
         // 游标 10：恰好是缓冲区里最早一帧的前一个，可以完整补发
-        let frames = frames_after_connect(&subscription, "1.6.0", Some(10));
+        let frames = frames_after_connect(&subscription, "1.7.0", Some(10));
         assert_eq!(frames.len(), 1 + SSE_REPLAY_MAX_EVENTS);
     }
 

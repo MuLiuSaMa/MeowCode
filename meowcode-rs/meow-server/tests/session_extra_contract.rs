@@ -35,7 +35,7 @@ fn app_for(root: &Path) -> Router {
     let state = meow_server::AppState {
         inner: std::sync::Arc::new(meow_server::AppInner {
             token: "contract-token".to_owned(),
-            version: "1.6.0".to_owned(),
+            version: "1.7.0".to_owned(),
             catalog: std::sync::Arc::new(meow_store::SessionCatalog::new(root.join("sessions"))),
             events: std::sync::Arc::new(meow_server::events::EventHub::new()),
             workspace: root.join("workspace"),

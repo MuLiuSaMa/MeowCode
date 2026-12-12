@@ -10,14 +10,14 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 14px 12px;
+  gap: var(--space-6) 12px;
 }
 
 .mc-palette__item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-3);
   padding: 0;
   border: 0;
   border-radius: var(--radius-md);
@@ -87,7 +87,7 @@
   justify-content: center;
   gap: 4px;
   min-width: 0;
-  padding: 0 7px;
+  padding: 0 var(--space-3);
 }
 
 /* 三条「文字」骨架：前两条是正文，最后一条用强调色示意强调元素 */

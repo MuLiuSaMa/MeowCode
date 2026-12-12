@@ -1,0 +1,212 @@
+/* 内置 Godot MCP：市场行与安装向导（行复用 .mc-mkt__row，这里只有向导样式） */
+
+.mc-godotdlg {
+  width: min(560px, calc(100vw - 48px));
+}
+
+.mc-godotdlg__title {
+  margin: 0 0 6px;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 工程选择：明显的卡片引导（未选择时用虚线框强调） */
+.mc-godotdlg__projectcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.mc-godotdlg__projectcard[data-missing="true"] {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: transparent;
+}
+
+.mc-godotdlg__projecticon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.mc-godotdlg__projectbody {
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-godotdlg__projectlabel {
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+}
+
+.mc-godotdlg__projectpath {
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.mc-godotdlg__projecthint {
+  margin-top: 3px;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--fg-subtle);
+  overflow-wrap: anywhere;
+}
+
+.mc-godotdlg__checks {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.mc-godotdlg__checkshead {
+  margin-bottom: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.mc-godotdlg__check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
+}
+
+.mc-godotdlg__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg-tertiary);
+}
+
+.mc-godotdlg__check[data-ok="true"] .mc-godotdlg__dot {
+  background: var(--success-strong);
+}
+
+.mc-godotdlg__editor {
+  margin-top: 6px;
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-godotdlg__summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: var(--fs-xs);
+  color: var(--warning);
+}
+
+.mc-godotdlg__summary[data-ok="true"] {
+  color: var(--success-strong);
+}
+
+.mc-godotdlg__pick {
+  border: 0;
+  background: transparent;
+  color: var(--fg-subtle);
+  font: inherit;
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mc-godotdlg__log {
+  max-height: 150px;
+  overflow: auto;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mc-godotdlg__hint {
+  margin: 10px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--fg-subtle);
+}
+
+.mc-godotdlg__hint[data-kind="ready"] {
+  color: var(--success-strong);
+}
+
+.mc-godotdlg__error {
+  margin: 10px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.mc-godotdlg__license {
+  margin: 10px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
+}
+
+.mc-godotdlg__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mc-godotdlg__uninstall {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-right: auto;
+}
+
+.mc-godotdlg__textbtn {
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mc-godotdlg__textbtn:hover {
+  text-decoration: underline;
+}
+
+.mc-godotdlg__textbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  text-decoration: none;
+}

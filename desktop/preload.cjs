@@ -253,6 +253,16 @@ contextBridge.exposeInMainWorld("meow", {
   },
   respondClose: (choice, remember) => ipcRenderer.invoke("meow:close-decision", choice, remember),
 
+  // ---- 系统声音律动（原生 WASAPI 助手）----
+  audioPulseSupported: process.platform === "win32",
+  audioPulseStart: () => ipcRenderer.invoke("meow:audio-pulse-start"),
+  audioPulseStop: () => ipcRenderer.invoke("meow:audio-pulse-stop"),
+  onAudioPulse: (listener) => {
+    const wrapped = (_event, payload) => listener(payload);
+    ipcRenderer.on("meow:audio-pulse", wrapped);
+    return () => ipcRenderer.removeListener("meow:audio-pulse", wrapped);
+  },
+
   // ---- 应用信息（关于页）----
   getAppInfo: () => ipcRenderer.invoke("meow:get-app-info"),
   /** 商店版（MSIX）：更新交给 Microsoft Store，界面不出现检查更新入口 */
@@ -268,6 +278,21 @@ contextBridge.exposeInMainWorld("meow", {
     const wrapped = (_event, payload) => listener(payload);
     ipcRenderer.on("meow:update-progress", wrapped);
     return () => ipcRenderer.removeListener("meow:update-progress", wrapped);
+  },
+
+  // ---- 内置 Godot MCP（市场卡片一键安装）----
+  godotMcpPickProject: () => ipcRenderer.invoke("meow:godot-mcp-pick-project"),
+  godotMcpPickEditor: () => ipcRenderer.invoke("meow:godot-mcp-pick-editor"),
+  godotMcpDetect: (projectDir) => ipcRenderer.invoke("meow:godot-mcp-detect", projectDir),
+  godotMcpInstall: (projectDir) => ipcRenderer.invoke("meow:godot-mcp-install", projectDir),
+  godotMcpLaunch: (projectDir) => ipcRenderer.invoke("meow:godot-mcp-launch", projectDir),
+  godotMcpWait: (payload) => ipcRenderer.invoke("meow:godot-mcp-wait", payload),
+  godotMcpUninstall: (payload) => ipcRenderer.invoke("meow:godot-mcp-uninstall", payload),
+  godotMcpCancel: () => ipcRenderer.invoke("meow:godot-mcp-cancel"),
+  onGodotMcpProgress: (listener) => {
+    const wrapped = (_event, payload) => listener(payload);
+    ipcRenderer.on("meow:godot-mcp-progress", wrapped);
+    return () => ipcRenderer.removeListener("meow:godot-mcp-progress", wrapped);
   },
 
   /** 模型规则：主进程定期从 ZCode 内置配置同步（档位 / 上下文 / 输出 / 图片输入） */

@@ -41,7 +41,7 @@ import type {
   OAuthClientMetadata,
   OAuthTokens,
 } from "@modelcontextprotocol/sdk/shared/auth.js";
-import { readJsonFile, writeJsonAtomic } from "../agent/atomic-json.js";
+import { readJsonFile, writeJsonAtomic } from "../plugin-host/support/atomic-json.js";
 
 const OAUTH_DIR = path.join(".meowcode", "mcp-oauth");
 /** 等用户在浏览器完成授权的窗口；超时按连接失败走既有 failed 标记。 */

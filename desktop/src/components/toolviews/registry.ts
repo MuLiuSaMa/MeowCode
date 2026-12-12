@@ -11,6 +11,7 @@ import {
   ReadFileView,
   ReadManyView,
   ReadVideoView,
+  ShowVideoView,
   WriteFileView,
 } from "./FileViews";
 import { DiagnosticsView, GlobView, GrepView, ListDirView } from "./SearchViews";
@@ -33,6 +34,7 @@ export const TOOL_VIEWS: Record<string, ComponentType<ToolViewProps>> = {
   read_file: ReadFileView,
   read_many: ReadManyView,
   read_video: ReadVideoView,
+  show_video: ShowVideoView,
   write_file: WriteFileView,
   edit_file: EditFileView,
   multi_edit: MultiEditView,
@@ -83,6 +85,8 @@ const RESULT_ONLY = new Set([
 /** ToolRow 用：没有可展示内容时不显示 chevron，也不允许展开 */
 export function hasToolBody(item: TimelineTool): boolean {
   if (item.ok === false) return true;
+  // 视频播放器就挂在行下面：成功行没有可展开内容（失败行仍要看报错）
+  if (item.videos?.length) return false;
   if (item.output !== undefined && item.output !== "") return true;
   if (item.spilled) return true;
   if (RESULT_ONLY.has(item.tool)) return false;

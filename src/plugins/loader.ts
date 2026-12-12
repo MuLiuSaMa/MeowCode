@@ -68,6 +68,37 @@ async function isFile(filePath: string): Promise<boolean> {
   }
 }
 
+/** 市场安装的插件把图标放在入口文件旁：`<id>.icon.<ext>`（与 Rust 加载器同一约定）。 */
+const PLUGIN_ICON_EXTENSIONS = ["svg", "png", "jpg", "jpeg", "webp", "gif", "ico"] as const;
+const PLUGIN_ICON_MIME: Record<(typeof PLUGIN_ICON_EXTENSIONS)[number], string> = {
+  svg: "image/svg+xml",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif",
+  ico: "image/x-icon",
+};
+/** 与技能图标一致：超过 64KB 的图标不读（避免把大图塞进描述符/事件）。 */
+const PLUGIN_ICON_MAX_BYTES = 64 * 1024;
+
+async function readPluginSidecarIcon(item: DiscoveredPlugin): Promise<string | undefined> {
+  const dir = path.dirname(item.path);
+  for (const extension of PLUGIN_ICON_EXTENSIONS) {
+    const file = path.join(dir, `${item.id}.icon.${extension}`);
+    try {
+      const stat = await fs.stat(file);
+      if (!stat.isFile() || stat.size === 0 || stat.size > PLUGIN_ICON_MAX_BYTES) continue;
+      const bytes = await fs.readFile(file);
+      if (bytes.length === 0 || bytes.length > PLUGIN_ICON_MAX_BYTES) continue;
+      return `data:${PLUGIN_ICON_MIME[extension]};base64,${bytes.toString("base64")}`;
+    } catch {
+      // 没有这个扩展名的 sidecar：继续找下一个
+    }
+  }
+  return undefined;
+}
+
 /** client 脚本只允许 ui/ 下的 .js/.mjs，避免 loader 把任意文件当脚本执行。 */
 function validClientEntry(entry: string): boolean {
   const normalized = entry.replace(/\\/g, "/");
@@ -403,6 +434,9 @@ export async function loadPlugins(options: LoadPluginsOptions): Promise<{
       const header = await readPluginHeaderMeta(item.path);
       if (header.name) descriptor.displayName = header.name;
       if (header.description) descriptor.description = header.description;
+      // 市场安装的插件图标在入口文件旁（社区插件安装时落盘）；没有就继续走市场图标兜底
+      const iconUrl = await readPluginSidecarIcon(item);
+      if (iconUrl) descriptor.iconUrl = iconUrl;
     }
 
     // 目录型插件可带 plugin.json；非法 manifest 直接记为加载错误，不静默降级

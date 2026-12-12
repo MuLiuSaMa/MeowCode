@@ -48,13 +48,13 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  gap: 10px 14px;
+  gap: 10px var(--space-6);
 }
 
 .mc-storage__legenditem {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -95,7 +95,7 @@
   margin: 0;
   font-family: inherit;
   font-size: var(--fs-caption);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   word-break: break-all;
 }
 
@@ -135,7 +135,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 9px 12px;
+  padding: var(--space-4) 12px;
 }
 
 .mc-storage__cleanrow + .mc-storage__cleanrow {
@@ -164,5 +164,5 @@
   padding: 18px 16px;
   text-align: center;
   font-size: var(--fs-caption);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }

@@ -15,7 +15,7 @@
   flex-direction: column;
   gap: 12px;
   /* 和 FieldRow 同一套内边距，别让网格贴到卡片边上 */
-  padding: 14px 16px;
+  padding: var(--space-6) 16px;
 }
 /* 网格下面紧跟的字段行要补回分隔线（.mc-fieldrow + .mc-fieldrow 那条在这里接不上） */
 .mc-wallpaper + .mc-fieldrow {
@@ -94,10 +94,10 @@
   left: 6px;
   bottom: 6px;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: color-mix(in oklab, #000 58%, transparent);
   color: #fff;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   line-height: 16px;
   pointer-events: none;
 }
@@ -112,7 +112,7 @@
   height: 20px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: color-mix(in oklab, #000 58%, transparent);
   color: #fff;
   cursor: pointer;

@@ -63,16 +63,20 @@ fn with_suffix(file: &Path, suffix: &str) -> PathBuf {
 ///
 /// 失败时返回的是兜底 `fs.writeFile(file, data, "utf8")` 的 Node 风格文案。
 pub fn write_file_atomic(file: &Path, data: &str) -> Result<(), String> {
+    write_file_bytes_atomic(file, data.as_bytes())
+}
+
+/// 字节版：GBK/GB18030 文件按原编码写回时用（UTF-8 路径行为不变）。
+pub fn write_file_bytes_atomic(file: &Path, data: &[u8]) -> Result<(), String> {
     let temp = with_suffix(file, &format!(".meowcode-{}.tmp", uuid_like()));
     let attempt = (|| -> io::Result<()> {
-        fs::write(&temp, data.as_bytes())?;
+        fs::write(&temp, data)?;
         fs::rename(&temp, file)
     })();
     if attempt.is_err() {
         let _ = fs::remove_file(&temp);
         // rename 失败（目标被别的进程占用 / 只读）时退回直接写：宁可非原子，也不能让编辑丢掉
-        return fs::write(file, data.as_bytes())
-            .map_err(|error| io_error::message(&error, "open", file));
+        return fs::write(file, data).map_err(|error| io_error::message(&error, "open", file));
     }
     Ok(())
 }
@@ -81,6 +85,11 @@ pub fn write_file_atomic(file: &Path, data: &str) -> Result<(), String> {
 ///
 /// 失败时按阶段给出 Node 风格文案：`mkdir '<dir>'` / `open '<tmp>'` / `rename '<tmp>' -> '<file>'`。
 pub fn write_text_atomic(file: &Path, text: &str) -> Result<(), String> {
+    write_text_bytes_atomic(file, text.as_bytes())
+}
+
+/// 字节版 `writeTextAtomic`。
+pub fn write_text_bytes_atomic(file: &Path, data: &[u8]) -> Result<(), String> {
     let directory = file.parent().unwrap_or_else(|| Path::new("."));
     mkdir_recursive(directory)?;
 
@@ -92,7 +101,7 @@ pub fn write_text_atomic(file: &Path, text: &str) -> Result<(), String> {
         let mut handle =
             fs::File::create(&temp).map_err(|error| io_error::message(&error, "open", &temp))?;
         handle
-            .write_all(text.as_bytes())
+            .write_all(data)
             .map_err(|error| io_error::message(&error, "write", &temp))?;
         handle
             .sync_data()

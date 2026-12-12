@@ -1594,7 +1594,7 @@ async fn run_case(table: &CaseTable, case: &Case) {
 
         sessions_dir: root.join("sessions"),
 
-        version: "1.6.0".to_owned(),
+        version: "1.7.0".to_owned(),
 
         workspace: root.join("workspace"),
 

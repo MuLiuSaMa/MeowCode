@@ -9,6 +9,7 @@ import {
   type UpdateProgress,
 } from "../api";
 import { formatNumber } from "../i18n/format";
+import { ReleaseNotes } from "./ReleaseNotes";
 import { Button } from "./ui/Button";
 import { Dialog } from "./ui/Dialog";
 import "./UpdateModal.css";
@@ -102,8 +103,8 @@ export function UpdateModal({
   const percent = progress.percent || 0;
 
   return (
-    <Dialog open={open} onClose={onClose} className="mc-gitdlg mc-updatemodal">
-      <h2 className="mc-gitdlg__title">
+    <Dialog open={open} onClose={onClose} className="mc-gitdlg mc-updatemodal" labelledBy="mc-updatemodal-title">
+      <h2 className="mc-gitdlg__title" id="mc-updatemodal-title">
         {t("notice.updateAvailable", { version: release?.version ?? "" })}
         {currentVersion ? (
           <span className="mc-updatemodal__current">
@@ -120,11 +121,7 @@ export function UpdateModal({
       ) : null}
 
       <div className="mc-updatemodal__notes">
-        {release?.notes?.trim() ? (
-          release.notes.trim()
-        ) : (
-          <span className="mc-updatemodal__nonotes">{t("updateModal.noNotes")}</span>
-        )}
+        <ReleaseNotes notes={release?.notes ?? ""} empty={t("updateModal.noNotes")} />
       </div>
 
       {busy || phase === "done" ? (

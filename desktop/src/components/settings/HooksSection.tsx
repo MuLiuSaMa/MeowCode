@@ -311,8 +311,8 @@ export function HooksSection({
         </FieldRow>
       </Section>
 
-      <Dialog open={pendingSave !== null} onClose={() => setPendingSave(null)}>
-        <h2 className="mc-dialog__title">{t("hooks.confirm.title")}</h2>
+      <Dialog open={pendingSave !== null} onClose={() => setPendingSave(null)} labelledBy="mc-hooks-confirm-title">
+        <h2 className="mc-dialog__title" id="mc-hooks-confirm-title">{t("hooks.confirm.title")}</h2>
         <p className="mc-dialog__desc">{t("hooks.confirm.message")}</p>
         <div className="mc-dialog__footer">
           <Button onClick={() => setPendingSave(null)}>{t("actions.cancel")}</Button>

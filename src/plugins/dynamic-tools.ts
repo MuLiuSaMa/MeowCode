@@ -3,14 +3,14 @@
 // 从 `agent/tools.ts` 抽出，插件宿主（jiti 加载、工具注册、执行）只依赖本模块与
 // `tool-contract.ts`，不再反向依赖 `agent/tools.ts` 的整棵执行器树。
 // `agent/tools.ts` 仍保留同名导出作为过渡期的统一入口（runtime / 测试从这里取）。
-import { estimateToolDefinitionsTokens } from "../agent/context.js";
+import { estimateToolDefinitionsTokens } from "../plugin-host/support/context.js";
 import {
   BUILTIN_TOOL_CONTRACTS,
   builtinToolContract,
   isParallelSafeContract,
   type ToolContract,
-} from "../agent/tool-contract.js";
-import type { ToolDefinition, ToolResult } from "../agent/types.js";
+} from "../plugin-host/support/tool-contract.js";
+import type { ToolDefinition, ToolResult } from "../plugin-host/support/types.js";
 
 /** 插件 / MCP 动态工具拿到的运行选项（内置 runner 已迁 Rust，这里只保留插件用到的字段）。 */
 export type ToolRunOptions = {

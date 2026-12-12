@@ -28,16 +28,50 @@
   object-fit: contain;
 }
 
-/* 点图放大：遮罩层铺满窗口，点任意处或 Esc 关闭 */
+/* 点图放大：遮罩层铺满窗口，点任意处或 Esc 关闭。
+   外壳是原生 <dialog>（ui/Dialog），这里把它的尺寸放开到全屏并去掉面板装饰。 */
+.mc-dialog--shotzoom {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+}
+.mc-dialog--shotzoom::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: none;
+}
+/* 放大层不要外框的底色/圆角/阴影：外框只负责撑满全屏 */
+.mc-dialog--shotzoom .mc-dialog__frame {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  corner-shape: round;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.mc-dialog--shotzoom .mc-dialog__panel {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  padding: 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
 .mc-shotzoom {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
-  background: rgba(0, 0, 0, 0.72);
+  width: 100%;
+  height: 100%;
   cursor: zoom-out;
 }
 

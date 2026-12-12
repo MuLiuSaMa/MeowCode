@@ -8,6 +8,7 @@ import { hasToolBody } from "./toolviews/registry";
 import { isAbsolutePath, panelPath } from "./toolviews/paths";
 import { toolSummary } from "./toolviews/summary";
 import { FileIcon } from "./ui/FileIcon";
+import { InlineVideo } from "./ui/InlineVideo";
 import { ShotGallery } from "./ui/ShotGallery";
 import "./ToolRow.css";
 
@@ -283,6 +284,15 @@ export function presentTool(item: TimelineTool, status: ToolStatus, t: TFunction
       };
       return { label: t(labelKeys[item.tool]), note: failedNote };
     }
+    case "show_video": {
+      return {
+        label: t("tool.showVideo"),
+        chip: target ? baseName(target) : undefined,
+        chipIcon: target || undefined,
+        chipTitle: target || undefined,
+        note: failedNote,
+      };
+    }
     case "browser_preview": {
       const input = (item.input ?? {}) as Record<string, unknown>;
       const previewPath = typeof input.path === "string" ? input.path.trim() : "";
@@ -417,6 +427,10 @@ export const ToolRow = memo(function ToolRow({
   const shots = item.images?.length ? (
     <ShotGallery images={item.images} label={view.label} className="mc-toolrow__shots" />
   ) : null;
+  // 视频与截图同层级：直接挂在行下面，不进折叠区（播放器本身就是内容）
+  const player = item.videos?.length ? (
+    <InlineVideo videos={item.videos} className="mc-toolrow__videos" />
+  ) : null;
   // 不展开也能看到的关键信息：参数 + 结果计数，贴行尾显示
   const preview = useMemo(() => toolSummary(item, status, t), [item, status, t]);
   const [open, setOpen] = useState(false);
@@ -498,6 +512,7 @@ export const ToolRow = memo(function ToolRow({
           {headCore}
         </button>
         {shots}
+        {player}
       </div>
     );
   }
@@ -509,6 +524,7 @@ export const ToolRow = memo(function ToolRow({
           {headCore}
         </div>
         {shots}
+        {player}
       </div>
     );
   }
@@ -527,6 +543,7 @@ export const ToolRow = memo(function ToolRow({
       </button>
 
       {shots}
+      {player}
 
       <div className="mc-toolrow__collapse" id={detailId} data-open={open}>
         <div className="mc-toolrow__collapse-inner">

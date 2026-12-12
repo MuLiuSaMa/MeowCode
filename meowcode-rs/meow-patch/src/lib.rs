@@ -24,7 +24,8 @@ pub use paths::resolve_tool_path;
 pub use read_text::read_text_file;
 pub use text::{
     EditFailure, EditLevel, EditOutcome, LEVEL_LABEL, LEVEL_ORDER, LineEnding, LocateOptions,
-    LocatedText, MAX_TEXT_BYTES, ReadTextOutcome, TextFailure, TextFile, apply_text_edit,
-    decode_utf8_strict, detect_line_ending, force_line_ending, level_label, line_of_offset,
-    locate_all, looks_binary, shape_for_write, with_bom,
+    LocatedText, MAX_TEXT_BYTES, ReadTextOutcome, TextEncoding, TextFailure, TextFile,
+    apply_text_edit, decode_text, decode_utf8_strict, detect_line_ending, encode_text,
+    force_line_ending, level_label, line_of_offset, locate_all, looks_binary, shape_for_write,
+    with_bom,
 };

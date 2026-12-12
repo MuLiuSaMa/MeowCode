@@ -13,6 +13,7 @@ use meow_store::js::{is_js_space, trim_js};
 use serde::Serialize;
 
 use crate::paths::resolve_tool_path;
+use crate::text::{TextEncoding, decode_text, encode_text};
 use crate::utf16;
 
 /// `PatchKind`。
@@ -357,6 +358,8 @@ pub struct PlannedPatchFile {
     pub kind: PatchKind,
     pub before: Option<String>,
     pub after: Option<String>,
+    /// 原文件编码；写回时沿用（序列化契约里不出现，审批预览与 Node 同形）。
+    pub encoding: TextEncoding,
 }
 
 impl Serialize for PlannedPatchFile {
@@ -428,11 +431,19 @@ pub fn plan_patch(
         let readable = stat
             .as_ref()
             .is_some_and(|meta| meta.file_type().is_file() || meta.file_type().is_symlink());
+        let mut encoding = TextEncoding::Utf8;
         let before = if readable {
-            // `fs.readFile(file, "utf8")` 是**有损**解码：非法字节变 U+FFFD，不抛错
-            std::fs::read(&file)
-                .ok()
-                .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
+            std::fs::read(&file).ok().map(|bytes| {
+                if let Ok(text) = std::str::from_utf8(&bytes) {
+                    text.to_owned()
+                } else if let Some((text, detected)) = decode_text(&bytes, false) {
+                    encoding = detected;
+                    text
+                } else {
+                    // 非法 UTF-8 且不像 GBK：保持 Node 的有损解码行为
+                    String::from_utf8_lossy(&bytes).into_owned()
+                }
+            })
         } else {
             None
         };
@@ -449,6 +460,7 @@ pub fn plan_patch(
                 file,
                 kind: PatchKind::Add,
                 before: None,
+                encoding: TextEncoding::Utf8,
                 after: Some(format!("{}\n", operation.added_lines.join("\n"))),
             });
             continue;
@@ -467,6 +479,7 @@ pub fn plan_patch(
                 kind: PatchKind::Delete,
                 before: Some(before),
                 after: None,
+                encoding,
             });
             continue;
         }
@@ -478,6 +491,7 @@ pub fn plan_patch(
             kind: PatchKind::Update,
             before: Some(before),
             after: Some(after),
+            encoding,
         });
     }
     Ok(planned)
@@ -497,7 +511,9 @@ pub fn apply_patch(
             std::fs::remove_file(&item.file)
                 .map_err(|error| PlanError::Io(format!("{}: {error}", item.file.display())))?;
         } else {
-            meow_fs::write_text_atomic(&item.file, item.after.as_deref().unwrap_or(""))
+            let bytes = encode_text(item.after.as_deref().unwrap_or(""), item.encoding)
+                .map_err(PlanError::Io)?;
+            meow_fs::write_bytes_atomic(&item.file, &bytes)
                 .map_err(|error| PlanError::Io(format!("{}: {error}", item.file.display())))?;
         }
     }

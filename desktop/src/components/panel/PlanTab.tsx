@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { LuFileText, LuListChecks, LuRotateCw } from "react-icons/lu";
 import { FileIcon } from "../ui/FileIcon";
 import { api, type WorkflowRoadmap } from "../../api";
-import { deriveStage } from "../../../../src/agent/stage";
+import { deriveStage } from "../../lib/stage";
 import { MarkdownDocument } from "../ui/MarkdownDocument";
 import { StageBadge } from "../stage/StageBadge";
 import { OpenWithButton } from "./OpenWithButton";

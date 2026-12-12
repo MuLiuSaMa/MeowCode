@@ -6,7 +6,7 @@ import "./BootSplash.css";
 
 /**
  * 启动画面：纯黑底 + Logo 淡入。
- * 数据加载完成（且不少于约 1 秒）后由 App 切走；主题在浅色下也保持黑底。
+ * 数据与字体/壁纸预加载完成后由 App 立即切走；主题在浅色下也保持黑底。
  */
 export function BootSplash() {
   const { t } = useTranslation("shell");

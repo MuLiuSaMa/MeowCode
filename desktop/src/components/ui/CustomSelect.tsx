@@ -133,6 +133,27 @@ export function CustomSelect<T extends string>({
     buttonRef.current?.focus();
   };
 
+  /** 方向键跳过禁用项；整表全禁用时原地不动 */
+  const step = (from: number, dir: 1 | -1) => {
+    const n = options.length;
+    for (let i = 1; i <= n; i++) {
+      const index = (from + dir * i + n * 2) % n;
+      if (!options[index]?.disabled) return index;
+    }
+    return from;
+  };
+  /** Home / End：跳到第一个 / 最后一个未禁用的选项 */
+  const edge = (dir: 1 | -1) => {
+    const n = options.length;
+    for (let i = 0; i < n; i++) {
+      const index = dir === 1 ? i : n - 1 - i;
+      if (!options[index]?.disabled) return index;
+    }
+    return 0;
+  };
+
+  const optionId = (index: number) => `${menuId}-opt-${index}`;
+
   const handleKeyDown = (event: KeyboardEvent) => {
     if (disabled) return;
     if (event.key === "Escape") {
@@ -148,10 +169,24 @@ export function CustomSelect<T extends string>({
     }
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActiveIndex((index) => (index + 1) % options.length);
+      setActiveIndex((index) => step(index, 1));
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setActiveIndex((index) => (index - 1 + options.length) % options.length);
+      setActiveIndex((index) => step(index, -1));
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setActiveIndex(edge(1));
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setActiveIndex(edge(-1));
+    } else if (event.key === "Delete" || event.key === "Backspace") {
+      // 行内删除此前只有指针能触发（选项本身是 button，删除控件不能嵌套成 button，
+      // 而 Tab 又会关菜单）。给激活项补一个快捷键，让它键盘可达。
+      const option = options[activeIndex];
+      if (option?.onDelete) {
+        event.preventDefault();
+        option.onDelete();
+      }
     } else if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       selectAt(activeIndex);
@@ -174,6 +209,10 @@ export function CustomSelect<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
+        // 菜单经 portal 挂在 body（或所在 dialog）下，不在按钮的 DOM 子树里，
+        // 所以要用 aria-owns 声明归属，aria-activedescendant 指向当前激活项才有效。
+        aria-owns={open ? menuId : undefined}
+        aria-activedescendant={open ? optionId(activeIndex) : undefined}
         aria-label={ariaLabel}
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : openMenu())}
@@ -205,7 +244,12 @@ export function CustomSelect<T extends string>({
                   key={option.value}
                   type="button"
                   role="option"
+                  id={optionId(index)}
                   aria-selected={option.value === value}
+                  aria-keyshortcuts={option.onDelete ? "Delete" : undefined}
+                  // 焦点始终留在触发按钮上，激活项由 aria-activedescendant 播报；
+                  // 选项不进 Tab 序（Tab 是「关菜单」）。
+                  tabIndex={-1}
                   className="mc-customselect__option"
                   data-active={index === activeIndex}
                   data-disabled={option.disabled}
@@ -222,11 +266,11 @@ export function CustomSelect<T extends string>({
                   {option.onDelete || option.value === value ? (
                     <span className="mc-customselect__optionactions">
                       {option.onDelete ? (
+                        // 纯指针可达的视觉控件：键盘走上面 Delete 快捷键
+                        // （选项本身是 button，不能再嵌套 button，Tab 又是「关菜单」）。
                         <span
-                          role="button"
-                          tabIndex={0}
+                          aria-hidden
                           className="mc-customselect__optiondelete"
-                          aria-label={t("deleteAria", { name: option.label })}
                           title={t("delete")}
                           onClick={(event) => {
                             // 只删不选：别让点击冒泡成「选中这一项」

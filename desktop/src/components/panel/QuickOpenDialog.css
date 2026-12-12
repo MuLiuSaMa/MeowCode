@@ -8,8 +8,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 14px;
-  padding: 9px 12px;
+  margin-top: var(--space-6);
+  padding: var(--space-4) 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
@@ -34,14 +34,14 @@
   outline: none;
 }
 .mc-quickopen__search input::placeholder {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-quickopen__empty {
   margin-top: 16px;
   text-align: center;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-quickopen__list {
@@ -59,7 +59,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 7px 10px;
+  padding: var(--space-3) 10px;
   border: 0;
   border-radius: var(--radius-sm);
   corner-shape: superellipse(1.5);
@@ -81,7 +81,7 @@
   flex-shrink: 1;
   min-width: 0;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-quickopen__name {
   flex-shrink: 0;

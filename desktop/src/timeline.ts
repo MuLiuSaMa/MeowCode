@@ -2,6 +2,7 @@ import type {
   ChatMessage,
   TimelineImage,
   TimelineItem,
+  TimelineVideo,
   TurnDurationGroup,
   TurnFileChangeGroup,
 } from "./api";
@@ -74,11 +75,15 @@ export function timelineFromHistory(
   checkpoints?: HistoryCheckpoint[] | null,
   turnChanges?: TurnFileChangeGroup[] | null,
   turnDurations?: TurnDurationGroup[] | null,
+  /** 视频流地址要按会话解析工作区；缺省时由服务端回落到前台会话 */
+  sessionId?: string,
 ): TimelineItem[] {
   const items: TimelineItem[] = [];
   const toolOutputs = new Map<string, string>();
   /** 工具截图：实时走 dataUrl，历史回放走落盘 imageRefs 的 assetUrl */
   const toolImages = new Map<string, TimelineImage[]>();
+  /** 工具视频（show_video）：只存路径，流地址现算 */
+  const toolVideos = new Map<string, TimelineVideo[]>();
   for (const message of messages) {
     if (message.role !== "tool" || !message.tool_call_id) continue;
     toolOutputs.set(message.tool_call_id, message.content ?? "");
@@ -95,6 +100,14 @@ export function timelineFromHistory(
         .filter((image): image is { mimeType: string; src: string } => Boolean(image.src)),
     ];
     if (images.length) toolImages.set(message.tool_call_id, images);
+    const videos: TimelineVideo[] = (message.videos ?? [])
+      .filter((video) => video && typeof video.path === "string" && video.path)
+      .map((video) => ({
+        ...video,
+        ...(sessionId ? { sessionId } : {}),
+        src: window.meow.videoUrl?.(video.path, sessionId) ?? undefined,
+      }));
+    if (videos.length) toolVideos.set(message.tool_call_id, videos);
   }
 
   const compactions = Array.isArray(compaction) ? compaction : compaction ? [compaction] : [];
@@ -253,6 +266,7 @@ export function timelineFromHistory(
       if (!call) continue;
       const output = call.id ? toolOutputs.get(call.id) : undefined;
       const images = call.id ? toolImages.get(call.id) : undefined;
+      const videos = call.id ? toolVideos.get(call.id) : undefined;
       items.push({
         kind: "tool",
         key: nextKey("tool"),
@@ -262,6 +276,7 @@ export function timelineFromHistory(
         replayed: true,
         ...(output !== undefined ? { output, truncated: false } : {}),
         ...(images?.length ? { images } : {}),
+        ...(videos?.length ? { videos } : {}),
       });
     }
   }
@@ -272,19 +287,32 @@ export function timelineFromHistory(
   insertTurnChanges(messages.length);
   insertTurnDurations(messages.length);
 
-  // 每轮工具产出的截图收到轮末（与实时路径一致）：工具组默认折叠，留在组里就看不见了
+  // 每轮工具产出的截图 / 视频收到轮末（与实时路径一致）：工具组默认折叠，留在组里就看不见了
   const withShots: TimelineItem[] = [];
   let pendingShots: TimelineImage[] = [];
+  let pendingVideos: TimelineVideo[] = [];
   for (const item of items) {
-    if (item.kind === "message" && item.role === "user" && pendingShots.length) {
-      withShots.push({ kind: "turn-shots", key: nextKey("turn-shots"), images: pendingShots });
+    if (item.kind === "message" && item.role === "user" && (pendingShots.length || pendingVideos.length)) {
+      withShots.push({
+        kind: "turn-shots",
+        key: nextKey("turn-shots"),
+        images: pendingShots,
+        ...(pendingVideos.length ? { videos: pendingVideos } : {}),
+      });
       pendingShots = [];
+      pendingVideos = [];
     }
     if (item.kind === "tool" && item.images?.length) pendingShots.push(...item.images);
+    if (item.kind === "tool" && item.videos?.length) pendingVideos.push(...item.videos);
     withShots.push(item);
   }
-  if (pendingShots.length) {
-    withShots.push({ kind: "turn-shots", key: nextKey("turn-shots"), images: pendingShots });
+  if (pendingShots.length || pendingVideos.length) {
+    withShots.push({
+      kind: "turn-shots",
+      key: nextKey("turn-shots"),
+      images: pendingShots,
+      ...(pendingVideos.length ? { videos: pendingVideos } : {}),
+    });
   }
   return withShots;
 }

@@ -16,6 +16,8 @@ pub mod harness;
 /// 架构图文档的校验、补全与内置种子（↔ `harness-document.ts` 的 create / rename）。
 pub mod harness_document;
 pub mod history;
+/// 图标文件 → data URL：技能图标与市场插件的本地 sidecar 共用。
+pub mod icon;
 /// JS 语义工具。对 meow-server 公开：SSE 游标、查询参数的 trim / 长度都要同一套口径。
 pub mod js;
 /// 跨会话持久记忆（↔ `src/agent/memory.ts`）：`/memory` 与 `/memory/file` 五个路由的底座。

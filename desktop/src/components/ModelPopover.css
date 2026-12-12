@@ -30,7 +30,7 @@
   align-items: center;
   gap: 2px;
   min-width: 0;
-  padding: 3px 12px;
+  padding: var(--space-1) 12px;
   border: 0;
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
@@ -60,14 +60,14 @@
 .mc-popover__model {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-1);
   max-width: 100%;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-popover__modelchev {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   transition: color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .mc-popover__levelbtn:hover .mc-popover__modelchev {
@@ -234,7 +234,7 @@
   margin-top: 2px;
 }
 .mc-popover__groupname {
-  padding: 8px 8px 3px;
+  padding: 8px 8px var(--space-1);
   color: var(--fg-subtle);
   font-size: var(--fs-caption);
   font-weight: var(--fw-medium);
@@ -284,7 +284,7 @@
 .mc-popover__empty {
   margin: 8px 0 0;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* ---- 列表底部：管理模型（无模型时引导添加，有模型时固定在列表下方） ---- */
@@ -296,7 +296,7 @@
 .mc-popover__managebtn {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-3);
   width: 100%;
   padding: 4px 8px;
   border: 0;
@@ -316,4 +316,10 @@
 }
 .mc-popover__managebtn:hover {
   background: var(--surface-hover);
+}
+
+/* 浮层根节点接收程序化焦点（usePopoverFocus），它是容器不是控件，不要焦点环 */
+.mc-popover:focus,
+.mc-popover:focus-visible {
+  outline: none;
 }

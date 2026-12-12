@@ -29,6 +29,11 @@ use crate::routes_session_extra::{
 /// `runtime.isCompacting`：进程级压缩闸门。
 static COMPACTING: AtomicBool = AtomicBool::new(false);
 
+/// `/session` 快照要报的「正在压缩」状态（手动压缩是进程级单飞）。
+pub(crate) fn is_compacting() -> bool {
+    COMPACTING.load(Ordering::SeqCst)
+}
+
 // ---------------------------------------------------------------------------
 // POST /session/compact（server.ts:2017-2027）
 // ---------------------------------------------------------------------------
@@ -75,13 +80,21 @@ pub async fn compact_session(State(state): State<AppState>) -> Response {
 
 async fn compact_inner(state: AppState) -> Response {
     // `compactSession()` 的前置检查（`runtime.ts:3130-3138`）：全部经顶层 catch 变成 400。
-    let Some((_, mut store)) = current_session(&state) else {
+    let Some((file_path, mut store)) = current_session(&state) else {
         return error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
             "No active session. Create a session first.",
         );
     };
+    // 回合线程还在写同一条会话文件：另开 SessionStore 压缩会撕裂 parentId 链。
+    if crate::routes_prompt::session_queue(&file_path).is_some_and(|queue| queue.in_flight() > 0) {
+        return error(
+            StatusCode::CONFLICT,
+            "session_busy",
+            "该会话正在生成回复，等回合结束后再压缩。",
+        );
+    }
     if !has_uncompacted_messages(store.entries()) {
         return error(
             StatusCode::BAD_REQUEST,

@@ -170,7 +170,7 @@ fn harness_architecture(entries: &[JsValue], profile: &str) -> String {
 // ---------------------------------------------------------------------------
 
 async fn get_session(State(state): State<AppState>) -> Response {
-    let Some((_, store)) = current_session(&state) else {
+    let Some((session_path, store)) = current_session(&state) else {
         return no_session();
     };
     let entries = store.entries();
@@ -220,15 +220,47 @@ async fn get_session(State(state): State<AppState>) -> Response {
     out.set("title", last_title(entries).unwrap_or(JsValue::Null));
     out.set("plan", current_plan(entries));
     out.set("compactionSummary", compaction_summary(entries));
-    // ---- 以下全是 runtime 内存态；Rust 无常驻 runtime，按空闲取值 ----
-    out.set("running", JsValue::Bool(false));
-    out.set("runningSessionId", JsValue::Null);
-    out.set("runningSessionIds", JsValue::array(Vec::new()));
+    // ---- 进程内 runtime 的投影 ----
+    let running_session_ids = crate::routes_prompt::running_session_ids();
+    let running = running_session_ids.iter().any(|id| id == &session_id);
+    out.set("running", JsValue::Bool(running));
+    out.set(
+        "runningSessionId",
+        if running {
+            JsValue::from(session_id.clone())
+        } else {
+            JsValue::Null
+        },
+    );
+    out.set(
+        "runningSessionIds",
+        JsValue::array(
+            running_session_ids
+                .iter()
+                .cloned()
+                .map(JsValue::from)
+                .collect(),
+        ),
+    );
     out.set("pendingApproval", JsValue::Null);
     out.set("pendingApprovals", JsValue::array(Vec::new()));
     out.set("pendingAsk", JsValue::Null);
-    out.set("queuedPrompts", JsValue::array(Vec::new()));
-    out.set("recoveredPrompts", JsValue::array(Vec::new()));
+    let queued_prompts = crate::routes_prompt::session_queue(&session_path)
+        .map(|queue| queue.snapshots())
+        .unwrap_or_default()
+        .into_iter()
+        .map(|item| {
+            let mut object = JsObject::new();
+            object.set("id", JsValue::from(item.id));
+            object.set("text", JsValue::from(item.text));
+            JsValue::Object(object)
+        })
+        .collect();
+    out.set("queuedPrompts", JsValue::array(queued_prompts));
+    out.set(
+        "recoveredPrompts",
+        JsValue::array(crate::routes_session_write::recovered_queue(entries)),
+    );
     out.set("approvalMode", JsValue::from(approval_mode));
     out.set("mode", JsValue::from(mode));
     out.set("agentProfile", JsValue::from(agent_profile.clone()));
@@ -236,8 +268,15 @@ async fn get_session(State(state): State<AppState>) -> Response {
         "harnessArchitecture",
         JsValue::from(harness_architecture(entries, &agent_profile)),
     );
-    out.set("lastTurn", JsValue::Null);
-    out.set("compactingSessionIds", JsValue::array(Vec::new()));
+    out.set("lastTurn", last_turn(entries));
+    out.set(
+        "compactingSessionIds",
+        if crate::routes_session_compact::is_compacting() {
+            JsValue::array(vec![JsValue::from(session_id.clone())])
+        } else {
+            JsValue::array(Vec::new())
+        },
+    );
     // `runtime.lastError` 在切会话时来自 `session-recovery.ts:232`（最后一个 turn_end 的错误）
     out.set("lastError", last_error(entries));
     out.set("usage", usage_totals(entries).unwrap_or(JsValue::Null));
@@ -387,6 +426,26 @@ fn last_error(entries: &[JsValue]) -> JsValue {
 }
 
 /// `session.lastTurnMetrics`（`session-store.ts:1362-1388`）。
+/// `session.lastTurn`：最后一条 `turn_end` 的状态（切回会话时恢复「中断」提示等）。
+fn last_turn(entries: &[JsValue]) -> JsValue {
+    let Some(end) = entries
+        .iter()
+        .rev()
+        .find(|entry| type_of(entry).as_deref() == Some("turn_end"))
+    else {
+        return JsValue::Null;
+    };
+    let Some(status) = end.get("status").and_then(JsValue::as_string) else {
+        return JsValue::Null;
+    };
+    let mut object = JsObject::new();
+    object.set("status", JsValue::String(status.clone()));
+    if let Some(error) = end.get("error").and_then(JsValue::as_string) {
+        object.set("error", JsValue::String(error.clone()));
+    }
+    JsValue::Object(object)
+}
+
 fn last_turn_metrics(entries: &[JsValue]) -> JsValue {
     for entry in entries.iter().rev() {
         if type_of(entry).as_deref() != Some("metrics") {
@@ -444,7 +503,10 @@ fn subagents(entries: &[JsValue], session_id: &str) -> Vec<JsValue> {
             let status = match entry.get("status") {
                 Some(JsValue::String(text)) => {
                     let text = text.to_string_lossy();
-                    JsValue::from(if text == "running" {
+                    // 进程里还在跑的子 Agent 报 running；只有孤儿 openTurn 才归为 interrupted。
+                    let live = text_of(entry, "agentId")
+                        .is_some_and(|agent_id| crate::turn_host::child_is_running(&agent_id));
+                    JsValue::from(if text == "running" && !live {
                         "interrupted".to_owned()
                     } else {
                         text

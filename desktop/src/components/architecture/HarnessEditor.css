@@ -18,8 +18,8 @@
 .mc-harness__btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: var(--space-2);
+  padding: var(--space-2) 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -222,7 +222,7 @@
 
 .mc-harness__edgelabel {
   fill: var(--fg-subtle);
-  font-size: 10px;
+  font-size: var(--fs-xs);
   text-anchor: middle;
   paint-order: stroke;
   stroke: var(--surface);
@@ -236,7 +236,7 @@
   left: 0;
   display: flex;
   align-items: flex-start;
-  gap: 9px;
+  gap: var(--space-4);
   box-sizing: border-box;
   padding: 10px 11px;
   overflow: hidden;
@@ -326,7 +326,7 @@
 .mc-harness__nodechip {
   flex: none;
   margin-left: auto;
-  padding: 0 5px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   color: var(--fg-subtle);
@@ -372,7 +372,7 @@
   bottom: 8px;
   left: 10px;
   margin: 0;
-  padding: 5px 9px;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--surface) 85%, transparent);
   color: var(--fg-subtle);
@@ -400,7 +400,7 @@
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: 20;
+  z-index: var(--z-sticky);
   display: flex;
   flex-direction: column;
   width: 380px;
@@ -417,7 +417,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 14px 12px;
+  padding: var(--space-6) var(--space-6) 12px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -442,7 +442,7 @@
   margin: 0;
   overflow: hidden;
   color: var(--fg);
-  font-size: var(--fs-md);
+  font-size: var(--fs-base);
   font-weight: var(--fw-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -479,8 +479,8 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 14px;
+  gap: var(--space-6);
+  padding: var(--space-6);
   overflow-y: auto;
 }
 
@@ -498,7 +498,7 @@
   flex: none;
   align-items: center;
   gap: 4px;
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-normal);
 }
 
 .mc-harness__fieldactions button {
@@ -608,7 +608,7 @@
 .mc-harness__selectchevron {
   flex: none;
   color: var(--fg-subtle);
-  transition: transform 140ms var(--ease);
+  transition: transform var(--dur-fast) var(--ease);
 }
 
 .mc-harness__selecttrigger[aria-expanded="true"] .mc-harness__selectchevron {
@@ -636,7 +636,7 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 7px 8px;
+  padding: var(--space-3) 8px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -664,7 +664,7 @@
 }
 
 .mc-harness__toolchip {
-  padding: 3px 8px;
+  padding: var(--space-1) 8px;
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   background: transparent;
@@ -720,9 +720,9 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--danger, #e5484d) 40%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--border));
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--danger, #e5484d) 8%, transparent);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
   color: var(--fg);
   font-size: var(--fs-xs);
 }
@@ -788,7 +788,7 @@
 }
 
 .mc-harness__inspectfoot {
-  padding: 12px 14px 14px;
+  padding: 12px var(--space-6) var(--space-6);
   border-top: 1px solid var(--border);
 }
 
@@ -799,17 +799,17 @@
   gap: 6px;
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid color-mix(in srgb, var(--danger, #e5484d) 45%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--border));
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--danger, #e5484d);
+  color: var(--danger);
   font-family: inherit;
   font-size: var(--fs-caption);
   cursor: pointer;
 }
 
 .mc-harness__delete:hover {
-  background: color-mix(in srgb, var(--danger, #e5484d) 10%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
 }
 
 .mc-harness__note {

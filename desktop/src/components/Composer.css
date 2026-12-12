@@ -36,11 +36,10 @@
 
 .mc-composer-host {
   position: relative;
-}
-
-/* 宿主与项目选择条同层叠放：宿主压住项目条，输入框再压在宿主玻璃之上 */
-:root[data-wallpaper="true"] .mc-composer-host {
-  z-index: 1;
+  /* 输入框是 container-type 容器，框内弹层（占用/分支/模型菜单）都困在它自建的
+     层叠上下文里；宿主必须压过上方悬浮行（返回底部按钮，z 25），弹层才能浮在按钮上。
+     宿主同时压住项目选择条（z 0），输入框再压在宿主玻璃之上 */
+  z-index: 26;
 }
 
 :root[data-wallpaper="true"] .mc-composer-host::before {
@@ -132,7 +131,7 @@
 .mc-queuedlist {
   display: flex;
   flex-direction: column;
-  margin: 0 14px 8px;
+  margin: 0 var(--space-6) 8px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   /* 与输入框同一条连续曲率（corner-shape 不继承，宿主逐处声明） */
@@ -158,7 +157,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 10px 14px 0;
+  padding: 10px var(--space-6) 0;
 }
 .mc-composer__skillrow .mc-skillchip {
   display: inline-flex;
@@ -208,7 +207,7 @@
   width: 15px;
   height: 15px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--fg-subtle);
   font-size: 12px;
@@ -224,7 +223,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 10px;
+  padding: var(--space-3) 10px;
   border: 0;
   background: transparent;
 }
@@ -268,7 +267,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px 0;
+  padding: 8px var(--space-6) 0;
   font-size: var(--fs-caption);
   color: var(--fg-subtle);
 }
@@ -339,10 +338,10 @@
 .mc-queued__action--steer {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-1);
   border: 1px solid var(--border);
   background: var(--surface);
-  padding: 3px 8px;
+  padding: var(--space-1) 8px;
 }
 
 .mc-queued__action--steer:hover {
@@ -360,7 +359,7 @@
   display: flex;
   align-items: center;
   margin: 0 16px -12px;
-  padding: 7px 12px 19px;
+  padding: var(--space-3) 12px 19px;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   corner-shape: superellipse(1.5);
   background: var(--surface);
@@ -391,7 +390,7 @@
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  padding: 3px 12px 3px 3px;
+  padding: var(--space-1) 12px var(--space-1) var(--space-1);
   margin-left: -6px;
   border: 0;
   border-radius: var(--radius-full);
@@ -434,7 +433,7 @@
   align-items: center;
   gap: 6px;
   margin-left: -6px;
-  padding: 3px 10px;
+  padding: var(--space-1) 10px;
   border: 0;
   border-radius: var(--radius-full);
   corner-shape: round;
@@ -467,7 +466,7 @@
   flex-shrink: 1;
   min-width: 0;
   max-width: 220px;
-  padding: 3px 10px 3px 6px;
+  padding: var(--space-1) 10px var(--space-1) 6px;
   border: 0;
   border-radius: var(--radius-full);
   corner-shape: round;
@@ -507,7 +506,7 @@
   flex-shrink: 0;
   margin-left: 8px;
   /* 用和项目胶囊相同的上下 3px 内边距撑高，两枚胶囊高度天然一致 */
-  padding: 3px 10px 3px 6px;
+  padding: var(--space-1) 10px var(--space-1) 6px;
   border-radius: var(--radius-full);
   corner-shape: round;
   color: var(--fg-subtle);
@@ -536,7 +535,7 @@
   position: absolute;
   bottom: calc(100% + 8px);
   left: 0;
-  z-index: 60;
+  z-index: var(--z-popover);
   width: 280px;
   padding: 4px;
   background: var(--bg-elevated);
@@ -568,12 +567,12 @@
   outline: none;
 }
 .mc-projmenu__search input::placeholder {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-projmenu__sep {
   height: 1px;
-  margin: 3px 6px;
+  margin: var(--space-1) 6px;
   background: var(--border);
 }
 
@@ -654,9 +653,9 @@
 }
 
 .mc-projmenu__empty {
-  padding: 5px 8px;
+  padding: var(--space-2) 8px;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-composer {
@@ -687,7 +686,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 14px 0;
+  padding: 12px var(--space-6) 0;
 }
 .mc-attach__item {
   position: relative;
@@ -777,7 +776,7 @@
   outline: none;
 }
 .mc-composer__input::placeholder {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-composer__bar {
@@ -911,7 +910,7 @@
   align-items: center;
   column-gap: 8px;
   width: 100%;
-  padding: 5px 8px;
+  padding: var(--space-2) 8px;
   border: 0;
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
@@ -952,7 +951,7 @@
   text-overflow: ellipsis;
   font-size: var(--fs-xs);
   line-height: var(--lh-normal);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-permmenu__check {
   grid-row: 1 / span 2;
@@ -1029,7 +1028,7 @@
   line-height: 1.4;
 }
 .mc-planconfirm__sub {
-  margin: 5px 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--fg-subtle);
   font-size: var(--fs-sm);
   line-height: 1.5;
@@ -1047,7 +1046,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   cursor: pointer;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
@@ -1076,7 +1075,7 @@
   transition: background-color var(--dur) var(--ease);
 }
 .mc-planconfirm__option:first-of-type {
-  margin-top: 14px;
+  margin-top: var(--space-6);
 }
 .mc-planconfirm__option:hover:not(:disabled) {
   background: var(--surface-hover);
@@ -1143,7 +1142,7 @@
   font-size: var(--fs-sm);
 }
 .mc-planconfirm__input::placeholder {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-planconfirm__input:disabled {
   cursor: not-allowed;
@@ -1207,7 +1206,7 @@
 .mc-composer__model {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-3);
   min-width: 0;
   max-width: 300px;
   height: 34px;
@@ -1333,7 +1332,7 @@
 
 .mc-mention__icon {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* 面包屑：显示当前目录，点它返回上一层 */
@@ -1367,7 +1366,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   cursor: pointer;
 }
 
@@ -1384,7 +1383,7 @@
 .mc-mention__chevron {
   flex-shrink: 0;
   margin-left: auto;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-mention__name {
@@ -1397,7 +1396,7 @@
   margin: 0;
   padding: 10px;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* `/` 命令面板：与 @ 文件面板同一锚点（输入框上方） */
@@ -1414,12 +1413,12 @@
   border-radius: var(--radius-lg);
   corner-shape: superellipse(1.5);
   box-shadow: var(--shadow-lg);
-  z-index: 40;
+  z-index: var(--z-dropdown);
   animation: mc-fade-in var(--dur) var(--ease);
 }
 .mc-slashmenu__group {
   padding: 4px 8px 2px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
   letter-spacing: 0.02em;
 }
@@ -1532,7 +1531,7 @@
   align-items: center;
   gap: 6px;
   width: 100%;
-  padding: 5px 8px;
+  padding: var(--space-2) 8px;
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
@@ -1569,19 +1568,19 @@
 .mc-plusmenu__empty {
   margin: 0;
   padding: 10px 8px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
 }
 .mc-plusmenu__group {
   padding: 4px 8px 2px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
   letter-spacing: 0.02em;
 }
 .mc-plusmenu__item {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-4);
   width: 100%;
   padding: 4px 8px;
   border: 0;
@@ -1618,7 +1617,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
 }
 .mc-plusmenu__check {
@@ -1654,9 +1653,9 @@
 .mc-planconfirm__progress {
   display: inline-flex;
   align-items: center;
-  padding: 2px 9px;
+  padding: 2px var(--space-4);
   margin-right: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--fg);
   color: var(--bg);
   font-size: var(--fs-caption, 12px);
@@ -1668,7 +1667,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-family: inherit;
   font-size: var(--fs-sm);
   cursor: pointer;
@@ -1682,7 +1681,7 @@
 .mc-dropoverlay {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: var(--z-toast);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1754,8 +1753,8 @@
     display: none;
   }
   .mc-composer__model {
-    padding: 0 9px;
-    gap: 5px;
+    padding: 0 var(--space-4);
+    gap: var(--space-2);
   }
 }
 
@@ -1770,12 +1769,4 @@
   }
 }
 
-/* 减弱动效：「返回底部」只做显隐，不折叠占位宽度 */
-@media (prefers-reduced-motion: reduce) {
-  .mc-scrollbottom {
-    transition:
-      background-color var(--dur) var(--ease),
-      color var(--dur) var(--ease);
-  }
-}
 

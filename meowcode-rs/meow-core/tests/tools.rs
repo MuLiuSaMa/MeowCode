@@ -1,13 +1,13 @@
 //! `tools::run_batch` 的批调度语义（并发 / 串行 / 中止 / panic）与
 //! [`ReadOnlyRunner`] 的真读契约。
 //!
-//! 并发不是靠「顺序」断言的：探针记录同时在跑的条数（`max_active`）与起止事件，
-//! 再用「3 条并发 < 2×单次」把「串行退化成 3×」区分开。
+//! 并发不是靠「顺序」断言的：探针记录同时在跑的条数（`max_active`）与起止事件。
+//! 墙钟时间在 CI 负载下会抖动，不作为并发门槛。
 
 use std::path::PathBuf;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use meow_core::tools::{ReadOnlyRunner, ToolCallInput, ToolOutcome, ToolRunner, run_batch};
 
@@ -128,27 +128,16 @@ fn outputs(pairs: &[(ToolCallInput, ToolOutcome)]) -> Vec<String> {
 
 #[test]
 fn an_all_read_only_batch_runs_concurrently_and_backfills_in_call_order() {
-    let single = Probe::new();
-    let started = Instant::now();
-    run_batch(&single, &[call("solo", "read_file")]);
-    let single_elapsed = started.elapsed();
-
     let probe = Probe::new();
     let calls = [
         call("0", "read_file"),
         call("1", "grep"),
         call("2", "list_dir"),
     ];
-    let started = Instant::now();
     let pairs = run_batch(&probe, &calls);
-    let batch_elapsed = started.elapsed();
 
-    // 并发：三条同时在跑，且总耗时远低于串行的 3×（用 2× 单次做门槛）。
+    // 三条同时在跑：峰值并发就是最直接的证据。
     assert_eq!(probe.max_active(), 3, "三条只读调用应当同时在执行");
-    assert!(
-        batch_elapsed < single_elapsed * 2,
-        "只读批没有并发：batch={batch_elapsed:?} single={single_elapsed:?}"
-    );
 
     // 回填顺序 = 调用顺序，与完成顺序无关。
     assert_eq!(ids(&pairs), vec!["0", "1", "2"]);

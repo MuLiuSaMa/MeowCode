@@ -2,7 +2,7 @@
   min-width: 0;
 }
 .mc-codeblock + .mc-codeblock {
-  margin-top: 14px;
+  margin-top: var(--space-6);
 }
 .mc-codeblock__label {
   display: block;
@@ -10,7 +10,7 @@
   font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-codeblock__code {
   margin: 0;

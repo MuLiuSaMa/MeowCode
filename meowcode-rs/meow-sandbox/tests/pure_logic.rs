@@ -48,14 +48,6 @@ fn fixtures_dir() -> PathBuf {
         .join("sandbox")
 }
 
-fn repo_root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
-}
-
-fn dist_sandbox_dir() -> PathBuf {
-    repo_root().join("dist").join("agent").join("sandbox")
-}
-
 /// 录制时的占位符 → 本机真实路径。
 ///
 /// 路径必须先规范化：`CARGO_MANIFEST_DIR` 拼出来的 `..` 段会让 `join` 的结果带上
@@ -67,10 +59,12 @@ fn substitutions(recorded: &Map<String, Value>) -> BTreeMap<String, String> {
         meow_sandbox::sid::canonicalize_existing_path(&fixtures_dir().to_string_lossy())
             .expect("fixtures/sandbox exists"),
     );
+    // Node 的 dist 已随服务端 Rust 化删除；fixture 只把 $DIST 当作稳定的绝对目录，
+    // 换成同样存在的 fixtures 目录即可保持路径拼接的语义。
     map.insert(
         "$DIST".to_string(),
-        meow_sandbox::sid::canonicalize_existing_path(&dist_sandbox_dir().to_string_lossy())
-            .expect("dist/agent/sandbox exists"),
+        meow_sandbox::sid::canonicalize_existing_path(&fixtures_dir().to_string_lossy())
+            .expect("fixtures/sandbox exists"),
     );
     // `$EXECPATH` 是 Node 的 `process.execPath`，Rust 侧没有等价物，直接用录制值。
     if let Some(value) = recorded.get("$EXECPATH").and_then(Value::as_str) {
@@ -579,7 +573,7 @@ fn evaluate(kind: &str, input: &Value) -> Value {
                 &spec,
                 &settings,
                 &env,
-                &dist_sandbox_dir().to_string_lossy(),
+                &fixtures_dir().to_string_lossy(),
                 &substitutions(&Map::new())
                     .get("$EXECPATH")
                     .cloned()

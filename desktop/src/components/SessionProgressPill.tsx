@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuCheck, LuX } from "react-icons/lu";
 import type { PlanState, SessionChangeSummary } from "../api";
-import { deriveStage } from "../../../src/agent/stage";
+import { deriveStage } from "../lib/stage";
 import { Spinner } from "./ui/Spinner";
 import { usePresence } from "./ui/usePresence";
 import "./SessionProgressPill.css";
@@ -159,10 +159,15 @@ export function SessionProgressPill({
                   data-status={step.status}
                   title={t(STATUS_KEYS[step.status] ?? "plan.status.pending")}
                 >
-                  <span className="mc-sessionpill__status" data-kind={step.status} aria-hidden>
+                  <span
+                    className="mc-sessionpill__status"
+                    // 回合已结束还留着 in_progress：不再转圈，按未完成项的静态圆环渲染
+                    data-kind={step.status === "in_progress" && !streaming ? "pending" : step.status}
+                    aria-hidden
+                  >
                     {step.status === "completed" ? (
                       <LuCheck size={11} />
-                    ) : step.status === "in_progress" ? (
+                    ) : step.status === "in_progress" && streaming ? (
                       <Spinner size={12} />
                     ) : step.status === "cancelled" ? (
                       <LuX size={11} />

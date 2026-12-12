@@ -49,7 +49,9 @@ export function AssistantStatusLine({
   useEffect(() => {
     if (startedAt == null) return;
     setNow(Date.now());
-    const timer = window.setInterval(() => setNow(Date.now()), 1_000);
+    // 展示精度是「秒 + 一位小数」（如 12.3 秒），必须按 100ms 刷新；
+    // 原先 1s 一刷会让十分位长期停在同一个数字上（看起来像卡住，只有秒在动）。
+    const timer = window.setInterval(() => setNow(Date.now()), 100);
     return () => window.clearInterval(timer);
   }, [startedAt]);
 

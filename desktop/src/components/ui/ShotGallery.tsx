@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useState } from "react";
 import type { TimelineImage } from "../../api";
+import { Dialog } from "./Dialog";
 import "./ShotGallery.css";
 
 /**
  * 图片画廊：工具返回的截图 / 回合末尾的结果图共用。
  * 每张图点开进遮罩层看大图，点任意处或 Esc 关闭。
+ *
+ * 放大层走原生 <dialog>：此前是自绘 role="dialog" aria-modal="true"，声明了模态
+ * 却没有焦点陷阱，键盘用户能 Tab 到背后的对话里。
  */
 export function ShotGallery({
   images,
@@ -20,14 +23,6 @@ export function ShotGallery({
 }) {
   const [zoom, setZoom] = useState<TimelineImage | null>(null);
   const shots = images.filter((image) => image.dataUrl || image.src);
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setZoom(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoom]);
   if (!shots.length) return null;
   const srcOf = (image: TimelineImage) => image.dataUrl ?? image.src ?? "";
   return (
@@ -46,20 +41,18 @@ export function ShotGallery({
           </button>
         ))}
       </div>
-      {zoom
-        ? createPortal(
-            <div
-              className="mc-shotzoom"
-              role="dialog"
-              aria-modal="true"
-              aria-label={label}
-              onClick={() => setZoom(null)}
-            >
-              <img src={srcOf(zoom)} alt={label} />
-            </div>,
-            document.body,
-          )
-        : null}
+      <Dialog
+        open={zoom !== null}
+        onClose={() => setZoom(null)}
+        ariaLabel={label}
+        className="mc-dialog--shotzoom"
+      >
+        {zoom ? (
+          <div className="mc-shotzoom" onClick={() => setZoom(null)}>
+            <img src={srcOf(zoom)} alt={label} />
+          </div>
+        ) : null}
+      </Dialog>
     </>
   );
 }

@@ -68,13 +68,13 @@
 .mc-turnchanges__action {
   border: none;
   background: transparent;
-  padding: 5px 10px;
+  padding: var(--space-2) 10px;
   border-radius: var(--radius-sm);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   color: var(--fg-subtle);
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .mc-turnchanges__action:hover:not(:disabled) {
@@ -108,7 +108,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 7px 14px;
+  padding: var(--space-3) var(--space-6);
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
 }
@@ -121,7 +121,7 @@
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -146,7 +146,7 @@
   align-items: center;
   gap: 4px;
   width: 100%;
-  padding: 7px 14px 9px;
+  padding: var(--space-3) var(--space-6) var(--space-4);
   border: none;
   background: transparent;
   font-size: var(--fs-sm);
@@ -162,7 +162,7 @@
 
 .mc-turnchanges__chevron {
   flex: none;
-  transition: transform 140ms ease;
+  transition: transform var(--dur-fast) var(--ease);
 }
 
 .mc-turnchanges__chevron[data-open="true"] {

@@ -204,8 +204,22 @@ fn run_parallel(runner: &dyn ToolRunner, calls: &[ToolCallInput]) -> ToolBatchOu
 
 /// 单个工具 panic 不能拖垮整批：捕获后该条 `ok = false`，`output` 为 panic 文案
 /// （字符串载荷原样取，其它载荷用兜底文案）。
-fn execute_catching_panic(runner: &dyn ToolRunner, call: &ToolCallInput) -> ToolOutcome {
+pub(crate) fn execute_catching_panic(runner: &dyn ToolRunner, call: &ToolCallInput) -> ToolOutcome {
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| runner.execute(call))) {
+        Ok(outcome) => outcome,
+        Err(payload) => ToolOutcome::text(panic_output(payload.as_ref()), false),
+    }
+}
+
+/// 沙箱逃逸重跑同样要接住 panic：工具内部出错不能把整条会话线程带走。
+pub(crate) fn execute_sandbox_override_catching_panic(
+    runner: &dyn ToolRunner,
+    call: &ToolCallInput,
+    bypass: bool,
+) -> ToolOutcome {
+    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        runner.execute_sandbox_override(call, bypass)
+    })) {
         Ok(outcome) => outcome,
         Err(payload) => ToolOutcome::text(panic_output(payload.as_ref()), false),
     }
@@ -294,5 +308,34 @@ fn outcome_of(result: ToolResult) -> ToolOutcome {
         documents: attached("documents"),
         videos: attached("videos"),
         sandbox_denial: None,
+    }
+}
+
+#[cfg(test)]
+mod panic_tests {
+    use super::*;
+
+    struct PanicRunner;
+
+    impl ToolRunner for PanicRunner {
+        fn execute(&self, _call: &ToolCallInput) -> ToolOutcome {
+            panic!("boom")
+        }
+    }
+
+    #[test]
+    fn tool_panics_become_failed_tool_outcomes() {
+        let call = ToolCallInput {
+            id: "call_1".to_owned(),
+            name: "write_file".to_owned(),
+            arguments: "{}".to_owned(),
+        };
+        for outcome in [
+            execute_catching_panic(&PanicRunner, &call),
+            execute_sandbox_override_catching_panic(&PanicRunner, &call, true),
+        ] {
+            assert!(!outcome.ok);
+            assert!(outcome.output.contains("boom"), "{}", outcome.output);
+        }
     }
 }

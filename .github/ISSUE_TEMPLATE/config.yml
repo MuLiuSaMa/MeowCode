@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability (private report)
+    url: https://github.com/MuLiuSaMa/MeowCode/security/advisories/new
+    about: Do not disclose vulnerability details, exploit code, or real credentials in a public issue.
+  - name: Official website
+    url: https://meowcode.cn
+    about: Downloads, documentation, and contact information.

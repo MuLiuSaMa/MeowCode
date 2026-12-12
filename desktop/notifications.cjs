@@ -167,8 +167,8 @@ function buildReplyToastXml({
   // 不用 scenario="reminder"：那样每条通知都会常驻屏幕直到手动关掉。
   // 普通 toast 在用户点进输入框时不会自动收起，错过后也能从通知中心回复。
   return [
-    // duration="long"：默认 5 秒对"打开通知再打字"太短，长版约 25 秒
-    `<toast launch="${clickArgs}" duration="long">`,
+    // duration="short"：5 秒后自动收起；错过的通知仍可在通知中心里回复
+    `<toast launch="${clickArgs}" duration="short">`,
     "<visual>",
     '<binding template="ToastGeneric">',
     `<text>${escapeXml(title)}</text>`,

@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 20px 10px;
+  padding: var(--space-6) 20px 10px;
 }
 .mc-header__title {
   display: flex;
@@ -31,7 +31,7 @@
 .mc-header__cwd {
   font-size: var(--fs-xs);
   font-family: var(--font-mono);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-header__right {
   display: flex;

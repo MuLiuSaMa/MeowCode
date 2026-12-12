@@ -16,7 +16,7 @@
       const scenario = params.get("s") || "chat";
       // ?theme=light|dark 强制首帧主题（未指定则跟随系统）
       const forcedTheme = params.get("theme");
-      // ?sec=general|appearance|island|models|memory|archive|worktree|rules|about 直接打开设置页的某个分区
+      // ?sec=general|appearance|models|memory|archive|worktree|rules|about 直接打开设置页的某个分区
       const forcedSection = params.get("sec");
       // ?menu=1 打开模型列表；?menu=2 打开后再点第一个模型，直接跳到思考强度滑杆（预览专用）
       if (params.get("menu") === "1" || params.get("menu") === "2") {
@@ -403,8 +403,6 @@
         async pickWorkspace() { return SESSION.cwd; },
         async workspaceExists() { return true; },
         onUpdateProgress() { return () => {}; },
-        onIslandPromptSent() { return () => {}; },
-        onIslandCursor() { return () => {}; },
         onPreferencesChanged() { return () => {}; },
         onCommunityProgress() { return () => {}; },
         async getAppInfo() {
@@ -696,13 +694,12 @@
           const map = {
             general: 0,
             appearance: 1,
-            island: 2,
-            models: 3,
-            memory: 4,
-            archive: 5,
-            worktree: 6,
-            rules: 7,
-            about: 8,
+            models: 2,
+            memory: 3,
+            archive: 4,
+            worktree: 5,
+            rules: 6,
+            about: 7,
           };
           const index = map[forcedSection];
           if (navs.length && index !== undefined) navs[index].click();

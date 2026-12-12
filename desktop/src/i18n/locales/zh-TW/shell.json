@@ -13,7 +13,9 @@
     "dismiss": "關閉提示",
     "restart": "重新啟動並安裝更新",
     "failedAria": "自動下載更新失敗，點擊手動下載",
-    "failedTitle": "自動下載失敗，點擊手動下載"
+    "failedTitle": "自動下載失敗，點擊手動下載",
+    "changelogTitle": "更新日誌 · {{version}}",
+    "changelogEmpty": "這次發佈沒有填寫更新日誌"
   },
   "window": {
     "minimize": "最小化",
@@ -86,6 +88,7 @@
   },
   "notice": {
     "interrupted": "上次產生因應用程式結束而中斷；已保留已產生的內容，可以繼續對話。",
+    "audioPulseFailed": "系統聲音律動不可用：目前預設播放裝置阻止了回環錄音。請換一個播放裝置或更新耳機驅動後再試。",
     "updateAvailable": "發現新版本 {{version}}",
     "updateNow": "立即更新",
     "subagentInterrupted": "這個子 Agent 的回合被中斷；已保留產生的內容。",
@@ -111,6 +114,10 @@
     "noticeWithReport": "子 Agent「{{name}}」{{status}}：{{report}}"
   },
   "error": {
+    "continue": "繼續",
+    "retry": "重試",
+    "continuePrompt": "繼續上次中斷的任務，從斷點接著做，不要重複已完成的內容。",
+    "retryPrompt": "上一則請求沒有完成。請重新回答最後一則使用者訊息，不要提及這次重試。",
     "reason": {
       "timeout": "請求逾時",
       "rateLimit": "觸發速率限制",
@@ -219,25 +226,6 @@
   },
   "bootSplash": {
     "aria": "正在啟動 MeowCode"
-  },
-  "island": {
-    "connecting": "連線中…",
-    "running": "{{n}} 個對話進行中",
-    "waitingApproval": "等待審批",
-    "idle": "閒置",
-    "approvalHint": "等待審批",
-    "thinking": "思考中…",
-    "working": "處理中…",
-    "hadError": "發生錯誤",
-    "untitled": "未命名對話",
-    "empty": "尚無訊息",
-    "stop": "停止",
-    "send": "傳送",
-    "inputPlaceholder": "輸入訊息，Enter 傳送",
-    "inputIdle": "此對話未在執行中，請在主視窗開啟後繼續",
-    "dropHint": "鬆開以附加",
-    "staged": "檔案已暫存",
-    "stagedCount": "{{n}} 個檔案已暫存"
   },
   "star": {
     "title": "給 MeowCode 點一個 Star",

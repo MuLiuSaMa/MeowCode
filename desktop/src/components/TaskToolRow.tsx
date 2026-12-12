@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuPanelRightOpen } from "react-icons/lu";
-import { deriveStage } from "../../../src/agent/stage";
+import { deriveStage } from "../lib/stage";
 import { StageBadge } from "./stage/StageBadge";
 import type { SubagentRun, TimelineTool } from "../api";
 import { SUBAGENT_ROLE_LABELS } from "../agentRoles";

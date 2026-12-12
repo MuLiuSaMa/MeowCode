@@ -13,7 +13,9 @@
     "dismiss": "Dismiss",
     "restart": "Restart and install update",
     "failedAria": "Automatic download failed, click to download manually",
-    "failedTitle": "Automatic download failed, click to download manually"
+    "failedTitle": "Automatic download failed, click to download manually",
+    "changelogTitle": "What's new in {{version}}",
+    "changelogEmpty": "No release notes for this version"
   },
   "window": {
     "minimize": "Minimize",
@@ -86,6 +88,7 @@
   },
   "notice": {
     "interrupted": "The previous generation was interrupted when the app quit. The generated content was kept, so you can continue.",
+    "audioPulseFailed": "Sound-reactive navigator is unavailable: the current default playback device blocks loopback capture. Switch to another output device or update the headset driver, then try again.",
     "updateAvailable": "New version {{version}} available",
     "updateNow": "Update now",
     "subagentInterrupted": "This subagent's turn was interrupted. The generated content was kept.",
@@ -111,6 +114,10 @@
     "noticeWithReport": "Subagent \"{{name}}\" {{status}}: {{report}}"
   },
   "error": {
+    "continue": "Continue",
+    "retry": "Retry",
+    "continuePrompt": "Continue the interrupted task from where it stopped. Do not repeat work that is already done.",
+    "retryPrompt": "The previous request did not finish. Answer the last user message again, and do not mention this retry.",
     "reason": {
       "timeout": "request timed out",
       "rateLimit": "rate limit hit",
@@ -219,25 +226,6 @@
   },
   "bootSplash": {
     "aria": "Starting MeowCode"
-  },
-  "island": {
-    "connecting": "Connecting…",
-    "running": "{{n}} session(s) running",
-    "waitingApproval": "Waiting for approval",
-    "idle": "Idle",
-    "approvalHint": "Waiting for approval",
-    "thinking": "Thinking…",
-    "working": "Working…",
-    "hadError": "Something went wrong",
-    "untitled": "Untitled session",
-    "empty": "No messages yet",
-    "stop": "Stop",
-    "send": "Send",
-    "inputPlaceholder": "Type a message, Enter to send",
-    "inputIdle": "This session is not running. Open it in the main window to continue.",
-    "dropHint": "Drop to attach",
-    "staged": "File staged",
-    "stagedCount": "{{n}} files staged"
   },
   "star": {
     "title": "Star MeowCode on GitHub",

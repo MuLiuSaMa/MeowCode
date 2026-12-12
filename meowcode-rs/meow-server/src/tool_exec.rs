@@ -28,7 +28,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 use meow_core::tools::{ApprovalLogRecord, ToolCallInput, ToolOutcome, ToolRunner as Runner};
-use meow_tool_exec::job_tools::{execute_job_tool, start_background_command};
+use meow_tool_exec::job_tools::{execute_job_tool_with_abort, start_background_command};
 use meow_tool_exec::jobs::JobManager;
 use meow_tool_exec::run_command::{RunCommandOptions, run_command};
 use meow_tool_exec::shell::SandboxOverride;
@@ -596,12 +596,16 @@ fn read_only_rejection(tool: &str) -> String {
 
 /// `job` 工具：`list` / `output` / `wait` / `send` / `resize` / `kill` 的 action 分发在
 /// [`execute_job_tool`] 里（与 Node `tools.ts` 同一份文案）。
-pub fn run_job_tool(jobs: Option<&Arc<dyn JobManager>>, call: &ToolCallInput) -> ToolOutcome {
+pub fn run_job_tool(
+    jobs: Option<&Arc<dyn JobManager>>,
+    call: &ToolCallInput,
+    should_abort: &dyn Fn() -> bool,
+) -> ToolOutcome {
     let Some(jobs) = jobs else {
         return ToolOutcome::text(NO_JOBS, false);
     };
     let args = parse_arguments(&call.arguments);
-    let result = execute_job_tool(jobs.as_ref(), &args);
+    let result = execute_job_tool_with_abort(jobs.as_ref(), &args, should_abort);
     ToolOutcome::text(result.output, result.ok)
 }
 
@@ -691,7 +695,7 @@ mod tests {
         assert!(started.ok, "{}", started.output);
         assert!(started.output.starts_with("Started background job job-"));
 
-        let listed = run_job_tool(Some(&jobs), &call(r#"{"action":"list"}"#));
+        let listed = run_job_tool(Some(&jobs), &call(r#"{"action":"list"}"#), &|| false);
         assert!(listed.ok);
         assert!(
             listed.output.contains("echo job-hello"),
@@ -711,9 +715,57 @@ mod tests {
             &call(&format!(
                 r#"{{"action":"wait","job_id":"{id}","timeout_ms":10000}}"#
             )),
+            &|| false,
         );
         assert!(waited.ok, "{}", waited.output);
         assert!(waited.output.contains("job-hello"), "{}", waited.output);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn job_wait_returns_promptly_when_the_turn_is_aborted() {
+        let dir = temp_dir("job-wait-abort");
+        let jobs: Arc<dyn JobManager> = Arc::new(meow_tool_exec::jobs::create_local_job_manager());
+        let started = run_command_tool(
+            &dir,
+            &call(r#"{"command":"ping -n 6 127.0.0.1","background":true}"#),
+            AbortFlag::new().handle(),
+            Some(&jobs),
+        );
+        assert!(started.ok, "{}", started.output);
+        let id = started
+            .output
+            .split_whitespace()
+            .nth(3)
+            .expect("job id in receipt")
+            .trim_end_matches(':')
+            .to_owned();
+        let aborted = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let signal = aborted.clone();
+        std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(150));
+            signal.store(true, std::sync::atomic::Ordering::SeqCst);
+        });
+        let began = std::time::Instant::now();
+        let waited = run_job_tool(
+            Some(&jobs),
+            &call(&format!(
+                r#"{{"action":"wait","job_id":"{id}","timeout_ms":30000}}"#
+            )),
+            &|| aborted.load(std::sync::atomic::Ordering::SeqCst),
+        );
+        assert!(!waited.ok, "{}", waited.output);
+        assert!(
+            waited.output.contains("the turn was aborted"),
+            "{}",
+            waited.output
+        );
+        assert!(
+            began.elapsed() < std::time::Duration::from_secs(2),
+            "wait ignored the abort flag for {:?}",
+            began.elapsed()
+        );
+        let _ = jobs.kill(&id);
         std::fs::remove_dir_all(&dir).ok();
     }
 
@@ -818,7 +870,7 @@ mod tests {
 
     #[test]
     fn job_tool_without_a_manager_matches_the_node_receipt() {
-        let outcome = run_job_tool(None, &call(r#"{"action":"list"}"#));
+        let outcome = run_job_tool(None, &call(r#"{"action":"list"}"#), &|| false);
         assert!(!outcome.ok);
         assert_eq!(outcome.output, NO_JOBS);
     }

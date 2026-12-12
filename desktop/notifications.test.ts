@@ -258,7 +258,7 @@ describe("buildReplyToastXml", () => {
     expect(xml.startsWith("<toast ")).toBe(true);
     expect(xml).not.toContain("<?xml");
     // 带输入框的 toast 要留足打字时间
-    expect(xml).toContain(`duration="long"`);
+    expect(xml).toContain(`duration="short"`);
     expect(xml).toContain(`<input id="reply" type="text" placeHolderContent="回复…"/>`);
     expect(xml).toContain(`arguments="type=reply&amp;tag=abc123&amp;sid=sid-1"`);
     expect(xml).toContain(`launch="type=click&amp;tag=abc123&amp;sid=sid-1"`);

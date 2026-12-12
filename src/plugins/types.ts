@@ -1,5 +1,5 @@
-import type { ChatMessage, ToolResult } from "../agent/types.js";
-import type { ToolContract } from "../agent/tool-contract.js";
+import type { ChatMessage, ToolResult } from "../plugin-host/support/types.js";
+import type { ToolContract } from "../plugin-host/support/tool-contract.js";
 
 /**
  * 插件日志器：所有输出自动带 [plugin:<id>] 前缀，便于在 server 日志里区分来源。

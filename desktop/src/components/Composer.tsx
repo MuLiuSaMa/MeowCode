@@ -1557,7 +1557,7 @@ export function Composer({
         <div className="mc-composerstack">
           <div className="mc-composer-host">
           <div className="mc-composer" data-ask="true">
-            <div className="mc-planconfirm" role="dialog" aria-label={t("plan.answerAria")}>
+            <div className="mc-planconfirm" role="group" aria-label={t("plan.answerAria")}>
               <p className="mc-planconfirm__title">
                 {total > 1 ? (
                   <>
@@ -1656,7 +1656,7 @@ export function Composer({
         <div className="mc-composerstack">
           <div className="mc-composer-host">
           <div className="mc-composer" data-plan="true" data-disabled={disabled || compacting}>
-            <div className="mc-planconfirm" role="dialog" aria-label={t("plan.confirmAria")}>
+            <div className="mc-planconfirm" role="group" aria-label={t("plan.confirmAria")}>
                 <button
                   type="button"
                   className="mc-planconfirm__exit"
@@ -1875,7 +1875,7 @@ export function Composer({
               </div>
             ) : null}
 
-            {onToggleWorktree && projectDisplayCwd ? (
+            {onToggleWorktree && projectDisplayCwd && gitBranch ? (
               <div
                 className="mc-composer__wt"
                 data-on={worktreeEnabled ? "true" : "false"}

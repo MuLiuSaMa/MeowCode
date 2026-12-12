@@ -1,6 +1,6 @@
 {
   "name": "@meowcode/desktop",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "author": {
     "name": "MuLiuSaMa"
@@ -10,8 +10,8 @@
     "dev": "concurrently -k --success first \"vite\" \"node ../scripts/brand-electron.mjs --soft && wait-on tcp:5273 && cross-env VITE_DEV_SERVER_URL=http://localhost:5273 node ../scripts/dev-electron.mjs .\"",
     "build": "vite build",
     "start": "pnpm build && electron .",
-    "package:win": "pnpm build && electron-builder --win --x64",
-    "package:msix": "pnpm build && electron-builder --win --x64 --config electron-builder.msix.config.cjs",
+    "package:win": "pnpm build && node ../scripts/package-win.mjs --win --x64",
+    "package:msix": "pnpm build && node ../scripts/package-win.mjs --win --x64 --config electron-builder.msix.config.cjs",
     "package:mac": "pnpm build && electron-builder --mac --config electron-builder.mac.config.cjs",
     "package:mac:arm64": "pnpm build && electron-builder --mac --arm64 --config electron-builder.mac.config.cjs",
     "package:mac:x64": "pnpm build && electron-builder --mac --x64 --config electron-builder.mac.config.cjs",
@@ -71,6 +71,21 @@
     "beforePack": "./brand-packaged.cjs",
     "afterPack": "./brand-packaged.cjs",
     "copyright": "Copyright © 2026 MuLiuSaMa",
+    "electronLanguages": [
+      "zh-CN",
+      "zh-TW",
+      "en-US",
+      "ja",
+      "ko",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "es-419",
+      "pt-BR",
+      "pt-PT",
+      "hi"
+    ],
     "npmRebuild": false,
     "electronDownload": {
       "mirror": "https://npmmirror.com/mirrors/electron/"
@@ -142,6 +157,10 @@
       {
         "from": "../node_modules/@vscode/ripgrep-win32-x64/bin/rg.exe",
         "to": "agent-server/ripgrep/rg.exe"
+      },
+      {
+        "from": "../.tmp/agent-rust",
+        "to": "agent-server-rust"
       },
       {
         "from": "../resources",

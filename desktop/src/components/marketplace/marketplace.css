@@ -18,7 +18,7 @@
   margin: -6px 0 12px;
   padding: 0 10px;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   line-height: 1.5;
 }
 .mc-mkt__tabs {
@@ -32,7 +32,7 @@
 .mc-mkt__tab {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-4);
   width: 100%;
   padding: 8px 10px;
   border: 0;
@@ -84,8 +84,8 @@
 .mc-mkt__search {
   flex: 1;
   min-width: 200px;
-  padding: 7px 12px;
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  padding: var(--space-3) 12px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--fg);
@@ -102,7 +102,7 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  border: 1px solid var(--border);
   background: transparent;
   color: var(--fg-subtle);
   font-family: inherit;
@@ -137,8 +137,8 @@
 }
 .mc-mkt__chip {
   padding: 4px 12px;
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
-  border-radius: 999px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--fg-subtle);
   font-family: inherit;
@@ -190,7 +190,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 14px;
+  padding: var(--space-6);
   border-radius: var(--radius-md);
   background: var(--surface);
   transition: background-color var(--dur) var(--ease);
@@ -244,9 +244,9 @@
   width: 28px;
   height: 28px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -273,7 +273,7 @@
 .mc-mkt__dmeta {
   margin: 2px 0 0;
   font-size: var(--fs-caption, 12px);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-mkt__dactions {
   display: flex;
@@ -281,7 +281,7 @@
   gap: 10px;
 }
 .mc-mkt__ddesc {
-  padding: 12px 14px;
+  padding: 12px var(--space-6);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--fg-subtle);
@@ -299,7 +299,7 @@
 .mc-mkt__dbody h3 {
   color: var(--fg);
   font-size: var(--fs-base);
-  margin: 14px 0 6px;
+  margin: var(--space-6) 0 6px;
 }
 .mc-mkt__dbody p {
   margin: 6px 0;
@@ -312,7 +312,7 @@
 .mc-mkt__dbody code {
   background: var(--surface);
   border-radius: 4px;
-  padding: 1px 5px;
+  padding: 1px var(--space-2);
   font-size: 12px;
   font-family: var(--mc-font-mono, monospace);
 }
@@ -362,11 +362,11 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 10px 5px 6px;
+  padding: var(--space-2) 10px var(--space-2) 6px;
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-family: inherit;
   font-size: var(--fs-sm);
   cursor: pointer;
@@ -437,15 +437,15 @@
 }
 .mc-mkt__source {
   font-size: var(--fs-xs, 11px);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-mkt__install {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 4px 14px;
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  gap: var(--space-2);
+  padding: 4px var(--space-6);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--fg);
@@ -473,7 +473,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 10px var(--space-6);
   border-radius: var(--radius-md);
   background: var(--surface);
 }
@@ -511,7 +511,7 @@
 .mc-mkt__warn {
   font-size: 11px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   color: #d97706;
   background: rgba(217, 119, 6, 0.14);
   white-space: nowrap;
@@ -521,7 +521,7 @@
   align-items: center;
   justify-content: center;
   padding: 4px 12px;
-  border: 1px solid var(--border-strong, rgba(128, 128, 128, 0.3));
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--fg);
@@ -543,7 +543,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-family: inherit;
   font-size: var(--fs-sm);
   cursor: pointer;
@@ -560,7 +560,7 @@
 
 .mc-mkt__empty {
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   margin: 12px 0 0;
 }
 .mc-mkt__error {
@@ -588,6 +588,6 @@
 .mc-mine__risk {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   color: var(--warning);
 }

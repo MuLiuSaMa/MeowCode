@@ -1,18 +1,14 @@
-//! 执行器档契约：真实命令双跑。
+//! 执行器档契约：真实命令跑 Rust 执行器。
 //!
-//! - Node 侧：`node scripts/rust-sandbox-contract.mjs exec`（`wrapExecSpec` + `runCapture`，
-//!   也就是生产里 `run_command` 真正走的那条路）；
-//! - Rust 侧：`meow_sandbox::win::run_sandboxed`（自己的执行器）。
+//! Node 参考实现已随服务端 Rust 化删除，测试不再现场双跑 `dist/`；退出码、
+//! stdout / stderr 原始字节、截断边界、超时行为、进程树清理与授权撤销都在
+//! [`meow_sandbox::win::run_sandboxed`] / `meow-sandbox-runner` 上直接断言。
 //!
-//! 比的是可观测行为：退出码、stdout / stderr 原始字节、截断边界、超时行为、
-//! 以及**进程树不留残留**（起一个会 spawn 子进程/孙进程的命令，超时后全部被杀）。
-//!
-//! **契约里没有任何放宽隔离的开关**：两侧都用同一份 settings、同一组可写根、
-//! 同一条命令；沙箱不可用时如实报 `sandboxUnavailable`，绝不回退无沙箱执行。
+//! **契约里没有任何放宽隔离的开关**：沙箱不可用时如实报 `sandboxUnavailable`，
+//! 绝不回退无沙箱执行。
 
 #![cfg(windows)]
 
-use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::{Mutex, MutexGuard};
@@ -20,7 +16,7 @@ use std::time::Duration;
 
 use serde_json::{Map, Value, json};
 
-/// 执行器用例必须串行：12 条各自起 node + cmd + powershell，
+/// 执行器用例必须串行：各自起 cmd + powershell，
 /// 并行时 Windows 会很快回收 PID，「残留进程」探测就会误报成别的进程。
 static TEST_LOCK: Mutex<()> = Mutex::new(());
 
@@ -32,33 +28,6 @@ fn serial() -> MutexGuard<'static, ()> {
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
-}
-
-fn contract_script() -> PathBuf {
-    repo_root()
-        .join("scripts")
-        .join("rust-sandbox-contract.mjs")
-}
-
-fn dist_runner() -> PathBuf {
-    repo_root()
-        .join("dist")
-        .join("agent")
-        .join("sandbox")
-        .join("windows")
-        .join("runner.js")
-}
-
-/// 在 PATH 里找 node.exe（Rust 侧没有 `process.execPath`）。
-fn node_exe() -> String {
-    let path = std::env::var("PATH").unwrap_or_default();
-    for dir in path.split(';').filter(|part| !part.is_empty()) {
-        let candidate = Path::new(dir).join("node.exe");
-        if candidate.is_file() {
-            return candidate.to_string_lossy().to_string();
-        }
-    }
-    panic!("node.exe not found on PATH; the executor contract needs the Node side");
 }
 
 /// 一次双跑的公共结果形状（两侧都归一化成它再比）。
@@ -150,128 +119,6 @@ fn request_for(fixture: &Fixture, args: &[&str], timeout_ms: u32, max_capture: u
         "timeoutMs": timeout_ms,
         "maxCaptureBytes": max_capture,
     })
-}
-
-/// Node 侧等价入口：把请求喂给 `scripts/rust-sandbox-contract.mjs exec`。
-fn node_run(fixture: &Fixture, request: &Value) -> Outcome {
-    let mut child = Command::new(node_exe())
-        .arg(contract_script())
-        .arg("exec")
-        .current_dir(repo_root())
-        .env("MEOWCODE_SANDBOX_RUNNER", dist_runner())
-        .env("MEOWCODE_SANDBOX_NODE", node_exe())
-        .env("LOCALAPPDATA", &fixture.local_app_data)
-        .env_remove("MEOWCODE_SANDBOX_KOFFI")
-        .env_remove("MEOWCODE_SANDBOX_DEBUG")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .expect("spawn node contract runner");
-    child
-        .stdin
-        .as_mut()
-        .expect("stdin")
-        .write_all(request.to_string().as_bytes())
-        .expect("write request");
-    let output = child
-        .wait_with_output()
-        .expect("node contract runner finishes");
-    if !output.status.success() {
-        panic!(
-            "node exec failed: status={:?}\nstdout={}\nstderr={}",
-            output.status,
-            String::from_utf8_lossy(&output.stdout),
-            String::from_utf8_lossy(&output.stderr)
-        );
-    }
-    let payload: Value =
-        serde_json::from_slice(&output.stdout).expect("node exec prints a JSON payload");
-    outcome_from_json(&payload)
-}
-
-fn decode_base64(value: &Value) -> Vec<u8> {
-    let text = value.as_str().unwrap_or_default();
-    base64_decode(text)
-}
-
-fn base64_decode(text: &str) -> Vec<u8> {
-    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut lookup = [255u8; 256];
-    for (index, byte) in TABLE.iter().enumerate() {
-        lookup[*byte as usize] = index as u8;
-    }
-    let mut out = Vec::new();
-    let mut buffer = 0u32;
-    let mut bits = 0u32;
-    for byte in text.bytes() {
-        if byte == b'=' || byte == b'\n' || byte == b'\r' {
-            continue;
-        }
-        let value = lookup[byte as usize];
-        if value == 255 {
-            continue;
-        }
-        buffer = (buffer << 6) | value as u32;
-        bits += 6;
-        if bits >= 8 {
-            bits -= 8;
-            out.push((buffer >> bits) as u8);
-        }
-    }
-    out
-}
-
-fn outcome_from_json(payload: &Value) -> Outcome {
-    Outcome {
-        unavailable: payload
-            .get("sandboxUnavailable")
-            .and_then(Value::as_object)
-            .map(|object| serde_json::to_string(object).unwrap()),
-        code: payload.get("code").and_then(Value::as_i64),
-        timed_out: payload
-            .get("timedOut")
-            .and_then(Value::as_bool)
-            .unwrap_or(false),
-        capped: payload
-            .get("capped")
-            .and_then(Value::as_bool)
-            .unwrap_or(false),
-        stdout: decode_base64(&payload["stdout"]),
-        stderr: decode_base64(&payload["stderr"]),
-        stdout_tail: decode_base64(&payload["stdoutTail"]),
-        stderr_tail: decode_base64(&payload["stderrTail"]),
-        stdout_omitted: payload
-            .get("stdoutOmittedBytes")
-            .and_then(Value::as_u64)
-            .unwrap_or(0) as usize,
-        stderr_omitted: payload
-            .get("stderrOmittedBytes")
-            .and_then(Value::as_u64)
-            .unwrap_or(0) as usize,
-        leftover_pids: payload
-            .get("leftoverPids")
-            .and_then(Value::as_array)
-            .map(|items| {
-                items
-                    .iter()
-                    .filter_map(Value::as_u64)
-                    .map(|pid| pid as u32)
-                    .collect()
-            })
-            .unwrap_or_default(),
-        checked_pids: payload
-            .get("checkedPids")
-            .and_then(Value::as_array)
-            .map(|items| {
-                items
-                    .iter()
-                    .filter_map(Value::as_u64)
-                    .map(|pid| pid as u32)
-                    .collect()
-            })
-            .unwrap_or_default(),
-    }
 }
 
 /// Rust 侧执行器：同一份请求，交给 `run_sandboxed`。
@@ -431,16 +278,6 @@ fn describe(outcome: &Outcome) -> String {
     )
 }
 
-fn assert_same(case: &str, node: &Outcome, rust: &Outcome) {
-    assert_eq!(
-        node,
-        rust,
-        "双跑不一致 [{case}]\n  node: {}\n  rust: {}",
-        describe(node),
-        describe(rust)
-    );
-}
-
 // ---------------------------------------------------------------------------
 // 用例
 // ---------------------------------------------------------------------------
@@ -450,21 +287,19 @@ fn exit_code_and_empty_output_match() {
     let _guard = serial();
     let fixture = Fixture::new("exit");
     let request = request_for(&fixture, &["/d", "/s", "/c", "exit 3"], 30_000, 65_536);
-    let node = node_run(&fixture, &request);
     let rust = rust_run(&fixture, &request);
     assert!(
-        node.unavailable.is_none(),
-        "Node 侧沙箱不可用：{:?}",
-        node.unavailable
+        rust.unavailable.is_none(),
+        "沙箱不可用：{:?}",
+        rust.unavailable
     );
     assert_eq!(
-        node.code,
+        rust.code,
         Some(3),
         "cmd /c exit 3 应该回 3：{}",
-        describe(&node)
+        describe(&rust)
     );
-    assert!(node.stdout.is_empty() && node.stderr.is_empty());
-    assert_same("exit 3", &node, &rust);
+    assert!(rust.stdout.is_empty() && rust.stderr.is_empty());
     fixture.cleanup();
 }
 
@@ -474,8 +309,15 @@ fn stdout_and_stderr_bytes_match() {
     let fixture = Fixture::new("bytes");
     // 混合 ASCII / UTF-8 / CRLF 的原始字节；`type` 原样吐出来。
     let mut data = Vec::new();
-    data.extend_from_slice("行 1\r\n".as_bytes());
-    data.extend_from_slice(b"line 2\n");
+    data.extend_from_slice(
+        "行 1
+"
+        .as_bytes(),
+    );
+    data.extend_from_slice(
+        b"line 2
+",
+    );
     data.extend_from_slice(&[0x00, 0xff, 0xfe, 0x41]);
     std::fs::write(fixture.workspace.join("data.bin"), &data).expect("write data.bin");
 
@@ -490,20 +332,18 @@ fn stdout_and_stderr_bytes_match() {
         30_000,
         65_536,
     );
-    let node = node_run(&fixture, &request);
     let rust = rust_run(&fixture, &request);
-    assert_eq!(node.code, Some(0), "{}", describe(&node));
+    assert_eq!(rust.code, Some(0), "{}", describe(&rust));
     assert!(
-        node.stdout.starts_with(&data),
+        rust.stdout.starts_with(&data),
         "stdout 必须原样带出文件字节：{}",
-        describe(&node)
+        describe(&rust)
     );
     assert!(
-        String::from_utf8_lossy(&node.stderr).contains("to-stderr"),
+        String::from_utf8_lossy(&rust.stderr).contains("to-stderr"),
         "stderr 必须带出重定向内容：{}",
-        describe(&node)
+        describe(&rust)
     );
-    assert_same("stdout/stderr 字节", &node, &rust);
     fixture.cleanup();
 }
 
@@ -511,7 +351,7 @@ fn stdout_and_stderr_bytes_match() {
 fn ansi_sequences_are_stripped_identically() {
     let _guard = serial();
     let fixture = Fixture::new("ansi");
-    let data = b"\x1b[31mred\x1b[0m plain \x1b]0;title\x07 tail \x1b[1;32mgreen\x1b[0m";
+    let data = b"[31mred[0m plain ]0;title tail [1;32mgreen[0m";
     std::fs::write(fixture.workspace.join("ansi.bin"), data).expect("write ansi.bin");
 
     let request = request_for(
@@ -520,19 +360,17 @@ fn ansi_sequences_are_stripped_identically() {
         30_000,
         65_536,
     );
-    let node = node_run(&fixture, &request);
     let rust = rust_run(&fixture, &request);
     assert!(
-        !node.stdout.contains(&0x1b),
+        !rust.stdout.contains(&0x1b),
         "ANSI 控制字节必须被清掉：{}",
-        describe(&node)
+        describe(&rust)
     );
     assert!(
-        node.stdout.starts_with(b"red plain  tail "),
+        rust.stdout.starts_with(b"red plain  tail "),
         "{}",
-        describe(&node)
+        describe(&rust)
     );
-    assert_same("ANSI 清理", &node, &rust);
     fixture.cleanup();
 }
 
@@ -549,22 +387,20 @@ fn output_truncation_boundary_matches() {
 
     let limit = 4_096usize;
     let request = request_for(&fixture, &["/d", "/s", "/c", "type big.bin"], 30_000, limit);
-    let node = node_run(&fixture, &request);
     let rust = rust_run(&fixture, &request);
 
     let head_limit = ((limit as f64) * 0.75).floor() as usize;
-    assert_eq!(node.stdout.len(), head_limit, "head 必须是上限的 3/4");
-    assert!(node.capped, "超上限必须标记 capped：{}", describe(&node));
+    assert_eq!(rust.stdout.len(), head_limit, "head 必须是上限的 3/4");
+    assert!(rust.capped, "超上限必须标记 capped：{}", describe(&rust));
     assert_eq!(
-        node.stdout_omitted,
-        total - node.stdout.len() - node.stdout_tail.len(),
+        rust.stdout_omitted,
+        total - rust.stdout.len() - rust.stdout_tail.len(),
         "omitted 必须等于中间丢掉的字节数"
     );
     assert!(
-        node.stdout_tail.len() <= limit - head_limit,
+        rust.stdout_tail.len() <= limit - head_limit,
         "tail 不得超过剩余份额"
     );
-    assert_same("截断边界", &node, &rust);
     fixture.cleanup();
 }
 
@@ -576,7 +412,13 @@ fn output_truncation_invariants_hold_for_mixed_lines() {
     let fixture = Fixture::new("trunc-mixed");
     let mut data = Vec::new();
     for index in 0..4000u32 {
-        data.extend_from_slice(format!("line {index:05} 中文内容\n").as_bytes());
+        data.extend_from_slice(
+            format!(
+                "line {index:05} 中文内容
+"
+            )
+            .as_bytes(),
+        );
     }
     std::fs::write(fixture.workspace.join("mixed.bin"), &data).expect("write mixed.bin");
 
@@ -587,39 +429,29 @@ fn output_truncation_invariants_hold_for_mixed_lines() {
         30_000,
         limit,
     );
-    let node = node_run(&fixture, &request);
     let rust = rust_run(&fixture, &request);
 
-    for (label, outcome) in [("node", &node), ("rust", &rust)] {
-        assert!(
-            outcome.capped,
-            "[{label}] 超上限必须 capped：{}",
-            describe(outcome)
-        );
-        assert_eq!(
-            outcome.stdout,
-            data[..outcome.stdout.len()].to_vec(),
-            "[{label}] head 必须逐字节等于输出的开头"
-        );
-        assert!(
-            outcome.stdout_tail.len() <= limit - outcome.stdout.len(),
-            "[{label}] tail 不得超过剩余份额"
-        );
-        assert!(
-            data.ends_with(&outcome.stdout_tail),
-            "[{label}] tail 必须是输出的后缀"
-        );
-        assert_eq!(
-            outcome.stdout_omitted,
-            data.len() - outcome.stdout.len() - outcome.stdout_tail.len(),
-            "[{label}] omitted 必须等于中间丢掉的字节数"
-        );
-    }
+    assert!(rust.capped, "超上限必须 capped：{}", describe(&rust));
+    assert_eq!(
+        rust.stdout,
+        data[..rust.stdout.len()].to_vec(),
+        "head 必须逐字节等于输出的开头"
+    );
+    assert!(
+        rust.stdout_tail.len() <= limit - rust.stdout.len(),
+        "tail 不得超过剩余份额"
+    );
+    assert!(data.ends_with(&rust.stdout_tail), "tail 必须是输出的后缀");
+    assert_eq!(
+        rust.stdout_omitted,
+        data.len() - rust.stdout.len() - rust.stdout_tail.len(),
+        "omitted 必须等于中间丢掉的字节数"
+    );
     fixture.cleanup();
 }
 
 #[test]
-fn writes_inside_the_workspace_succeed_on_both_sides() {
+fn writes_inside_the_workspace_succeed() {
     let _guard = serial();
     let fixture = Fixture::new("write-in");
     let request = request_for(
@@ -628,49 +460,36 @@ fn writes_inside_the_workspace_succeed_on_both_sides() {
         30_000,
         65_536,
     );
-    let node = node_run(&fixture, &request);
-    assert_eq!(node.code, Some(0), "{}", describe(&node));
+    let rust = rust_run(&fixture, &request);
+    assert_eq!(rust.code, Some(0), "{}", describe(&rust));
     assert!(
         fixture.workspace.join("inside.txt").is_file(),
         "工作区内的写入必须成功"
     );
-    let rust = rust_run(&fixture, &request);
-    assert_eq!(rust.code, Some(0), "{}", describe(&rust));
-    assert_same("工作区内写入", &node, &rust);
     fixture.cleanup();
 }
 
 #[test]
-fn writes_outside_the_workspace_are_denied_on_both_sides() {
+fn writes_outside_the_workspace_are_denied() {
     let _guard = serial();
     let fixture = Fixture::new("write-out");
     let target = fixture.outside.join("escape.txt");
     let command = format!("echo x > \"{}\"", target.to_string_lossy());
     let request = request_for(&fixture, &["/d", "/s", "/c", &command], 30_000, 65_536);
 
-    let node = node_run(&fixture, &request);
-    assert_ne!(
-        node.code,
-        Some(0),
-        "工作区外的写入必须失败：{}",
-        describe(&node)
-    );
-    assert!(!target.exists(), "工作区外的文件不能被创建");
-
     let rust = rust_run(&fixture, &request);
     assert_ne!(
         rust.code,
         Some(0),
-        "Rust 侧工作区外的写入必须失败：{}",
+        "工作区外的写入必须失败：{}",
         describe(&rust)
     );
-    assert!(!target.exists(), "Rust 侧工作区外的文件不能被创建");
-    assert_same("工作区外写入被拒", &node, &rust);
+    assert!(!target.exists(), "工作区外的文件不能被创建");
     fixture.cleanup();
 }
 
 #[test]
-fn deletes_outside_the_workspace_are_denied_on_both_sides() {
+fn deletes_outside_the_workspace_are_denied() {
     let _guard = serial();
     let fixture = Fixture::new("delete-out");
     let target = fixture.outside.join("keep.txt");
@@ -678,24 +497,14 @@ fn deletes_outside_the_workspace_are_denied_on_both_sides() {
     let command = format!("del /f /q \"{}\"", target.to_string_lossy());
     let request = request_for(&fixture, &["/d", "/s", "/c", &command], 30_000, 65_536);
 
-    let node = node_run(&fixture, &request);
-    assert_ne!(
-        node.code,
-        Some(0),
-        "工作区外的删除必须失败：{}",
-        describe(&node)
-    );
-    assert!(target.exists(), "工作区外的文件不能被删掉");
-
     let rust = rust_run(&fixture, &request);
     assert_ne!(
         rust.code,
         Some(0),
-        "Rust 侧工作区外的删除必须失败：{}",
+        "工作区外的删除必须失败：{}",
         describe(&rust)
     );
-    assert!(target.exists(), "Rust 侧工作区外的文件不能被删掉");
-    assert_same("工作区外删除被拒", &node, &rust);
+    assert!(target.exists(), "工作区外的文件不能被删掉");
     fixture.cleanup();
 }
 
@@ -718,24 +527,14 @@ fn everyone_modify_directory_is_still_blocked_by_the_low_label() {
     let command = format!("echo x > \"{}\"", target.to_string_lossy());
     let request = request_for(&fixture, &["/d", "/s", "/c", &command], 30_000, 65_536);
 
-    let node = node_run(&fixture, &request);
-    assert_ne!(
-        node.code,
-        Some(0),
-        "Everyone Modify 不能穿透 Low 标签：{}",
-        describe(&node)
-    );
-    assert!(!target.exists());
-
     let rust = rust_run(&fixture, &request);
     assert_ne!(
         rust.code,
         Some(0),
-        "Rust 侧 Everyone Modify 不能穿透 Low 标签：{}",
+        "Everyone Modify 不能穿透 Low 标签：{}",
         describe(&rust)
     );
     assert!(!target.exists());
-    assert_same("Everyone Modify 仍被拦", &node, &rust);
 
     let _ = Command::new("icacls")
         .arg(&shared)
@@ -748,7 +547,7 @@ fn everyone_modify_directory_is_still_blocked_by_the_low_label() {
 /// 超时 + 进程树清理：父进程 spawn 子进程，子进程再 spawn 孙进程；
 /// 超时后三者必须全部消失。
 #[test]
-fn timeout_kills_the_whole_process_tree_on_both_sides() {
+fn timeout_kills_the_whole_process_tree() {
     let _guard = serial();
     let fixture = Fixture::new("tree");
     std::fs::write(
@@ -801,35 +600,19 @@ fn timeout_kills_the_whole_process_tree_on_both_sides() {
     ]);
     request["pidFiles"] = json!(["pids.txt"]);
 
-    let node = node_run(&fixture, &request);
-    assert!(node.timed_out, "Node 侧必须超：{}", describe(&node));
-    assert_eq!(node.code, None, "超时不能回退出码");
-    assert!(
-        node.checked_pids.len() >= 3,
-        "应该记到父/子/孙三个 pid：{}",
-        describe(&node)
-    );
-    assert!(
-        node.leftover_pids.is_empty(),
-        "Node 侧超时后进程树必须被杀干净：{}",
-        describe(&node)
-    );
-
-    // 重新落脚本：Node 那次跑完后 pids.txt 还在，但内容会被下一次覆盖。
     let rust = rust_run(&fixture, &request);
-    assert!(rust.timed_out, "Rust 侧必须超时：{}", describe(&rust));
+    assert!(rust.timed_out, "必须超时：{}", describe(&rust));
     assert_eq!(rust.code, None, "超时不能回退出码");
     assert!(
         rust.checked_pids.len() >= 3,
-        "Rust 侧应该记到父/子/孙三个 pid：{}",
+        "应该记到父/子/孙三个 pid：{}",
         describe(&rust)
     );
     assert!(
         rust.leftover_pids.is_empty(),
-        "Rust 侧超时后进程树必须被杀干净：{}",
+        "超时后进程树必须被杀干净：{}",
         describe(&rust)
     );
-
     fixture.cleanup();
 }
 
@@ -845,22 +628,13 @@ fn private_temp_directory_is_granted_and_removed() {
         30_000,
         65_536,
     );
-    let node = node_run(&fixture, &request);
-    assert_eq!(node.code, Some(0), "{}", describe(&node));
-    let node_temp = std::fs::read_to_string(fixture.workspace.join("temp-path.txt"))
-        .expect("read temp-path.txt");
-    assert!(
-        node_temp.contains("sandbox-temp") && node_temp.contains("mb-"),
-        "TEMP 必须指向私有沙箱 temp：{node_temp:?}"
-    );
-
     let rust = rust_run(&fixture, &request);
     assert_eq!(rust.code, Some(0), "{}", describe(&rust));
     let rust_temp = std::fs::read_to_string(fixture.workspace.join("temp-path.txt"))
         .expect("read temp-path.txt");
     assert!(
         rust_temp.contains("sandbox-temp") && rust_temp.contains("mb-"),
-        "Rust 侧 TEMP 必须指向私有沙箱 temp：{rust_temp:?}"
+        "TEMP 必须指向私有沙箱 temp：{rust_temp:?}"
     );
 
     let temp_root = fixture.local_app_data.join("MeowCode").join("sandbox-temp");
@@ -890,7 +664,6 @@ fn revoke_removes_the_capability_aces_and_is_idempotent() {
     let fixture = Fixture::new("revoke");
     // 先跑一次把授权建起来。
     let request = request_for(&fixture, &["/d", "/s", "/c", "exit 0"], 30_000, 65_536);
-    let _ = node_run(&fixture, &request);
     let _ = rust_run(&fixture, &request);
 
     let capability_count = |dir: &Path| -> usize {
@@ -955,34 +728,9 @@ struct RunnerOutput {
     stderr: Vec<u8>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Side {
-    Node,
-    Rust,
-}
-
-impl Side {
-    fn label(self) -> &'static str {
-        match self {
-            Side::Node => "node",
-            Side::Rust => "rust",
-        }
-    }
-}
-
-fn runner_command(side: Side) -> Command {
-    let mut command = match side {
-        // Node 侧等价入口：编译产物 `dist/agent/sandbox/windows/runner.js`。
-        Side::Node => {
-            let mut command = Command::new(node_exe());
-            command.arg(dist_runner());
-            command
-        }
-        // Rust 侧：本次构建出来的 `meow-sandbox-runner`。
-        Side::Rust => Command::new(env!("CARGO_BIN_EXE_meow-sandbox-runner")),
-    };
-    // 两侧必须拿到同一份环境：runner 的调试输出与 koffi 覆盖都要摘掉，
-    // 否则 stderr 会多出 `meowcode-sandbox-run: ...` 的 debug 行。
+fn runner_command() -> Command {
+    let mut command = Command::new(env!("CARGO_BIN_EXE_meow-sandbox-runner"));
+    // 调试输出与 koffi 覆盖都要摘掉，否则 stderr 会多出 `meowcode-sandbox-run: ...`。
     command
         .env_remove("MEOWCODE_SANDBOX_DEBUG")
         .env_remove("MEOWCODE_SANDBOX_KOFFI")
@@ -991,15 +739,15 @@ fn runner_command(side: Side) -> Command {
     command
 }
 
-fn run_runner(side: Side, argv: &[String], cwd: &Path) -> RunnerOutput {
-    let output = runner_command(side)
+fn run_runner(argv: &[String], cwd: &Path) -> RunnerOutput {
+    let output = runner_command()
         .args(argv)
         .current_dir(cwd)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .output()
-        .unwrap_or_else(|error| panic!("[{}] spawn runner: {error}", side.label()));
+        .unwrap_or_else(|error| panic!("spawn runner: {error}"));
     RunnerOutput {
         code: output.status.code(),
         stdout: output.stdout,
@@ -1052,19 +800,9 @@ fn describe_runner(output: &RunnerOutput) -> String {
     )
 }
 
-fn assert_runner_same(case: &str, node: &RunnerOutput, rust: &RunnerOutput) {
-    assert_eq!(
-        node,
-        rust,
-        "runner 双跑不一致 [{case}]\n  node: {}\n  rust: {}",
-        describe_runner(node),
-        describe_runner(rust)
-    );
-}
-
 /// 退出码 + 原始字节：runner 档的核心用例。
 #[test]
-fn runner_bin_matches_node_runner_bytes_and_exit_code() {
+fn runner_bin_preserves_raw_bytes_and_exit_code() {
     let _guard = serial();
     let fixture = Fixture::new("runner-bytes");
 
@@ -1087,26 +825,23 @@ fn runner_bin_matches_node_runner_bytes_and_exit_code() {
         ],
     );
 
-    let node = run_runner(Side::Node, &argv, &fixture.workspace);
-    assert_eq!(node.code, Some(7), "[node] {}", describe_runner(&node));
+    let rust = run_runner(&argv, &fixture.workspace);
+    assert_eq!(rust.code, Some(7), "{}", describe_runner(&rust));
     assert!(
-        node.stdout.starts_with(&data),
-        "[node] runner 必须原样带出字节（含 ANSI）：{}",
-        describe_runner(&node)
+        rust.stdout.starts_with(&data),
+        "runner 必须原样带出字节（含 ANSI）：{}",
+        describe_runner(&rust)
     );
     assert!(
-        String::from_utf8_lossy(&node.stderr).contains("to-stderr"),
-        "[node] stderr 必须带出重定向内容：{}",
-        describe_runner(&node)
+        String::from_utf8_lossy(&rust.stderr).contains("to-stderr"),
+        "stderr 必须带出重定向内容：{}",
+        describe_runner(&rust)
     );
     assert!(
-        node.stdout.contains(&0x1b),
-        "[node] runner 不做 ANSI 清理（那是外层采集的职责）：{}",
-        describe_runner(&node)
+        rust.stdout.contains(&0x1b),
+        "runner 不做 ANSI 清理（那是外层采集的职责）：{}",
+        describe_runner(&rust)
     );
-
-    let rust = run_runner(Side::Rust, &argv, &fixture.workspace);
-    assert_runner_same("runner 退出码/字节", &node, &rust);
 
     fixture.cleanup();
 }
@@ -1127,22 +862,20 @@ fn runner_failure_contract_matches() {
     );
     argv[1] = not_a_dir.to_string_lossy().to_string();
 
-    let node = run_runner(Side::Node, &argv, &fixture.workspace);
-    let rust = run_runner(Side::Rust, &argv, &fixture.workspace);
-    assert_eq!(node.code, Some(127), "[node] {}", describe_runner(&node));
+    let rust = run_runner(&argv, &fixture.workspace);
+    assert_eq!(rust.code, Some(127), "{}", describe_runner(&rust));
     assert_eq!(
-        String::from_utf8_lossy(&node.stderr),
+        String::from_utf8_lossy(&rust.stderr),
         format!(
             "meowcode-sandbox-run: --workspace is not an existing directory: {}\n",
             not_a_dir.to_string_lossy()
         ),
-        "[node] 失败契约文案必须逐字节一致：{}",
-        describe_runner(&node)
+        "失败契约文案必须逐字节一致：{}",
+        describe_runner(&rust)
     );
-    assert!(node.stdout.is_empty(), "[node] 失败时不能有 stdout");
-    assert_runner_same("--workspace 非目录", &node, &rust);
+    assert!(rust.stdout.is_empty(), "失败时不能有 stdout");
 
-    // 2) read-only 模式：Node 与 Rust 都必须拒绝执行，而不是降级成更弱的实现。
+    // 2) read-only 模式：必须拒绝执行，而不是降级成更弱的实现。
     let mut argv = run_argv(
         &fixture,
         "cmd.exe",
@@ -1154,85 +887,58 @@ fn runner_failure_contract_matches() {
         .expect("--mode in argv");
     argv[mode_index + 1] = "read-only".to_string();
 
-    let node = run_runner(Side::Node, &argv, &fixture.workspace);
-    let rust = run_runner(Side::Rust, &argv, &fixture.workspace);
-    assert_eq!(node.code, Some(127), "[node] {}", describe_runner(&node));
+    let rust = run_runner(&argv, &fixture.workspace);
+    assert_eq!(rust.code, Some(127), "{}", describe_runner(&rust));
     assert_eq!(
-        String::from_utf8_lossy(&node.stderr),
+        String::from_utf8_lossy(&rust.stderr),
         "meowcode-sandbox-run: read-only sandbox mode is not implemented yet\n",
-        "[node] read-only 必须明确报未实现：{}",
-        describe_runner(&node)
+        "read-only 必须明确报未实现：{}",
+        describe_runner(&rust)
     );
-    assert_runner_same("read-only 拒绝", &node, &rust);
 
-    // 3) argv 解析错误：两侧都是 `meowcode-sandbox-run: <message>` + 127。
+    // 3) argv 解析错误：`meowcode-sandbox-run: <message>` + 127。
     let argv = vec![
         "--workspace".to_string(),
         fixture.workspace.to_string_lossy().to_string(),
         "--bogus".to_string(),
         "x".to_string(),
     ];
-    let node = run_runner(Side::Node, &argv, &fixture.workspace);
-    let rust = run_runner(Side::Rust, &argv, &fixture.workspace);
-    assert_eq!(node.code, Some(127), "[node] {}", describe_runner(&node));
+    let rust = run_runner(&argv, &fixture.workspace);
+    assert_eq!(rust.code, Some(127), "{}", describe_runner(&rust));
     assert_eq!(
-        String::from_utf8_lossy(&node.stderr),
+        String::from_utf8_lossy(&rust.stderr),
         "meowcode-sandbox-run: unknown argument: --bogus\n",
-        "[node] argv 错误文案必须逐字节一致：{}",
-        describe_runner(&node)
+        "argv 错误文案必须逐字节一致：{}",
+        describe_runner(&rust)
     );
-    assert_runner_same("argv 解析错误", &node, &rust);
 
     fixture.cleanup();
 }
 
 /// revoke：stdout `revoked` / `no-grant` + 退出码 0，且两个实现互相认对方的撤销结果。
 #[test]
-fn runner_revoke_output_matches() {
+fn runner_revoke_output_is_idempotent() {
     let _guard = serial();
     let fixture = Fixture::new("runner-revoke");
     let run = run_argv(&fixture, "cmd.exe", &["/d", "/s", "/c", "exit 0"]);
     let revoke = revoke_argv(&fixture);
 
-    // 先让 Node 侧把授权建起来。
-    let _ = run_runner(Side::Node, &run, &fixture.workspace);
+    // 先跑一次把授权建起来，再撤销。
+    let _ = run_runner(&run, &fixture.workspace);
+    let first = run_runner(&revoke, &fixture.workspace);
+    assert_eq!(first.code, Some(0), "{}", describe_runner(&first));
+    assert_eq!(first.stdout, b"revoked\n", "{}", describe_runner(&first));
+    assert!(first.stderr.is_empty(), "revoke 不写 stderr");
 
-    let node = run_runner(Side::Node, &revoke, &fixture.workspace);
-    assert_eq!(node.code, Some(0), "[node] {}", describe_runner(&node));
-    assert_eq!(
-        node.stdout,
-        b"revoked\n",
-        "[node] {}",
-        describe_runner(&node)
-    );
-    assert!(node.stderr.is_empty(), "[node] revoke 不写 stderr");
+    // 撤干净后再撤必须如实回 no-grant，而不是假装撤掉了。
+    let second = run_runner(&revoke, &fixture.workspace);
+    assert_eq!(second.code, Some(0), "{}", describe_runner(&second));
+    assert_eq!(second.stdout, b"no-grant\n", "{}", describe_runner(&second));
 
-    // Node 已经撤干净了：Rust 侧必须如实回 no-grant，而不是假装撤掉了。
-    let rust = run_runner(Side::Rust, &revoke, &fixture.workspace);
-    assert_eq!(rust.code, Some(0), "[rust] {}", describe_runner(&rust));
-    assert_eq!(
-        rust.stdout,
-        b"no-grant\n",
-        "[rust] {}",
-        describe_runner(&rust)
-    );
-
-    // 反过来：Rust 侧建授权，Rust 撤，Node 再撤必须也是 no-grant。
-    let _ = run_runner(Side::Rust, &run, &fixture.workspace);
-    let rust = run_runner(Side::Rust, &revoke, &fixture.workspace);
-    assert_eq!(
-        rust.stdout,
-        b"revoked\n",
-        "[rust] {}",
-        describe_runner(&rust)
-    );
-    let node = run_runner(Side::Node, &revoke, &fixture.workspace);
-    assert_eq!(
-        node.stdout,
-        b"no-grant\n",
-        "[node] {}",
-        describe_runner(&node)
-    );
+    // 再跑一次可以重新建授权并再次撤销。
+    let _ = run_runner(&run, &fixture.workspace);
+    let third = run_runner(&revoke, &fixture.workspace);
+    assert_eq!(third.stdout, b"revoked\n", "{}", describe_runner(&third));
 
     fixture.cleanup();
 }
@@ -1284,90 +990,79 @@ fn runner_bin_kills_the_process_tree_when_the_runner_is_hard_killed() {
         ],
     );
 
-    for side in [Side::Node, Side::Rust] {
-        // 每轮都要重新落 pids.txt：上一轮的脚本已经跑过。
-        let _ = std::fs::remove_file(fixture.workspace.join("pids.txt"));
-        let mut child = runner_command(side)
-            .args(&argv)
-            .current_dir(&fixture.workspace)
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
-            .unwrap_or_else(|error| panic!("[{}] spawn runner: {error}", side.label()));
+    let mut child = runner_command()
+        .args(&argv)
+        .current_dir(&fixture.workspace)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap_or_else(|error| panic!("spawn runner: {error}"));
 
-        // 等三层的 pid 都落盘，再硬杀 runner 本身（**不带 /T**）。
-        let pid_file = fixture.workspace.join("pids.txt");
-        let deadline = std::time::Instant::now() + Duration::from_secs(60);
-        loop {
-            let ready = std::fs::read_to_string(&pid_file)
-                .map(|text| text.lines().filter(|line| !line.trim().is_empty()).count() >= 3)
-                .unwrap_or(false);
-            if ready || std::time::Instant::now() >= deadline {
-                break;
-            }
-            std::thread::sleep(Duration::from_millis(200));
+    // 等三层的 pid 都落盘，再硬杀 runner 本身（**不带 /T**）。
+    let pid_file = fixture.workspace.join("pids.txt");
+    let deadline = std::time::Instant::now() + Duration::from_secs(60);
+    loop {
+        let ready = std::fs::read_to_string(&pid_file)
+            .map(|text| text.lines().filter(|line| !line.trim().is_empty()).count() >= 3)
+            .unwrap_or(false);
+        if ready || std::time::Instant::now() >= deadline {
+            break;
         }
+        std::thread::sleep(Duration::from_millis(200));
+    }
 
-        let runner_pid = child.id();
-        let killed = Command::new("taskkill")
-            .args(["/F", "/PID", &runner_pid.to_string()])
-            .output()
-            .expect("run taskkill");
-        assert!(
-            killed.status.success(),
-            "[{}] taskkill /F /PID {runner_pid} 失败：{}",
-            side.label(),
-            String::from_utf8_lossy(&killed.stderr)
-        );
-        let _ = child.wait();
+    let runner_pid = child.id();
+    let killed = Command::new("taskkill")
+        .args(["/F", "/PID", &runner_pid.to_string()])
+        .output()
+        .expect("run taskkill");
+    assert!(
+        killed.status.success(),
+        "taskkill /F /PID {runner_pid} 失败：{}",
+        String::from_utf8_lossy(&killed.stderr)
+    );
+    let _ = child.wait();
 
-        // 残留探测：Job 的 kill-on-close 是异步投递终止，固定 sleep 会偶发误报。
-        // 这里轮询到整棵树消失为止（10s 上限），断言的是「最终不留残留」而不是
-        // 「500ms 内一定消失」——后者不是契约，Node 侧同样不保证。
-        let pids: Vec<u32> = std::fs::read_to_string(&pid_file)
-            .unwrap_or_default()
-            .lines()
-            .filter_map(|line| line.trim().parse::<u32>().ok())
-            .filter(|pid| *pid > 0)
-            .collect();
-        assert!(
-            pids.len() >= 3,
-            "[{}] 应该记到父/子/孙三个 pid：{pids:?}",
-            side.label()
-        );
-        let settle_deadline = std::time::Instant::now() + Duration::from_secs(10);
-        let mut leftover: Vec<u32> = pids
+    // 残留探测：Job 的 kill-on-close 是异步投递终止，固定 sleep 会偶发误报。
+    // 轮询到整棵树消失为止（10s 上限）；断言的是「最终不留残留」。
+    let pids: Vec<u32> = std::fs::read_to_string(&pid_file)
+        .unwrap_or_default()
+        .lines()
+        .filter_map(|line| line.trim().parse::<u32>().ok())
+        .filter(|pid| *pid > 0)
+        .collect();
+    assert!(pids.len() >= 3, "应该记到父/子/孙三个 pid：{pids:?}");
+    let settle_deadline = std::time::Instant::now() + Duration::from_secs(10);
+    let mut leftover: Vec<u32> = pids
+        .iter()
+        .copied()
+        .filter(|pid| process_running(*pid))
+        .collect();
+    while !leftover.is_empty() && std::time::Instant::now() < settle_deadline {
+        std::thread::sleep(Duration::from_millis(100));
+        leftover = pids
             .iter()
             .copied()
             .filter(|pid| process_running(*pid))
             .collect();
-        while !leftover.is_empty() && std::time::Instant::now() < settle_deadline {
-            std::thread::sleep(Duration::from_millis(100));
-            leftover = pids
-                .iter()
-                .copied()
-                .filter(|pid| process_running(*pid))
-                .collect();
-        }
-        assert!(
-            leftover.is_empty(),
-            "[{}] runner 被硬杀后进程树必须被 kill-on-close 清干净，残留：{leftover:?}\n{}",
-            side.label(),
-            leftover
-                .iter()
-                .map(|pid| {
-                    let listing = Command::new("tasklist")
-                        .args(["/FI", &format!("PID eq {pid}"), "/NH"])
-                        .output()
-                        .map(|out| String::from_utf8_lossy(&out.stdout).trim().to_string())
-                        .unwrap_or_default();
-                    format!("  pid {pid}: {listing}")
-                })
-                .collect::<Vec<_>>()
-                .join("\n")
-        );
     }
+    assert!(
+        leftover.is_empty(),
+        "runner 被硬杀后进程树必须被 kill-on-close 清干净，残留：{leftover:?}\n{}",
+        leftover
+            .iter()
+            .map(|pid| {
+                let listing = Command::new("tasklist")
+                    .args(["/FI", &format!("PID eq {pid}"), "/NH"])
+                    .output()
+                    .map(|out| String::from_utf8_lossy(&out.stdout).trim().to_string())
+                    .unwrap_or_default();
+                format!("  pid {pid}: {listing}")
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    );
 
     fixture.cleanup();
 }
@@ -1379,33 +1074,23 @@ fn wrap_exec_spec_unavailable_never_falls_back() {
     let _guard = serial();
     let fixture = Fixture::new("unavailable");
     let bogus = "meow-sandbox-no-such-binary-xyz";
-
-    // Node 侧：走契约脚本的 `exec`（wrapExecSpec + runCapture）。
-    let mut request = request_for(
-        &fixture,
-        &["/d", "/s", "/c", "echo should-not-run"],
-        30_000,
-        65_536,
-    );
-    request["executable"] = Value::from(bogus);
-    let node = node_run(&fixture, &request);
-    let node_unavailable = node
-        .unavailable
-        .clone()
-        .expect("Node 侧必须报 sandboxUnavailable，不能执行");
-    assert_eq!(node.code, None, "unavailable 时不能有退出码");
-    assert!(node.stdout.is_empty() && node.stderr.is_empty());
-    assert!(node.checked_pids.is_empty());
-
-    // Rust 侧：同一个 wrapExecSpec 纯函数。
     use meow_sandbox::exec::{ExecSpec, wrap_exec_spec};
     use meow_sandbox::types::default_sandbox_settings;
+
     let mut env = process_env_map();
     env.insert(
         "MEOWCODE_SANDBOX_RUNNER".to_string(),
-        Value::from(dist_runner().to_string_lossy().to_string()),
+        Value::from(env!("CARGO_BIN_EXE_meow-sandbox-runner")),
     );
-    env.insert("MEOWCODE_SANDBOX_NODE".to_string(), Value::from(node_exe()));
+    env.insert(
+        "MEOWCODE_SANDBOX_NODE".to_string(),
+        Value::from(
+            std::env::current_exe()
+                .expect("current exe")
+                .to_string_lossy()
+                .to_string(),
+        ),
+    );
     let spec = ExecSpec {
         file: bogus.to_string(),
         args: vec!["/d".to_string(), "/s".to_string(), "/c".to_string()],
@@ -1421,19 +1106,18 @@ fn wrap_exec_spec_unavailable_never_falls_back() {
         &default_sandbox_settings(),
         &env,
         &repo_root().to_string_lossy(),
-        &node_exe(),
+        &std::env::current_exe()
+            .expect("current exe")
+            .to_string_lossy(),
         "win32",
     )
     .expect_err("解析不到可执行文件时必须 unavailable");
 
-    let rust_unavailable = serde_json::to_string(&serde_json::json!({
-        "code": error.code,
-        "detail": error.detail,
-    }))
-    .expect("serialize unavailable");
-    assert_eq!(
-        node_unavailable, rust_unavailable,
-        "unavailable 的 code/detail 必须与 Node 逐字节一致"
+    assert_eq!(error.code, "runner_missing");
+    assert!(
+        error.detail.contains(bogus),
+        "detail 必须指出解析不到的可执行文件：{}",
+        error.detail
     );
 
     fixture.cleanup();

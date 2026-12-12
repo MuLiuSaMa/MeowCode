@@ -19,6 +19,7 @@ const { registerTerminalIpc, setBotContributor } = require("./terminals.cjs");
 const { createJobHost } = require("./job-host.cjs");
 const { createBrowserHostController } = require("./browser-host.cjs");
 const { createComputerHostController } = require("./computer-host.cjs");
+const { createAudioPulseHost } = require("./audio-pulse-host.cjs");
 const { extractModelsDev } = require("./models-dev.cjs");
 const { createNoticeController } = require("./notice.cjs");
 const { createSponsorsController } = require("./sponsors.cjs");
@@ -44,7 +45,11 @@ const {
   pickReplyText,
   shouldNotify,
 } = require("./notifications.cjs");
+const { badgeLabel, renderBadgePng } = require("./taskbar-badge.cjs");
 const { readJsonWithBackup, writeJsonAtomic } = require("./persist.cjs");
+const godotMcpInstall = require("./godot-mcp/install.cjs");
+const godotMcpConfig = require("./godot-mcp/config.cjs");
+const godotMcpProbe = require("./godot-mcp/probe.cjs");
 const {
   WALLPAPER_IMAGE_EXTENSIONS,
   WALLPAPER_MAX_ITEMS,
@@ -122,6 +127,13 @@ const zlib = require("node:zlib");
 // （NexBox 灵动岛踩过同一坑）。必须在 app ready 前设置，对所有窗口生效。
 app.commandLine.appendSwitch("disable-features", "CalculateNativeWinOcclusion");
 
+// 关闭 LCD（子像素）抗锯齿，统一走灰度抗锯齿。Windows 在 125%/150% 等分数缩放下，
+// 文字落在小数设备像素上；流式输出/吸底钉位会让状态行附近持续小范围重绘，
+// 每次重绘子像素相位可能落在不同侧，表现为整行 1px 级高频微颤。灰度抗锯齿没有
+// 相位概念，重绘多少次都稳定（代价是文字略柔一档）。必须在 app ready 前设置。
+app.commandLine.appendSwitch("disable-lcd-text");
+
+
 /** 本地 agent server 的进程内鉴权 token：每次应用启动生成一次，server 重启保持不变。 */
 const serverToken = crypto.randomBytes(32).toString("base64url");
 
@@ -135,6 +147,7 @@ const MANUAL_MCP_TOKEN_ENVS = [
   "LUCKIN_MCP_TOKEN",
   "MEOWCODE_LARK_APP_ID",
   "MEOWCODE_LARK_APP_SECRET",
+  "MEOWCODE_GODOT_MCP_TOKEN",
 ];
 /** 提前 5 分钟刷新，避开 MCP 请求中途过期。 */
 const GITHUB_REFRESH_MARGIN_MS = 5 * 60 * 1000;
@@ -333,6 +346,15 @@ const ACRYLIC_BACKDROP =
   process.platform === "win32" && Number(os.release().split(".")[2] ?? 0) >= 22000;
 
 let mainWindow = null;
+/** 系统声音律动：原生 WASAPI 助手（Chromium loopback 在部分耳机驱动上起不来） */
+const audioPulseHost = createAudioPulseHost({
+  exePath: () => audioPulseExePath(),
+  send: (payload) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send("meow:audio-pulse", payload);
+    }
+  },
+});
 /** 内嵌浏览器的 agent 控制桥：随窗口起停，agent server 通过 env 拿到地址与 token */
 const browserHost = createBrowserHostController({
   /** 页面预览的根目录：agent 传相对路径，预览按当前工作区解析 */
@@ -853,6 +875,8 @@ function defaultSettings() {
     proxyUrl: "",
     // 机器人贡献者：默认关闭，开启后提交记到 MeowCode-Bot 名下
     botContributor: false,
+    // Godot MCP：用户手选的 .NET 编辑器路径（留空则按 PATH/常见目录探测）
+    godotEditorPath: "",
     onboardingCompleted: false,
     archivedSessions: [],
     projectNames: {},
@@ -1387,6 +1411,17 @@ function marketplaceDir() {
 }
 
 /** 应用图标：Windows 用多尺寸 icon.ico；macOS/Linux 用完整 Logo icon.png。 */
+/** 原生声音频谱助手：dev 用 target/release，打包在 agent-server-rust 旁。 */
+function audioPulseExePath() {
+  const override = process.env.MEOWCODE_AUDIO_PULSE_EXE;
+  if (override) return override;
+  const root = devRepoRoot();
+  if (root) {
+    return path.join(root, "meowcode-rs", "target", "release", "meow-audio-pulse.exe");
+  }
+  return path.join(process.resourcesPath, "agent-server-rust", "meow-audio-pulse.exe");
+}
+
 function iconPath() {
   const root = devRepoRoot();
   const file = process.platform === "win32" ? "icon.ico" : "icon.png";
@@ -1821,6 +1856,16 @@ function ensureGitHooks() {
   return dir;
 }
 
+/** 开发态 Rust 服务没有内置 rg：用 @vscode/ripgrep 解析出的那一份（与 Node 时代同源）。 */
+function devRipgrepPath() {
+  try {
+    const { rgPath } = require("@vscode/ripgrep");
+    return typeof rgPath === "string" ? rgPath : "";
+  } catch {
+    return "";
+  }
+}
+
 function buildServerEnv(settings) {
   // magpie 的模型走文件（MEOWCODE_MAGPIE_FILE）：上百个模型塞进 env 会撞上
   // Windows 环境块 32767 字符的上限，直接让 server 起不来。
@@ -1829,7 +1874,7 @@ function buildServerEnv(settings) {
   );
   const magpieOverlay = loadMagpieOverlay(magpieOverlayPaths());
   const ripgrepPath = devRepoRoot()
-    ? ""
+    ? devRipgrepPath()
     : path.join(process.resourcesPath, "agent-server", "ripgrep", process.platform === "win32" ? "rg.exe" : "rg");
   const manualMcpEnv = {};
   for (const name of MANUAL_MCP_TOKEN_ENVS) {
@@ -1930,6 +1975,9 @@ function buildServerEnv(settings) {
     MEOWCODE_MARKETPLACE_DIR: marketplaceDir(),
     MEOWCODE_BUILTIN_PLUGINS_DIR: builtinPluginsDir(),
     MEOWCODE_RIPGREP_PATH: ripgrepPath,
+    // LSP tsserver 用 Electron 自带 Node 拉起（ELECTRON_RUN_AS_NODE 已在 env 里），
+    // 打包环境不要求用户单独安装 node。
+    MEOWCODE_NODE: process.execPath,
     ...(browserHost.baseUrl
       ? {
           MEOWCODE_BROWSER_HOST: browserHost.baseUrl,
@@ -2760,6 +2808,10 @@ const replyRoutes = createReplyRoutes();
 const replyDedupe = createDedupe({ windowMs: 2000 });
 /** 点击去重：同上，冷启动回调与实例 click 可能重复唤窗。 */
 const clickDedupe = createDedupe({ windowMs: 2000 });
+/** 任务栏角标：窗口在后台期间结束的会话（同一会话只计一次），聚焦即清零。 */
+const finishedBadgeSessions = new Set();
+/** 角标图片按文案缓存：数字 1–99 与 99+ 各一张，不必每次重画。 */
+const badgeImageCache = new Map();
 
 /** 通知文案跟随界面语言（与托盘菜单同一套词条表）。 */
 function notificationLabels() {
@@ -2818,6 +2870,55 @@ function shouldNotifyNow(sessionId) {
   return Boolean(sessionId && trayActiveSessionId && sessionId !== trayActiveSessionId);
 }
 
+/** 任务栏角标的 nativeImage：16/32/48 三档，系统按 DPI 取清晰的一张。 */
+function taskbarBadgeImage(count) {
+  const label = badgeLabel(count);
+  const cached = badgeImageCache.get(label);
+  if (cached) return cached;
+  const image = nativeImage.createEmpty();
+  for (const [size, scaleFactor] of [
+    [16, 1],
+    [32, 2],
+    [48, 3],
+  ]) {
+    image.addRepresentation({
+      scaleFactor,
+      dataURL: `data:image/png;base64,${renderBadgePng(count, size).toString("base64")}`,
+    });
+  }
+  badgeImageCache.set(label, image);
+  return image;
+}
+
+/** 重画（或清空）Windows 任务栏角标；其他平台没有 setOverlayIcon。 */
+function updateTaskbarBadge() {
+  if (process.platform !== "win32") return;
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const count = finishedBadgeSessions.size;
+  if (!count) {
+    mainWindow.setOverlayIcon(null, "");
+    return;
+  }
+  const description = String(uiStrings().taskbarBadgeDone ?? "{count}").replaceAll(
+    "{count}",
+    String(count),
+  );
+  mainWindow.setOverlayIcon(taskbarBadgeImage(count), description);
+}
+
+/**
+ * 任务栏角标计数：只记窗口在后台时结束的主会话（同一会话只算一次），
+ * 用户自己中止的回合不算。子 Agent 收尾会由父回合再结算，不在这里重复计。
+ */
+function noteFinishedConversation(payload) {
+  if (process.platform !== "win32" || isQuitting) return;
+  if (isMainWindowInForeground()) return;
+  const sessionId = String(payload?.sessionId ?? "");
+  if (!sessionId || payload?.status === "aborted") return;
+  finishedBadgeSessions.add(sessionId);
+  updateTaskbarBadge();
+}
+
 function showNotification({ title, body, sessionId }) {
   if (!body) return;
   const labels = notificationLabels();
@@ -2840,8 +2941,8 @@ function showNotification({ title, body, sessionId }) {
         ? {
             hasReply: true,
             replyPlaceholder: labels.replyPlaceholder,
-            // 带输入框的 toast 别 5 秒就消失：用户可能正打字
-            timeoutType: "never",
+            // 不设 timeoutType:"never"：带回复框的 toast 也按 5 秒自动收起，
+            // 不要一直悬在桌面上；历史与回复入口仍保留在通知中心。
           }
         : {}),
       ...(sessionId && customXml ? { toastXml: customXml } : {}),
@@ -3172,6 +3273,7 @@ function notifyAskUser(payload) {
     case "turn_complete":
       // 子 Agent 收尾不代表主回合结束，不提示
       if (!payload.agentId) {
+        noteFinishedConversation(payload);
         notifyTurnComplete(payload);
         // 自动化任务的会话在此结算历史（started → ok/error）
         automationScheduler.handleTurnComplete(payload.sessionId, payload.status);
@@ -3522,9 +3624,14 @@ function createWindow() {
   // 模型规则：窗口回到前台时，距上次校验超过阈值就顺手重查一次（ZCode 条件请求 / models.dev 条件请求）。
   // 上游发布新模型后不用等满定时器，也不用重启应用。
   mainWindow.on("focus", () => {
+    if (finishedBadgeSessions.size) {
+      finishedBadgeSessions.clear();
+      updateTaskbarBadge();
+    }
     if (Date.now() - modelProfilesCheckedAt >= MODEL_PROFILES_FOCUS_TTL) fetchModelProfiles(true);
     if (Date.now() - modelsDevCheckedAt >= MODELS_DEV_FOCUS_TTL) fetchModelsDev(true);
   });
+  // 先显示启动画面；主界面与壁纸的预加载由渲染层控制，就绪后再切走 splash。
   mainWindow.once("ready-to-show", () => {
     if (!mainWindow || mainWindow.isDestroyed()) return;
     if (savedWindow.maximized) mainWindow.maximize();
@@ -3567,6 +3674,7 @@ function createWindow() {
   }
 
   mainWindow.on("closed", () => {
+    audioPulseHost.stop();
     mainWindow = null;
     rendererReady = false;
     // 关窗即释放所有终端 pty，避免 conpty 残留阻塞退出
@@ -5790,6 +5898,13 @@ ipcMain.handle("meow:save-preferences", (_event, prefs) => {
   };
 });
 
+// 系统声音律动：原生助手启停（渲染层只收到 24 个频段电平）
+ipcMain.handle("meow:audio-pulse-start", () => audioPulseHost.start());
+ipcMain.handle("meow:audio-pulse-stop", () => {
+  audioPulseHost.stop();
+  return { ok: true };
+});
+
 ipcMain.handle("meow:get-app-info", () => ({
   name: "MeowCode",
   version: app.getVersion(),
@@ -6186,6 +6301,210 @@ ipcMain.handle("meow:open-installer", async (_event, filePath) => {
   return { launched: true, quit: false };
 });
 
+// ---- 内置 Godot MCP：市场卡片的一键安装（本地 Custom + 强制 token）----
+function godotHomeDir() {
+  return process.env.MEOWCODE_HOME_DIR || os.homedir();
+}
+function godotEnv() {
+  const settings = readSettings();
+  return {
+    ...process.env,
+    ...(settings.godotEditorPath ? { MEOWCODE_GODOT: settings.godotEditorPath } : {}),
+  };
+}
+function broadcastGodotProgress(payload) {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send("meow:godot-mcp-progress", payload);
+  }
+}
+let activeGodotAbort = null;
+function godotInstalledServerIds() {
+  try {
+    const parsed = JSON.parse(
+      fs.readFileSync(godotMcpConfig.mcpConfigPath(godotHomeDir()), "utf8"),
+    );
+    return Object.keys(parsed?.mcpServers ?? {}).filter((id) => id.startsWith("godot-"));
+  } catch {
+    return [];
+  }
+}
+async function reloadMcpServers() {
+  try {
+    const response = await agentRequest("/plugins/reload", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${serverToken}`,
+        "content-type": "application/json",
+      },
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+ipcMain.handle("meow:godot-mcp-pick-editor", async () => {
+  const result = await dialog.showOpenDialog(mainWindow ?? undefined, {
+    title: "Select the Godot .NET editor",
+    properties: ["openFile"],
+    filters:
+      process.platform === "win32"
+        ? [{ name: "Godot", extensions: ["exe"] }]
+        : undefined,
+  });
+  if (result.canceled || !result.filePaths.length) return { ok: false };
+  const file = result.filePaths[0];
+  const settings = readSettings();
+  settings.godotEditorPath = file;
+  writeSettings(settings);
+  return { ok: true, path: file };
+});
+ipcMain.handle("meow:godot-mcp-pick-project", async () => {
+  const result = await dialog.showOpenDialog(mainWindow ?? undefined, {
+    title: "Select a Godot project",
+    properties: ["openDirectory"],
+  });
+  if (result.canceled || !result.filePaths.length) return { ok: false };
+  return { ok: true, path: result.filePaths[0] };
+});
+ipcMain.handle("meow:godot-mcp-detect", async (_event, projectDir) => {
+  const dir = path.resolve(String(projectDir || ""));
+  if (!path.isAbsolute(dir)) throw new Error("projectDir must be an absolute path");
+  const checks = godotMcpInstall.checksFor(dir, {
+    env: godotEnv(),
+    devRoot: devRepoRoot(),
+  });
+  const serverId = godotMcpConfig.serverIdFor(dir);
+  let port = 0;
+  try {
+    const parsed = JSON.parse(
+      fs.readFileSync(godotMcpConfig.mcpConfigPath(godotHomeDir()), "utf8"),
+    );
+    const url = String(parsed?.mcpServers?.[serverId]?.url ?? "");
+    port = Number(new URL(url).port) || 0;
+  } catch {
+    port = 0;
+  }
+  return {
+    ok: true,
+    checks,
+    serverId,
+    port,
+    installed: godotInstalledServerIds().includes(serverId),
+  };
+});
+ipcMain.handle("meow:godot-mcp-install", async (_event, projectDir) => {
+  const dir = path.resolve(String(projectDir || ""));
+  if (!path.isAbsolute(dir)) return { ok: false, message: "projectDir must be absolute" };
+  if (activeGodotAbort) return { ok: false, message: "Another Godot MCP install is running." };
+  const abort = new AbortController();
+  activeGodotAbort = abort;
+  try {
+    const result = await godotMcpInstall.installGodotMcp(dir, {
+      env: godotEnv(),
+      homeDir: godotHomeDir(),
+      devRoot: devRepoRoot(),
+      resourcesPath: process.resourcesPath,
+      signal: abort.signal,
+      onLog: (text) => broadcastGodotProgress({ phase: "installing", text }),
+    });
+    // 令牌只加密落盘 + 热注入，不回渲染层
+    const settings = readSettings();
+    settings.mcpCredentials = {
+      ...settings.mcpCredentials,
+      [result.tokenEnv]: encryptApiKey(result.token),
+    };
+    writeSettings(settings);
+    await updateServerMcpCredentials({ [result.tokenEnv]: result.token });
+    await reloadMcpServers();
+    return {
+      ok: true,
+      serverId: result.serverId,
+      port: result.port,
+      projectPath: result.projectPath,
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      code: error?.code ?? "install-failed",
+      message: error instanceof Error ? error.message : String(error),
+      checks: error?.checks ?? null,
+      output: typeof error?.output === "string" ? error.output.slice(-4000) : "",
+    };
+  } finally {
+    if (activeGodotAbort === abort) activeGodotAbort = null;
+  }
+});
+ipcMain.handle("meow:godot-mcp-launch", async (_event, projectDir) => {
+  const dir = path.resolve(String(projectDir || ""));
+  if (!path.isAbsolute(dir)) return { ok: false, message: "projectDir must be absolute" };
+  const settings = readSettings();
+  const token = decryptApiKey(
+    settings.mcpCredentials?.[godotMcpConfig.TOKEN_ENV] ?? "",
+  );
+  if (!token) return { ok: false, message: "Godot MCP token is missing; reinstall the card." };
+  return godotMcpInstall.launchEditor(
+    dir,
+    { token },
+    {
+      env: godotEnv(),
+      devRoot: devRepoRoot(),
+      onLog: (text) => broadcastGodotProgress({ phase: "building", text }),
+    },
+  );
+});
+ipcMain.handle("meow:godot-mcp-wait", async (_event, payload) => {
+  const serverId = String(payload?.serverId ?? "");
+  const port = Number(payload?.port ?? 0);
+  if (!serverId || !Number.isInteger(port) || port <= 0) {
+    return { ok: false, reason: "invalid server" };
+  }
+  const settings = readSettings();
+  const token = decryptApiKey(
+    settings.mcpCredentials?.[godotMcpConfig.TOKEN_ENV] ?? "",
+  );
+  if (!token) return { ok: false, reason: "missing token" };
+  const result = await godotMcpProbe.waitForMcp({
+    url: `http://127.0.0.1:${port}/mcp`,
+    token,
+    timeoutMs: Number(payload?.timeoutMs ?? 300_000),
+    onAttempt: (probe, attempt) =>
+      broadcastGodotProgress({ phase: "waiting", attempt, status: probe.status }),
+  });
+  // 安装时 server 还没起来，MCP 客户端首次连接已失败且不会自动重试；
+  // server 就绪后必须重连，否则行内状态会一直停在「失败 · fetch failed」。
+  if (result.ok) await reloadMcpServers();
+  return result;
+});
+ipcMain.handle("meow:godot-mcp-uninstall", async (_event, payload) => {
+  const dir = path.resolve(String(payload?.projectDir ?? ""));
+  const serverId = String(payload?.serverId ?? "");
+  if (!path.isAbsolute(dir) || !serverId) {
+    return { ok: false, message: "invalid uninstall request" };
+  }
+  const removeAddon = payload?.removeAddon === true;
+  const settings = readSettings();
+  const result = await godotMcpInstall.uninstallGodotMcp(dir, serverId, {
+    homeDir: godotHomeDir(),
+    devRoot: devRepoRoot(),
+    removeAddon,
+    onLog: (text) => broadcastGodotProgress({ phase: "uninstalling", text }),
+  });
+  // 还有其他 Godot 工程条目时保留令牌；最后一个移除时才清凭据
+  if (!godotInstalledServerIds().length) {
+    if (settings.mcpCredentials) {
+      delete settings.mcpCredentials[godotMcpConfig.TOKEN_ENV];
+      writeSettings(settings);
+    }
+    await updateServerMcpCredentials({ [godotMcpConfig.TOKEN_ENV]: null });
+  }
+  await reloadMcpServers();
+  return { ok: true, ...result };
+});
+ipcMain.handle("meow:godot-mcp-cancel", () => {
+  activeGodotAbort?.abort();
+  return { ok: true };
+});
+
 ipcMain.handle("meow:model-profiles", () => modelProfiles);
 ipcMain.handle("meow:models-dev", () => modelsDev);
 
@@ -6254,8 +6573,20 @@ if (!hasSingleInstanceLock) {
         desktopCapturer
           .getSources({ types: ["screen"] })
           .then((sources) => {
-            if (sources.length > 0) callback({ video: sources[0], audio: "loopback" });
-            else callback({});
+            if (!sources.length) {
+              callback({});
+              return;
+            }
+            // 多显示器时 sources[0] 不保证是主屏；某些副屏（电视/采集卡）起不了
+            // WGC 画面，会直接 NotReadableError，连回环音频也一起失败。
+            // 和 computerHost 的截图一致：优先按 display_id 匹配主屏，并跳过空缩略图。
+            const primaryId = String(screen.getPrimaryDisplay().id);
+            const source =
+              sources.find((item) => item.display_id === primaryId && !item.thumbnail.isEmpty()) ??
+              sources.find((item) => !item.thumbnail.isEmpty()) ??
+              sources.find((item) => item.display_id === primaryId) ??
+              sources[0];
+            callback({ video: source, audio: "loopback" });
           })
           .catch(() => callback({}));
       });
@@ -6393,6 +6724,7 @@ app.on("before-quit", (event) => {
     automationScheduler.stop();
     browserHost.stop();
     computerHost.stop();
+    audioPulseHost.stop();
     noticeController?.stop();
     sponsorsController?.stop();
     void stopServer().finally(() => {

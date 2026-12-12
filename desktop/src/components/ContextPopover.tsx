@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { LuShrink, LuX } from "react-icons/lu";
 import type { CacheDiagnostics, ContextUsage } from "../api";
 import { formatTokenCount } from "./ContextMeter";
+import { usePopover } from "./ui/usePopover";
 import "./ContextPopover.css";
 
 /** 服务端 classifyCache 的状态 → 文案键 */
@@ -74,23 +75,7 @@ export function ContextPopover({
   const [pending, setPending] = useState(false);
   const { t } = useTranslation("composer");
 
-  useEffect(() => {
-    const onPointerDown = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (ref.current?.contains(target)) return;
-      if (anchorRef?.current?.contains(target)) return;
-      onClose();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [onClose, anchorRef]);
+  usePopover(ref, true, onClose, { ignoreRefs: anchorRef ? [anchorRef] : [] });
 
   const contextWindow = usage?.contextWindow ?? null;
   const usedTokens = usage?.usedTokens ?? 0;
@@ -149,7 +134,13 @@ export function ContextPopover({
   };
 
   return (
-    <div className="mc-ctxpop" ref={ref} role="dialog" aria-label={t("ctx.title")}>
+    <div
+      className="mc-ctxpop"
+      ref={ref}
+      role="dialog"
+      aria-label={t("ctx.title")}
+      tabIndex={-1}
+    >
       <div className="mc-ctxpop__head">
         <span className="mc-ctxpop__title">{t("ctx.title")}</span>
         <button

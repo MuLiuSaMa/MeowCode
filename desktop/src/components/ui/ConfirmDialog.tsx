@@ -34,8 +34,8 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const { t } = useTranslation("settings");
   return (
-    <Dialog open={open} onClose={onCancel}>
-      <h2 className="mc-dialog__title">{title}</h2>
+    <Dialog open={open} onClose={onCancel} labelledBy="mc-confirm-title">
+      <h2 className="mc-dialog__title" id="mc-confirm-title">{title}</h2>
       {message ? <p className="mc-dialog__desc">{message}</p> : null}
       <div className="mc-dialog__footer">
         <Button onClick={onCancel}>{cancelLabel ?? t("actions.cancel")}</Button>

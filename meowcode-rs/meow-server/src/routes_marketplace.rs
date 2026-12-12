@@ -24,9 +24,10 @@ use axum::response::Response;
 use meow_marketplace::community::{CommunitySource, ListOptions};
 use meow_marketplace::marketplace::{
     Context, Detail, Error, MarketItemType, MarketplaceStore, is_safe_id,
-    parse_markdown_frontmatter, utf16_prefix,
+    parse_markdown_frontmatter, read_json_file, utf16_prefix,
 };
 use meow_protocol::ErrorBody;
+use meow_store::icon;
 use meow_store::js::trim_js;
 use serde::Serialize;
 use serde_json::{Map, Value};
@@ -306,6 +307,59 @@ CC hooks 是**你自己配置的任意代码**，信任级别与 `run_command` �
         },
     ),
 ];
+
+/// 启动后台修复：老版本安装的社区插件只有 `<id>.ts`，没有图标 sidecar，导致
+/// `/plugins` 描述符缺 `iconUrl`（已安装列表与输入框插件引用都掉成字母兜底）。
+///
+/// 只在确有缺口时才访问社区源（图标按条目单独拉，不跑整张列表）；写入后发
+/// `plugins_changed` 钩子，插件宿主监听文件变化也会兜底重载。
+pub async fn repair_installed_plugin_icons(home_dir: PathBuf) {
+    let ctx = Context::new(home_dir);
+    let root = ctx.meow_root();
+    let plugins_dir = root.join("plugins");
+    let Ok(entries) = std::fs::read_dir(root.join(".marketplace")) else {
+        return;
+    };
+    let mut missing: Vec<String> = Vec::new();
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let Some(id) = name
+            .strip_prefix("plugin-")
+            .and_then(|rest| rest.strip_suffix(".json"))
+        else {
+            continue;
+        };
+        if !is_safe_id(id) || icon::plugin_icon_data_url(&plugins_dir, id).is_some() {
+            continue;
+        }
+        let Ok(Some(marker)) = read_json_file(&entry.path()) else {
+            continue;
+        };
+        if marker.get("source").and_then(Value::as_str) != Some("community") {
+            continue;
+        }
+        missing.push(id.to_owned());
+    }
+    if missing.is_empty() {
+        return;
+    }
+    let source = community_source();
+    let mut repaired = false;
+    for id in missing {
+        match source.plugin_icon(&id, &ctx).await {
+            Ok(Some((icon_name, bytes))) => {
+                repaired |= icon::write_plugin_icon(&plugins_dir, &id, &icon_name, &bytes);
+            }
+            Ok(None) => {}
+            Err(error) => {
+                eprintln!("[meow-agent-server] plugin icon repair failed for {id}: {error}");
+            }
+        }
+    }
+    if repaired {
+        crate::hooks::notify(crate::hooks::HookKind::PluginsChanged);
+    }
+}
 
 // ---------------------------------------------------------------------------
 // GET /marketplace/community

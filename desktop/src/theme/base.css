@@ -60,8 +60,8 @@ img {
    改用系统原生滚动条（Windows 主题下带上下箭头按钮）。个别需要彻底隐藏
    滚动条的地方在各自组件里单独声明 scrollbar-width: none */
 *::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: var(--scrollbar-w);
+  height: var(--scrollbar-w);
 }
 *::-webkit-scrollbar-track {
   background: transparent;
@@ -183,7 +183,7 @@ img {
 }
 .mc-markdown pre {
   margin: 12px 0;
-  padding: 12px 14px;
+  padding: 12px var(--space-6);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   corner-shape: superellipse(1.5);
@@ -302,8 +302,6 @@ img {
   .mc-ctxpop__dot,
   .mc-convpanel__statusdot,
   .mc-rail__updatebtn[data-kind="done"]::before,
-  .island-dot,
-  .island-chip__dot,
   .mc-skillchip__x,
   .mc-attach__remove,
   .mc-planconfirm__send,
@@ -424,6 +422,34 @@ img {
   --wpg-filter-inline: blur(20px) saturate(1.16);
 }
 
+/*
+ * 系统「减少透明度」：玻璃一律退回不透明实色。
+ *
+ * 壁纸模式的玻璃配方只有上面几个变量一份，这里把保留度拉到 100%、模糊关掉，
+ * 全应用那 ~200 个玻璃选择器同步退回实心，文字不再依赖背后是什么。
+ * 另把散落在各组件里的 backdrop-filter 统一关掉 —— 只关模糊不够，半透明底色
+ * 还在，所以两件事都做。
+ * （Windows 的 acrylic 走的是 main.cjs 的 backgroundMaterial，原生材质自己会
+ * 响应系统的减少透明度，不需要这里处理。）
+ */
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-wallpaper="true"] {
+    --wpg-tint: 100%;
+    --wpg-tint-chip: 100%;
+    --wpg-tint-inline: 100%;
+    --wpg-tint-inline-hover: 100%;
+    --wpg-filter: none;
+    --wpg-filter-inline: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
 /* ---- 大块：卡片、面板、展开体、输入框、菜单 ---- */
 :root[data-wallpaper="true"] :is(
   /* 对话区：回合信息 / 工具分组 / 工具展开体 / 计划 / 截图 / 建议 */
@@ -470,7 +496,6 @@ img {
   .mc-harness__selecttrigger,
   .mc-harness__selectmenu,
   .mc-harness__btn,
-  .mc-dialog__panel,
   .mc-dialog__input,
   .mc-field__input,
   .mc-field__textarea,
@@ -597,29 +622,36 @@ img {
   backdrop-filter: none;
 }
 
+
 /*
- * 服务商选择弹窗：把面板的玻璃从面板本体挪到不随内容滚动的 ::before 上
- * （同 Composer.css 的「+」菜单做法）。面板本体挂 backdrop-filter 时，
- * 它是随内容重绘的合成表面 —— 列表滚动的每一帧都要重算整块 26px 背景模糊；
- * 挪到伪元素上，模糊层变成静态图层，滚动只位移列表。观感不变：
- * 同一份底色、同一份模糊、同一条圆角。
+ * 壁纸模式下入场动画不能动 opacity。
+ *
+ * opacity < 1 会让元素成为 backdrop root：它自己的伪元素玻璃、以及后代上的玻璃
+ * 在动画期间都只能采样到子树内部，糊不到壁纸 —— 表现就是「展开时模糊丢了，
+ * 动画结束才回来」。transform / width / margin 不产生 backdrop root，
+ * 所以壁纸模式换成只动位移的版本（与 AppShell.css 的 mc-insp-expand-glass 同理）。
+ *
+ * 三个受影响的容器：
+ *   .mc-dialog                → 后代 .mc-dialog__frame 的玻璃
+ *   .mc-permmenu.mc-plusmenu  → 自身 ::before 的玻璃 + 后代 .mc-plusmenu__flyout 的玻璃
+ *   .mc-ctxpop                → 后代 .mc-ctxpop__compact 的玻璃
  */
-:root[data-wallpaper="true"] .mc-dialog__panel:has(.mc-picker__grid) {
-  position: relative;
-  background-color: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+@keyframes mc-fade-in-glass {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
-:root[data-wallpaper="true"] .mc-dialog__panel:has(.mc-picker__grid)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  corner-shape: inherit;
-  background-color: var(--wpg-glass);
-  -webkit-backdrop-filter: var(--wpg-filter);
-  backdrop-filter: var(--wpg-filter);
+:root[data-wallpaper="true"] .mc-dialog,
+:root[data-wallpaper="true"] .mc-composer .mc-permmenu.mc-plusmenu {
+  animation-name: mc-fade-in-glass;
+}
+/* 上下文用量浮层的定位靠 transform: translateX(-50%) 居中，keyframes 里不能再写
+   transform；而 opacity 又会挡住里面小胶囊的玻璃 —— 壁纸模式下直接不淡入。 */
+:root[data-wallpaper="true"] .mc-ctxpop {
+  animation: none;
 }
 
 /* 文件胶囊放在亮壁纸回退时压暗的不够，正文里改用主文字色 */
@@ -673,8 +705,22 @@ img {
 :root[data-wallpaper="true"] .mc-assistant {
   animation: none;
 }
+
+/*
+ * 全局「减少动效」总闸。
+ *
+ * 此前是 18 个组件各自写 @media (prefers-reduced-motion)，但 ui/ 下的基元
+ * （Button / Dialog / CustomSelect / Toggle）一个都没写，按钮、对话框、下拉、
+ * 开关照样在动。这里统一兜住，组件级那些纯「关掉动画」的块已被覆盖。
+ * 时长压到 0.01ms 而不是 0：0 会让依赖 animationend / transitionend 的逻辑不触发。
+ */
 @media (prefers-reduced-motion: reduce) {
-  .mc-assistant {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -10,7 +10,7 @@
 .mc-plan__head {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-3);
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   color: var(--fg-subtle);
@@ -28,7 +28,7 @@
 .mc-plan__status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   flex-shrink: 0;
   color: var(--fg-subtle);
   white-space: nowrap;
@@ -75,7 +75,7 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 14px 16px 24px;
+  padding: var(--space-6) 16px 24px;
   transition: opacity var(--dur) var(--ease);
 }
 /* 正在写入新版本：旧内容压暗，避免误以为已经是最终稿 */
@@ -90,7 +90,7 @@
 .mc-plan__hint {
   margin: 0;
   padding: 8px 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
 }
 
@@ -124,7 +124,7 @@
   margin: 0;
   font-size: var(--fs-xs);
   line-height: 1.6;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* ---- 治理 roadmap（lanes 与 gate 状态） ---- */
@@ -134,7 +134,7 @@
   gap: 8px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--radius-md);
   margin: 10px 12px 0;
 }
 
@@ -169,7 +169,7 @@
   gap: 6px;
   padding: 8px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm);
 }
 
 .mc-plan__lane[data-status="done"] {

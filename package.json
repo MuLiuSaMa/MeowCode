@@ -1,14 +1,20 @@
 {
   "name": "meowcode",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
-  "author": { "name": "MuLiuSaMa" },
+  "author": {
+    "name": "MuLiuSaMa"
+  },
   "type": "module",
   "license": "GPL-3.0-or-later",
   "main": "dist/plugin-host/main.js",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build:agent": "tsc -p tsconfig.json",
+    "test:rust": "cargo test --workspace --manifest-path meowcode-rs/Cargo.toml",
+    "typecheck:protocol": "tsc -p meowcode-rs/meow-protocol/bindings/tsconfig.json",
     "dev:server": "tsx watch src/server/server.ts",
     "dev:desktop": "pnpm --filter @meowcode/desktop dev",
     "brand:dev": "node scripts/brand-electron.mjs",
@@ -28,20 +34,15 @@
     "lint:fix": "oxlint --fix src desktop/src"
   },
   "dependencies": {
-    "@joplin/turndown-plugin-gfm": "^1.0.68",
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "@vscode/ripgrep": "^1.18.0",
-    "jiti": "^2.7.0",
-    "koffi": "3.1.1",
-    "pdfjs-dist": "^6.4.299",
-    "smol-toml": "^1.9.1",
-    "turndown": "^7.2.4",
-    "undici": "^7.16.0"
+    "godot-cli": "0.45.1",
+    "jiti": "^2.7.0"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
-    "@types/turndown": "^5.0.6",
+    "@vscode/ripgrep": "^1.18.0",
     "@vscode/ripgrep-win32-x64": "1.18.0",
+    "pdfjs-dist": "^6.4.299",
     "oxlint": "^1.90.0",
     "png-to-ico": "^3.0.2",
     "resedit": "^3.1.0",

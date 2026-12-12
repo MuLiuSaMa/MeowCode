@@ -1,8 +1,31 @@
 <p align="center">
-  <img src="./assets/MeowCode.webp" alt="MeowCode — A programming agent whose architecture you can tweak freely" width="100%">
+  <img src="docs/hero-bg.png" alt="MeowCode — A programming agent whose architecture you can tweak freely" width="100%">
 </p>
 
 <h1 align="center">MeowCode —— 可自由修改架构的Agent</h1>
+
+<p align="center">
+  <strong>简体中文</strong> ·
+  <a href="./README.zh-TW.md">繁體中文</a> ·
+  <a href="./README.en.md">English</a> ·
+  <a href="./README.ja.md">日本語</a> ·
+  <a href="./README.ko.md">한국어</a> ·
+  <a href="./README.ru.md">Русский</a> ·
+  <a href="./README.de.md">Deutsch</a> ·
+  <a href="./README.fr.md">Français</a> ·
+  <a href="./README.es.md">Español</a> ·
+  <a href="./README.pt.md">Português</a> ·
+  <a href="./README.hi.md">हिन्दी</a>
+</p>
+
+<p align="center">
+  <img alt="Rust 2024" src="https://img.shields.io/badge/Rust-2024-000000?style=flat-square&amp;logo=rust&amp;logoColor=white">
+  <img alt="TypeScript 5.9" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white">
+  <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&amp;logo=node.js&amp;logoColor=white">
+  <img alt="Electron 44" src="https://img.shields.io/badge/Electron-44-47848F?style=flat-square&amp;logo=electron&amp;logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-20232A?style=flat-square&amp;logo=react&amp;logoColor=61DAFB">
+  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&amp;logo=vite&amp;logoColor=white">
+</p>
 
 <p align="center">
   <a href="https://meowcode.cn"><img alt="官网" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-meowcode.cn-1f6feb?style=flat-square"></a>
@@ -23,7 +46,7 @@
 
 一个**架构可以随你改**的本地编程 Agent 桌面应用。
 
-Electron + React 负责界面，Agent 内核跑在本地 HTTP/SSE 服务里，UI 与内核只通过事件流通信——所以内核可以单独跑、单独换、单独重写，不会牵动界面。
+Electron + React 负责界面；Agent 内核是独立的 Rust 服务端（`meowcode-rs/` 的 `meow-agent-server`），UI 只通过 HTTP/SSE 与它通信，Node 侧只保留一个薄插件宿主负责执行插件 JS。内核因此可以单独跑、单独换、单独重写，不会牵动界面。
 
 <p align="center">
   <img src="./assets/meowcode-ui.png" alt="MeowCode 界面" width="100%">
@@ -31,11 +54,11 @@ Electron + React 负责界面，Agent 内核跑在本地 HTTP/SSE 服务里，UI
 
 ## 亮点
 
--   **内核与界面彻底解耦**：`pnpm dev:server` 就能脱离 Electron 单独跑，任何 HTTP 客户端都能接入。
--   **不是黑盒**：工具调用、审批、压缩、缓存策略全是 `src/agent/` 里的普通 TypeScript，改完即生效，没有打包魔法。
+-   **内核与界面彻底解耦**：`meow-agent-server` 是独立进程，设置 `MEOWCODE_SERVER_TOKEN` 与 `MEOWCODE_SESSIONS_DIR` 后可直接运行，任何 HTTP 客户端都能接入。
+-   **不是黑盒**：工具调用、审批、压缩、缓存策略都在 `meowcode-rs/` 的普通 Rust crate 里（`meow-core` / `meow-loop` / `meow-approval` / `meow-cache` 等），`cargo build --release` 后即可生效，没有打包魔法。
 -   **认真对待 Token**：服务端原生压缩 + 本地摘要 + 工具输出三层治理 + 输出预算预检，长会话不容易崩。
--   **桌面不是壳**：终端、浏览器、文件预览、Git、Diff 审阅、悬浮岛都在同一个窗口，不用在编辑器和终端之间来回切。
--   **本地优先**：会话、密钥、日志都留在本机；密钥进内存即从环境变量抹除，不落盘。
+-   **桌面不是壳**：终端、浏览器、文件预览、Git、Diff 审阅都在同一个窗口，不用在编辑器和终端之间来回切。
+-   **本地优先**：会话、密钥、日志都留在本机；密钥只在服务端进程内存中使用，不落盘。
 
 ## 功能特性
 
@@ -91,7 +114,6 @@ Electron + React 负责界面，Agent 内核跑在本地 HTTP/SSE 服务里，UI
 -   内置终端（node-pty）、浏览器面板、文件预览、插件页面板、计划面板、子 Agent 面板，右侧栏按需切换。
 -   多项目工作区切换；设置页覆盖模型与服务商、审批、沙箱、Hooks、项目规则、记忆、自我学习、Worktree、外观、快捷键、数据位置与归档。
 -   标题栏公告：更新动态显示在 Logo 右侧，点开看全文；关闭状态按公告 id 记录，换新公告才会再提示。
--   AI 悬浮岛：屏幕顶部胶囊聚合所有运行中会话，待审批亮琥珀点，悬停展开迷你聊天窗，空闲时鼠标穿透。
 -   外观：6 套配色（经典色 / 熔岩橙 / 蜜蜂黄 / 薄荷绿 / 羊皮纸 / 和谐蓝）× 明暗 / 跟随系统；11 种界面语言。
 -   自定义背景：图片或视频铺在面板下层，可调透明度 / 亮度 / 模糊与面板不透明度；视频静音循环，媒体走 `meow-media://` 协议按 Range 流式读取。
 -   托盘会话、系统通知、自动更新检查与下载。
@@ -135,28 +157,23 @@ Agent 架构编辑器
 
 主 Agent 与子 Agent 的关系、层级（T0 / T1 / T2）、门禁条件、可用工具与系统提示词都是可编辑的节点。改完保存即生效，不用改代码，也不用重新编译。
 
-### 运行时分三层
+### 运行时进程
 
 ```
 ┌─────────────────────── Electron 桌面端 (desktop/) ───────────────────────┐
 │  React 渲染层 (Vite)  ◀──── IPC ────▶  主进程 (main.cjs)                  │
-│  会话 · 审批 diff · 终端 · 浏览器 · Git · 市场 · 悬浮岛 · 设置            │
+│  会话 · 审批 diff · 终端 · 浏览器 · Git · 市场 · 设置                     │
 └──────────────────────────────────┬───────────────────────────────────────┘
-                                   │ HTTP + SSE 事件流
+                                   │ HTTP + SSE（主进程代发、代收）
 ┌──────────────────────────────────▼───────────────────────────────────────┐
-│  本地 Agent Server (src/server)                                           │
-│  会话读写 · 事件广播 · 工作区文件访问 · 插件与市场管理                       │
-└──────────────────────────────────┬───────────────────────────────────────┘
-                                   │ 进程内调用
-┌──────────────────────────────────▼───────────────────────────────────────┐
-│  Agent 内核 (src/agent)                                                   │
-│  runtime 循环 · 工具分派 · 审批 · 上下文压缩 · 缓存策略 · 故障切换           │
+│  meow-agent-server（Rust，meowcode-rs/，127.0.0.1:随机端口）              │
+│  回合循环 · 工具 · 审批 · 上下文压缩 · 缓存 · 会话 · Git · LSP · 市场     │
 └──────────┬───────────────────────────────────────────┬───────────────────┘
-           │ 三种协议                                   │ 工具
+           │ 三种线上协议                               │ stdin peer + 回环 HTTP
            ▼                                           ▼
-  Anthropic Messages                          文件 / 命令 / 搜索 / 子 Agent
-  OpenAI Chat Completions                     浏览器 / 电脑控制 / 网络与文档
-  OpenAI Responses                            MCP / 插件 / 技能
+  Anthropic Messages                          plugin-host（Node）
+  OpenAI Chat Completions                     插件 rpc · 动态工具桥 · 插件内存态
+  OpenAI Responses                            （src/plugin-host，随主进程拉起）
 ```
 
 ## 实测
@@ -173,26 +190,34 @@ Agent 架构编辑器
 
 ## 快速开始
 
-需要 Windows 10/11 x64、Node.js 20+ 与 pnpm。
+需要 Windows 10/11 x64、Node.js 20+、pnpm 与 Rust 1.85+（edition 2024）。
 
 ```powershell
 pnpm install
+pnpm build:agent
+cargo build --release --manifest-path meowcode-rs/Cargo.toml
 pnpm dev:desktop
 ```
 
-首次启动后在设置里填入服务商 API Key 与模型列表。密钥只保留在 agent server 内存中，不会落盘。
+`dev:desktop` 只起 Vite 与 Electron，不会替你编译 Rust 服务端；改完 Rust 后重新执行上面的
+cargo 命令并完全重启桌面端。
+
+首次启动后在设置里填入服务商 API Key 与模型列表。密钥以加密形式保存在本机设置中，Agent 服务端只在内存里使用。
 
 ## 常用脚本
 
 | 命令 | 说明 |
 | --- | --- |
-| `pnpm dev:desktop` | 启动桌面端开发环境（Vite + Electron） |
-| `pnpm dev:server` | 单独以 watch 模式跑 agent server |
-| `pnpm build` | 编译 agent（TSC）并构建桌面端渲染层 |
-| `pnpm test` | 运行 vitest 单元测试 |
+| `pnpm dev:desktop` | 启动桌面端开发环境（Vite + Electron；需先构建插件宿主与 Rust 服务端） |
+| `cargo build --release --manifest-path meowcode-rs/Cargo.toml` | 构建 Agent 服务端 → `meowcode-rs/target/release/meow-agent-server(.exe)` |
+| `pnpm build:agent` | 编译插件宿主（TSC）→ `dist/plugin-host/` |
+| `pnpm build` | 编译插件宿主并构建桌面端渲染层（不含 Rust） |
+| `pnpm test` | 运行 vitest 单元测试（Node 侧） |
+| `cargo test -p meow-server -p meow-core` | 运行 Rust 服务端与回合核心的测试（可按 crate 分批） |
 | `pnpm lint` | oxlint 检查 `src` 与 `desktop/src` |
-| `pnpm package` | 构建并打包 Windows x64 NSIS 安装包（备用；正式版走 Inno Setup，见「打包发布」） |
+| `pnpm package` | 构建（含 Rust 服务端与声音助手）并打包 Windows x64 NSIS 安装包（备用；正式版走 Inno Setup，见「打包发布」） |
 | `pnpm package:msix` | 构建并打出微软商店 MSIX（未签名，输出到 `desktop/release`） |
+| `pnpm test:release` | 打包后的发布冒烟：只起 Rust 服务端 + 薄插件宿主，验证业务路由 |
 | `pnpm test:msix` | 本地签名并侧载安装最新 MSIX（签名 + 信任证书 + 安装 + 启动） |
 | `pnpm make:msix-assets` | 从 `resources/icon.png` 重新生成商店瓦片图 |
 
@@ -204,10 +229,13 @@ pnpm dev:desktop
 pnpm build
 ```
 
+electron-builder 的 `beforePack` 会先 `cargo build --release` 把 Rust 服务端（含声音助手）暂存进
+安装包；构建机需要 Rust 1.85+。
+
 ### 普通版（Inno Setup）
 
 ```powershell
-# 1. 生成未封装目录（内部会 deploy agent 并做打包冒烟检查）
+# 1. 生成未封装目录（内部会 deploy 插件宿主、编译 Rust 并做打包冒烟检查）
 pnpm --filter @meowcode/desktop exec electron-builder --win --x64 --dir
 
 # 2. 用 Inno Setup 编译安装包（自动查找 ISCC；已加入 PATH 时可直接 ISCC.exe installer.iss）
@@ -238,16 +266,14 @@ pnpm --filter @meowcode/desktop exec electron-builder --win --x64 --config elect
 ## 目录结构
 
 ```
-src/agent       Agent 内核：工具定义与执行、provider 分派、runtime、会话存储、压缩、缓存
-src/agent/learning  自我学习：信号观察、经验蒸馏、召回、试用期评估与回滚
-src/server      本地 HTTP/SSE 服务：会话、事件流、工作区文件访问、插件与市场
-src/plugins     进程内插件宿主、MCP 客户端、命令与技能加载
-src/plugins/builtin  内置插件：电脑控制、Claude Code hooks 桥接、技能与插件创作
-src/git         Git 与 worktree：分支、提交、备份 ref、会话级独立检出
-src/lsp         语言服务反馈
-desktop         Electron 桌面应用：React 渲染层、主进程、终端、浏览器/电脑控制宿主、悬浮岛
+meowcode-rs     Agent 服务端：37 个 Rust crate（回合、工具、存储、provider、Git、LSP、沙箱、市场）
+src/plugin-host 薄 Node 插件宿主：插件 rpc、动态工具桥、插件内存态
+src/plugins     插件加载、MCP 客户端、命令与技能、内置插件
+src/server      插件宿主共用的扩展与市场存储实现
+desktop         Electron 桌面应用：React 渲染层、主进程、终端、浏览器/电脑控制宿主
 resources/marketplace  内置市场资源：技能、插件、MCP 清单与图标
 scripts         构建、图标生成、市场与端到端校验脚本
+docs            架构说明、迁移记录与参考文档
 assets          README 截图与配图
 ```
 
@@ -255,10 +281,11 @@ assets          README 截图与配图
 
 | 变量 | 说明 |
 | --- | --- |
-| `MEOWCODE_PROVIDERS` | 服务商配置 JSON（由桌面端注入，读取后立即从环境变量删除） |
-| `MEOWCODE_SERVER_TOKEN` | 本地服务鉴权 token（未提供时随机生成） |
-| `MEOWCODE_SESSIONS_DIR` | 会话存储目录，默认 `%APPDATA%\MeowCode\agent\sessions` |
+| `MEOWCODE_PROVIDERS` | 服务商配置 JSON（由桌面端注入；Rust 读取后保留在进程内存，不落盘） |
+| `MEOWCODE_SERVER_TOKEN` | 本地服务鉴权 token（必填；桌面端每次启动随机生成） |
+| `MEOWCODE_SESSIONS_DIR` | 会话存储目录（必填；桌面端默认 `%APPDATA%\MeowCode\agent\sessions`） |
 | `MEOWCODE_WORKSPACE` | 默认工作区目录 |
+| `MEOWCODE_HOME_DIR` | 应用数据根（默认用户主目录），记忆 / 技能 / 插件落盘 |
 | `MEOWCODE_SERVER_PORT` | 服务监听端口，默认随机分配 |
 | `MEOWCODE_SELF_LEARNING` | 自我学习开关，`1` / `true` / `on` 开启；默认关闭 |
 | `MEOWCODE_CC_HOOKS_SCOPE` | Claude Code hooks 作用域：默认只跑 user 级（`user=true`、`workspace=false`） |
@@ -266,7 +293,7 @@ assets          README 截图与配图
 
 ## 安全说明
 
--   API Key 注入 server 后立即从环境变量删除；`run_command` 默认过滤敏感环境变量，避免模型通过子进程读回密钥。
+-   API Key 由桌面端加密存储（safeStorage），只经环境变量注入 agent server；服务端读取后保留在进程内存，不落盘；`run_command` 默认过滤敏感环境变量，避免模型通过子进程读回密钥。
 -   写文件与命令执行默认需要审批；只有 `full` 模式允许读写工作区之外的路径。
 -   浏览器宿主、电脑控制宿主、后台任务宿主都只监听 `127.0.0.1`，并用随机 token 校验请求。
 -   电脑控制启用插件即视为授权，不再逐次审批；不需要时在插件页停用。
@@ -275,15 +302,18 @@ assets          README 截图与配图
 
 ## 参与贡献
 
-欢迎 Issue 与 PR。完整流程、代码分层导览与提交规范见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+欢迎 Issue 与 PR。完整流程、代码分层导览与提交规范见 [CONTRIBUTING.md](./CONTRIBUTING.md)；提问与支持见 [SUPPORT.md](./SUPPORT.md)，安全问题见 [SECURITY.md](./SECURITY.md)，社区规范见 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)。
 
-提交前请确认这四项全绿（与 CI 一致）：
+提交前请确认这些检查全绿：
 
 ```powershell
 pnpm lint
 pnpm build:agent
 pnpm --filter @meowcode/desktop typecheck
 pnpm test
+cargo fmt --all --check --manifest-path meowcode-rs/Cargo.toml
+cargo clippy --workspace --all-targets --manifest-path meowcode-rs/Cargo.toml -- -D warnings
+cargo test -p meow-server -p meow-core -p meow-git
 ```
 
 ## 许可证
@@ -291,3 +321,12 @@ pnpm test
 本项目以 **GNU General Public License v3.0 or later** 发布，完整许可证文本见 [LICENSE](./LICENSE)。
 
 这意味着你可以自由使用、修改、分发（包括商用），但**分发修改后的版本时必须同样以 GPL-3.0 开源**，并保留版权与许可声明。软件按“现状”提供，不附带任何担保。
+## Star History
+
+<a href="https://www.star-history.com/?repos=muliusama%2Fmeowcode&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=muliusama/meowcode&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=muliusama/meowcode&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=muliusama/meowcode&type=date&legend=top-left" />
+ </picture>
+</a>

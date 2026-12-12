@@ -72,7 +72,7 @@
 .mc-onboarding__stepglyph {
   display: grid;
   place-items: center;
-  animation: mc-onboarding-icon-in 300ms cubic-bezier(0.22, 0.85, 0.3, 1.12);
+  animation: mc-onboarding-icon-in 300ms var(--ease);
 }
 
 @keyframes mc-onboarding-icon-in {
@@ -98,7 +98,7 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  padding: 18px 0 14px;
+  padding: 18px 0 var(--space-6);
   overflow-y: auto;
 }
 .mc-onboarding__content[data-align="center"] {
@@ -108,7 +108,7 @@
 .mc-onboarding__panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-6);
   width: 100%;
   min-width: 0;
   animation: mc-onboarding-in 180ms cubic-bezier(0.2, 0, 0.2, 1);
@@ -148,7 +148,7 @@
   text-align: center;
 }
 .mc-onboarding__langtag {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
   letter-spacing: 0.04em;
 }
@@ -253,7 +253,7 @@
   top: 10px;
   right: 10px;
   z-index: 1;
-  padding: 3px;
+  padding: var(--space-1);
   border-radius: 50%;
   background: var(--bg-panel);
   color: var(--brand);
@@ -304,7 +304,7 @@
   flex: 1;
   flex-direction: column;
   gap: 8px;
-  padding: 14px;
+  padding: var(--space-6);
 }
 .mc-onboarding__themeline {
   width: 72%;
@@ -401,7 +401,7 @@
 }
 .mc-onboarding__providermeta {
   overflow: hidden;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -414,7 +414,7 @@
   gap: 6px;
   margin: 0;
   padding: 26px 16px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-base);
 }
 
@@ -430,7 +430,7 @@
 }
 .mc-onboarding__note {
   margin: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
   text-align: center;
 }

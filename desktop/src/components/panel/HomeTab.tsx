@@ -176,7 +176,7 @@ function SpeedCurve({ samples, label }: { samples: SpeedSample[]; label: string 
                   stroke="var(--border)"
                   strokeDasharray={ratio === 0 ? undefined : "2 4"}
                 />
-                <text x={0} y={y + 3} fontSize={9} fill="var(--fg-subtlest)">
+                <text x={0} y={y + 3} fontSize={10} fill="var(--fg-tertiary)">
                   {Math.round(scaleMax * ratio)}
                 </text>
               </g>

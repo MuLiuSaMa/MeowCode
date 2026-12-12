@@ -497,6 +497,47 @@ async fn the_idle_budget_takes_over_after_the_first_content_frame() {
 }
 
 #[tokio::test]
+async fn keepalive_bytes_keep_the_idle_budget_alive_after_content_started() {
+    // 首个内容帧之后只剩 keepalive 注释（不是 data 帧），但字节还在流 → 连接没死。
+    // 长思考的推理模型会这样停几十秒，不能被当成半死连接。
+    let body = delayed_stream(vec![
+        (0, b"data: {\"delta\":\"a\"}\n\n".to_vec()),
+        (40, b": ping\n\n".to_vec()),
+        (40, b": ping\n\n".to_vec()),
+        (40, b": ping\n\n".to_vec()),
+        (0, b"data: [DONE]\n\n".to_vec()),
+    ]);
+    let options = SseOptions {
+        first_token_timeout_ms: 5_000,
+        idle_timeout_ms: 100,
+        no_progress_timeout_ms: 0,
+    };
+    let read = read_sse_frames(body, &mut |data| data.contains("\"delta\""), &options, None)
+        .await
+        .expect("keepalive bytes keep the stream alive");
+    assert!(read.saw_done);
+}
+
+#[tokio::test]
+async fn keepalive_bytes_do_not_extend_the_first_token_budget() {
+    // 首帧阶段不能靠注释帧无限拖：内容永远没开始，仍按首帧预算报错
+    let body = delayed_stream(vec![
+        (0, b": ping\n\n".to_vec()),
+        (40, b": ping\n\n".to_vec()),
+        (40, b": ping\n\n".to_vec()),
+    ]);
+    let options = SseOptions {
+        first_token_timeout_ms: 60,
+        idle_timeout_ms: 5_000,
+        no_progress_timeout_ms: 0,
+    };
+    let error = read_sse_frames(body, &mut |_| true, &options, None)
+        .await
+        .expect_err("stalls");
+    assert_eq!(error, NetError::StreamStalled { budget_ms: 60 });
+}
+
+#[tokio::test]
 async fn the_no_progress_cap_stops_a_dripping_stream() {
     // 一直有帧（空闲预算续着），但没有新内容（无进展上限不续）
     let body = delayed_stream(vec![

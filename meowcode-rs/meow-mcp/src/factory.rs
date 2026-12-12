@@ -9,7 +9,7 @@
 //! - 没有显式 Authorization 时，把本机已授权的 token 当 Bearer 带上——刻意**不**给 SDK 传
 //!   `authProvider`：SDK 拿到它遇 401 会自己弹浏览器等回环回调，连接就卡死了；
 //! - HTTP 侧 401 → `McpAuthRequiredError`（状态标 `needs_auth`）；stdio 侧不做这个转换；
-//! - clientInfo：HTTP 用 `meowcode/1.6.0`，stdio 用 `meowcode/1.2.0`（Node 现状，两个分支不同）。
+//! - clientInfo：HTTP 用 `meowcode/1.7.0`，stdio 用 `meowcode/1.2.0`（Node 现状，两个分支不同）。
 
 use std::sync::Arc;
 
@@ -27,7 +27,7 @@ use crate::transport::stdio::StdioTransport;
 use crate::url::parse_url;
 
 /// HTTP 分支的 clientInfo.version
-pub const HTTP_CLIENT_VERSION: &str = "1.6.0";
+pub const HTTP_CLIENT_VERSION: &str = "1.7.0";
 /// stdio 分支的 clientInfo.version（Node 侧没跟上版本号，刻意保持一致）
 pub const STDIO_CLIENT_VERSION: &str = "1.2.0";
 /// clientInfo.name

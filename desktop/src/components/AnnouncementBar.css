@@ -14,7 +14,7 @@
   /* 公告可点（打开弹窗），不参与窗口拖拽；标题栏其余区域仍是拖拽区 */
   -webkit-app-region: no-drag;
   app-region: no-drag;
-  transition: background-color var(--dur, 160ms) var(--ease, ease), color var(--dur, 160ms) var(--ease, ease);
+  transition: background-color var(--dur, 160ms) var(--ease), color var(--dur, 160ms) var(--ease);
 }
 .mc-annbar:hover {
   background: var(--surface-hover);
@@ -24,7 +24,7 @@
 .mc-annbar__main {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   min-width: 0;
   height: 100%;
   padding: 0 4px 0 8px;
@@ -37,7 +37,7 @@
   cursor: default;
 }
 .mc-annbar__main:focus-visible {
-  outline: 1px solid var(--ring, rgba(255, 255, 255, 0.55));
+  outline: 1px solid var(--ring);
   outline-offset: -1px;
   border-radius: inherit;
 }
@@ -68,7 +68,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   cursor: pointer;
 }
 .mc-annbar__close:hover {
@@ -80,7 +80,7 @@
 .mc-ann {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-6);
   min-width: min(460px, calc(100vw - 140px));
 }
 .mc-ann__head {
@@ -103,7 +103,7 @@
 .mc-ann__heading {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
   flex: 1;
 }
@@ -115,7 +115,7 @@
 }
 .mc-ann__date {
   font-size: var(--fs-xs, 11px);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-ann__close {
   display: inline-flex;
@@ -156,7 +156,7 @@
   align-items: center;
   gap: 4px;
   height: 30px;
-  padding: 0 14px;
+  padding: 0 var(--space-6);
   border: 0;
   border-radius: var(--radius-md);
   background: var(--fg);

@@ -3,19 +3,19 @@
   "calls": [
     {
       "requestId": "3846092a-b446-4427-b796-0230ac8aecad",
-      "userAgent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+      "userAgent": "MeowCode/1.7.0 (+https://github.com/MuLiuSaMa/MeowCode)"
     },
     {
       "requestId": "6b0a1107-bf6c-4259-ab52-04422e1108c2",
-      "userAgent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+      "userAgent": "MeowCode/1.7.0 (+https://github.com/MuLiuSaMa/MeowCode)"
     },
     {
       "requestId": "1758b0c1-8e20-43b3-8162-bce1d11eb56e",
-      "userAgent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+      "userAgent": "MeowCode/1.7.0 (+https://github.com/MuLiuSaMa/MeowCode)"
     },
     {
       "requestId": "67868537-e144-4840-8bfb-88f74184d45f",
-      "userAgent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+      "userAgent": "MeowCode/1.7.0 (+https://github.com/MuLiuSaMa/MeowCode)"
     }
   ],
   "distinctRequestIds": 4,

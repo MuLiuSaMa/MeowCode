@@ -48,6 +48,7 @@ use super::thirdparty::{
 };
 use meow_providers::net::{Client, HttpRequest, NetError, RetryOptions, Transport, TransportError};
 
+use meow_store::icon;
 use meow_store::js::trim_js;
 
 // ---------------------------------------------------------------------------
@@ -434,6 +435,8 @@ impl OfficialStore {
                 if let Some(parent) = target.parent() {
                     std::fs::create_dir_all(parent).map_err(io_error)?;
                 }
+                // 同 id 的社区插件可能留过图标 sidecar；官方安装覆盖后不能再沿用
+                icon::clear_plugin_icon(&ctx.meow_root().join("plugins"), id);
                 std::fs::copy(&entry, &target).map_err(io_error)?;
             }
             MarketItemType::Mcp => {
@@ -541,6 +544,9 @@ impl OfficialStore {
             remove_path(&resolved);
         } else {
             remove_path(&install_target(Some(type_name), id, ctx));
+            if item_type == MarketItemType::Plugin {
+                icon::clear_plugin_icon(&root.join("plugins"), id);
+            }
         }
 
         remove_path(&marker_file(type_name, id, ctx));
@@ -1229,7 +1235,8 @@ impl CommunityInstaller {
                         format!("community plugin source missing: {id}"),
                     ));
                 };
-                let target = root.join("plugins").join(format!("{id}.ts"));
+                let plugins_dir = root.join("plugins");
+                let target = plugins_dir.join(format!("{id}.ts"));
                 if let Some(parent) = target.parent() {
                     std::fs::create_dir_all(parent).map_err(io_error)?;
                 }
@@ -1237,6 +1244,24 @@ impl CommunityInstaller {
                     .fetch_bytes(&self.raw_url(&blob.sha, &format!("{id}.ts")))
                     .await?;
                 std::fs::write(&target, &bytes).map_err(io_error)?;
+                // 图标 sidecar：加载器据此给描述符补 iconUrl（安装列表/输入框引用都靠它）。
+                // 拉不到图标不影响安装本身。
+                icon::clear_plugin_icon(&plugins_dir, id);
+                if let Some(icon_name) = entry
+                    .item
+                    .get("icon")
+                    .filter(|value| js_truthy(value))
+                    .map(|value| js_string(Some(value)))
+                {
+                    let icon_path = format!("plugins/{id}/{icon_name}");
+                    if let Some(icon_blob) = entry.blobs.iter().find(|blob| blob.path == icon_path)
+                        && let Ok(icon_bytes) = self
+                            .fetch_bytes(&self.raw_url(&icon_blob.sha, posix_basename(&icon_path)))
+                            .await
+                    {
+                        icon::write_plugin_icon(&plugins_dir, id, &icon_name, &icon_bytes);
+                    }
+                }
             }
             MarketItemType::Mcp => {
                 let meta = self.read_item_json(&entry).await;

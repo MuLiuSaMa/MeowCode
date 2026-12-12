@@ -47,6 +47,53 @@ function applyVersionInfo(file, info) {
   fs.writeFileSync(file, Buffer.from(exe.generate()));
 }
 
+/**
+ * Rust 旁路进安装包：编译 release 并把 exe 暂存到 `.tmp/agent-rust/`，
+ * electron-builder 再经 extraResources 拷成 `resources/agent-server-rust/`。
+ *
+ * 暂存目录故意放在 `.tmp/agent-release/` 之外：那条 extraResources 不做文件过滤，
+ * 放进去会让 exe 同时出现在 `agent-server/rust/` 与 `agent-server-rust/` 两处。
+ *
+ * 没装 Rust 的构建机必须显式用 `MEOWCODE_SKIP_RUST=1` 跳过——静默跳过会让安装包悄悄失去旁路。
+ * 跳过后目录仍会建出来（空），保证 extraResources 的 from 路径存在。
+ */
+function stageRustSidecar(root) {
+  const staging = path.join(root, ".tmp", "agent-rust");
+  fs.rmSync(staging, { recursive: true, force: true });
+  fs.mkdirSync(staging, { recursive: true });
+  if (process.env.MEOWCODE_SKIP_RUST === "1") {
+    console.warn("[MeowCode] MEOWCODE_SKIP_RUST=1：本次安装包不含 Rust 旁路，运行时回落到 Node 服务端。");
+    return;
+  }
+  try {
+    execFileSync("cargo", ["build", "--release", "--manifest-path", "meowcode-rs/Cargo.toml"], {
+      cwd: root,
+      stdio: "inherit",
+    });
+  } catch (error) {
+    throw new Error(
+      "Rust 旁路编译失败。构建机需要 Rust 工具链（https://rustup.rs）；" +
+        "确实不需要旁路时用 MEOWCODE_SKIP_RUST=1 重新打包。",
+      { cause: error },
+    );
+  }
+  const exeName = process.platform === "win32" ? "meow-agent-server.exe" : "meow-agent-server";
+  const built = path.join(root, "meowcode-rs", "target", "release", exeName);
+  if (!fs.existsSync(built)) {
+    throw new Error(`cargo build 没有产出 ${built}`);
+  }
+  fs.copyFileSync(built, path.join(staging, exeName));
+  if (process.platform === "win32") {
+    const pulseName = "meow-audio-pulse.exe";
+    const pulseBuilt = path.join(root, "meowcode-rs", "target", "release", pulseName);
+    if (fs.existsSync(pulseBuilt)) {
+      fs.copyFileSync(pulseBuilt, path.join(staging, pulseName));
+    } else {
+      console.warn("[MeowCode] meow-audio-pulse.exe 未产出：安装包不含原生声音律动助手。");
+    }
+  }
+}
+
 exports.beforePack = async function beforePack() {
   const root = path.resolve(__dirname, "..");
   const target = path.join(root, ".tmp", "agent-release");
@@ -64,6 +111,7 @@ exports.beforePack = async function beforePack() {
   } else {
     execFileSync("pnpm", args, { cwd: root, stdio: "inherit" });
   }
+  stageRustSidecar(root);
 };
 function ensureExecutable(file) {
   if (!fs.existsSync(file)) return;
@@ -108,7 +156,7 @@ exports.afterPack = async function afterPack(context) {
   applyVersionInfo(exePath, {
     author,
     copyright,
-    version: appInfo?.version || "1.6.0",
+    version: appInfo?.version || "1.7.0",
   });
   execFileSync(process.execPath, [path.join(__dirname, "../scripts/release-smoke.mjs"), context.appOutDir], {
     stdio: "inherit",

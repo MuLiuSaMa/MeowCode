@@ -263,6 +263,14 @@ pub fn load_plugins_readonly(options: &LoadOptions<'_>) -> LoadedPlugins {
         if let Some(description) = &header.description {
             fields.insert("description".to_owned(), description.clone().into());
         }
+        if item.source != PluginSource::Builtin
+            && let Some(dir) = item.path.parent()
+            && let Some(icon_url) = meow_store::icon::plugin_icon_data_url(dir, &item.id)
+        {
+            // 市场安装的插件把图标放在入口文件旁（`<id>.icon.<ext>`）；内置图标由
+            // meow-server 的 builtin_meta 另填，这里不重复。
+            fields.insert("iconUrl".to_owned(), Value::String(icon_url));
+        }
 
         let mut manifest: Option<PluginManifest> = None;
         if item.directory {
@@ -341,5 +349,42 @@ mod tests {
             PluginsConfig::parse(Some(r#"["off"]"#)),
             PluginsConfig::default()
         );
+    }
+
+    #[test]
+    fn user_plugin_sidecar_icon_becomes_icon_url() {
+        let root = std::env::temp_dir().join(format!("meow-plugin-icon-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let workspace = root.join("workspace");
+        let home = root.join("home");
+        let builtin = root.join("builtin");
+        let plugins = home.join(".meowcode").join("plugins");
+        std::fs::create_dir_all(&plugins).unwrap();
+        std::fs::create_dir_all(&builtin).unwrap();
+        std::fs::write(plugins.join("demo.ts"), "export default function () {}").unwrap();
+        std::fs::write(plugins.join("demo.icon.svg"), "<svg/>").unwrap();
+
+        let loaded = load_plugins_readonly(&LoadOptions {
+            workspace: &workspace,
+            home_dir: &home,
+            builtin_dir: &builtin,
+            disabled: &[],
+        });
+        let descriptor = loaded
+            .descriptors
+            .iter()
+            .find(|descriptor| descriptor.id() == "demo")
+            .expect("demo descriptor");
+        let json = descriptor.to_json();
+        assert_eq!(
+            json.get("iconUrl").and_then(Value::as_str),
+            Some("data:image/svg+xml;base64,PHN2Zy8+")
+        );
+        // 键序与 Node 一致：iconUrl 紧跟在 enabled / header 元数据之后
+        let text = serde_json::to_string(json).unwrap();
+        let enabled = text.find("\"enabled\":true").unwrap();
+        let icon = text.find("\"iconUrl\"").unwrap();
+        assert!(icon > enabled);
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

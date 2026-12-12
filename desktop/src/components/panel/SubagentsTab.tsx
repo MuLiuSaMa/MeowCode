@@ -4,7 +4,7 @@ import { LuArrowUpRight, LuChevronRight, LuSquare } from "react-icons/lu";
 import type { SubagentRun } from "../../api";
 import { SUBAGENT_ROLE_LABELS } from "../../agentRoles";
 import { formatDuration } from "../../i18n/format";
-import { deriveStage } from "../../../../src/agent/stage";
+import { deriveStage } from "../../lib/stage";
 import { StageBadge } from "../stage/StageBadge";
 import "./SubagentsTab.css";
 

@@ -1,25 +1,22 @@
-.mc-rewind__backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgb(0 0 0 / 55%);
+/* 外壳（背板、边框、圆角、阴影、关闭与焦点陷阱）交给 ui/Dialog 的原生 <dialog>，
+   这里只覆盖尺寸与内边距；原先的 .mc-rewind__backdrop 已删除。
+   面板自身不滚动（滚动在 .mc-rewind__groups 里），所以不预留滑槽：
+   四边内边距统一，右下角按钮的下/右边距才相等。 */
+.mc-dialog--rewind {
+  max-width: min(640px, calc(100vw - 48px));
+}
+.mc-dialog--rewind .mc-dialog__panel {
+  gap: 12px;
+  max-height: min(560px, calc(100vh - 64px));
+  padding: var(--dialog-inset);
+  overflow: hidden;
+  scrollbar-gutter: auto;
 }
 .mc-rewind {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: min(640px, calc(100vw - 48px));
-  max-height: min(560px, calc(100vh - 64px));
-  padding: 20px 22px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl, 14px);
-  /* 实底：跟随标准 Dialog 的悬浮层背景，避免透出下层对话 */
-  background: var(--bg-elevated, #1c1c1c);
-  color: var(--fg);
-  box-shadow: var(--shadow-lg, 0 18px 48px rgb(0 0 0 / 45%));
+  min-height: 0;
   overflow: hidden;
 }
 .mc-rewind__header {
@@ -35,7 +32,7 @@
 .mc-rewind__groups {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-6);
   overflow-y: auto;
   min-height: 0;
   padding-right: 4px;
@@ -47,8 +44,8 @@
 }
 .mc-rewind__group--conflict {
   padding: 10px 12px;
-  border: 1px solid var(--warning, #d97706);
-  border-radius: var(--radius-lg, 10px);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-lg);
 }
 .mc-rewind__grouptitle {
   margin: 0;
@@ -66,10 +63,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 11px;
+  padding: var(--space-3) 11px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--input-fill, rgb(255 255 255 / 4%));
+  background: var(--input-fill);
 }
 .mc-rewind__filepath {
   font-family: var(--font-mono, monospace);
@@ -90,10 +87,10 @@
   font-weight: var(--fw-semibold);
 }
 .mc-rewind__stat--add {
-  color: var(--success, #3fb950);
+  color: var(--success);
 }
 .mc-rewind__stat--del {
-  color: var(--danger, #f85149);
+  color: var(--danger);
 }
 .mc-rewind__stat--muted {
   color: var(--muted, var(--fg));
@@ -120,7 +117,7 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: var(--warning, #d97706);
+  color: var(--warning);
   font-size: var(--fs-xs);
 }
 .mc-rewind__footer {
@@ -129,7 +126,7 @@
   gap: 8px;
 }
 .mc-rewind__button {
-  padding: 6px 14px;
+  padding: 6px var(--space-6);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: transparent;

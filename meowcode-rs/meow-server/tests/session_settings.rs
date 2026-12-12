@@ -90,7 +90,7 @@ fn fixture(name: &str) -> Fixture {
     let state = AppState {
         inner: Arc::new(AppInner {
             token: TOKEN.to_owned(),
-            version: "1.6.0".to_owned(),
+            version: "1.7.0".to_owned(),
             catalog: Arc::new(SessionCatalog::new(root.join("sessions"))),
             events: Arc::new(EventHub::new()),
             workspace: root.join("workspace"),
@@ -600,11 +600,31 @@ async fn setting_a_model_persists_through_the_active_provider() {
     );
     assert_eq!(f.raw_lines().len(), before + 1);
 
-    // 只切 provider（无 modelId）：Node 不落盘
+    // 只切 provider（无 modelId）：也要记进本会话（旧对话不跟新对话的选择走；
+    // 有意的产品口径，偏离 Node 的「setActiveProvider 不落盘」）
     let (status, body) = send(&f, "PUT", "/session/model", Some(json!({"provider": "p1"}))).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(body, r#"{"success":true}"#);
-    assert_eq!(f.raw_lines().len(), before + 1);
+    assert_eq!(f.raw_lines().len(), before + 2);
+    assert_eq!(
+        f.last_settings_tail(),
+        r#","approvalMode":"full","providerId":"p1","model":"m1","reasoningEffort":"high"}"#
+    );
+    cleanup(f);
+}
+
+#[tokio::test]
+async fn session_model_get_returns_the_remembered_selection() {
+    let f = fixture("model-get");
+    f.with_session(&[]);
+    let (status, _) = send(&f, "PUT", "/session/model", Some(json!({"provider": "p2"}))).await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, body) = send(&f, "GET", "/session/model", None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        body,
+        r#"{"providerId":"p2","model":"m2","reasoningEffort":null}"#
+    );
     cleanup(f);
 }
 

@@ -17,7 +17,7 @@
 /* 覆盖共用 .mc-oauth__field 的外部 margin：字段间距交给 fieldset gap，内部 label→控件留 7px */
 .mc-community__fieldset .mc-oauth__field {
   margin-top: 0;
-  gap: 7px;
+  gap: var(--space-3);
 }
 /* mc-dialog__input 自带 margin-top:16px（给非 flex 表单用的）：在字段里由 gap 控距，否则与 CustomSelect 同行错位 */
 .mc-community__fieldset .mc-dialog__input {
@@ -26,7 +26,7 @@
 /* CustomSelect 触发按钮对齐弹窗输入框的字号与高度（默认 30px/fs-sm 偏小） */
 .mc-community__fieldset .mc-customselect__button {
   height: auto;
-  padding: 9px 12px;
+  padding: var(--space-4) 12px;
   font-size: var(--fs-base);
 }
 
@@ -61,8 +61,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border: 1px dashed var(--border, rgba(128, 128, 128, 0.45));
+  padding: 6px var(--space-6);
+  border: 1px dashed var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--fg);
@@ -107,7 +107,7 @@
   padding: 8px 10px;
   border-radius: var(--radius-md);
   background: var(--surface);
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  border: 1px solid var(--border);
   font-size: var(--fs-xs);
 }
 
@@ -115,9 +115,9 @@
   display: block;
   margin-top: 6px;
   padding: 4px 8px;
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  border: 1px solid var(--border);
   font-family: var(--font-mono, monospace);
   font-size: var(--fs-xs);
   user-select: all;

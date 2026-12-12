@@ -26,6 +26,11 @@
   opacity: 0;
   animation: mc-appbg-fade-out 700ms var(--ease) both;
 }
+/* 首帧背景：窗口显示前已经预加载，直接满不透明度，别在用户眼前再淡入一次 */
+.mc-appbg__layer[data-instant="true"] {
+  opacity: 1;
+  animation: none;
+}
 
 @keyframes mc-appbg-fade-in {
   from {
@@ -76,9 +81,3 @@
   background: rgb(0 0 0 / var(--wallpaper-dim, 0));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mc-appbg__layer[data-state="in"],
-  .mc-appbg__layer[data-state="out"] {
-    animation: none;
-  }
-}

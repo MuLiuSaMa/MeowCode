@@ -63,7 +63,7 @@
 }
 .mc-preview__viewtoggle button {
   height: 24px;
-  padding: 0 9px;
+  padding: 0 var(--space-4);
   border: 0;
   border-radius: var(--radius-xs);
   background: transparent;
@@ -84,7 +84,7 @@
   padding: 20px 12px;
   text-align: center;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* Markdown 预览 */
@@ -119,7 +119,7 @@
   flex-shrink: 0;
   width: 42px;
   text-align: right;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   user-select: none;
 }
 .mc-preview__text {
@@ -128,7 +128,7 @@
 .mc-preview__truncated {
   padding: 10px 12px 0;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* 图片 / 视频 / 音频 / PDF */
@@ -177,6 +177,6 @@
     padding-left: 6px;
   }
   .mc-preview__viewtoggle button {
-    padding: 0 5px;
+    padding: 0 var(--space-2);
   }
 }

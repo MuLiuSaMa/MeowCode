@@ -3,7 +3,7 @@
 .mc-review {
   display: flex;
   flex-direction: column;
-  padding: 10px 8px 14px;
+  padding: 10px 8px var(--space-6);
 }
 
 .mc-review__head {
@@ -16,7 +16,7 @@
   flex: 1;
   min-width: 0;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-review__refresh {
   display: inline-flex;
@@ -41,7 +41,7 @@
   padding: 18px 10px;
   text-align: center;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-review__list {
@@ -60,7 +60,7 @@
   align-items: center;
   gap: 6px;
   width: 100%;
-  padding: 7px 8px;
+  padding: var(--space-3) 8px;
   border: 0;
   border-radius: var(--radius-md);
   corner-shape: superellipse(1.5);
@@ -81,7 +81,7 @@
 
 .mc-review__chevron {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   transition: transform var(--dur) var(--ease);
 }
 .mc-review__item[data-open="true"] .mc-review__chevron {
@@ -96,13 +96,13 @@
   flex: 1;
   min-width: 0;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-review__stats {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   flex-shrink: 0;
   font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
@@ -124,13 +124,13 @@
   border-radius: var(--radius-full);
   background: var(--surface-hover);
   color: var(--fg-subtle);
-  font-size: 10px;
+  font-size: var(--fs-xs);
   flex-shrink: 0;
 }
 
 .mc-review__hint {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   opacity: 0;
   transition: opacity var(--dur) var(--ease);
 }
@@ -162,16 +162,16 @@
   background: var(--diff-del-surface);
 }
 .mc-review__line[data-kind="meta"] {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* 一键审查：标题行按钮 + 结果面板 */
 .mc-review__action {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   margin-left: auto;
-  padding: 3px 8px;
+  padding: var(--space-1) 8px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -223,5 +223,5 @@
   color: var(--fg);
 }
 .mc-review__result[data-ok="false"] pre {
-  color: var(--danger, #ff6b6b);
+  color: var(--danger);
 }

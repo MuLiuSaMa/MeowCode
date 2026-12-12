@@ -53,7 +53,7 @@
   min-width: 0;
   overflow: hidden;
   opacity: 1;
-  transition: opacity 140ms var(--ease);
+  transition: opacity var(--dur-fast) var(--ease);
 }
 
 .mc-sessionpill__slot[data-open="false"] .mc-sessionpill__clip {
@@ -63,7 +63,7 @@
 .mc-sessionpill__part {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   padding: 0;
   border: 0;
   background: transparent;
@@ -109,7 +109,7 @@
 
 .mc-sessionpill__sep {
   padding: 0 6px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-sessionpill__stats {
@@ -145,7 +145,7 @@
   corner-shape: superellipse(1.5);
   background: var(--bg-elevated);
   box-shadow: var(--shadow-lg);
-  animation: mc-sessionpill-fade 120ms var(--ease);
+  animation: mc-sessionpill-fade var(--dur-fast) var(--ease);
   overflow: hidden;
 }
 
@@ -183,7 +183,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 5px 6px;
+  padding: var(--space-2) 6px;
   border-radius: var(--radius-sm);
   font-size: var(--fs-sm);
 }
@@ -204,7 +204,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 5px 6px;
+  padding: var(--space-2) 6px;
   border-radius: var(--radius-sm);
   color: var(--fg-subtle);
   font-size: var(--fs-sm);
@@ -217,7 +217,7 @@
 }
 
 .mc-sessionpill__step[data-status="cancelled"] {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   text-decoration: line-through;
 }
 
@@ -251,10 +251,3 @@
 }
 
 /* 减弱动效：只保留显隐，不做位移与宽度过渡 */
-@media (prefers-reduced-motion: reduce) {
-  .mc-sessionpill-anchor,
-  .mc-sessionpill__slot,
-  .mc-sessionpill__clip {
-    transition: none;
-  }
-}

@@ -17,7 +17,7 @@ use serde_json::Value;
 use meow_patch::{PatchKind, plan_patch};
 use meow_store::js::trim_js;
 
-use crate::atomic::write_text_atomic;
+use crate::atomic::write_text_bytes_atomic;
 use crate::js::{field, js_string_or};
 use crate::{ToolResult, io_error};
 
@@ -52,7 +52,17 @@ pub fn apply_patch_tool(
             std::fs::remove_file(&item.file)
                 .map_err(|error| io_error::message(&error, "unlink", &item.file))?;
         } else {
-            write_text_atomic(&item.file, item.after.as_deref().unwrap_or(""))?;
+            let bytes =
+                match meow_patch::encode_text(item.after.as_deref().unwrap_or(""), item.encoding) {
+                    Ok(bytes) => bytes,
+                    Err(message) => {
+                        return Ok(ToolResult {
+                            output: message,
+                            ok: false,
+                        });
+                    }
+                };
+            write_text_bytes_atomic(&item.file, &bytes)?;
         }
     }
 

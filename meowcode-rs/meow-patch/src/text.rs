@@ -738,6 +738,9 @@ pub struct TextFile {
     /// headOnly 读到的字节数小于实际大小时为 true。
     pub oversized: bool,
     pub size: u64,
+    /// 原文件编码；写回时必须沿用。不进线上 JSON（读工具的响应形状是契约）。
+    #[serde(default, skip_serializing)]
+    pub encoding: TextEncoding,
 }
 
 /// `readTextFile` 的失败原因。
@@ -749,6 +752,88 @@ pub enum TextFailure {
     Binary,
     NotUtf8,
     TooLarge,
+}
+
+/// 文本编码：新文件默认 UTF-8；已有文件按原编码写回，避免把 GBK 源码改坏。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum TextEncoding {
+    #[default]
+    Utf8,
+    Gb18030,
+}
+
+/// `decodeText`：先严格 UTF-8；失败再按 GB18030 试一次（只认能解出中文的，
+/// 避免把 Latin-1 / 二进制误判成 GBK）。`allow_truncated_tail` 给 head-only 读窗口用：
+/// 窗口可能切在多字节字符中间，允许回退 1-3 个字节再试。
+pub fn decode_text(bytes: &[u8], allow_truncated_tail: bool) -> Option<(String, TextEncoding)> {
+    if let Some(text) = decode_utf8_strict(bytes) {
+        return Some((text, TextEncoding::Utf8));
+    }
+    // 截断的多字节 UTF-8 / 代理区 / overlong 是「坏 UTF-8」，不能当 GBK 解出乱码
+    if looks_like_broken_utf8(bytes) {
+        return None;
+    }
+    let attempts: &[usize] = if allow_truncated_tail {
+        &[0, 1, 2, 3]
+    } else {
+        &[0]
+    };
+    for cut in attempts {
+        let end = bytes.len().saturating_sub(*cut);
+        if end == 0 {
+            break;
+        }
+        let (text, had_errors) = encoding_rs::GB18030.decode_without_bom_handling(&bytes[..end]);
+        if had_errors {
+            continue;
+        }
+        if text.chars().any(|ch| {
+            matches!(
+                ch as u32,
+                0x3000..=0x303F | 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xFF00..=0xFFEF
+            )
+        }) {
+            return Some((text.into_owned(), TextEncoding::Gb18030));
+        }
+    }
+    None
+}
+
+/// 末尾截断、代理区（ED A0-BF）、overlong（C0/C1 开头）都是坏 UTF-8，
+/// 转 GBK 只会得到经典 mojibake，宁可报 not-utf8。
+fn looks_like_broken_utf8(bytes: &[u8]) -> bool {
+    let error = match std::str::from_utf8(bytes) {
+        Ok(_) => return false,
+        Err(error) => error,
+    };
+    if error.error_len().is_none() {
+        return true;
+    }
+    let rest = &bytes[error.valid_up_to()..];
+    match rest.first() {
+        Some(0xC0 | 0xC1) => true,
+        Some(0xED) => rest.get(1).is_some_and(|byte| (0xA0..=0xBF).contains(byte)),
+        _ => false,
+    }
+}
+
+/// 按原编码编码回写；GB18030 编不出的字符会明确报错，不悄悄写坏文件。
+pub fn encode_text(text: &str, encoding: TextEncoding) -> Result<Vec<u8>, String> {
+    match encoding {
+        TextEncoding::Utf8 => Ok(text.as_bytes().to_vec()),
+        TextEncoding::Gb18030 => {
+            let (bytes, _, had_errors) = encoding_rs::GB18030.encode(text);
+            if had_errors {
+                Err(
+                    "content contains characters that cannot be encoded back to GBK/GB18030; convert the file to UTF-8 first."
+                        .to_owned(),
+                )
+            } else {
+                Ok(bytes.into_owned())
+            }
+        }
+    }
 }
 
 /// `ReadTextOutcome`。
@@ -953,6 +1038,7 @@ mod tests {
             content: "a\r\nb".to_owned(),
             oversized: false,
             size: 4,
+            encoding: TextEncoding::Utf8,
         };
         assert_eq!(
             shape_for_write("x\ny\n", Some(&existing)),

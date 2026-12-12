@@ -13,7 +13,9 @@
     "dismiss": "Fermer l’info",
     "restart": "Redémarrer et installer la mise à jour",
     "failedAria": "Le téléchargement automatique a échoué, cliquez pour télécharger manuellement",
-    "failedTitle": "Le téléchargement automatique a échoué, cliquez pour télécharger manuellement"
+    "failedTitle": "Le téléchargement automatique a échoué, cliquez pour télécharger manuellement",
+    "changelogTitle": "Nouveautés de {{version}}",
+    "changelogEmpty": "Aucune note de version pour cette version"
   },
   "window": {
     "minimize": "Réduire",
@@ -86,6 +88,7 @@
   },
   "notice": {
     "interrupted": "La génération précédente a été interrompue par la fermeture de l’application. Le contenu généré a été conservé, vous pouvez poursuivre la conversation.",
+    "audioPulseFailed": "La navigation réactive au son est indisponible : le périphérique de lecture par défaut bloque la capture loopback. Changez de sortie audio ou mettez à jour le pilote du casque.",
     "updateAvailable": "Nouvelle version {{version}} disponible",
     "updateNow": "Mettre à jour",
     "subagentInterrupted": "Le tour de ce sous-agent a été interrompu. Le contenu généré a été conservé.",
@@ -111,6 +114,10 @@
     "noticeWithReport": "Sous-agent « {{name}} » : {{status}} — {{report}}"
   },
   "error": {
+    "continue": "Continuer",
+    "retry": "Réessayer",
+    "continuePrompt": "Continue la tâche interrompue là où elle s'est arrêtée. Ne répète pas ce qui est déjà fait.",
+    "retryPrompt": "La requête précédente ne s'est pas terminée. Réponds à nouveau au dernier message de l'utilisateur, sans mentionner cette nouvelle tentative.",
     "reason": {
       "timeout": "délai de la requête dépassé",
       "rateLimit": "limite de débit atteinte",
@@ -219,25 +226,6 @@
   },
   "bootSplash": {
     "aria": "Démarrage de MeowCode"
-  },
-  "island": {
-    "connecting": "Connexion…",
-    "running": "{{n}} session(s) en cours",
-    "waitingApproval": "En attente d'approbation",
-    "idle": "Inactif",
-    "approvalHint": "En attente d'approbation",
-    "thinking": "Réflexion…",
-    "working": "Traitement…",
-    "hadError": "Une erreur est survenue",
-    "untitled": "Session sans titre",
-    "empty": "Aucun message pour l'instant",
-    "stop": "Arrêter",
-    "send": "Envoyer",
-    "inputPlaceholder": "Tapez un message, Entrée pour envoyer",
-    "inputIdle": "Cette session n'est pas en cours d'exécution. Continuez dans la fenêtre principale.",
-    "dropHint": "Déposez pour joindre",
-    "staged": "Fichier prêt",
-    "stagedCount": "{{n}} fichiers prêts"
   },
   "star": {
     "title": "Mettez une étoile à MeowCode",

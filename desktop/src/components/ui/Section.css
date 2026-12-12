@@ -69,7 +69,7 @@
 .mc-fieldrow__text {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
 }
 /* 带图标的行：图标与标题列横向排列，文字列仍可收缩省略 */
@@ -120,7 +120,7 @@
 .mc-fieldrow__input {
   width: 260px;
   max-width: 42vw;
-  padding: 7px 10px;
+  padding: var(--space-3) 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -129,7 +129,7 @@
   font-size: var(--fs-sm);
 }
 .mc-fieldrow__input::placeholder {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-fieldrow__input:focus-visible {
   outline: 2px solid var(--accent, currentColor);

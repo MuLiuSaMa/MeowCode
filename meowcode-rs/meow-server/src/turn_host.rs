@@ -236,6 +236,195 @@ impl TaskRuntime {
 /// 事件直接写进本进程的 [`EventHub`]，`/event` 的补发 / 整流语义因此天然生效；
 /// 模型传输默认用 `ReqwestTransport`（直连），测试用 [`ServerTurnHost::with_client`]
 /// 注入桩传输。
+/// 正在运行的子 Agent 的独立中止信号（agentId → token）。
+///
+/// 子 Agent 跑在父回合线程里，但 UI 的停止按钮是按 agentId 发的；这张表让
+/// `/session/subagents/:id/abort` 能只掐子回合，不影响父回合。
+struct ChildEntry {
+    parent_session: String,
+    token: meow_providers::net::CancelToken,
+    steer_tx: std::sync::mpsc::Sender<meow_core::turn::SubagentSteer>,
+    steer_rx: Option<std::sync::mpsc::Receiver<meow_core::turn::SubagentSteer>>,
+}
+
+fn child_cancels() -> &'static std::sync::Mutex<std::collections::HashMap<String, ChildEntry>> {
+    static TABLE: std::sync::OnceLock<
+        std::sync::Mutex<std::collections::HashMap<String, ChildEntry>>,
+    > = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+
+/// 取消一个正在运行的子 Agent；不在表里（已结束 / 不存在）返回 false。
+pub(crate) fn cancel_child(agent_id: &str) -> bool {
+    let token = child_cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(agent_id)
+        .map(|entry| entry.token.clone());
+    match token {
+        Some(token) => {
+            token.cancel();
+            true
+        }
+        None => false,
+    }
+}
+
+/// 父回合「停止」：取消该会话下所有正在运行的子 Agent 的流。
+///
+/// 子 Agent 跑在父回合线程里，但流式请求只认自己的 `CancelToken`；只置父回合的
+/// `AbortFlag` 要等子回合当前流结束才会被发现，界面看起来像停不下来。
+pub(crate) fn cancel_children_of(session_id: &str) -> usize {
+    let table = child_cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    let mut cancelled = 0;
+    for entry in table.values() {
+        if entry.parent_session == session_id {
+            entry.token.cancel();
+            cancelled += 1;
+        }
+    }
+    cancelled
+}
+
+/// 取一个正在运行的子 Agent 的中止信号（后台线程用它接住 `/subagents/:id/abort`）。
+pub(crate) fn child_token(agent_id: &str) -> Option<meow_providers::net::CancelToken> {
+    child_cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(agent_id)
+        .map(|entry| entry.token.clone())
+}
+
+/// 后台子 Agent 结束后回收登记（前台由 `child_finished` 做同一件事）。
+pub(crate) fn background_live() -> u32 {
+    BACKGROUND_LIVE.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+fn background_live_add(delta: i32) {
+    loop {
+        let current = BACKGROUND_LIVE.load(std::sync::atomic::Ordering::SeqCst);
+        let next = if delta >= 0 {
+            current.saturating_add(delta as u32)
+        } else {
+            current.saturating_sub((-delta) as u32)
+        };
+        if BACKGROUND_LIVE
+            .compare_exchange(
+                current,
+                next,
+                std::sync::atomic::Ordering::SeqCst,
+                std::sync::atomic::Ordering::SeqCst,
+            )
+            .is_ok()
+        {
+            return;
+        }
+    }
+}
+
+static BACKGROUND_LIVE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+pub(crate) fn child_forget(agent_id: &str) {
+    child_cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .remove(agent_id);
+}
+
+/// 这个子 Agent 现在是否正在跑（`/session/subagents/:id/messages` 的 `live`）。
+pub(crate) fn child_is_running(agent_id: &str) -> bool {
+    child_cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .contains_key(agent_id)
+}
+
+/// 子宿主启动时取走插话通道的另一半。
+pub(crate) fn child_steer_receiver(
+    agent_id: &str,
+) -> Option<std::sync::mpsc::Receiver<meow_core::turn::SubagentSteer>> {
+    child_cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get_mut(agent_id)?
+        .steer_rx
+        .take()
+}
+
+/// `POST /session/subagents/:id/steer` 的投递端：把消息送进正在跑的子 Agent。
+///
+/// 返回 `(steerId, 父会话 id)`；不在活跃表里返回 `None`（404，与 Node 一致）。
+pub(crate) fn steer_child(agent_id: &str, text: &str) -> Option<(String, String)> {
+    let mut table = child_cancels()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    let parent_session = table.get(agent_id)?.parent_session.clone();
+    let steer_id = meow_session::IdSource::next_uuid(&mut meow_session::RandomIds::default());
+    let message = meow_core::turn::SubagentSteer {
+        id: steer_id.clone(),
+        text: text.to_owned(),
+    };
+    let sent = table
+        .get(agent_id)
+        .map(|entry| entry.steer_tx.send(message).is_ok())
+        .unwrap_or(false);
+    if !sent {
+        table.remove(agent_id);
+        return None;
+    }
+    Some((steer_id, parent_session))
+}
+
+/// 回合循环每轮写入的上下文用量；`context_status` 工具从这里读实时值。
+pub type ContextUsageCell = Arc<std::sync::Mutex<Option<meow_tool_misc::misc::ContextUsage>>>;
+
+/// 启动后台子 Agent 需要的宿主侧上下文（`run_job` 装配）。
+#[derive(Clone)]
+pub struct BackgroundContext {
+    pub approvals: Arc<crate::approvals::ApprovalBroker>,
+    pub runtime_state: SharedRuntime,
+    /// 完成后把结算送回父会话线程（写盘 + 广播都在那条线程上做，避免并发写会话文件）。
+    pub sink: Arc<dyn Fn(meow_core::turn::BackgroundCompletion) + Send + Sync>,
+    /// 前台并行 task：不写后台注记、不计后台并发位，结算直接回给等待的父回合。
+    pub foreground: bool,
+}
+
+/// 后台子 Agent 的完成结算（等待方与写盘方共用；条目写盘后回收）。
+fn background_done() -> &'static (
+    std::sync::Mutex<std::collections::HashMap<String, meow_core::turn::BackgroundCompletion>>,
+    std::sync::Condvar,
+) {
+    static DONE: std::sync::OnceLock<(
+        std::sync::Mutex<std::collections::HashMap<String, meow_core::turn::BackgroundCompletion>>,
+        std::sync::Condvar,
+    )> = std::sync::OnceLock::new();
+    DONE.get_or_init(|| {
+        (
+            std::sync::Mutex::new(std::collections::HashMap::new()),
+            std::sync::Condvar::new(),
+        )
+    })
+}
+
+pub(crate) fn note_background_completion(completion: &meow_core::turn::BackgroundCompletion) {
+    let (table, ready) = background_done();
+    table
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .insert(completion.agent_id.clone(), completion.clone());
+    ready.notify_all();
+}
+
+pub(crate) fn forget_background_completion(agent_id: &str) {
+    let (table, _) = background_done();
+    table
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .remove(agent_id);
+}
+
 pub struct ServerTurnHost {
     events: Arc<EventHub>,
     client: Client,
@@ -243,7 +432,17 @@ pub struct ServerTurnHost {
     ids: Box<dyn IdSource + Send>,
     approval: Box<dyn ApprovalPolicy>,
     abort: AbortFlag,
+    /// 流式请求的中止信号（`host.cancel_token()`；未接时只能等这一轮流完）。
+    cancel: Option<meow_providers::net::CancelToken>,
     trace_id: Option<String>,
+    /// 当前会话 id：子 Agent 的中止登记按它会话归档，父回合「停止」时能一起取消。
+    session_id: Option<String>,
+    /// `context_status` 的实时用量单元（run_job 建好同时交给 host 与 runner）。
+    context_usage_cell: Option<ContextUsageCell>,
+    /// 后台子 Agent 的宿主上下文（审批 broker / 共享 runtime / 结算出口）。
+    background: Option<BackgroundContext>,
+    /// `context_status action=compact` 的请求位（runner 的工具置位、回合线程消费）。
+    manual_compaction: Option<Arc<std::sync::atomic::AtomicBool>>,
     task: Option<TaskRuntime>,
     subagent_env: Option<Box<dyn FnMut() -> StoreEnv + Send>>,
     mcp: Option<Arc<McpTools>>,
@@ -257,6 +456,8 @@ pub struct ServerTurnHost {
     /// 诊断写入侧：span 与提示词轨迹写进 `AppState.inner.diagnostics`（见
     /// [`DiagnosticsWriter`]）。`with_diagnostics` 接线；没接时写一个私有环。
     diagnostics: DiagnosticsWriter,
+    /// 会话模式（`default` / `plan` / `goal`）：计划新鲜度的建清单提醒在 plan 模式跳过。
+    chat_mode: String,
 }
 
 /// 跨回合的 runtime 状态（每个会话一份，挂在会话线程上）。
@@ -314,7 +515,12 @@ impl ServerTurnHost {
             ids: Box::new(RandomIds::default()),
             approval: Box::new(DenyAll),
             abort: AbortFlag::new(),
+            cancel: None,
             trace_id: None,
+            session_id: None,
+            context_usage_cell: None,
+            background: None,
+            manual_compaction: None,
             task: None,
             subagent_env: None,
             mcp: None,
@@ -323,7 +529,38 @@ impl ServerTurnHost {
             runtime: None,
             shrink_spills: std::collections::HashMap::new(),
             diagnostics: DiagnosticsWriter::detached(),
+            chat_mode: "chat".to_owned(),
         }
+    }
+
+    /// 会话模式（`default` / `plan` / `goal`）：由回合入口按 `session_settings.mode` 传入。
+    pub fn with_chat_mode(mut self, chat_mode: &str) -> Self {
+        self.chat_mode = chat_mode.to_owned();
+        self
+    }
+
+    /// 当前会话 id：父回合「停止」时按它取消仍在跑的子 Agent。
+    pub fn with_session_id(mut self, session_id: &str) -> Self {
+        self.session_id = Some(session_id.to_owned());
+        self
+    }
+
+    /// 上下文用量的共享单元：回合循环写、`context_status` 读。
+    pub fn with_context_usage_cell(mut self, cell: ContextUsageCell) -> Self {
+        self.context_usage_cell = Some(cell);
+        self
+    }
+
+    /// 后台子 Agent 的宿主上下文（审批 / 共享 runtime / 结算出口）。
+    pub fn with_background_context(mut self, background: BackgroundContext) -> Self {
+        self.background = Some(background);
+        self
+    }
+
+    /// `context_status action=compact` 的请求位。
+    pub fn with_manual_compaction_cell(mut self, flag: Arc<std::sync::atomic::AtomicBool>) -> Self {
+        self.manual_compaction = Some(flag);
+        self
     }
 
     /// 接上进程级诊断缓冲（`AppState.inner.diagnostics`）：`/diagnostics/*` 读取的就是它。
@@ -379,6 +616,12 @@ impl ServerTurnHost {
     /// 注入中止旗标：交互审批要轮询同一份旗标，所以由装配方先建再交进来。
     pub fn with_abort(mut self, abort: AbortFlag) -> Self {
         self.abort = abort;
+        self
+    }
+
+    /// 接上传输层取消信号：`POST /session/abort` 置位后，正在进行的流立即中断。
+    pub fn with_cancel_token(mut self, cancel: meow_providers::net::CancelToken) -> Self {
+        self.cancel = Some(cancel);
         self
     }
 
@@ -645,7 +888,21 @@ impl TurnHost for ServerTurnHost {
             } else {
                 0
             };
-            tokio::time::sleep(std::time::Duration::from_millis(millis)).await;
+            // 停止按钮要能打断退避等待：分段睡，每 100ms 看一次中止旗标。
+            let deadline = tokio::time::Instant::now() + std::time::Duration::from_millis(millis);
+            let abort = self.abort.clone();
+            let cancel = self.cancel.clone();
+            while tokio::time::Instant::now() < deadline {
+                if abort.is_aborted()
+                    || cancel
+                        .as_ref()
+                        .is_some_and(meow_providers::net::CancelToken::is_cancelled)
+                {
+                    return;
+                }
+                let remaining = deadline.saturating_duration_since(tokio::time::Instant::now());
+                tokio::time::sleep(remaining.min(std::time::Duration::from_millis(100))).await;
+            }
         })
     }
 
@@ -697,6 +954,10 @@ impl TurnHost for ServerTurnHost {
         self.abort.is_aborted()
     }
 
+    fn cancel_token(&self) -> Option<meow_providers::net::CancelToken> {
+        self.cancel.clone()
+    }
+
     fn client(&self) -> Client {
         // core 每次真正发请求前都会取 client（`turn.rs:515`）：llm span 与提示词轨迹从这里开。
         self.diagnostics.on_request_start();
@@ -739,6 +1000,161 @@ impl TurnHost for ServerTurnHost {
 
     fn task_config(&self) -> Option<TaskConfig> {
         self.task.as_ref().map(|task| task.config.clone())
+    }
+
+    fn chat_mode(&self) -> &str {
+        &self.chat_mode
+    }
+
+    fn child_cancel(&mut self, agent_id: &str) -> Option<meow_providers::net::CancelToken> {
+        let token = meow_providers::net::CancelToken::new();
+        let (steer_tx, steer_rx) = std::sync::mpsc::channel();
+        child_cancels()
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .insert(
+                agent_id.to_owned(),
+                ChildEntry {
+                    parent_session: self.session_id.clone().unwrap_or_default(),
+                    token: token.clone(),
+                    steer_tx,
+                    steer_rx: Some(steer_rx),
+                },
+            );
+        Some(token)
+    }
+
+    fn child_steer(
+        &mut self,
+        agent_id: &str,
+    ) -> Option<std::sync::mpsc::Receiver<meow_core::turn::SubagentSteer>> {
+        child_steer_receiver(agent_id)
+    }
+
+    fn resolve_subagent_provider(&self, provider_id: &str) -> Option<serde_json::Value> {
+        crate::provider_registry::providers()
+            .into_iter()
+            .find(|provider| {
+                provider.get("id").and_then(serde_json::Value::as_str) == Some(provider_id)
+                    && provider.get("enabled").and_then(serde_json::Value::as_bool) != Some(false)
+            })
+    }
+
+    fn take_manual_compaction(&mut self) -> bool {
+        self.manual_compaction
+            .as_ref()
+            .is_some_and(|flag| flag.swap(false, std::sync::atomic::Ordering::SeqCst))
+    }
+
+    fn note_context_usage(&mut self, usage: meow_core::turn::ContextUsageSnapshot) {
+        let Some(cell) = &self.context_usage_cell else {
+            return;
+        };
+        let value = meow_tool_misc::misc::ContextUsage {
+            used_tokens: usage.used_tokens,
+            context_window: usage.context_window,
+            source: if usage.source_usage {
+                "usage".to_owned()
+            } else {
+                "estimate".to_owned()
+            },
+            breakdown: meow_tool_misc::misc::ContextBreakdown {
+                system: usage.system_tokens,
+                tools: usage.tool_tokens,
+                skills: 0.0,
+                messages: usage.message_tokens,
+                other: 0.0,
+            },
+            message_detail: None,
+            recommended_compaction: false,
+        };
+        *cell.lock().unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(value);
+    }
+
+    fn spawn_background_subagent(
+        &mut self,
+        request: meow_core::turn::BackgroundSubagentRequest,
+    ) -> bool {
+        let Some(mut context) = self.background.clone() else {
+            return false;
+        };
+        context.foreground = false;
+        let events = self.events.clone();
+        let name = format!(
+            "meow-bg-{}",
+            &request.agent_id[..request.agent_id.len().min(8)]
+        );
+        let spawned = std::thread::Builder::new()
+            .name(name)
+            .spawn(move || run_background_child(events, context, request))
+            .is_ok();
+        if spawned {
+            background_live_add(1);
+        }
+        spawned
+    }
+
+    fn cancel_child_agent(&mut self, agent_id: &str) -> bool {
+        cancel_child(agent_id)
+    }
+
+    fn background_subagents_live(&self) -> u32 {
+        background_live()
+    }
+
+    fn spawn_foreground_subagent(
+        &mut self,
+        request: meow_core::turn::BackgroundSubagentRequest,
+    ) -> Option<std::sync::mpsc::Receiver<meow_core::turn::BackgroundCompletion>> {
+        let mut context = self.background.clone()?;
+        context.foreground = true;
+        let (sender, receiver) = std::sync::mpsc::channel();
+        context.sink = Arc::new(move |completion| {
+            let _ = sender.send(completion);
+        });
+        let events = self.events.clone();
+        let name = format!(
+            "meow-fg-{}",
+            &request.agent_id[..request.agent_id.len().min(8)]
+        );
+        std::thread::Builder::new()
+            .name(name)
+            .spawn(move || run_background_child(events, context, request))
+            .ok()?;
+        Some(receiver)
+    }
+
+    fn wait_background_completion(
+        &mut self,
+        summary: &meow_session::SubagentSummary,
+        timeout_ms: u64,
+    ) -> Option<meow_core::turn::BackgroundCompletion> {
+        let deadline = std::time::Instant::now()
+            + std::time::Duration::from_millis(timeout_ms.clamp(1, 300_000));
+        let (table, ready) = background_done();
+        let mut done = table
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        loop {
+            if let Some(completion) = done.get(&summary.agent_id) {
+                return Some(completion.clone());
+            }
+            let now = std::time::Instant::now();
+            if now >= deadline {
+                return None;
+            }
+            let (guard, _) = ready
+                .wait_timeout(done, deadline - now)
+                .unwrap_or_else(|poisoned| poisoned.into_inner());
+            done = guard;
+        }
+    }
+
+    fn child_finished(&mut self, agent_id: &str) {
+        child_cancels()
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .remove(agent_id);
     }
 
     fn subagent_role_config(&self, agent_type: &str) -> Option<SubagentRoleConfig> {
@@ -880,6 +1296,36 @@ impl HostToolRunner {
     /// 换掉 `job` 管理器；`None` = 本环境没有后台任务（`background` 回 Node 那句原文）。
     pub fn with_jobs(mut self, jobs: Option<Arc<dyn meow_tool_exec::jobs::JobManager>>) -> Self {
         self.jobs = jobs;
+        self
+    }
+
+    /// 桌面 job-host 在场（`MEOWCODE_JOB_HOST`）时把后台任务交给它的终端 PTY：
+    /// 用户能在终端页签里接管输入；不在场时保持本地子进程管理器。
+    pub fn with_remote_jobs_if_configured(mut self) -> Self {
+        if let Some(jobs) = crate::jobs_remote::shared_manager_from_env() {
+            self.jobs = Some(jobs);
+        }
+        self
+    }
+
+    /// 接上 `context_status action=compact` 的请求位。
+    pub fn with_context_compaction_request(
+        mut self,
+        flag: Arc<std::sync::atomic::AtomicBool>,
+    ) -> Self {
+        self.misc = self.misc.clone().with_context_compaction_request(flag);
+        self
+    }
+
+    /// 接上实时上下文用量：`context_status` 每次调用读取回合循环写入的最新值。
+    pub fn with_context_usage_cell(mut self, cell: ContextUsageCell) -> Self {
+        let source: Arc<dyn Fn() -> Option<meow_tool_misc::misc::ContextUsage> + Send + Sync> =
+            Arc::new(move || {
+                cell.lock()
+                    .unwrap_or_else(|poisoned| poisoned.into_inner())
+                    .clone()
+            });
+        self.misc = self.misc.clone().with_context_usage_source(source);
         self
     }
 
@@ -1105,7 +1551,7 @@ impl ToolRunner for HostToolRunner {
                 self.jobs.as_ref(),
             )
         } else if call.name == "job" {
-            crate::tool_exec::run_job_tool(self.jobs.as_ref(), call)
+            crate::tool_exec::run_job_tool(self.jobs.as_ref(), call, &|| self.abort.is_aborted())
         } else if call.name == "run_code" {
             // 沙箱子集：读走沙箱内实现，写/命令按审批档决定是否桥到宿主；
             // 有事件出口 + 会话 id 时逐调用走审批（`ask` 档也桥接）。
@@ -1287,6 +1733,177 @@ impl HostSession {
     }
 }
 
+/// 后台子 Agent 的线程入口：自建宿主跑独立子回合，完成后把结算交回父会话线程。
+fn run_background_child(
+    events: Arc<EventHub>,
+    context: BackgroundContext,
+    request: meow_core::turn::BackgroundSubagentRequest,
+) {
+    let runtime = match tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+    {
+        Ok(runtime) => runtime,
+        Err(error) => {
+            finish_background_failure(
+                &events,
+                &context,
+                &request,
+                format!("background subagent runtime is unavailable: {error}"),
+            );
+            return;
+        }
+    };
+    runtime.block_on(async move {
+        let mut store = match meow_session::SessionStore::load(&request.child_path) {
+            Ok(store) => store,
+            Err(error) => {
+                finish_background_failure(&events, &context, &request, error.to_string());
+                return;
+            }
+        };
+        let mut task_runtime = crate::task_runtime::production(
+            &store,
+            std::path::Path::new(&request.task_config.sessions_dir),
+            request.role.provider.clone(),
+        );
+        task_runtime.config = request.task_config.clone();
+        let abort = AbortFlag::new();
+        let policy =
+            crate::approvals::InteractiveApproval::new(context.approvals.clone(), abort.clone());
+        let cell: ContextUsageCell = Arc::new(std::sync::Mutex::new(None));
+        let manual_compaction = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let workspace = request
+            .workspace
+            .as_deref()
+            .map(std::path::PathBuf::from)
+            .unwrap_or_default();
+        let mut inner = match ServerTurnHost::new(events.clone()) {
+            Ok(host) => host
+                .with_abort(abort)
+                .with_approval(Box::new(policy))
+                .with_runtime(context.runtime_state.clone())
+                .with_chat_mode("chat")
+                .with_workspace(&workspace)
+                .with_task_runtime(task_runtime)
+                .with_session_id(&request.agent_id)
+                .with_context_usage_cell(cell.clone())
+                .with_manual_compaction_cell(manual_compaction.clone())
+                .with_trace_id(request.trace_id.clone()),
+            Err(error) => {
+                finish_background_failure(&events, &context, &request, error.to_string());
+                return;
+            }
+        };
+        let mut runner = inner
+            .runner(&workspace, &request.role.approval_mode)
+            .with_session_id(&request.agent_id)
+            .with_context_usage_cell(cell)
+            .with_context_compaction_request(manual_compaction)
+            .with_remote_jobs_if_configured();
+        if let Ok(sessions_dir) = std::env::var("MEOWCODE_SESSIONS_DIR") {
+            if !sessions_dir.trim().is_empty() {
+                runner = runner
+                    .with_session_search(sessions_dir, Some(request.parent_session_id.clone()));
+            }
+        }
+        let meta = meow_events::AgentEventMeta {
+            agent_id: Some(request.agent_id.clone()),
+            parent_session_id: Some(request.parent_session_id.clone()),
+            agent_description: Some(request.description.clone()),
+        };
+        let cancel = child_token(&request.agent_id);
+        let steer = child_steer_receiver(&request.agent_id);
+        let mut child_host = meow_core::turn::SubagentHost::for_child(
+            &mut inner,
+            meta,
+            Some(request.task_config.clone()),
+            cancel,
+            steer,
+        );
+        let mut log = meow_core::SessionLog::new(&mut store);
+        let turn_id = meow_session::IdSource::next_uuid(&mut meow_session::RandomIds::default());
+        let child_plan = meow_core::turn::TurnPlan {
+            session_id: request.agent_id.clone(),
+            turn_id,
+            text: request.prompt.clone(),
+            queue_id: None,
+            provider: request.role.provider.clone(),
+            messages: request.initial_messages.clone(),
+            tools: request.role.tools.clone(),
+            approval_mode: request.role.approval_mode.clone(),
+            workspace: request.workspace.clone(),
+            images: Vec::new(),
+            documents: Vec::new(),
+        };
+        let outcome =
+            meow_core::turn::run_turn(&mut child_host, &mut log, &runner, &child_plan).await;
+        let ended_at = child_host.now_iso();
+        let ended_ms = child_host.now_ms();
+        let reason = if outcome.status == "aborted" {
+            meow_events::SteerDropReason::Aborted
+        } else {
+            meow_events::SteerDropReason::Completed
+        };
+        for steer in child_host.take_steer_messages() {
+            child_host.steer_dropped(&steer, reason);
+        }
+        drop(child_host);
+        let (report, usage) = meow_core::turn::child_report_and_usage(&store);
+        let _ = store.close();
+        let status = meow_core::turn::map_subagent_status(outcome.status, false);
+        let duration_ms = (ended_ms - request.started_at_ms).max(0.0) as u64;
+        let completion = request.completion(
+            status,
+            report,
+            outcome.error.clone(),
+            ended_at,
+            duration_ms,
+            usage,
+        );
+        deliver_background_completion(&events, &context, completion);
+    });
+}
+
+fn finish_background_failure(
+    events: &Arc<EventHub>,
+    context: &BackgroundContext,
+    request: &meow_core::turn::BackgroundSubagentRequest,
+    error: String,
+) {
+    let mut clock = meow_session::SystemClock;
+    let ended_at = meow_session::Clock::now_iso(&mut clock);
+    let completion = request.completion(
+        meow_events::SubagentStatus::Failed,
+        String::new(),
+        Some(error),
+        ended_at,
+        0,
+        None,
+    );
+    deliver_background_completion(events, context, completion);
+}
+
+fn deliver_background_completion(
+    events: &Arc<EventHub>,
+    context: &BackgroundContext,
+    completion: meow_core::turn::BackgroundCompletion,
+) {
+    if let Ok(value) = serde_json::from_str::<serde_json::Value>(&completion.event.to_json_string())
+    {
+        events.publish(&value);
+    }
+    if !context.foreground {
+        note_background_completion(&completion);
+    }
+    let agent_id = completion.agent_id.clone();
+    if !context.foreground {
+        background_live_add(-1);
+    }
+    (context.sink)(completion);
+    child_forget(&agent_id);
+}
+
 #[cfg(test)]
 mod tests {
     use super::RuntimeState;
@@ -1410,5 +2027,49 @@ mod tests {
         );
         assert!(runner.take_approval_records().is_empty(), "收割后队列清空");
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// 父回合「停止」只取消本会话的子 Agent，别的会话正在跑的不能误伤。
+    #[test]
+    fn session_abort_cancels_only_its_own_running_children() {
+        use meow_providers::net::CancelToken;
+        let first = CancelToken::new();
+        let second = CancelToken::new();
+        let (steer_tx_1, _steer_rx_1) = std::sync::mpsc::channel();
+        let (steer_tx_2, _steer_rx_2) = std::sync::mpsc::channel();
+        {
+            let mut table = child_cancels()
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner());
+            table.insert(
+                "unit-child-1".to_owned(),
+                ChildEntry {
+                    parent_session: "unit-session-1".to_owned(),
+                    token: first.clone(),
+                    steer_tx: steer_tx_1,
+                    steer_rx: None,
+                },
+            );
+            table.insert(
+                "unit-child-2".to_owned(),
+                ChildEntry {
+                    parent_session: "unit-session-2".to_owned(),
+                    token: second.clone(),
+                    steer_tx: steer_tx_2,
+                    steer_rx: None,
+                },
+            );
+        }
+        assert_eq!(cancel_children_of("unit-session-1"), 1);
+        assert!(first.is_cancelled());
+        assert!(!second.is_cancelled());
+        assert!(cancel_child("unit-child-2"));
+        assert!(second.is_cancelled());
+        assert!(!cancel_child("unit-child-missing"));
+        let mut table = child_cancels()
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        table.remove("unit-child-1");
+        table.remove("unit-child-2");
     }
 }

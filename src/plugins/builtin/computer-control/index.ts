@@ -12,7 +12,7 @@
  * 工具不再逐次走审批；不需要时在插件页停用即可。
  * 环境缺失（CLI / 测试 / 非 Desktop）时不注册任何工具，镜像 browser_* 行为。
  */
-import type { ToolResult } from "../../../agent/types.js";
+import type { ToolResult } from "../../../plugin-host/support/types.js";
 import type { PluginAPI, PluginFactory } from "../../types.js";
 
 // ---------------------------------------------------------------------------

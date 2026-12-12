@@ -6,7 +6,7 @@ import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { auth } from "@modelcontextprotocol/sdk/client/auth.js";
 import { DEFAULT_MCP_CLIENT_METADATA_URL, McpOAuthProvider, browserOpenCommand } from "./mcp-oauth";
-import { readJsonFile } from "../agent/atomic-json";
+import { readJsonFile } from "../plugin-host/support/atomic-json";
 
 /**
  * 假授权服务器：发现 / 动态注册 / 换 token 三件套。

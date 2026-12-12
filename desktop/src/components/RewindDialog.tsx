@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { LuTriangleAlert } from "react-icons/lu";
 import type { RewindFileAction, RewindPlan } from "../api";
 import { Checkbox } from "./ui/Checkbox";
+import { Dialog } from "./ui/Dialog";
 import "./RewindDialog.css";
 
 /**
@@ -33,10 +34,10 @@ export function RewindDialog({
   const confirmDisabled = busy || (plan.requiresForce && !force);
 
   return (
-    <div className="mc-rewind__backdrop" role="dialog" aria-modal="true">
+    <Dialog open onClose={onCancel} labelledBy="mc-rewind-title" className="mc-dialog--rewind">
       <div className="mc-rewind">
         <header className="mc-rewind__header">
-          <h2 className="mc-rewind__title">
+          <h2 className="mc-rewind__title" id="mc-rewind-title">
             {t("checkpoint.rewindDialogTitle", {
               label:
                 plan.checkpoint.label ||
@@ -117,7 +118,7 @@ export function RewindDialog({
           </button>
         </footer>
       </div>
-    </div>
+    </Dialog>
   );
 }
 

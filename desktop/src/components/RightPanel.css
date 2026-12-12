@@ -53,7 +53,7 @@
   align-items: center;
   gap: 6px;
   min-width: 0;
-  padding: 6px 4px 6px 9px;
+  padding: 6px 4px 6px var(--space-4);
   border: 0;
   background: transparent;
   color: var(--fg-subtle);
@@ -85,7 +85,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   cursor: pointer;
   opacity: 0;
   transition: opacity var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
@@ -124,7 +124,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-1);
   padding: 8px;
   flex-shrink: 0;
 }
@@ -169,7 +169,7 @@
   transition: border-color var(--dur) var(--ease);
 }
 .mc-rtp__address::placeholder {
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-rtp__address:focus {
   border-color: var(--border-hover);
@@ -211,11 +211,11 @@
   gap: 8px;
   height: 100%;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-rtp__placeholdericon {
   display: inline-flex;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* 内嵌浏览器页签 */
@@ -240,7 +240,7 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
   letter-spacing: 0.04em;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-rtp__section + .mc-rtp__grid + .mc-rtp__section {
   margin-top: 20px;
@@ -271,7 +271,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 9px 10px;
+  padding: var(--space-4) 10px;
   border: 0;
   border-radius: var(--radius-lg);
   corner-shape: superellipse(1.5);
@@ -299,7 +299,7 @@
 .mc-rtp__cardkbd {
   flex-shrink: 0;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   white-space: nowrap;
 }
 /* 很窄时先收起快捷键（名字优先），否则两列卡片里标签会被压成「侧…」 */
@@ -350,7 +350,7 @@
   position: absolute;
   top: calc(100% + 4px);
   right: 0;
-  z-index: 60;
+  z-index: var(--z-popover);
   min-width: 180px;
   padding: 4px;
   background: var(--bg-elevated);
@@ -418,7 +418,7 @@
 .mc-stat {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--space-3);
   min-width: 0;
   padding: 10px 11px;
   border-radius: var(--radius-lg);
@@ -430,7 +430,7 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
   letter-spacing: 0.02em;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 .mc-stat--hero {
@@ -449,7 +449,7 @@
 }
 .mc-stat__hint {
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* Token 构成：一根比例条 + 图例 */
@@ -457,7 +457,7 @@
   display: flex;
   gap: 1px;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--surface);
 }
@@ -553,14 +553,14 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
   letter-spacing: 0.02em;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-chartcard__meta {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -581,7 +581,7 @@
   padding: 26px 0 30px;
   text-align: center;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* 会话详情 + 本回合性能 */
@@ -606,7 +606,7 @@
   gap: 6px;
   flex-shrink: 0;
   width: 72px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   white-space: nowrap;
 }
 .mc-detailrow__value {
@@ -623,21 +623,21 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
   gap: 8px 6px;
-  padding-top: 9px;
+  padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
 .mc-mini {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
 }
 .mc-mini__label {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   white-space: nowrap;
 }
 .mc-mini__value {

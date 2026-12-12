@@ -1,8 +1,8 @@
 import type { ComponentType, ReactNode } from "react";
 import type { PluginDescriptor, PluginPermission } from "../api";
-import type { PluginSlotName } from "../../../src/plugins/ui-slots";
+import type { PluginSlotName } from "../../../src/plugin-host/support/ui-slots";
 
-/** 槽位名来自 src/plugins/ui-slots.ts 的单一目录，宿主与 Agent 速查共用。 */
+/** 槽位名来自 src/plugin-host/support/ui-slots.ts 的单一目录，宿主与 Agent 速查共用。 */
 export type SlotName = PluginSlotName;
 
 /** 注册到 `pages` / `rightpanel.tabs` 的条目：id 在插件内唯一。 */

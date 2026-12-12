@@ -2,8 +2,8 @@
 .mc-learning__beta {
   padding: 0 6px;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
   letter-spacing: 0.06em;
   line-height: 16px;
@@ -52,7 +52,7 @@
   justify-content: center;
   margin: 0;
   padding: 26px 16px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-base);
 }
 
@@ -110,8 +110,8 @@
 /* 状态徽标：试用期低调，转正中性，退役压暗 —— 一眼能看出「这条能不能信」 */
 .mc-learning__badge {
   flex-shrink: 0;
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 1px var(--space-3);
+  border-radius: var(--radius-full);
   border: 1px solid var(--border);
   font-size: var(--fs-xs, 11px);
   color: var(--fg-subtle);
@@ -136,11 +136,11 @@
 }
 
 .mc-learning__helped {
-  color: var(--success, #2e7d32);
+  color: var(--success);
 }
 
 .mc-learning__hurt {
-  color: var(--danger, #c0392b);
+  color: var(--danger);
 }
 
 .mc-learning__actions {
@@ -153,7 +153,7 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 9px 16px;
+  padding: var(--space-4) 16px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -164,7 +164,7 @@
 .mc-learning__trigger {
   flex-shrink: 0;
   margin-left: auto;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-size: var(--fs-sm);
   font-family: var(--font-code, monospace);
 }

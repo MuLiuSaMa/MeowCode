@@ -11,7 +11,7 @@
   background: transparent;
   color: var(--fg-subtle);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
 .mc-ctxmeter:hover {
@@ -30,7 +30,7 @@
   stroke: currentColor;
   stroke-width: 2.4;
   stroke-linecap: round;
-  transition: stroke-dashoffset 0.3s ease;
+  transition: stroke-dashoffset var(--dur-slow) var(--ease);
 }
 
 .mc-ctxmeter[data-level="warn"] {

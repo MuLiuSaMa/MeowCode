@@ -195,11 +195,6 @@
 :root[data-wallpaper="true"] .mc-inspwrap[data-animated="true"][data-collapsed="false"] {
   animation-name: mc-insp-expand-glass;
 }
-@media (prefers-reduced-motion: reduce) {
-  .mc-inspwrap[data-animated="true"] {
-    animation: none;
-  }
-}
 .mc-panel--inspector {
   width: var(--inspector-w);
   flex-shrink: 0;
@@ -293,9 +288,9 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
+  padding: var(--space-1);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: color-mix(in oklab, var(--surface) 52%, transparent);
   backdrop-filter: blur(16px) saturate(1.5);
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
@@ -305,13 +300,13 @@
 .mc-viewtabs__tab {
   padding: 4px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--fg-subtle);
   font-size: 11px;
   line-height: 1.5;
   cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .mc-viewtabs__tab:hover {
   color: var(--fg);

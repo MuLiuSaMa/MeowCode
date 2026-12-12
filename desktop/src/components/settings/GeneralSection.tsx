@@ -28,6 +28,8 @@ const PILL_DISMISS_MODES: ProgressPillDismiss[] = ["commit", "turn-end"];
 type DefaultPermissionMode = NonNullable<Preferences["defaultPermissionMode"]>;
 type InterjectMode = NonNullable<Preferences["interjectMode"]>;
 const INTERJECT_MODES: InterjectMode[] = ["queue", "steer"];
+/** MeowCode-Bot 安装页：授权后 bot 才有仓库推送权限（提交归属本身不依赖安装）。 */
+const BOT_INSTALL_URL = "https://github.com/apps/meowcode-bot/installations/new";
 const DEFAULT_PERMISSION_MODES: DefaultPermissionMode[] = ["read-only", "ask", "auto", "full"];
 const DEFAULT_PERMISSION_KEYS: Record<DefaultPermissionMode, string> = {
   "read-only": "readOnly",
@@ -57,6 +59,8 @@ export function GeneralSection({
   onNavAudioPulseChange,
   nextPromptSuggestions,
   onNextPromptSuggestionsChange,
+  botContributor,
+  onBotContributorChange,
   defaultPermissionMode,
   onDefaultPermissionModeChange,
   interjectMode,
@@ -92,6 +96,9 @@ export function GeneralSection({
   /** 输入建议：回合结束后预测下一句（默认关，开启前确认额外 token） */
   nextPromptSuggestions: boolean;
   onNextPromptSuggestionsChange: (value: boolean) => void;
+  /** 机器人贡献者：开启后 MeowCode 里的 git 提交记到 MeowCode-Bot 名下（默认关） */
+  botContributor: boolean;
+  onBotContributorChange: (value: boolean) => void;
   /** 新建对话时默认使用的工具权限模式 */
   defaultPermissionMode: DefaultPermissionMode;
   interjectMode: InterjectMode;
@@ -279,6 +286,17 @@ export function GeneralSection({
             options={pillDismissOptions}
             onChange={onProgressPillDismissChange}
             ariaLabel={t("progressPill.field")}
+          />
+        </FieldRow>
+        <FieldRow label={t("botContributor.field")} hint={t("botContributor.hint")}>
+          <Toggle
+            checked={botContributor}
+            onChange={(value) => {
+              // 打开就带去授权页：bot 没装上时提交仍能归属，但推送权限在用户自己账号上
+              if (value) void window.meow.openExternal(BOT_INSTALL_URL);
+              onBotContributorChange(value);
+            }}
+            label={t("botContributor.field")}
           />
         </FieldRow>
       </Section>

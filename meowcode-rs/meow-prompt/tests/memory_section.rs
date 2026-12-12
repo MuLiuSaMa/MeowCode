@@ -1,24 +1,13 @@
-//! `loadMemorySection`（`src/agent/memory.ts`）的逐字节契约。
+//! `loadMemorySection` 的段落契约。
 //!
-//! 期望文本一律由 `node -e` 现场调用 `dist/agent/memory.js` 生成——同一份 fixture、
-//! 同一台机器、同一时刻，Node 是唯一权威。这里不手写任何期望字符串。
+//! Node 侧实现已随服务端 Rust 化删除，期望值不再现场调用 `dist/agent/memory.js`；
+//! 段落结构、层顺序、UTF-16 截断与空索引时的准则段在这里直接断言。
 
-use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::path::Path;
 
 use meow_prompt::memory_section::load_memory_section;
 
-/// 仓库根：`<root>/meowcode-rs/meow-prompt` 往上两级（`dist/` 在根上）。
-fn repo_root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .expect("meowcode-rs")
-        .parent()
-        .expect("repository root")
-        .to_path_buf()
-}
-
-fn temp_dir(tag: &str) -> PathBuf {
+fn temp_dir(tag: &str) -> std::path::PathBuf {
     let dir = std::env::temp_dir().join(format!("meow-prompt-memory-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
@@ -30,47 +19,8 @@ fn write_file(path: &Path, text: &str) {
     std::fs::write(path, text).unwrap();
 }
 
-/// 调 Node 的真实实现，返回它眼里的段落（永远有值）。
-fn node_memory_section(workspace: &Path, home: &Path) -> String {
-    let script = r#"
-const path = require("node:path");
-const { pathToFileURL } = require("node:url");
-(async () => {
-  const root = process.argv[1];
-  const { loadMemorySection } = await import(
-    pathToFileURL(path.join(root, "dist", "agent", "memory.js")).href
-  );
-  const text = await loadMemorySection(process.argv[2], process.argv[3]);
-  process.stdout.write(JSON.stringify({ text: text ?? null }));
-})().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
-"#;
-    let output = Command::new("node")
-        .arg("-e")
-        .arg(script)
-        .arg(repo_root())
-        .arg(workspace)
-        .arg(home)
-        .output()
-        .expect("node is part of this repository's toolchain");
-    assert!(
-        output.status.success(),
-        "node failed: {}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    let parsed: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    parsed["text"]
-        .as_str()
-        .expect("loadMemorySection always returns a section")
-        .to_owned()
-}
-
-fn assert_matches_node(workspace: &Path, home: &Path) -> String {
-    let ours = load_memory_section(workspace, home).expect("always Some");
-    assert_eq!(ours, node_memory_section(workspace, home));
-    ours
+fn memory_section(workspace: &Path, home: &Path) -> String {
+    load_memory_section(workspace, home).expect("always Some")
 }
 
 #[test]
@@ -79,7 +29,7 @@ fn empty_layers_render_only_the_guide() {
     let workspace = base.join("ws");
     let home = base.join("home");
     // 两层目录都不存在：Node 仍然注入准则段，冷启动的模型才知道可以主动存记忆。
-    let section = assert_matches_node(&workspace, &home);
+    let section = memory_section(&workspace, &home);
 
     assert!(section.starts_with("## Memory\n\nLong-term memories persist across sessions."));
     assert!(!section.contains("### "));
@@ -117,7 +67,7 @@ fn user_layer_comes_first_and_unregistered_files_are_merged() {
     // 非法名字（大写 + 下划线）不进列表。
     write_file(&project_dir.join("Bad_Name.md"), "x");
 
-    let section = assert_matches_node(&workspace, &home);
+    let section = memory_section(&workspace, &home);
 
     let user_at = section.find("### User memory (cross-project)").unwrap();
     let project_at = section.find("### Project memory (this workspace)").unwrap();
@@ -148,7 +98,7 @@ fn each_layer_is_truncated_after_two_thousand_utf16_units() {
     }
     write_file(&project_dir.join("MEMORY.md"), &index);
 
-    let section = assert_matches_node(&workspace, &home);
+    let section = memory_section(&workspace, &home);
 
     assert!(section.contains("### Project memory (this workspace)"));
     assert!(section.contains("\n... [memory index truncated]"));
@@ -174,7 +124,7 @@ fn layers_that_fit_keep_every_entry_and_no_marker() {
         "- [a](a.md) — 甲\n- [b](b.md)\n",
     );
 
-    let section = assert_matches_node(&workspace, &home);
+    let section = memory_section(&workspace, &home);
 
     assert!(section.contains("- [a](a.md) — 甲\n- [b](b.md)"));
     assert!(!section.contains("truncated"));

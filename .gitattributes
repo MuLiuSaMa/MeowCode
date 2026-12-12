@@ -1,2 +1,4 @@
 # 第三方技能包（含 Excalidraw 单文件编辑器等编译产物），不计入 GitHub 语言统计
 resources/marketplace/** linguist-vendored
+# Rust 旁路契约 fixtures：行尾是测试内容的一部分（有 CRLF 与撕裂尾行的用例），不做行尾转换
+meowcode-rs/fixtures/** -text

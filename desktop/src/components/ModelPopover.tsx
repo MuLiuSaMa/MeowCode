@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { LuCheck, LuChevronRight, LuSettings2 } from "react-icons/lu";
@@ -7,6 +7,7 @@ import { providerModelIconKey } from "../data/providerIcons";
 import { effortFromIndex, effortIndex, effortLabel, effortLevelsForModel, effortLevelsFromValues, type EffortLevel } from "../effort";
 import type { ProviderSettings } from "../api";
 import { ProviderIcon } from "./ui/ProviderIcon";
+import { usePopover } from "./ui/usePopover";
 import "./ModelPopover.css";
 
 /** 滑块直径。轨道两端各内缩 (THUMB - TRACK_H) / 2，让两端圆头正好被滑块圆心盖住。 */
@@ -121,26 +122,17 @@ export function ModelPopover({
     // fixed + bottom 锚定会自动向上伸展。
   }, [anchorRef]);
 
-  useEffect(() => {
-    const onPointerDown = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (ref.current?.contains(target)) return;
-      if (anchorRef?.current?.contains(target)) return;
-      onClose();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [onClose, anchorRef]);
+  usePopover(ref, true, onClose, { ignoreRefs: anchorRef ? [anchorRef] : [] });
 
   return createPortal(
-    <div className="mc-popover" style={fixedStyle} ref={ref} role="dialog" aria-label={t("modelPopover.aria")}>
+    <div
+      className="mc-popover"
+      style={fixedStyle}
+      ref={ref}
+      role="dialog"
+      aria-label={t("modelPopover.aria")}
+      tabIndex={-1}
+    >
       {showList ? (
         <>
           <div className="mc-popover__list">

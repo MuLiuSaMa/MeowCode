@@ -107,12 +107,12 @@ fn bindings_and_schemas_match_snapshots() {
 fn server_messages_use_the_wire_shape_main_cjs_expects() {
     let ready = serde_json::to_string(&ServerMessage::Ready {
         url: "http://127.0.0.1:41234".to_owned(),
-        version: "1.6.0".to_owned(),
+        version: "1.7.0".to_owned(),
     })
     .unwrap();
     assert_eq!(
         ready,
-        r#"{"type":"ready","url":"http://127.0.0.1:41234","version":"1.6.0"}"#
+        r#"{"type":"ready","url":"http://127.0.0.1:41234","version":"1.7.0"}"#
     );
     let perf: ServerMessage =
         serde_json::from_str(r#"{"type":"perf","rssMB":12.5,"privateMB":9,"cpu":1.5}"#).unwrap();

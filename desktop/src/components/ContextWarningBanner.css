@@ -23,14 +23,14 @@
 }
 
 .mc-ctxwarn__text b {
-  color: var(--text-primary);
+  color: var(--fg);
   font-weight: 600;
 }
 
 .mc-ctxwarn__compact {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   flex: none;
   height: 26px;
   padding: 0 10px;

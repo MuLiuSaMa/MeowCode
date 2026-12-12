@@ -16,7 +16,7 @@ const CATEGORY_COLORS: Record<keyof StorageUsage["categories"], string> = {
   subagents: "var(--accent-violet)",
   archived: "var(--warning)",
   worktrees: "var(--success)",
-  other: "var(--fg-subtlest)",
+  other: "var(--fg-tertiary)",
 };
 
 const CATEGORY_ORDER: Array<keyof StorageUsage["categories"]> = [

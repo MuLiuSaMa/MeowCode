@@ -9,15 +9,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 3px;
+  margin-top: var(--space-1);
   margin-right: 2px;
-  padding: 3px;
+  padding: var(--space-1);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--fg-subtle);
   opacity: 0;
-  transition: opacity 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+  transition: opacity var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 .mc-userrow:hover .mc-userbubble__rewind,
 .mc-userbubble__rewind:focus-visible {
@@ -36,9 +36,9 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-top: 3px;
+  margin-top: var(--space-1);
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity var(--dur-fast) var(--ease);
 }
 /* 操作行里的按钮已经有行级 margin，去掉单个按钮的 */
 .mc-userbubble__pluginactions .mc-userbubble__rewind {
@@ -95,8 +95,8 @@
 .mc-userbubble__skillrow .mc-skillchip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-4);
   border-radius: var(--radius-md);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
@@ -137,24 +137,24 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  padding-top: 5px;
+  padding-top: var(--space-2);
   border-top: 1px solid var(--border);
 }
 .mc-userbubble__edithint {
   margin-right: auto;
-  font-size: 10px;
-  color: var(--fg-subtlest);
+  font-size: var(--fs-xs);
+  color: var(--fg-tertiary);
 }
 .mc-userbubble__editbtn {
-  padding: 3px 10px;
+  padding: var(--space-1) 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--fg-subtle);
   font-size: var(--fs-xs);
   line-height: 1.6;
   cursor: pointer;
-  transition: background-color 0.12s ease, color 0.12s ease;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .mc-userbubble__editbtn:hover:not(:disabled) {
   background: var(--surface-hover);

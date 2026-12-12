@@ -468,7 +468,7 @@ node scripts/release-smoke.mjs
 
 **验证**：安装包启动 → 新建会话 → 发一条消息 → 审批一次 → 切会话 → 回滚 → 装一个市场插件 → 启停插件 → 导入一次 → 关窗退出；`release-smoke` 改造成「只拉 Rust + plugin-host」；CI 加一条「不含 Node server 的包」冒烟。
 
-### 批次 6 — 渲染层共享与插件残余（约 5k 行，可能永远不完成）
+### 批次 6 — 渲染层共享与插件残余（约 5k 行，可能永远不完成）✅ 2026-12-12 共享件已搬迁（stage/reasoning → desktop/src/lib，ui-slots → plugin-host/support 与宿主共用；src/agent 目录删除）
 
 - 把 `stage.ts`、`reasoning-catalog.ts`、`ui-slots.ts` 搬进 `desktop/src`（或 `meow-protocol` 的 TS 绑定），改 9 处 import，再删 `src/` 原件。
 - `plugins/` 剩余部分收敛成一个最小 plugin-host：`loader`（jiti）+ `registry`（工具/hook 注册）+ `mcp`（活客户端）+ `storage` + `types`；其余（`builtin/*` 的 UI 元数据、`extension-authoring`、`ui-slots`）随桌面端功能决定去留。

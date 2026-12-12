@@ -8,7 +8,7 @@ import {
   subscribeModelProfiles,
 } from "../../modelProfiles";
 import { effortLevelsForModel } from "../../effort";
-import { recommendedEffortForModel } from "../../../../src/agent/reasoning-catalog";
+import { recommendedEffortForModel } from "../../lib/reasoning-catalog";
 import { formatCapacity } from "../../util";
 import { Button } from "../ui/Button";
 import { Checkbox } from "../ui/Checkbox";
@@ -145,8 +145,8 @@ export function ModelSettingsDialog({
   );
 
   return (
-    <Dialog open onClose={onClose} className="mc-dialog--wide">
-      <h2 className="mc-dialog__title">{t("models.form.modelSettings")}</h2>
+    <Dialog open onClose={onClose} className="mc-dialog--wide" labelledBy="mc-model-settings-title">
+      <h2 className="mc-dialog__title" id="mc-model-settings-title">{t("models.form.modelSettings")}</h2>
       <p className="mc-dialog__desc">{t("models.form.modelSettingsDesc")}</p>
 
       <div className="mc-modelform__grid">

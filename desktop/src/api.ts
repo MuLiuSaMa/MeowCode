@@ -107,6 +107,8 @@ export type MeowEvent = {
   spilled?: string;
   /** tool_output：工具返回的图片（截图类），工具行直接展示给用户 */
   images?: Array<{ data: string; mimeType: string }>;
+  /** tool_output：工具返回的视频引用（show_video），工具行内联播放 */
+  videos?: ToolVideoRef[];
   /** assistant_delta / message_complete：思考时长（毫秒） */
   thinkingMs?: number;
   ok?: boolean;
@@ -502,6 +504,14 @@ export type ContextUsage = {
   recommendedCompaction: boolean;
 };
 
+/** 工具结果附带的视频引用（后端 ToolVideoRef 的同构形状）：只有路径，不带字节 */
+export type ToolVideoRef = {
+  path: string;
+  mimeType: string;
+  name: string;
+  sizeBytes: number;
+};
+
 export type ChatMessage = {
   role: "system" | "user" | "assistant" | "tool";
   content: string | null;
@@ -516,6 +526,8 @@ export type ChatMessage = {
   images?: Array<{ data: string; mimeType: string }>;
   /** 落盘图片引用（回放快照附带）；经 window.meow.assetUrl() 转成可加载的 URL */
   imageRefs?: Array<{ file: string; mimeType: string }>;
+  /** 工具结果附带的视频引用（show_video）：只有路径，随消息落盘，回放时现算流地址 */
+  videos?: ToolVideoRef[];
 };
 
 export type SessionWorktree = {
@@ -722,10 +734,10 @@ export type Preferences = {
   showViewTabs?: boolean;
   /** 对话跳转条随声音律动：跟随系统声音呼吸发光（默认关，仅 Windows 回环采集） */
   navAudioPulse?: boolean;
-  /** AI 悬浮岛：屏幕顶部胶囊显示所有运行中会话状态（默认关） */
-  floatingIsland?: boolean;
   /** 输入建议：回合结束后额外请求一次，预测下一句（默认关） */
   nextPromptSuggestions?: boolean;
+  /** 机器人贡献者：开启后 MeowCode 里的 git 提交记到 MeowCode-Bot 名下（默认关） */
+  botContributor?: boolean;
   /** 新建对话的默认工具权限模式（默认 auto） */
   defaultPermissionMode?: "read-only" | "ask" | "auto" | "full";
   /** 插话方式：queue = 回合进行中发送的消息排队等待（默认）；steer = 直接中止当前对话立即发送 */
@@ -1095,10 +1107,10 @@ export type Settings = {
   showViewTabs?: boolean;
   /** 对话跳转条随声音律动：跟随系统声音呼吸发光（默认关，仅 Windows 回环采集） */
   navAudioPulse?: boolean;
-  /** AI 悬浮岛：屏幕顶部胶囊显示所有运行中会话状态（默认关） */
-  floatingIsland?: boolean;
   /** 输入建议：回合结束后额外请求一次，预测下一句（默认关） */
   nextPromptSuggestions?: boolean;
+  /** 机器人贡献者：开启后 MeowCode 里的 git 提交记到 MeowCode-Bot 名下（默认关） */
+  botContributor?: boolean;
   /** 新建对话的默认工具权限模式（默认 auto） */
   defaultPermissionMode?: "read-only" | "ask" | "auto" | "full";
   /** 插话方式：queue = 回合进行中发送的消息排队等待（默认）；steer = 直接中止当前对话立即发送 */
@@ -1258,6 +1270,51 @@ export type McpServerState = {
   error?: string;
   /** unconfigured 时缺的 ${VAR} 名单 */
   missingEnv?: string[];
+};
+
+export type GodotMcpChecks = {
+  project: {
+    path: string;
+    exists: boolean;
+    isGodot4: boolean;
+    isDotnet: boolean;
+    version: string;
+    hasCsproj: boolean;
+    hasSln: boolean;
+    hasAddon: boolean;
+    addonVersion: string;
+    errors: string[];
+  };
+  sdks: number[];
+  dotnetReady: boolean;
+  editor: { path: string; isDotnet: boolean; source: string };
+  ready: boolean;
+};
+
+export type GodotMcpDetectResult = {
+  ok: boolean;
+  checks: GodotMcpChecks;
+  serverId: string;
+  port?: number;
+  installed: boolean;
+};
+
+export type GodotMcpInstallResult = {
+  ok: boolean;
+  serverId?: string;
+  port?: number;
+  projectPath?: string;
+  code?: string;
+  message?: string;
+  checks?: GodotMcpChecks | null;
+  output?: string;
+};
+
+export type GodotMcpProgress = {
+  phase: string;
+  text?: string;
+  attempt?: number;
+  status?: number;
 };
 
 export type PluginsOverview = {
@@ -1578,6 +1635,15 @@ export async function setAgentLimits(
   });
 }
 
+/** 机器人贡献者：运行中实时切换（下一次 git 提交即生效）。 */
+export async function setBotContributor(enabled: boolean): Promise<{ enabled: boolean }> {
+  return api("/config/bot-contributor", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ enabled }),
+  });
+}
+
 /** 网页搜索与获取：运行中实时切换（搜索/抓取分别选择）。 */
 export async function setWebOptions(patch: WebOptionsPatch): Promise<{
   searchProvider: WebSearchProviderPreference;
@@ -1677,22 +1743,6 @@ export async function setAuxModel(
   providerId: string | null,
 ): Promise<{ providerId: string | null }> {
   return api<{ providerId: string | null }>("/config/aux-model", {
-    method: "PUT",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ providerId }),
-  });
-}
-
-/** 悬浮岛模型：查询当前配置（null = 跟随会话当前模型） */
-export async function getIslandModel(): Promise<{ providerId: string | null }> {
-  return api<{ providerId: string | null }>("/config/island-model");
-}
-
-/** 悬浮岛模型：运行中实时生效（下一次从悬浮岛发送起用新模型，无需重启 agent server） */
-export async function setIslandModel(
-  providerId: string | null,
-): Promise<{ providerId: string | null }> {
-  return api<{ providerId: string | null }>("/config/island-model", {
     method: "PUT",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ providerId }),
@@ -2438,6 +2488,11 @@ type TimelineMessage = {
   /** 该自动检查点是否带文件快照（false = 只能回滚对话） */
   checkpointHasSnapshot?: boolean;
   checkpointLabel?: string;
+  /**
+   * 强制插话发送的乐观消息：入列时上一回合仍在收尾。
+   * 时间线分组把它算作下一回合起点，上一回合的收尾项（操作行 / 截图画廊）要排在它之前。
+   */
+  interjected?: true;
 };
 
 /** 时间线里展示用的图片（dataUrl 或 assetUrl 直接喂 <img>） */
@@ -2447,6 +2502,14 @@ export type TimelineImage = {
   /** 落盘图片的 asset URL（历史回放）；与 dataUrl 二选一 */
   src?: string;
   name?: string;
+};
+
+/** 时间线里展示用的视频：src 由渲染层现算（重启后 token 会变，不能落盘） */
+export type TimelineVideo = ToolVideoRef & {
+  /** /workspace/stream 的流地址；server 未就绪或路径失效时为空 */
+  src?: string;
+  /** 算 src 用的会话 id：同步取不到地址时，组件据此补算 */
+  sessionId?: string;
 };
 
 type TimelineTool = {
@@ -2471,6 +2534,8 @@ type TimelineTool = {
   durationMs?: number;
   /** 工具返回的截图（浏览器截图等）：工具行直接展示，点击放大 */
   images?: TimelineImage[];
+  /** 工具返回的视频（show_video）：工具行内联播放器，不进折叠区 */
+  videos?: TimelineVideo[];
 };
 
 /** 报错条目：跟在消息流里展示（类似模型发出的报错），不再是顶部横幅 */
@@ -2478,6 +2543,8 @@ type TimelineError = {
   kind: "error";
   key: string;
   message: string;
+  /** 可选动作按钮（例如"继续 / 重试"） */
+  actions?: Array<{ label: string; run: () => void }>;
 };
 
 /** 中性提示（例如上次生成被进程退出中断），不是错误 */
@@ -2569,14 +2636,16 @@ type TimelineTurnChanges = {
 };
 
 /**
- * 回合结果图：本回合工具产出的截图（浏览器截图等）整组收到正文末尾。
- * 工具组回合结束后默认折叠，截图留在组里就看不见了，所以单独成项。
+ * 回合结果媒体：本回合工具产出的截图 / 视频整组收到正文末尾。
+ * 工具组回合结束后默认折叠，留在组里就看不见了，所以单独成项。
  */
 type TimelineTurnShots = {
   kind: "turn-shots";
   key: string;
   turnId?: string;
   images: TimelineImage[];
+  /** 本回合工具产出的视频（show_video）：与截图一样在正文末尾再放一次 */
+  videos?: TimelineVideo[];
 };
 
 /** 回合运行耗时：每轮末尾一条，hover 该轮区域才淡入显示（可延展更多信息）。 */

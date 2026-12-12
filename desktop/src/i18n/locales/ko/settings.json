@@ -36,7 +36,6 @@
     "memory": "메모리",
     "archive": "보관",
     "about": "정보",
-    "island": "AI 悬浮岛",
     "projects": "프로젝트",
     "hooks": "Hooks",
     "dataImport": "데이터 가져오기",
@@ -51,6 +50,10 @@
     "usage": "사용 통계",
     "webSearch": "웹 검색",
     "agents": "하위 에이전트"
+  },
+  "botContributor": {
+    "field": "MeowCode-Bot과 공동 커밋",
+    "hint": "켜면 GitHub 인증 페이지가 열립니다. 켜 둔 동안 MeowCode에서 만드는 git 커밋에 Co-authored-by: MeowCode-Bot이 붙으며, 작성자와 커미터는 그대로 나입니다."
   },
   "close": {
     "section": "창 닫기 동작",
@@ -359,6 +362,8 @@
       "fetchEmpty": "모델을 가져오지 못했습니다.",
       "fetchFailed": "모델 목록을 가져오지 못했습니다: {{message}}",
       "fetchAdded": "이미 추가됨",
+      "fetchSelectAll": "모두 선택",
+      "fetchClear": "모두 선택 해제",
       "fetchAdd": "선택 항목 추가 ({{count}})",
       "modelSettings": "모델 설정",
       "modelSettingsDesc": "이 모델에만 적용됩니다. 엔드포인트·키·프로토콜은 위에서 설정합니다.",
@@ -375,17 +380,6 @@
       "extraBodyObject": "추가 요청 본문은 JSON 객체여야 합니다",
       "extraBodyJson": "추가 요청 본문이 올바른 JSON이 아닙니다: {{message}}",
       "headerLine": "헤더 형식이 올바르지 않습니다: {{line}}"
-    }
-  },
-  "island": {
-    "section": "AI 悬浮岛",
-    "field": "启用悬浮岛",
-    "desc": "화면 상단 중앙에 모든 실행 중 세션의 상태 캡슐을 표시합니다. 마우스를 올리면 대화 미니 창으로 펼쳐져 바로 입력하거나 중지할 수 있습니다.",
-    "model": {
-      "field": "아일랜드 모델",
-      "desc": "플로팅 아일랜드에서 메시지를 보내면 대상 세션이 먼저 이 모델로 전환됩니다(다음 턴부터 적용, 생성 중인 턴에는 영향이 없으며 메인 창의 모델 전환이 우선합니다). 비어 있거나 사용할 수 없으면 세션의 현재 모델을 따릅니다.",
-      "followMain": "세션 모델 따르기",
-      "saveFailed": "아일랜드 모델을 저장하지 못했습니다"
     }
   },
   "hooks": {

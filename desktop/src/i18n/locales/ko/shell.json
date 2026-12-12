@@ -13,7 +13,9 @@
     "dismiss": "알림 닫기",
     "restart": "재시작하여 업데이트 설치",
     "failedAria": "업데이트 자동 다운로드 실패, 클릭하여 수동 다운로드",
-    "failedTitle": "자동 다운로드 실패, 클릭하여 수동 다운로드"
+    "failedTitle": "자동 다운로드 실패, 클릭하여 수동 다운로드",
+    "changelogTitle": "{{version}} 업데이트 내역",
+    "changelogEmpty": "이 버전의 업데이트 내역이 없습니다"
   },
   "window": {
     "minimize": "최소화",
@@ -86,6 +88,7 @@
   },
   "notice": {
     "interrupted": "이전 생성이 앱 종료로 중단되었습니다. 생성된 내용은 보존되었으니 대화를 계속할 수 있습니다.",
+    "audioPulseFailed": "사운드 반응 탐색을 사용할 수 없습니다: 현재 기본 재생 장치가 루프백 녹음을 차단합니다. 다른 출력 장치로 전환하거나 헤드셋 드라이버를 업데이트한 후 다시 시도하세요.",
     "updateAvailable": "새 버전 {{version}} 발견",
     "updateNow": "지금 업데이트",
     "subagentInterrupted": "이 하위 Agent의 턴이 중단되었습니다. 생성된 내용은 보존되었습니다.",
@@ -111,6 +114,10 @@
     "noticeWithReport": "하위 Agent \"{{name}}\" {{status}}: {{report}}"
   },
   "error": {
+    "continue": "계속",
+    "retry": "재시도",
+    "continuePrompt": "중단된 작업을 이어서 진행하세요. 중단된 지점부터 계속하고 이미 완료된 내용을 반복하지 마세요.",
+    "retryPrompt": "이전 요청이 완료되지 않았습니다. 마지막 사용자 메시지에 다시 답변하고 이번 재시도는 언급하지 마세요.",
     "reason": {
       "timeout": "요청 시간 초과",
       "rateLimit": "속도 제한 도달",
@@ -219,25 +226,6 @@
   },
   "bootSplash": {
     "aria": "MeowCode 시작 중"
-  },
-  "island": {
-    "connecting": "연결 중…",
-    "running": "{{n}}개 세션 실행 중",
-    "waitingApproval": "승인 대기 중",
-    "idle": "대기",
-    "approvalHint": "승인 대기 중",
-    "thinking": "생각 중…",
-    "working": "작업 중…",
-    "hadError": "문제가 발생했습니다",
-    "untitled": "제목 없는 세션",
-    "empty": "아직 메시지가 없습니다",
-    "stop": "중지",
-    "send": "보내기",
-    "inputPlaceholder": "메시지를 입력하고 Enter로 보내기",
-    "inputIdle": "이 세션은 실행 중이 아닙니다. 기본 창에서 계속하세요.",
-    "dropHint": "드롭하여 첨부",
-    "staged": "파일 첨부됨",
-    "stagedCount": "{{n}}개 파일 첨부됨"
   },
   "star": {
     "title": "MeowCode에 스타를 눌러 주세요",

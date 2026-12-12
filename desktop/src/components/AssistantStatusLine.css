@@ -13,6 +13,11 @@
   flex: none;
   /* 固定住整行高度：16px Logo + 上下各 1px 内边距 */
   min-height: calc(1em * var(--lh-normal) + 2px);
+  /* 吸底钉位每帧都会更新这一行的 transform。不提升为合成层的话，每次更新都要
+     重绘整行文字；在 125% 等分数缩放下，文字落在小数设备像素上，重绘时子像素
+     抗锯齿的相位会跳变 —— 看起来就是整行高频微颤（1px 级、一直不停）。
+     独立图层后 transform 只走合成器，文字光栅不再逐帧重建。 */
+  will-change: transform;
 }
 .mc-statusline__mark {
   display: inline-flex;
@@ -32,6 +37,9 @@
   display: block;
   overflow: visible;
   shape-rendering: geometricPrecision;
+  /* rAF 每帧改圆点属性 = 每帧一次重绘。独享合成层，把重绘面积关在 16px 图标内，
+     不再连带整行文字一起重栅格（分数缩放下文字会因此微颤） */
+  will-change: transform;
 }
 .mc-statusline__particles circle {
   fill: currentColor;
@@ -58,10 +66,10 @@
   animation: mc-statusline-breathe 1.2s var(--ease) infinite;
 }
 .mc-statusline__dots i:nth-child(2) {
-  animation-delay: 0.15s;
+  animation-delay: var(--dur);
 }
 .mc-statusline__dots i:nth-child(3) {
-  animation-delay: 0.3s;
+  animation-delay: var(--dur-slow);
 }
 /* 本回合已运行时间：常驻在状态文字右侧，数字等宽避免每秒跳动时抖动 */
 .mc-statusline__time {

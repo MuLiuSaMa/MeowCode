@@ -67,7 +67,7 @@
   height: 20px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm, 4px);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--fg-subtle);
   cursor: pointer;
@@ -104,7 +104,7 @@
   height: 18px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm, 4px);
+  border-radius: var(--radius-sm);
   background: var(--bg, var(--surface));
   color: var(--fg-subtle);
   cursor: pointer;
@@ -123,8 +123,8 @@
 }
 
 .mc-arch__roledelete:hover {
-  border-color: var(--danger, #e5484d);
-  color: var(--danger, #e5484d);
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 /* 双击改名时的行内输入框 */
@@ -133,7 +133,7 @@
   min-width: 0;
   padding: 0 4px;
   border: 1px solid var(--accent, var(--border));
-  border-radius: var(--radius-sm, 4px);
+  border-radius: var(--radius-sm);
   background: var(--bg, var(--surface));
   color: var(--fg);
   font: inherit;
@@ -153,9 +153,9 @@
 .mc-arch__roleitem {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-4);
   width: 100%;
-  padding: 7px 10px;
+  padding: var(--space-3) 10px;
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
@@ -220,7 +220,7 @@
 }
 
 .mc-arch__badge {
-  padding: 0 5px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   color: var(--fg-subtle);
@@ -231,7 +231,7 @@
 /* 当前档位派不出的角色：架构图里有节点，但运行时 task 会拒绝 */
 .mc-arch__badge[data-tone="muted"] {
   border-style: dashed;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 
 /* ---- 右侧全屏架构图 ---- */

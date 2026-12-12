@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLUGIN_UI_SLOTS } from "../../ui-slots.js";
+import { PLUGIN_UI_SLOTS } from "../../../plugin-host/support/ui-slots.js";
 import { pluginAuthoringGuide } from "./guide.js";
 
 describe("pluginAuthoringGuide", () => {

@@ -255,7 +255,7 @@ export function UsageStatsSection() {
       top.push({
         model: t("usage.models.other"),
         tokens: rest.reduce((sum, item) => sum + item.tokens, 0),
-        color: "var(--fg-subtlest)",
+        color: "var(--fg-tertiary)",
       });
     }
     return top;

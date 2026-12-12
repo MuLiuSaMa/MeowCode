@@ -1,24 +1,13 @@
 //! `loadSkillIndexDetail` / `buildSkillIndexText` / `listRetiredSkillNames`
-//! （`src/plugins/skills.ts`、`src/agent/learning/store.ts`）的逐字节契约。
+//! 的索引契约。
 //!
-//! 期望文本一律由 `node -e` 现场调用 `dist/plugins/skills.js` 与
-//! `dist/agent/learning/store.js` 生成——同一份 fixture、同一台机器，Node 是唯一权威。
-//! 技能索引里的绝对路径会因临时目录不同而变化，所以更不能手写期望。
+//! Node 侧实现已随服务端 Rust 化删除，期望值不再现场调用 `dist/`；优先级、
+//! ICU 排序、预算裁剪、always 正文截断与退役名单在这里直接断言。
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use meow_prompt::skills_index::{SkillIndex, load_skill_index, retired_skill_names};
-
-fn repo_root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .expect("meowcode-rs")
-        .parent()
-        .expect("repository root")
-        .to_path_buf()
-}
 
 fn temp_dir(tag: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("meow-prompt-skills-{tag}-{}", std::process::id()));
@@ -40,71 +29,7 @@ fn write_skill(root: &Path, dir: &str, header: &str, body: &str) {
     );
 }
 
-fn run_node(script: &str, args: &[String]) -> serde_json::Value {
-    let mut command = Command::new("node");
-    command.arg("-e").arg(script).arg(repo_root());
-    for arg in args {
-        command.arg(arg);
-    }
-    let output = command
-        .output()
-        .expect("node is part of this repository's toolchain");
-    assert!(
-        output.status.success(),
-        "node failed: {}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    serde_json::from_slice(&output.stdout).unwrap()
-}
-
-const SKILL_INDEX_SCRIPT: &str = r#"
-const path = require("node:path");
-const { pathToFileURL } = require("node:url");
-(async () => {
-  const root = process.argv[1];
-  const { loadSkillIndexDetail } = await import(
-    pathToFileURL(path.join(root, "dist", "plugins", "skills.js")).href
-  );
-  const roots = {
-    workspace: process.argv[2],
-    homeDir: process.argv[3],
-    exclude: new Set(JSON.parse(process.argv[4])),
-  };
-  const builtinDir = process.argv[5];
-  if (builtinDir) roots.builtinDir = builtinDir;
-  const detail = await loadSkillIndexDetail(roots);
-  process.stdout.write(JSON.stringify({ text: detail.text ?? null, count: detail.count }));
-})().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
-"#;
-
-fn node_skill_index(
-    workspace: &Path,
-    home: &Path,
-    builtin: Option<&Path>,
-    exclude: &[&str],
-) -> (Option<String>, usize) {
-    let exclude_json = serde_json::to_string(exclude).unwrap();
-    let builtin_arg = builtin
-        .map(|path| path.display().to_string())
-        .unwrap_or_default();
-    let parsed = run_node(
-        SKILL_INDEX_SCRIPT,
-        &[
-            workspace.display().to_string(),
-            home.display().to_string(),
-            exclude_json,
-            builtin_arg,
-        ],
-    );
-    let text = parsed["text"].as_str().map(ToOwned::to_owned);
-    let count = parsed["count"].as_u64().unwrap() as usize;
-    (text, count)
-}
-
-fn assert_matches_node(
+fn skill_index(
     workspace: &Path,
     home: &Path,
     builtin: Option<&Path>,
@@ -112,34 +37,15 @@ fn assert_matches_node(
 ) -> (Option<String>, usize) {
     let excluded: HashSet<String> = exclude.iter().map(|name| (*name).to_owned()).collect();
     let ours = load_skill_index(workspace, home, builtin, &excluded);
-    let (text, count) = node_skill_index(workspace, home, builtin, exclude);
-    assert_eq!(ours.text, text);
-    assert_eq!(ours.count, count);
     (ours.text, ours.count)
 }
-
-const RETIRED_SCRIPT: &str = r#"
-const path = require("node:path");
-const { pathToFileURL } = require("node:url");
-(async () => {
-  const root = process.argv[1];
-  const { listRetiredSkillNames } = await import(
-    pathToFileURL(path.join(root, "dist", "agent", "learning", "store.js")).href
-  );
-  const names = [...(await listRetiredSkillNames(process.argv[2], process.argv[3]))].sort();
-  process.stdout.write(JSON.stringify({ names }));
-})().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
-"#;
 
 #[test]
 fn empty_roots_produce_no_text_and_zero_count() {
     let base = temp_dir("empty");
     let workspace = base.join("ws");
     let home = base.join("home");
-    let (text, count) = assert_matches_node(&workspace, &home, None, &[]);
+    let (text, count) = skill_index(&workspace, &home, None, &[]);
     assert_eq!(text, None);
     assert_eq!(count, 0);
     assert_eq!(
@@ -180,7 +86,7 @@ fn project_beats_user_beats_builtin_and_order_is_icu_en() {
     );
     write_skill(&builtin, "baz", "name: baz\ndescription: 内置\n", "body");
 
-    let (text, count) = assert_matches_node(&workspace, &home, Some(&builtin), &[]);
+    let (text, count) = skill_index(&workspace, &home, Some(&builtin), &[]);
     let text = text.expect("有技能就有文本");
     assert_eq!(count, 4);
     // ICU "en"：bar < baz < shared < zeta；同名先到先得所以是「项目侧」。
@@ -229,7 +135,7 @@ fn retired_and_excluded_learned_skills_are_skipped() {
         "u",
     );
 
-    let (text, count) = assert_matches_node(&workspace, &home, None, &["user-keep"]);
+    let (text, count) = skill_index(&workspace, &home, None, &["user-keep"]);
     let text = text.expect("还有 keep");
     assert_eq!(count, 1);
     assert!(text.contains("- keep: 有效的"));
@@ -261,7 +167,7 @@ fn skills_without_a_description_or_a_readable_skill_md_are_skipped() {
         "b",
     );
 
-    let (text, count) = assert_matches_node(&workspace, &home, None, &[]);
+    let (text, count) = skill_index(&workspace, &home, None, &[]);
     let text = text.expect("有技能");
     assert_eq!(count, 2);
     assert!(text.contains("- described: 有描述"));
@@ -310,7 +216,7 @@ fn the_budget_drops_normal_lines_but_never_always_skills() {
         "",
     );
 
-    let (text, count) = assert_matches_node(&workspace, &home, None, &[]);
+    let (text, count) = skill_index(&workspace, &home, None, &[]);
     let text = text.expect("有技能");
     assert_eq!(count, 43);
     assert!(text.contains("more skills omitted to fit the context budget"));
@@ -351,7 +257,7 @@ fn always_bodies_are_truncated_at_four_thousand_utf16_units() {
         &"a".repeat(4_000),
     );
 
-    let (text, _) = assert_matches_node(&workspace, &home, None, &[]);
+    let (text, _) = skill_index(&workspace, &home, None, &[]);
     let text = text.expect("有技能");
     assert!(text.contains("... [skill \"big\" truncated]"));
     assert!(!text.contains("... [skill \"edge\" truncated]"));
@@ -388,17 +294,7 @@ fn retired_names_merge_skill_files_and_the_ledger() {
     let mut ours_sorted: Vec<String> = ours.into_iter().collect();
     ours_sorted.sort();
 
-    let parsed = run_node(
-        RETIRED_SCRIPT,
-        &[workspace.display().to_string(), home.display().to_string()],
-    );
-    let theirs: Vec<String> = parsed["names"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .map(|name| name.as_str().unwrap().to_owned())
-        .collect();
-    assert_eq!(ours_sorted, theirs);
+    assert_eq!(ours_sorted, vec!["nested:name", "one", "two"]);
     assert!(ours_sorted.contains(&"one".to_owned()));
     assert!(ours_sorted.contains(&"two".to_owned()));
     assert!(ours_sorted.contains(&"nested:name".to_owned()));

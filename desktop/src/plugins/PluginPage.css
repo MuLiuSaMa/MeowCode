@@ -20,7 +20,7 @@
   background: var(--surface);
   color: var(--fg);
   border-radius: 8px;
-  padding: 7px 14px;
+  padding: var(--space-3) var(--space-6);
   cursor: pointer;
 }
 

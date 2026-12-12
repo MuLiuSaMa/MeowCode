@@ -191,10 +191,13 @@ fn role_config(
         })
         .cloned()
         .collect();
-    // general / custom 没有工具白名单：嵌套还允许时把 task 也挂上（Node 的
-    // `enableTaskTool` 条件 = 子深度 < maxSubagentDepth 且还有派发预算）。
-    if definition.tools.is_none() && child_can_dispatch(config) {
-        insert_task_definition(&mut tools, task_tool_definition_from(config));
+    // general / custom 没有工具白名单：动态工具（MCP / 插件注册的工具）与嵌套 task
+    // 都挂上；schema 里对 general 的承诺是 "full tools"。
+    if definition.tools.is_none() && profile.tools.is_none() {
+        tools.extend(crate::routes_prompt::plugin_tool_definitions());
+        if child_can_dispatch(config) {
+            insert_task_definition(&mut tools, task_tool_definition_from(config));
+        }
     }
     SubagentRoleConfig {
         provider: provider.clone(),

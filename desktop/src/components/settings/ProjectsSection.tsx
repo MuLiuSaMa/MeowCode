@@ -224,8 +224,8 @@ export function ProjectsSection({
         </div>
       </Dialog>
 
-      <Dialog open={pendingRemove !== null} onClose={() => setPendingRemove(null)}>
-          <h2 className="mc-dialog__title">{t("projects.removeTitle")}</h2>
+      <Dialog open={pendingRemove !== null} onClose={() => setPendingRemove(null)} labelledBy="mc-project-remove-title">
+          <h2 className="mc-dialog__title" id="mc-project-remove-title">{t("projects.removeTitle")}</h2>
           <p className="mc-dialog__desc">
             {t("projects.removeMessage", {
               name: pendingRemove ? projectName(pendingRemove, projectNames) : "",
@@ -245,8 +245,8 @@ export function ProjectsSection({
           </div>
         </Dialog>
 
-      <Dialog open={pendingBatchRemove} onClose={() => setPendingBatchRemove(false)}>
-        <h2 className="mc-dialog__title">{t("projects.batchRemoveTitle")}</h2>
+      <Dialog open={pendingBatchRemove} onClose={() => setPendingBatchRemove(false)} labelledBy="mc-project-batch-remove-title">
+        <h2 className="mc-dialog__title" id="mc-project-batch-remove-title">{t("projects.batchRemoveTitle")}</h2>
         <p className="mc-dialog__desc">
           {t("projects.batchRemoveMessage", { count: selected.length })}
         </p>

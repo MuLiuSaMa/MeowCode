@@ -66,6 +66,30 @@ function ensurePtySpawnHelperExecutable(
   return updated;
 }
 
+/**
+ * 机器人贡献者：开启时给 PTY 注入 core.hooksPath，让 git 提交带上 Co-authored-by（作者仍是用户）。
+ * 只影响之后新建的会话；已经开着的终端保留启动时的设置。
+ */
+let botContributor = false;
+let gitHooksDir = "";
+
+function setBotContributor(value, hooksDir) {
+  botContributor = value === true;
+  gitHooksDir = typeof hooksDir === "string" ? hooksDir : "";
+}
+
+/** 注入前先清掉继承来的 GIT_CONFIG_*，否则会和注入的 core.hooksPath 撞车。 */
+function withGitHooksEnv(env) {
+  if (!botContributor || !gitHooksDir) return env;
+  for (const key of Object.keys(env)) {
+    if (/^GIT_CONFIG_(COUNT|KEY_\d+|VALUE_\d+)$/i.test(key)) delete env[key];
+  }
+  env.GIT_CONFIG_COUNT = "1";
+  env.GIT_CONFIG_KEY_0 = "core.hooksPath";
+  env.GIT_CONFIG_VALUE_0 = gitHooksDir;
+  return env;
+}
+
 function loadPty() {
   ensurePtySpawnHelperExecutable();
   try {
@@ -212,7 +236,10 @@ function createSession(options = {}) {
     rows,
     cwd,
     ...(process.platform === "win32" ? { useConpty: true } : {}),
-    env: { ...process.env, TERM: "xterm-256color" },
+    env: withGitHooksEnv({
+      ...process.env,
+      TERM: "xterm-256color",
+    }),
   };
   // 逐个候选尝试 spawn：Store 坏别名能通过 lstat，却会在 CreateProcess 阶段失败。
   const candidates =
@@ -471,6 +498,7 @@ module.exports = {
   registerTerminalIpc,
   ensurePtySpawnHelperExecutable,
   resolveDefaultCwd,
+  setBotContributor,
   resolveShell,
   shellArgs,
   jobShellArgv,

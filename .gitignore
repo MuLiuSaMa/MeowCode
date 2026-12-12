@@ -67,7 +67,19 @@ Thumbs.db
 
 # 参考仓库与临时文件（不入库）
 dsh-superagent-prototype-main/
+/minimax-code-main/
 /scripts/tmp-*.ts
 desktop/slider-preview.html
 /.screenshots/
 /.qoder-input-images/
+/meowcode-rs/target/
+/meowcode-rs/target-*/
+# 本地开发时 Rust 服务端写下的 pid，内容是随机的进程号
+/meowcode-rs/server.pid
+# 路由清单的抓取产物（配合 Rust 迁移人工比对用）
+/routes-raw.json
+# 手写的界面草稿（照仓库组件 CSS 还原，不属于源码）
+**/ui-preview.html
+# 崩溃转储
+*.dmp
+*.stackdump

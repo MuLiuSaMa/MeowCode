@@ -67,6 +67,10 @@ pub struct MiscTools {
     exclude_session_id: Option<String>,
     /// `context_status` 的用量锚点；`None` = 默认（0 tokens、窗口未知）
     context_usage: Option<ContextUsage>,
+    /// 回合循环每轮更新的实时用量（优先于上面的固定值）
+    context_usage_source: Option<Arc<dyn Fn() -> Option<ContextUsage> + Send + Sync>>,
+    /// `context_status action=compact`：工具置位，回合线程在工具批次后消费。
+    context_compaction: Option<Arc<std::sync::atomic::AtomicBool>>,
     /// `context_status action=compact` 要看的回合状态
     context_state: ContextStatusState,
     /// `web_search` 的后端（`crate::web_tools::search_fn`）；`None` = 这个模型没有搜索能力
@@ -121,10 +125,13 @@ impl MiscTools {
             sessions_dir: None,
             exclude_session_id: None,
             context_usage: None,
+            context_usage_source: None,
+            context_compaction: None,
             // `execute` 只会在回合里被调用（runner 由 `run_turn` 持有），所以「有活动回合」是
-            // 确定信息；压缩状态宿主还不知道，按 false 走。
+            // 确定信息；回合内至少有当前用户消息，`action=compact` 可以安排压缩。
             context_state: ContextStatusState {
                 has_active_turn: true,
+                has_uncompacted_messages: true,
                 ..Default::default()
             },
             web_search: None,
@@ -184,6 +191,24 @@ impl MiscTools {
         self
     }
 
+    /// 实时用量来源：每轮请求前由回合循环写进共享单元，`context_status` 调用时读取。
+    pub fn with_context_usage_source(
+        mut self,
+        source: Arc<dyn Fn() -> Option<ContextUsage> + Send + Sync>,
+    ) -> Self {
+        self.context_usage_source = Some(source);
+        self
+    }
+
+    /// `context_status action=compact` 的请求位：工具置位，回合线程在工具批次后消费。
+    pub fn with_context_compaction_request(
+        mut self,
+        flag: Arc<std::sync::atomic::AtomicBool>,
+    ) -> Self {
+        self.context_compaction = Some(flag);
+        self
+    }
+
     /// 注入 `action=compact` 要看的回合状态（`compacting` / 未压缩消息计数）。
     pub fn with_context_state(mut self, state: ContextStatusState) -> Self {
         self.context_state = state;
@@ -198,6 +223,16 @@ impl MiscTools {
             Ok(Value::Object(map)) => Value::Object(map),
             _ => Value::Object(serde_json::Map::new()),
         };
+        if call.name == "context_status"
+            && input.get("action").and_then(Value::as_str) == Some("compact")
+            && self.context_state.has_active_turn
+            && !self.context_state.compacting
+            && self.context_state.has_uncompacted_messages
+        {
+            if let Some(flag) = &self.context_compaction {
+                flag.store(true, std::sync::atomic::Ordering::SeqCst);
+            }
+        }
         if call.name == "tool_search" {
             return Some(match self.tool_search.as_ref()? {
                 ToolSearchRoute::Mcp(mcp) => mcp.execute(call, &self.workspace),
@@ -231,7 +266,11 @@ impl MiscTools {
             let runner: &dyn Fn(&DiagnosticsRequest) -> meow_tool_misc::ToolResult = &**backend;
             runner
         });
-        ctx.context_usage = self.context_usage.clone();
+        ctx.context_usage = self
+            .context_usage_source
+            .as_ref()
+            .and_then(|source| source())
+            .or_else(|| self.context_usage.clone());
         ctx.context_state = self.context_state;
         // `ask_answers` 留空：`ask_user` 在上面已经挡掉了，这里只是把默认值写明确。
         ctx.ask_answers = Vec::new();
@@ -484,9 +523,21 @@ mod tests {
     fn context_status_compact_answers_from_the_turn_state() {
         let root = temp_dir("context-status-compact");
         let tools = MiscTools::new(&root, &root, false);
-        // 默认：回合在跑（execute 只会在回合里调用），未压缩计数未知按 false 走。
+        // 默认：回合在跑且至少有当前用户消息 → 安排压缩（回合线程在工具批次后消费请求位）。
         assert_eq!(
             tools
+                .execute(&call("context_status", r#"{"action":"compact"}"#))
+                .expect("context_status 属于本批")
+                .output,
+            "Context compaction scheduled: it will run at the next safe point (after the current tool batch), before the next model request. Keep working; no need to wait or poll."
+        );
+        let empty = tools.clone().with_context_state(ContextStatusState {
+            has_active_turn: true,
+            compacting: false,
+            has_uncompacted_messages: false,
+        });
+        assert_eq!(
+            empty
                 .execute(&call("context_status", r#"{"action":"compact"}"#))
                 .expect("context_status 属于本批")
                 .output,
@@ -628,6 +679,37 @@ mod tests {
                 "{name} 不该被本批接走"
             );
         }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// `context_status` 读回合循环写的实时用量单元，而不是固定的 0。
+    #[test]
+    fn context_status_reads_the_live_usage_source() {
+        use meow_tool_misc::misc::{ContextBreakdown, ContextUsage};
+        let root = temp_dir("live-usage");
+        let tools = MiscTools::new(&root, &root, false).with_context_usage_source(Arc::new(|| {
+            Some(ContextUsage {
+                used_tokens: 1234.0,
+                context_window: Some(2000.0),
+                source: "usage".to_owned(),
+                breakdown: ContextBreakdown::default(),
+                message_detail: None,
+                recommended_compaction: false,
+            })
+        }));
+        let outcome = tools
+            .execute(&call("context_status", "{}"))
+            .expect("context_status is part of this batch");
+        assert!(
+            outcome.output.contains("1234 tokens used of 2000"),
+            "{}",
+            outcome.output
+        );
+        assert!(
+            outcome.output.contains("[provider-reported]"),
+            "{}",
+            outcome.output
+        );
         let _ = std::fs::remove_dir_all(&root);
     }
 }

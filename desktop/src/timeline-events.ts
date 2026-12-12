@@ -120,12 +120,21 @@ function applyTimelineEventInPlace(
             const mimeType = image.mimeType || "image/png";
             return { mimeType, dataUrl: `data:${mimeType};base64,${image.data}` };
           });
+        // 视频只带路径：流地址每次现算（server 重启会换 token）
+        const videos = (event.videos ?? [])
+          .filter((video) => video && typeof video.path === "string" && video.path)
+          .map((video) => ({
+            ...video,
+            sessionId: event.sessionId,
+            src: window.meow.videoUrl?.(video.path, event.sessionId) ?? undefined,
+          }));
         items[index] = {
           ...item,
           output: event.output ?? "",
           truncated: event.truncated,
           ...(event.spilled ? { spilled: event.spilled } : {}),
           ...(images.length ? { images } : {}),
+          ...(videos.length ? { videos } : {}),
         };
       }
       break;

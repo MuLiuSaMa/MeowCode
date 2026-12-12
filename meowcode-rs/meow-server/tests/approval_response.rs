@@ -38,7 +38,7 @@ fn app() -> (App, PathBuf) {
         token: TOKEN.to_owned(),
         port: 0,
         sessions_dir: root.join("sessions"),
-        version: "1.6.0".to_owned(),
+        version: "1.7.0".to_owned(),
         workspace: root.join("workspace"),
         home_dir: root.clone(),
     });

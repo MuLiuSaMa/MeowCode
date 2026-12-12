@@ -12,14 +12,14 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-  padding: 7px 8px 7px 12px;
+  padding: var(--space-3) 8px var(--space-3) 12px;
   border-bottom: 1px solid var(--border);
 }
 .mc-sidechat__state {
   flex: 1;
   min-width: 0;
   font-size: var(--fs-xs);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-sidechat__newbtn {
   display: inline-flex;

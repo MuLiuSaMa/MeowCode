@@ -48,6 +48,8 @@
 use std::collections::HashMap;
 use std::path::Path;
 
+use meow_context::compaction::estimate_request_input_tokens;
+use meow_context::estimate::{estimate_messages_tokens, estimate_tool_definitions_tokens};
 use meow_events::{
     AgentEventMeta, CacheState, MeowEvent, SubagentStatus, TurnStatus, TurnUsageTotals,
     UsageSummary,
@@ -105,6 +107,139 @@ pub struct TurnOutcome {
     pub tool_calls: usize,
 }
 
+/// 子 Agent 运行中用户插话的一条消息（`POST /session/subagents/:id/steer`）。
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SubagentSteer {
+    pub id: String,
+    pub text: String,
+}
+
+/// 后台子 Agent 的启动请求：宿主拿到后在自己的线程里跑子回合，完成时回调结算。
+pub struct BackgroundSubagentRequest {
+    pub parent_session_id: String,
+    pub agent_id: String,
+    pub call_id: String,
+    pub description: String,
+    pub agent_type: String,
+    pub prompt: String,
+    pub started_at: String,
+    pub started_at_ms: f64,
+    /// 子回合的初始消息（spawn = 角色 system 提示词；fork = 父会话前缀）
+    pub initial_messages: Vec<Value>,
+    /// 后台派发（true）还是前台并行（false）：决定汇总条目 / 完成事件的 `background` 与注记。
+    pub background: bool,
+    pub role: SubagentRoleConfig,
+    pub child_path: PathBuf,
+    /// `TurnPlan.workspace` 同口径（字符串路径）
+    pub workspace: Option<String>,
+    pub task_config: TaskConfig,
+    pub trace_id: String,
+}
+
+/// 后台子 Agent 的完成结算：交给父会话线程写盘并广播。
+#[derive(Clone)]
+pub struct BackgroundCompletion {
+    pub parent_session_id: String,
+    pub agent_id: String,
+    pub status: SubagentStatus,
+    pub report: String,
+    pub error: Option<String>,
+    pub usage: Option<UsageSummary>,
+    pub ended_at: String,
+    pub duration_ms: u64,
+    /// `subagent` 汇总条目（`status = completed/aborted/failed`）
+    pub entry: JsValue,
+    /// 父会话流的 `subagent_completed` 事件
+    pub event: MeowEvent,
+    /// 写进父会话的完成注记（后台 Agent 的结果通过它回到模型上下文）
+    pub note: String,
+}
+
+impl BackgroundSubagentRequest {
+    /// 子回合跑完后的结算数据（键序与前台 `settle_subagent_run` 的 finished 条目一致）。
+    pub fn completion(
+        &self,
+        status: SubagentStatus,
+        report: String,
+        error: Option<String>,
+        ended_at: String,
+        duration_ms: u64,
+        usage: Option<UsageSummary>,
+    ) -> BackgroundCompletion {
+        let dispatch = crate::task::TaskDispatch {
+            mode: crate::task::TaskMode::Spawn,
+            agent_id: self.agent_id.clone(),
+            description: self.description.clone(),
+            prompt: self.prompt.clone(),
+            agent_type: Some(self.agent_type.clone()),
+            background: self.background,
+            lane_id: None,
+            provider: None,
+            reasoning_effort: None,
+            started_at: self.started_at.clone(),
+        };
+        let mut finished = JsObject::new();
+        finished.set("agentId", JsValue::from(self.agent_id.as_str()));
+        finished.set("callId", JsValue::from(self.call_id.as_str()));
+        finished.set("description", JsValue::from(self.description.as_str()));
+        finished.set("agentType", JsValue::from(self.agent_type.as_str()));
+        finished.set("background", JsValue::Bool(self.background));
+        finished.set("status", JsValue::from(subagent_status_str(status)));
+        finished.set("startedAt", JsValue::from(self.started_at.as_str()));
+        finished.set("endedAt", JsValue::from(ended_at.as_str()));
+        finished.set("durationMs", JsValue::from(duration_ms as f64));
+        if let Some(error) = error.as_deref().filter(|error| !error.is_empty()) {
+            finished.set("error", JsValue::from(error));
+        }
+        if let Some(usage) = usage.as_ref() {
+            finished.set("usage", usage_value(usage));
+        }
+        let event = crate::task::subagent_completed_event(
+            &self.parent_session_id,
+            &self.call_id,
+            &dispatch,
+            status,
+            &report,
+            error.as_deref(),
+            &ended_at,
+            duration_ms,
+            usage.clone(),
+        );
+        let note = crate::task::background_completion_note(
+            &self.description,
+            status,
+            &report,
+            error.as_deref(),
+            &self.agent_id,
+        );
+        BackgroundCompletion {
+            parent_session_id: self.parent_session_id.clone(),
+            agent_id: self.agent_id.clone(),
+            status,
+            report,
+            error,
+            usage,
+            ended_at,
+            duration_ms,
+            entry: JsValue::Object(finished),
+            event,
+            note,
+        }
+    }
+}
+
+/// 最近一次请求的上下文占用快照（回合循环算好后交给宿主，`context_status` 工具读取）。
+#[derive(Clone, Debug, PartialEq)]
+pub struct ContextUsageSnapshot {
+    pub used_tokens: f64,
+    pub context_window: Option<f64>,
+    /// `true` = provider 上报过真实输入 token（锚点），否则纯估算
+    pub source_usage: bool,
+    pub system_tokens: f64,
+    pub tool_tokens: f64,
+    pub message_tokens: f64,
+}
+
 /// 一个 runtime 的 `task` 运行配置（宿主提供；角色提示词/工具表由
 /// [`TurnHost::subagent_role_config`] 按 `agent_type` 单独取）。
 ///
@@ -160,6 +295,10 @@ pub trait TurnHost {
     fn aborted(&self) -> bool {
         false
     }
+    /// 传输层取消信号（Node 的 `AbortSignal`）：流式请求中途中止用。
+    fn cancel_token(&self) -> Option<meow_providers::net::CancelToken> {
+        None
+    }
     /// 模型传输（测试注入桩）。
     fn client(&self) -> Client;
     /// 人工审批：宿主决定放行与否（缺省放行，等价于非 ask 模式）。
@@ -188,8 +327,83 @@ pub trait TurnHost {
         None
     }
 
+    /// 会话模式（`default` / `plan` / `goal`）：计划新鲜度的「建清单」提醒在 plan 模式跳过。
+    fn chat_mode(&self) -> &str {
+        "chat"
+    }
+
+    /// 为某个子 Agent 建独立中止信号（`POST /session/subagents/:id/abort`）。
+    /// 缺省 `None` = 不支持单独中止（只能随父回合停止）。
+    fn child_cancel(&mut self, _agent_id: &str) -> Option<meow_providers::net::CancelToken> {
+        None
+    }
+
+    /// 为某个子 Agent 建插话通道（另一半交给 `POST /session/subagents/:id/steer`）。
+    fn child_steer(&mut self, _agent_id: &str) -> Option<std::sync::mpsc::Receiver<SubagentSteer>> {
+        None
+    }
+
+    /// 子 Agent 回合结束：宿主可以回收它的中止信号。
+    fn child_finished(&mut self, _agent_id: &str) {}
+
+    /// 每轮请求前的上下文占用快照：宿主存起来供 `context_status` 工具读取。
+    fn note_context_usage(&mut self, _usage: ContextUsageSnapshot) {}
+
+    /// 取走 `context_status action=compact` 的压缩请求（宿主侧工具设置、回合线程消费）。
+    fn take_manual_compaction(&mut self) -> bool {
+        false
+    }
+
+    /// 启动一个后台子 Agent（`task background=true`）：宿主负责线程与结算，返回是否接住。
+    fn spawn_background_subagent(&mut self, _request: BackgroundSubagentRequest) -> bool {
+        false
+    }
+
+    /// 启动一个**前台并行**子 Agent（同一批多个 `task`）：父回合等它完成后再回填结果。
+    fn spawn_foreground_subagent(
+        &mut self,
+        _request: BackgroundSubagentRequest,
+    ) -> Option<std::sync::mpsc::Receiver<BackgroundCompletion>> {
+        None
+    }
+
+    /// 取消一个正在运行的子 Agent（`task interrupt/stop`）：清的是它的流，父回合不动。
+    fn cancel_child_agent(&mut self, _agent_id: &str) -> bool {
+        false
+    }
+
+    /// 进程内正在跑的后台子 Agent 数（`task background` 的并发上限用）。
+    fn background_subagents_live(&self) -> u32 {
+        0
+    }
+
+    /// `task wait` 等到后台子 Agent 的完成结算（宿主实现；超时返回 `None`）。
+    fn wait_background_completion(
+        &mut self,
+        _summary: &meow_session::SubagentSummary,
+        _timeout_ms: u64,
+    ) -> Option<BackgroundCompletion> {
+        None
+    }
+
+    /// 排空子 Agent 运行期间用户插话的消息（子宿主实现；根宿主恒空）。
+    fn take_steer_messages(&mut self) -> Vec<SubagentSteer> {
+        Vec::new()
+    }
+
+    /// 插话已注入子 Agent 上下文：发 `subagent_steer_delivered`。
+    fn steer_delivered(&mut self, _steer: &SubagentSteer) {}
+
+    /// 子 Agent 结束前没来得及注入的插话：发 `subagent_steer_dropped`。
+    fn steer_dropped(&mut self, _steer: &SubagentSteer, _reason: meow_events::SteerDropReason) {}
+
     /// 按 `agent_type` 装配子 Agent 的提示词 / 工具 / provider / 审批模式。
     fn subagent_role_config(&self, _agent_type: &str) -> Option<SubagentRoleConfig> {
+        None
+    }
+
+    /// `task` 入参指定 provider：按 id 解析出完整的 provider 配置（找不到/停用返回 None）。
+    fn resolve_subagent_provider(&self, _provider_id: &str) -> Option<Value> {
         None
     }
 
@@ -372,6 +586,8 @@ pub async fn run_turn(
         thinking_ms: None,
         escalation: 0,
         pending_round: None,
+        plan: crate::plan_freshness::PlanFreshness::default(),
+        plan_gate_blocked: false,
     };
 
     // 输出上限恢复（`agent-loop.ts:267-270`）：首次撞限把后续请求抬到 64k，
@@ -390,11 +606,15 @@ pub async fn run_turn(
 
     // `task` 的准入状态按 runtime 计：根 runtime 从档位配置起步，子 runtime 由父级扣减。
     let task_config = host.task_config();
+    // 计划新鲜度只服务根回合：side（task_config=None）与子 Agent（depth>0）的清单
+    // 不对用户展示，提醒/收尾闸没有必要。
+    let plan_hints = task_config.as_ref().is_some_and(|config| config.depth == 0);
+    let chat_mode = host.chat_mode().to_owned();
     let mut task_state = task_config.as_ref().map(|config| TaskState {
         profile_name: config.profile_name.clone(),
         max_foreground: config.max_foreground,
         live_foreground: 0,
-        live_background: 0,
+        live_background: host.background_subagents_live(),
         starting: 0,
         started_this_turn: 0,
         budget: config.budget,
@@ -441,6 +661,11 @@ pub async fn run_turn(
         return fail(host, log, plan, &mut state, error.to_string());
     }
 
+    // 新回合边界：归档全绿清单 + 回填当前计划快照（`runtime.ts` 的
+    // retireFinishedPlan / ensurePlanContext）。注记在本回合消息尾部再补一份，
+    // 因为 Rust 的 history_messages 不投影 context_note。
+    let plan_start_notes = turn_start_plan_notes(host, log, plan);
+
     host.emit(events::message_start(&plan.session_id, &plan.text, None));
     host.emit(events::checkpoint_created(
         &plan.session_id,
@@ -452,6 +677,9 @@ pub async fn run_turn(
 
     let mut messages = plan.messages.clone();
     messages.push(user_message(plan));
+    for note in plan_start_notes {
+        messages.push(json!({ "role": "user", "content": note }));
+    }
     // 回合首请求的 frontier（`runtime.ts:4802-4806` 的 `initialMessages`）：
     // 上一回合留下的活跃 run 要在第一条请求尾部提醒一次。ephemeral，不落会话。
     if let Some(governance) = host.governance() {
@@ -529,6 +757,35 @@ pub async fn run_turn(
             }
         };
         messages = prepared.messages;
+        // 上下文占用快照（`context_status` 工具）：每轮请求前按真实锚点 + 估算算一次。
+        {
+            let anchor = state.governance.usage_anchor().copied();
+            let tool_tokens = estimate_tool_definitions_tokens(&Value::Array(plan.tools.clone()));
+            let context_window = round_provider
+                .get("contextWindow")
+                .and_then(Value::as_f64)
+                .filter(|window| window.is_finite() && *window != 0.0);
+            let mut system_tokens = 0.0;
+            let mut message_tokens = 0.0;
+            for message in &messages {
+                let tokens = estimate_messages_tokens(std::slice::from_ref(message));
+                if message.get("role").and_then(Value::as_str) == Some("system") {
+                    system_tokens += tokens;
+                } else {
+                    message_tokens += tokens;
+                }
+            }
+            let used_tokens =
+                estimate_request_input_tokens(&messages, anchor.as_ref(), tool_tokens);
+            host.note_context_usage(ContextUsageSnapshot {
+                used_tokens,
+                context_window,
+                source_usage: anchor.is_some(),
+                system_tokens,
+                tool_tokens,
+                message_tokens,
+            });
+        }
         let request_provider = prepared.provider;
         // 请求前置记录（`runtime.ts:4970` → `noteRequestStart`）：实际发送的 tools + system 指纹
         let provider_id = provider_field(&request_provider, "id");
@@ -552,6 +809,8 @@ pub async fn run_turn(
         // `stream()`：新 roundId、新采集器、新事件缓冲，上一轮没等到 `recordUsage` 的样本
         // 先撤回（溢出失败那一轮没有 usage，重发前必须把它标掉）。
         let mut reconnect_attempts = 0usize;
+        // 自动重连的总预算：退避 + 重试超时累计超过该时长就结束本回合，不再无限等。
+        let mut reconnect_since: Option<std::time::Instant> = None;
         let (round_id, outcome, early) = 'attempt: loop {
             let attempt_id = host.next_uuid();
             let mut collector =
@@ -568,35 +827,45 @@ pub async fn run_turn(
             }
             state.pending_round = Some(attempt_id.clone());
             let live = host.live_events();
+            // 用户「停止」要能打断正在进行的流：把宿主的中止信号接到传输层
+            let cancel = host.cancel_token();
+            let mut send_options = SendOptions {
+                cancel: cancel.as_ref(),
+                ..SendOptions::default()
+            };
+            // 重试不再沿用首次请求的 300s 空等预算：失败要能尽快收尾。
+            if reconnect_attempts > 0 {
+                send_options.sse.first_token_timeout_ms =
+                    send_options.sse.first_token_timeout_ms.min(90_000);
+                send_options.sse.idle_timeout_ms = send_options.sse.idle_timeout_ms.min(120_000);
+                if send_options.sse.no_progress_timeout_ms > 0 {
+                    send_options.sse.no_progress_timeout_ms =
+                        send_options.sse.no_progress_timeout_ms.min(120_000);
+                }
+            }
             let result = {
                 let client = host.client();
                 let clock: &dyn TurnHost = &*host;
                 let turn_state: &mut TurnState = &mut state;
                 client
-                    .stream_model(
-                        &request,
-                        protocol,
-                        false,
-                        &SendOptions::default(),
-                        &mut |data| {
-                            let progressed = collector.on_frame(
-                                data,
-                                &mut buffered,
-                                log,
-                                &mut early,
-                                &mut write_error,
-                                clock,
-                                turn_state,
-                            );
-                            // 实时出口：每帧处理完立刻发，界面才看得见「逐字」流式
-                            if let Some(sink) = live.as_ref() {
-                                for event in buffered.drain(..) {
-                                    sink(event);
-                                }
+                    .stream_model(&request, protocol, false, &send_options, &mut |data| {
+                        let progressed = collector.on_frame(
+                            data,
+                            &mut buffered,
+                            log,
+                            &mut early,
+                            &mut write_error,
+                            clock,
+                            turn_state,
+                        );
+                        // 实时出口：每帧处理完立刻发，界面才看得见「逐字」流式
+                        if let Some(sink) = live.as_ref() {
+                            for event in buffered.drain(..) {
+                                sink(event);
                             }
-                            progressed
-                        },
-                    )
+                        }
+                        progressed
+                    })
                     .await
             };
 
@@ -623,13 +892,52 @@ pub async fn run_turn(
                     break 'attempt (attempt_id, outcome, early);
                 }
                 Err(error) => {
+                    // 用户停止不是错误：中止态收尾（Node：status "aborted"、不发 error 事件）
+                    if matches!(error, meow_providers::net::NetError::Aborted) || host.aborted() {
+                        return abort(host, log, plan, &mut state);
+                    }
+                    // 仿 Claude Code 的 max_output_tokens 恢复：上游把「思考吃满 8k、
+                    // 正文为空」当错误返回时，第一次静默把本回合输出上限抬到 64k 重发；
+                    // 仍然失败则追加最多 3 次 “Resume directly” 续写提示。
+                    if !compaction_hook::is_context_overflow(&error)
+                        && is_empty_reasoning_output_limit(&error)
+                    {
+                        if !output_limit_escalated {
+                            output_limit_escalated = true;
+                            continue 'round;
+                        }
+                        match recover_output_limit(
+                            log,
+                            &mut messages,
+                            &mut output_limit_escalated,
+                            &mut output_limit_recoveries,
+                        ) {
+                            Ok(true) => continue 'round,
+                            Ok(false) => {
+                                return fail(
+                                    host,
+                                    log,
+                                    plan,
+                                    &mut state,
+                                    OUTPUT_LIMIT_EMPTY_NOTE.to_owned(),
+                                );
+                            }
+                            Err(message) => return fail(host, log, plan, &mut state, message),
+                        }
+                    }
+                    let within_budget = reconnect_since
+                        .is_none_or(|since| since.elapsed() < std::time::Duration::from_secs(120));
                     let can_retry = reconnect_attempts < RECONNECT_DELAYS_MS.len()
+                        && within_budget
                         && !collector.saw_output
                         && early.is_empty()
                         && !host.aborted()
                         && !compaction_hook::is_context_overflow(&error)
                         && is_reconnectable_stream_error(&error);
                     if can_retry {
+                        if reconnect_since.is_none() {
+                            reconnect_since = Some(std::time::Instant::now());
+                        }
                         let delay_ms = RECONNECT_DELAYS_MS[reconnect_attempts];
                         reconnect_attempts += 1;
                         host.emit(events::reconnect(
@@ -641,6 +949,9 @@ pub async fn run_turn(
                             Some(&error.to_string()),
                         ));
                         host.wait_for_reconnect(delay_ms).await;
+                        if host.aborted() {
+                            return abort(host, log, plan, &mut state);
+                        }
                         continue 'attempt;
                     }
                     if reconnect_attempts > 0 {
@@ -1010,6 +1321,34 @@ pub async fn run_turn(
                     Err(message) => return fail(host, log, plan, &mut state, message),
                 }
             }
+            // 收尾同步闸（`runtime.ts:5425-5442`）：清单还有未完成步骤、本回合改过
+            // 文件 → 落盘一条续跑指令再跑一轮；每回合最多拦一次。
+            if plan_hints && !state.plan_gate_blocked && !host.aborted() {
+                let steps = {
+                    let entries = log.store().entries();
+                    crate::plan_freshness::latest_plan_steps(entries)
+                };
+                let has_open = steps
+                    .as_deref()
+                    .is_some_and(crate::plan_freshness::has_open_steps);
+                if state.plan.block_turn_end(has_open) {
+                    let mut reason = crate::plan_freshness::FINISH_GATE.to_owned();
+                    if let Some(steps) = steps.as_deref().filter(|steps| !steps.is_empty()) {
+                        reason.push_str("\n\nCurrent checklist (latest snapshot):\n");
+                        reason.push_str(&crate::plan_freshness::render_steps(steps));
+                    }
+                    // 落盘失败只告警：不能因为一条提醒写不进去就杀掉回合（Node 同）。
+                    if let Err(error) = log.user_message_with(&reason, &[], &[]) {
+                        eprintln!("[meow-core] failed to journal the plan gate message: {error}");
+                    } else if let Err(error) = log.flush() {
+                        eprintln!("[meow-core] failed to flush the plan gate message: {error}");
+                    }
+                    messages.push(json!({ "role": "user", "content": reason }));
+                    state.session_messages += 1;
+                    state.plan_gate_blocked = true;
+                    continue;
+                }
+            }
             let reasoning = {
                 let mut combined = carried_reasoning.clone();
                 combined.push_str(outcome.message.reasoning.as_deref().unwrap_or(""));
@@ -1069,9 +1408,46 @@ pub async fn run_turn(
             .filter(|call| !early_ids.contains(&call.id.as_str()))
             .cloned()
             .collect();
+        // 同一批里有多条前台 `task`：并发启动（Node 的 taskCalls 分支），结果最后回填。
+        let mut parallel_task_ids = std::collections::HashSet::new();
+        let mut parallel_tasks: Vec<StartedTask> = Vec::new();
+        {
+            let mut eligible = Vec::new();
+            for call in &remaining {
+                if call.name != "task" {
+                    continue;
+                }
+                if let Ok(args) = task::validate_task_input(&call.arguments) {
+                    if matches!(args.mode, TaskMode::Spawn | TaskMode::Fork) && !args.background {
+                        eligible.push(call.id.clone());
+                    }
+                }
+            }
+            if eligible.len() > 1 {
+                parallel_task_ids.extend(eligible);
+            }
+        }
         // 本批 afterToolCall 产生的门禁落账：工具消息先落盘，门禁报告排在它后面
         let mut batch_gate_reports: Vec<GovernanceGateReport> = Vec::new();
         for call in &remaining {
+            // 用户已停止：剩余工具不再执行，但补配对结果保证历史合法
+            // （`agent-loop.ts` 的 abortedMessage）。
+            if host.aborted() {
+                const ABORTED_TOOL_OUTPUT: &str = "Tool call not executed: the turn was aborted.";
+                let _ = log.tool_message(ABORTED_TOOL_OUTPUT, &call.id, &call.name);
+                messages.push(json!({
+                    "role": "tool",
+                    "content": ABORTED_TOOL_OUTPUT,
+                    "tool_call_id": call.id,
+                    "name": call.name,
+                }));
+                state.session_messages += 1;
+                tool_results.push((
+                    call.clone(),
+                    crate::tools::ToolOutcome::text(ABORTED_TOOL_OUTPUT, false),
+                ));
+                continue;
+            }
             let input = parse_arguments(&call.arguments);
             // beforeToolCall（`runtime.ts:5652-5664`）：admit 之前拦下变更类工具。
             // 拦下的调用**不写** tool_call_started 日志（Node 也没走 executeToolCall），
@@ -1216,6 +1592,9 @@ pub async fn run_turn(
                             steps.clone(),
                             explanation.clone(),
                         ));
+                        // 只有成功的 update_plan 才清零计数（Node 失败也清，会吞掉
+                        // 下一次合理提醒）
+                        state.plan.record_plan_update();
                         (
                             format!(
                                 "Updated plan:
@@ -1289,14 +1668,21 @@ pub async fn run_turn(
                 crate::approval::ApprovalDecision::Approved if call.name == "task" => {
                     match (task_config.as_ref(), task_state.as_mut()) {
                         (Some(config), Some(task_state)) => {
-                            match run_task_call(host, log, runner, plan, config, task_state, call)
-                                .await
+                            let parallel = parallel_task_ids.contains(&call.id);
+                            match run_task_call(
+                                host, log, runner, plan, config, task_state, call, parallel,
+                            )
+                            .await
                             {
-                                Ok(outcome) => outcome,
+                                Ok(TaskCallOutcome::Done(outcome)) => outcome,
+                                Ok(TaskCallOutcome::Started(started)) => {
+                                    parallel_tasks.push(started);
+                                    continue;
+                                }
                                 Err(message) => return fail(host, log, plan, &mut state, message),
                             }
                         }
-                        _ => runner.execute(call),
+                        _ => crate::tools::execute_catching_panic(runner, call),
                     }
                 }
                 crate::approval::ApprovalDecision::Approved => {
@@ -1311,7 +1697,7 @@ pub async fn run_turn(
                         input: &input,
                     };
                     match crate::sandbox_escape::run_with_escape(host, log, &context, |bypass| {
-                        runner.execute_sandbox_override(call, bypass)
+                        crate::tools::execute_sandbox_override_catching_panic(runner, call, bypass)
                     }) {
                         Ok(outcome) => outcome,
                         Err(error) => return fail(host, log, plan, &mut state, error.to_string()),
@@ -1324,6 +1710,12 @@ pub async fn run_turn(
                     )
                 }
             };
+
+            // 计划新鲜度：真正执行的写类调用计入改动量。审批被拒不计数（文件没变，
+            // Node 会计；这里取更合理的口径），失败但执行过的仍计数（与 Node 一致）。
+            if decision.is_approved() {
+                state.plan.record_tool(&call.name, Some(&input));
+            }
 
             // 桥接审批回写：`run_code` 子调用的审批发生在 runner 内部（`runtime.ts:8556/
             // 8563` 的 `awaitApproval` + `appendApproval`），宿主拿不到 SessionStore，
@@ -1413,6 +1805,64 @@ pub async fn run_turn(
                 batch_gate_reports.push(report);
             }
             tool_results.push((call.clone(), outcome));
+        }
+
+        // 并行前台子 Agent：等全部完成，按原调用顺序回填回执与结算条目。
+        for started in parallel_tasks {
+            let completion = wait_parallel_task(host, &started);
+            if let Some(completion) = completion.as_ref() {
+                if let Err(error) = log
+                    .store_mut()
+                    .append_subagent(&completion.entry)
+                    .and_then(|_| log.flush())
+                {
+                    return fail(host, log, plan, &mut state, error.to_string());
+                }
+            }
+            let mut result = match completion.as_ref().map(|completion| completion.status) {
+                Some(SubagentStatus::Completed) => task::completed_receipt(
+                    completion
+                        .as_ref()
+                        .map(|completion| completion.report.as_str())
+                        .unwrap_or_default(),
+                    &started.agent_id,
+                ),
+                Some(SubagentStatus::Aborted) | None => task::aborted_receipt(),
+                Some(_) => task::failed_run_receipt(
+                    completion
+                        .as_ref()
+                        .and_then(|completion| completion.error.as_deref()),
+                    completion
+                        .as_ref()
+                        .map(|completion| completion.report.as_str())
+                        .unwrap_or_default(),
+                ),
+            };
+            if let Some(usage) = completion
+                .as_ref()
+                .and_then(|completion| completion.usage.clone())
+            {
+                result = result.with_usage(usage);
+            }
+            let Some(task_state) = task_state.as_mut() else {
+                return fail(
+                    host,
+                    log,
+                    plan,
+                    &mut state,
+                    "task state is unavailable".to_owned(),
+                );
+            };
+            task_state.live_foreground = task_state.live_foreground.saturating_sub(1);
+            let result = task::finish_receipt(result, task_state);
+            let outcome = crate::tools::ToolOutcome::text(result.output.clone(), result.ok);
+            emit_tool_output(host, &plan.session_id, &started.call.id, &outcome);
+            host.emit(events::tool_finished(
+                &plan.session_id,
+                &started.call.id,
+                outcome.ok,
+            ));
+            tool_results.push((started.call.clone(), outcome));
         }
 
         // 交替循环检测（`agent-loop.ts:591-596`）：任何可能有副作用的调用（写类 / 命令 /
@@ -1510,6 +1960,82 @@ pub async fn run_turn(
                 if let Some(snapshot) = governance.snapshot() {
                     host.emit(governance::roadmap_event(&plan.session_id, &snapshot));
                 }
+            }
+        }
+
+        // `context_status action=compact`：在工具批次之后的安全点执行手动压缩。
+        if host.take_manual_compaction() {
+            match compaction_hook::perform(
+                host,
+                log,
+                compaction_hook::CompactionRequest {
+                    session_id: &plan.session_id,
+                    turn_id: Some(&plan.turn_id),
+                    provider: &plan.provider,
+                    tools: &plan.tools,
+                    system_messages: &system_messages,
+                    messages: &messages,
+                    reason: "manual",
+                    allow_emergency: false,
+                },
+            )
+            .await
+            {
+                Ok(rebuilt) => {
+                    state.governance.clear_usage_anchor();
+                    state.session_messages =
+                        compaction_hook::effective_messages(log.store().entries()).len();
+                    budget.rebase(meow_context::estimate_messages_tokens(&rebuilt) + tool_tokens);
+                    messages = rebuilt;
+                }
+                Err(message) => {
+                    // 工具已回「已安排」；压缩失败只记录，不拖垮回合。
+                    eprintln!("[meow-core] manual compaction failed: {message}");
+                }
+            }
+        }
+
+        // 用户插话（`subagent_steer`）：每轮工具批次结束后注入子 Agent 上下文并落盘，
+        // 从下一轮请求开始生效。根 Agent 没有插话通道，`take_steer_messages` 恒空。
+        for steer in host.take_steer_messages() {
+            if let Err(error) = log.user_message(&steer.text).and_then(|_| log.flush()) {
+                return fail(host, log, plan, &mut state, error.to_string());
+            }
+            messages.push(json!({ "role": "user", "content": steer.text }));
+            state.session_messages += 1;
+            host.steer_delivered(&steer);
+        }
+
+        // prepareNextTurn：计划新鲜度提醒（`runtime.ts:5475-5506`）。
+        // ephemeral，不落会话；plan 模式跳过「建清单」（只交付计划文档）。
+        if plan_hints {
+            let steps = {
+                let entries = log.store().entries();
+                crate::plan_freshness::latest_plan_steps(entries)
+            };
+            let has_plan = steps.as_ref().is_some_and(|steps| !steps.is_empty());
+            let has_open = steps
+                .as_deref()
+                .is_some_and(crate::plan_freshness::has_open_steps);
+            match state
+                .plan
+                .decide_nudge(has_plan, has_open, chat_mode != "plan")
+            {
+                Some(crate::plan_freshness::NudgeKind::Update) => {
+                    let mut text = crate::plan_freshness::UPDATE_NUDGE.to_owned();
+                    if let Some(steps) = steps.as_deref().filter(|steps| !steps.is_empty()) {
+                        text.push_str("\n\nCurrent checklist (latest snapshot):\n");
+                        text.push_str(&crate::plan_freshness::render_steps(steps));
+                    }
+                    messages.push(json!({ "role": "user", "content": text }));
+                }
+                Some(crate::plan_freshness::NudgeKind::Create) => {
+                    messages.push(json!({
+                        "role": "user",
+                        "content": crate::plan_freshness::CREATE_NUDGE,
+                    }));
+                }
+                None => {}
             }
         }
 
@@ -1639,6 +2165,10 @@ struct TurnState {
     /// 上一轮还没等到 `recordUsage` 的 roundId：重发前要发 `retracted` 用量撤回
     /// （↔ `AgentRuntime.pendingUsageRoundId` + `retractPendingUsage`）。
     pending_round: Option<String>,
+    /// 计划新鲜度计数（`runtime.ts` 的 mutationsSincePlanCheck 等字段）
+    plan: crate::plan_freshness::PlanFreshness,
+    /// 收尾同步闸本回合是否已经拦过（Node 的 `stopHookActive`）
+    plan_gate_blocked: bool,
 }
 
 /// 当前轮次的半截回答：正文 / 思考增量累加，按 Node 的 1s / 2KB 闸门落盘。
@@ -1794,8 +2324,9 @@ fn turn_file_stats(state: &TurnState) -> Option<Vec<meow_events::TurnFileChangeS
     )
 }
 
-/// 断流重连：每次重连前的等待（`agent-loop.ts:128`），共 4 次机会。
-const RECONNECT_DELAYS_MS: [f64; 4] = [2_000.0, 4_000.0, 8_000.0, 16_000.0];
+/// 断流重连：每次重连前的等待（`agent-loop.ts:128`）。最后一档 30s 用来熬过
+/// 短暂的网络抖动；次数仍保持 Node 录制里的 5 次上限（事件里的分母不变）。
+const RECONNECT_DELAYS_MS: [f64; 5] = [2_000.0, 4_000.0, 8_000.0, 16_000.0, 30_000.0];
 const MAX_RECONNECT_ATTEMPTS: usize = 5;
 
 /// 断流是否值得同服务商重连（`agent-loop.ts:36-43`）。
@@ -1831,6 +2362,27 @@ fn is_reconnectable_stream_error(error: &meow_providers::net::NetError) -> bool 
     .any(|needle| message.contains(needle))
 }
 
+/// 上游把「思考吃满输出预算、正文为空」当成普通错误返回（常见于中转/网关），
+/// 语义上等同 Claude Code 的 `max_output_tokens`。只匹配明确的空回复措辞，
+/// 避免把 max_tokens 参数校验错误（too large / too small）当成输出上限。
+fn is_empty_reasoning_output_limit(error: &meow_providers::net::NetError) -> bool {
+    let message = error.to_string().to_lowercase();
+    let empty_hint = message.contains("empty reply")
+        || message.contains("answered nothing")
+        || message.contains("no visible response")
+        || message.contains("spent on reasoning");
+    let budget_hint = message.contains("max_tokens")
+        || message.contains("output token")
+        || message.contains("output limit")
+        || message.contains("limit was")
+        || message.contains("cut at its length");
+    let reasoning_hint = message.contains("reasoning") || message.contains("thinking");
+    // 只认「空回复 + 输出预算/思考」的组合：避免把 curl 的
+    // "Empty reply from server" 或 max_tokens 参数校验错误当成输出上限。
+    (empty_hint && (budget_hint || reasoning_hint))
+        || (message.contains("cut at its length") && (reasoning_hint || budget_hint))
+}
+
 /// 输出被 max_tokens 截断后的自动续写次数（对齐 Claude Code 的 3 次）。
 const MAX_OUTPUT_LIMIT_RECOVERIES: u32 = 3;
 /// 首次撞输出上限后，本回合后续请求升到的输出上限；仍受上下文窗口 clamp。
@@ -1838,6 +2390,8 @@ const ESCALATED_OUTPUT_TOKENS: f64 = 64_000.0;
 const OUTPUT_LIMIT_RESUME_NOTE: &str = "[meowcode] Output token limit hit. Resume directly — no apology, no recap of what you were doing. Pick up mid-thought if that is where the cut happened. Break remaining work into smaller pieces.";
 const OUTPUT_TRUNCATED_NOTE: &str =
     "Response truncated: the model reached its output token limit. Send \"continue\" to resume.";
+/// 上游把「思考吃满预算、正文为空」当错误返回且续写也救不回来时的收尾文案。
+const OUTPUT_LIMIT_EMPTY_NOTE: &str = "The model spent its entire output budget on reasoning and returned no answer. Raise the model's max output tokens or lower its reasoning effort, then retry.";
 const TRUNCATED_TOOL_OUTPUT: &str =
     "Tool call not executed: the model response was truncated by the output token limit.";
 const TRUNCATED_TOOL_NOTE: &str =
@@ -1879,6 +2433,79 @@ fn recover_output_limit(
         .map_err(|error| error.to_string())?;
     messages.push(json!({ "role": "user", "content": OUTPUT_LIMIT_RESUME_NOTE }));
     Ok(true)
+}
+
+/// 新回合开始时的计划维护（`retireFinishedPlan` + `ensurePlanContext`）。
+///
+/// 返回需要补进本轮消息尾部的注记：Rust 的 `history_messages` 不投影 `context_note`，
+/// 落盘之外还要把正文放进本回合的 `messages`，模型才看得到。
+fn turn_start_plan_notes(
+    host: &mut dyn TurnHost,
+    log: &mut SessionLog<'_>,
+    plan: &TurnPlan,
+) -> Vec<String> {
+    let steps = {
+        let entries = log.store().entries();
+        crate::plan_freshness::latest_plan_steps(entries)
+    };
+    let Some(steps) = steps.filter(|steps| !steps.is_empty()) else {
+        return Vec::new();
+    };
+
+    // 上一份清单全部终结：归档并清空，避免新任务在旧表上追加。
+    if crate::plan_freshness::all_finished(&steps) {
+        if let Err(error) = log
+            .store_mut()
+            .append_context_note(crate::plan_freshness::RETIRE_NOTE, "plan")
+        {
+            eprintln!("[meow-core] failed to append the plan archive note: {error}");
+            return Vec::new();
+        }
+        let _ = log
+            .store_mut()
+            .append_plan(&meow_session::json::JsValue::Array(Vec::new()), None);
+        if let Err(error) = log.store_mut().flush() {
+            eprintln!("[meow-core] failed to flush the plan archive: {error}");
+        }
+        host.emit(events::plan_updated(&plan.session_id, Vec::new(), None));
+        return vec![crate::plan_freshness::RETIRE_NOTE.to_owned()];
+    }
+
+    // 压缩 / 裁剪后历史里看不到计划：补一条快照注记（同一版本只落一次）。
+    let visible =
+        plan.messages.iter().any(
+            |message| match message.get("role").and_then(Value::as_str) {
+                Some("tool") => message.get("name").and_then(Value::as_str) == Some("update_plan"),
+                Some("user") => {
+                    message
+                        .get("content")
+                        .and_then(Value::as_str)
+                        .is_some_and(|content| {
+                            content.starts_with(crate::plan_freshness::PLAN_CONTEXT_PREFIX)
+                        })
+                }
+                _ => false,
+            },
+        );
+    if visible {
+        return Vec::new();
+    }
+    let rendered = crate::plan_freshness::plan_context_note(&steps);
+    let stored = {
+        let entries = log.store().entries();
+        crate::plan_freshness::latest_stored_plan_note(entries)
+    };
+    if stored.as_deref() != Some(rendered.as_str()) {
+        if let Err(error) = log
+            .store_mut()
+            .append_context_note(rendered.clone(), "plan")
+        {
+            eprintln!("[meow-core] failed to append the plan context note: {error}");
+        } else if let Err(error) = log.store_mut().flush() {
+            eprintln!("[meow-core] failed to flush the plan context note: {error}");
+        }
+    }
+    vec![rendered]
 }
 
 fn complete(
@@ -1985,8 +2612,54 @@ fn fail(
     }
 }
 
+/// 用户中止：Node 的 `finishTurn` 在 abort 分支里 `status = "aborted"`、**不发 error 事件**，
+/// 半截 assistant 落盘、未决实时用量撤回、`turn_complete` 仍带统计。
+fn abort(
+    host: &mut dyn TurnHost,
+    log: &mut SessionLog<'_>,
+    plan: &TurnPlan,
+    state: &mut TurnState,
+) -> TurnOutcome {
+    if let Some(round) = state.pending_round.take() {
+        host.emit(compaction_hook::retracted_usage_event(
+            &plan.session_id,
+            &round,
+        ));
+    }
+    finalize_partial(log, state);
+    let _ = log.turn_end(&plan.turn_id, "aborted", None);
+    let _ = log.flush();
+    let duration_ms = host.now_ms() - state.started_at;
+    let ended_at = host.now_iso();
+    let used = state.totals.input
+        + state.totals.output
+        + state.totals.cache_read
+        + state.totals.cache_write
+        > 0;
+    host.emit(events::turn_complete(
+        &plan.session_id,
+        TurnStatus::Aborted,
+        &plan.turn_id,
+        duration_ms,
+        &ended_at,
+        if used {
+            Some(state.totals.into_totals())
+        } else {
+            None
+        },
+        turn_file_stats(state),
+        state.checkpoint_id.as_deref(),
+        false,
+    ));
+    TurnOutcome {
+        status: "aborted",
+        error: None,
+        tool_calls: state.tool_calls,
+    }
+}
+
 /// `mapSubagentStatus`（`runtime.ts:7459`）：子回合终态 → 子 Agent 索引状态。
-fn map_subagent_status(turn_status: &str, parent_aborted: bool) -> SubagentStatus {
+pub fn map_subagent_status(turn_status: &str, parent_aborted: bool) -> SubagentStatus {
     // 子 Agent 已完整结束时不因父回合随后停止而误报中止
     if turn_status == "completed" {
         return SubagentStatus::Completed;
@@ -2229,22 +2902,37 @@ async fn run_child_agent(
         governance::ChildObservations::default(),
     ));
     state.live_foreground += 1;
+    let child_cancel = host.child_cancel(&dispatch.agent_id);
+    let child_steer = host.child_steer(&dispatch.agent_id);
     let child_outcome = {
         let mut child_host = SubagentHost {
             inner: &mut *host,
             meta,
             task_config: Some(child_config),
             observations: observations.clone(),
+            cancel: child_cancel,
+            steer: child_steer,
         };
         let mut child_log = SessionLog::new(run.child_store);
-        Box::pin(run_turn(
+        let outcome = Box::pin(run_turn(
             &mut child_host,
             &mut child_log,
             runner,
             &child_plan,
         ))
-        .await
+        .await;
+        // 还没轮到的插话：按 Node 的 `subagent_steer_dropped` 收尾。
+        let reason = if outcome.status == "aborted" {
+            meow_events::SteerDropReason::Aborted
+        } else {
+            meow_events::SteerDropReason::Completed
+        };
+        for steer in child_host.take_steer_messages() {
+            child_host.steer_dropped(&steer, reason);
+        }
+        outcome
     };
+    host.child_finished(&dispatch.agent_id);
     state.live_foreground = state.live_foreground.saturating_sub(1);
 
     let (report, usage) = child_report_and_usage(run.child_store);
@@ -2305,7 +2993,7 @@ pub fn begin_subagent_resume(
         let _ = child_store.close();
         return Err(error.to_string());
     }
-    let role = host
+    let mut role = host
         .subagent_role_config(&header.agent_type)
         .or_else(|| host.subagent_role_config("general"))
         .ok_or_else(|| {
@@ -2314,6 +3002,29 @@ pub fn begin_subagent_resume(
                 header.agent_type
             )
         })?;
+    if let Some(provider_id) = dispatch
+        .provider
+        .as_deref()
+        .map(str::trim)
+        .filter(|id| !id.is_empty())
+    {
+        if let Some(provider) = host.resolve_subagent_provider(provider_id) {
+            role.provider = provider;
+        }
+    }
+    if let Some(effort) = dispatch
+        .reasoning_effort
+        .as_deref()
+        .map(str::trim)
+        .filter(|effort| !effort.is_empty())
+    {
+        if let Value::Object(properties) = &mut role.provider {
+            properties.insert(
+                "reasoningEffort".to_owned(),
+                Value::String(effort.to_owned()),
+            );
+        }
+    }
 
     // `setApprovalMode`：子会话 settings（approvalMode / providerId / model）。
     let mut settings = JsObject::new();
@@ -2381,6 +3092,66 @@ pub fn begin_subagent_resume(
 /// 只有**父会话落盘失败**才返回 `Err`（交给 [`fail`] 收尾）；准入拒绝、子 Agent 启动失败、
 /// 子回合失败都是模型可见的工具结果，回合继续。
 #[allow(clippy::too_many_arguments)]
+/// 等一个并行前台子 Agent 完成；用户停止时取消它并最多再等 10 秒。
+fn wait_parallel_task(
+    host: &mut dyn TurnHost,
+    started: &StartedTask,
+) -> Option<BackgroundCompletion> {
+    use std::sync::mpsc::RecvTimeoutError;
+    let mut cancelled = false;
+    let mut deadline: Option<std::time::Instant> = None;
+    loop {
+        match started
+            .receiver
+            .recv_timeout(std::time::Duration::from_millis(200))
+        {
+            Ok(completion) => return Some(completion),
+            Err(RecvTimeoutError::Disconnected) => return None,
+            Err(RecvTimeoutError::Timeout) => {
+                if host.aborted() {
+                    if !cancelled {
+                        host.cancel_child_agent(&started.agent_id);
+                        cancelled = true;
+                        deadline =
+                            Some(std::time::Instant::now() + std::time::Duration::from_secs(10));
+                    } else if deadline.is_some_and(|deadline| std::time::Instant::now() >= deadline)
+                    {
+                        return None;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// 同一批多个 `task` 时的前台并行启动结果。
+pub enum TaskCallOutcome {
+    /// 立即得到工具回执（校验失败 / 查询模式 / 后台派发 / 单任务）。
+    Done(crate::tools::ToolOutcome),
+    /// 已在线程里启动，父回合等待完成后再回填工具结果。
+    Started(StartedTask),
+}
+
+pub struct StartedTask {
+    pub call: ToolCallInput,
+    pub agent_id: String,
+    pub started_at_ms: f64,
+    pub receiver: std::sync::mpsc::Receiver<BackgroundCompletion>,
+}
+
+impl TaskCallOutcome {
+    /// 非并行路径的调用方只看 Done（`parallel = false` 时不可能拿到 Started）。
+    pub fn into_done(self) -> crate::tools::ToolOutcome {
+        match self {
+            TaskCallOutcome::Done(outcome) => outcome,
+            TaskCallOutcome::Started(_) => {
+                crate::tools::ToolOutcome::text("Task started in parallel.", true)
+            }
+        }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
 pub async fn run_task_call(
     host: &mut dyn TurnHost,
     log: &mut SessionLog<'_>,
@@ -2389,6 +3160,38 @@ pub async fn run_task_call(
     config: &TaskConfig,
     state: &mut TaskState,
     call: &ToolCallInput,
+    parallel: bool,
+) -> Result<TaskCallOutcome, String> {
+    let mut started = None;
+    let outcome = run_task_call_inner(
+        host,
+        log,
+        runner,
+        plan,
+        config,
+        state,
+        call,
+        parallel,
+        &mut started,
+    )
+    .await?;
+    Ok(match started {
+        Some(started) => TaskCallOutcome::Started(started),
+        None => TaskCallOutcome::Done(outcome),
+    })
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn run_task_call_inner(
+    host: &mut dyn TurnHost,
+    log: &mut SessionLog<'_>,
+    runner: &dyn ToolRunner,
+    plan: &TurnPlan,
+    config: &TaskConfig,
+    state: &mut TaskState,
+    call: &ToolCallInput,
+    parallel: bool,
+    started: &mut Option<StartedTask>,
 ) -> Result<crate::tools::ToolOutcome, String> {
     let args = match task::validate_task_input(&call.arguments) {
         Ok(args) => args,
@@ -2490,22 +3293,40 @@ pub async fn run_task_call(
         };
     }
 
-    if dispatch.background {
-        task::restore_start_failure(state);
-        return Ok(task_outcome(unsupported_background_receipt()));
-    }
-
     let agent_type = dispatch
         .agent_type
         .as_deref()
         .unwrap_or("general")
         .to_owned();
-    let Some(role) = host.subagent_role_config(&agent_type) else {
+    let Some(mut role) = host.subagent_role_config(&agent_type) else {
         task::restore_start_failure(state);
         return Ok(task_outcome(task::start_failed_receipt(&format!(
             "agent_type \"{agent_type}\" is not wired in this runtime."
         ))));
     };
+    if let Some(provider_id) = dispatch
+        .provider
+        .as_deref()
+        .map(str::trim)
+        .filter(|id| !id.is_empty())
+    {
+        if let Some(provider) = host.resolve_subagent_provider(provider_id) {
+            role.provider = provider;
+        }
+    }
+    if let Some(effort) = dispatch
+        .reasoning_effort
+        .as_deref()
+        .map(str::trim)
+        .filter(|effort| !effort.is_empty())
+    {
+        if let Value::Object(properties) = &mut role.provider {
+            properties.insert(
+                "reasoningEffort".to_owned(),
+                Value::String(effort.to_owned()),
+            );
+        }
+    }
 
     // Node 的 beginSubagent：先生成 agentId / startedAt / startedAtMs，再建子会话。
     dispatch.agent_id = host.next_uuid();
@@ -2591,10 +3412,114 @@ pub async fn run_task_call(
         &dispatch,
     ));
 
-    let messages = vec![json!({
-        "role": "system",
-        "content": role.system_prompt,
-    })];
+    let initial_messages = if dispatch.mode == crate::task::TaskMode::Fork {
+        plan.messages.clone()
+    } else {
+        vec![json!({
+            "role": "system",
+            "content": role.system_prompt,
+        })]
+    };
+    if dispatch.mode == crate::task::TaskMode::Fork {
+        // fork 的会话前缀要落进子转录：续聊（resume）按转录重建上下文，
+        // 只在内存里带前缀会让 fork 的子 Agent 一续聊就丢历史。
+        for message in initial_messages
+            .iter()
+            .filter(|message| message.get("role").and_then(Value::as_str) != Some("system"))
+        {
+            let Ok(text) = serde_json::to_string(message) else {
+                continue;
+            };
+            let Ok(value) = JsValue::parse(&text) else {
+                continue;
+            };
+            let _ = child_store.append_message(&value);
+        }
+        let _ = child_store.flush();
+    }
+
+    let child_config = TaskConfig {
+        profile_name: config.profile_name.clone(),
+        max_foreground: config.max_foreground,
+        budget: state.budget.saturating_sub(1),
+        max_depth: config.max_depth,
+        depth: config.depth + 1,
+        sessions_dir: child_dir.to_string_lossy().into_owned(),
+        trace_id: config.trace_id.clone(),
+        allowed_roles: config.allowed_roles.clone(),
+        plan_steps: Vec::new(),
+    };
+
+    if dispatch.background {
+        // 后台：子会话与 running 条目已经落盘，把子回合交给宿主线程跑，父回合立即回执。
+        // 中止/插话登记在这里建；后台线程启动后会取走同一份 token / 通道。
+        let _ = host.child_cancel(&dispatch.agent_id);
+        let request = BackgroundSubagentRequest {
+            parent_session_id: plan.session_id.clone(),
+            agent_id: dispatch.agent_id.clone(),
+            call_id: call.id.clone(),
+            description: dispatch.description.clone(),
+            agent_type: agent_type.clone(),
+            prompt: dispatch.prompt.clone(),
+            started_at: dispatch.started_at.clone(),
+            started_at_ms,
+            initial_messages: initial_messages.clone(),
+            background: true,
+            role: role.clone(),
+            child_path: child_path.clone(),
+            workspace: plan.workspace.clone(),
+            task_config: child_config,
+            trace_id: config.trace_id.clone(),
+        };
+        let _ = child_store.close();
+        if !host.spawn_background_subagent(request) {
+            task::restore_start_failure(state);
+            return Ok(task_outcome(task::start_failed_receipt(
+                "background subagent runtime is unavailable",
+            )));
+        }
+        state.live_background = state.live_background.saturating_add(1);
+        return Ok(task_outcome(task::background_receipt(&dispatch, state)));
+    }
+
+    if parallel {
+        // 同一批多个前台 task：启动线程后立即返回，父回合等全部完成再回填结果。
+        let _ = host.child_cancel(&dispatch.agent_id);
+        let request = BackgroundSubagentRequest {
+            parent_session_id: plan.session_id.clone(),
+            agent_id: dispatch.agent_id.clone(),
+            call_id: call.id.clone(),
+            description: dispatch.description.clone(),
+            agent_type: agent_type.clone(),
+            prompt: dispatch.prompt.clone(),
+            started_at: dispatch.started_at.clone(),
+            started_at_ms,
+            initial_messages: initial_messages.clone(),
+            background: false,
+            role: role.clone(),
+            child_path: child_path.clone(),
+            workspace: plan.workspace.clone(),
+            task_config: child_config,
+            trace_id: config.trace_id.clone(),
+        };
+        let _ = child_store.close();
+        let Some(receiver) = host.spawn_foreground_subagent(request) else {
+            task::restore_start_failure(state);
+            return Ok(task_outcome(task::start_failed_receipt(
+                "parallel subagent runtime is unavailable",
+            )));
+        };
+        state.live_foreground = state.live_foreground.saturating_add(1);
+        *started = Some(StartedTask {
+            call: call.clone(),
+            agent_id: dispatch.agent_id.clone(),
+            started_at_ms,
+            receiver,
+        });
+        return Ok(task_outcome(task::background_receipt(&dispatch, state)));
+    }
+
+    let messages = initial_messages;
     let result = run_child_agent(
         host,
         log,
@@ -2762,8 +3687,16 @@ fn task_query_receipt(
     match mode {
         TaskMode::List => crate::task::list_receipt(&summaries, &[], 0),
         TaskMode::Wait => wait_receipt_with_transcript(host, log, config, plan, &query, &summaries),
-        TaskMode::Interrupt => crate::task::interrupt_receipt(&query),
+        TaskMode::Interrupt => {
+            if let Some(agent_id) = query.agent_id.as_deref() {
+                host.cancel_child_agent(agent_id);
+            }
+            crate::task::interrupt_receipt(&query)
+        }
         TaskMode::Stop => {
+            if let Some(agent_id) = query.agent_id.as_deref() {
+                host.cancel_child_agent(agent_id);
+            }
             let receipt = crate::task::stop_receipt(&query, &summaries);
             if let Some(agent_id) = receipt.tombstone.as_deref() {
                 write_stop_tombstone(host, log, agent_id, &summaries);
@@ -2832,6 +3765,24 @@ fn wait_receipt_with_transcript(
     else {
         return crate::task::wait_receipt(query, summaries, "");
     };
+    if summary.background && summary.status == "running" {
+        // 活跃后台子 Agent：宿主等它完成（长轮询），超时回「仍在运行」。
+        let timeout = query
+            .timeout_ms
+            .unwrap_or(crate::task::SUBAGENT_WAIT_DEFAULT_MS);
+        if let Some(completion) = host.wait_background_completion(&summary, timeout) {
+            let mut done = summary.clone();
+            done.status = subagent_status_str(completion.status).to_owned();
+            done.error = completion.error.clone();
+            return crate::task::wait_terminal_receipt(
+                &done,
+                &agent_id,
+                &completion.report,
+                completion.usage.clone(),
+            );
+        }
+        return crate::task::still_running_receipt(&agent_id, timeout);
+    }
     if !summary.background || summary.status == "running" {
         return crate::task::wait_receipt(query, summaries, "");
     }
@@ -2930,31 +3881,11 @@ fn js_status_text(value: &Value) -> String {
 
 /// `renderPlan`（`runtime.ts:272`）：`1. [status] title` 逐行。
 fn render_plan(steps: &[meow_events::PlanStep]) -> String {
-    steps
-        .iter()
-        .enumerate()
-        .map(|(index, step)| {
-            format!(
-                "{}. [{}] {}",
-                index + 1,
-                plan_status_text(&step.status),
-                step.title
-            )
-        })
-        .collect::<Vec<_>>()
-        .join(
-            "
-",
-        )
+    crate::plan_freshness::render_steps(steps)
 }
 
 fn plan_status_text(status: &meow_events::PlanStepStatus) -> &'static str {
-    match status {
-        meow_events::PlanStepStatus::Pending => "pending",
-        meow_events::PlanStepStatus::InProgress => "in_progress",
-        meow_events::PlanStepStatus::Completed => "completed",
-        meow_events::PlanStepStatus::Cancelled => "cancelled",
-    }
+    crate::plan_freshness::status_text(status)
 }
 
 /// 落盘用的 `steps` 数组（键序 `title` → `status`，与 Node 的对象字面量一致）。
@@ -2981,14 +3912,32 @@ fn plan_steps_value(steps: &[meow_events::PlanStep]) -> meow_session::json::JsVa
 /// （没有描述就整段缺席）。
 fn ask_questions(input: &Value) -> Vec<meow_events::AskUserQuestion> {
     let normalized = meow_tools::ask::normalize_ask_questions(input);
-    let normalized = if normalized.is_empty() {
-        vec![serde_json::json!({
-            "question": "请补充说明你的需求",
-            "options": [],
-        })]
-    } else {
-        normalized
-    };
+    if normalized.is_empty() {
+        // 兜底：模型偶尔漏了 `question` 字样但把选项放在顶层/第一题里——
+        // 选项能救就救，别让用户面对一张没有可点项的卡片。
+        let raw_options = input
+            .get("options")
+            .or_else(|| input.pointer("/questions/0/options"))
+            .and_then(Value::as_array);
+        let mut options = Vec::new();
+        let mut descriptions = Vec::new();
+        for option in raw_options.into_iter().flatten().take(4) {
+            let label = meow_tools::ask::ask_option_label(option, 120);
+            if label.is_empty() {
+                continue;
+            }
+            options.push(label);
+            descriptions.push(meow_tools::ask::ask_option_description(option, 200));
+        }
+        return vec![meow_events::AskUserQuestion {
+            question: "请补充说明你的需求".to_owned(),
+            options,
+            descriptions: descriptions
+                .iter()
+                .any(|text| !text.is_empty())
+                .then_some(descriptions),
+        }];
+    }
     normalized
         .iter()
         .map(|item| {
@@ -3066,21 +4015,8 @@ fn unsupported_task_mode_receipt(mode: TaskMode) -> TaskResult {
     }
 }
 
-fn unsupported_background_receipt() -> TaskResult {
-    let message =
-        "Background subagents are not available in this runtime yet; run this one in the foreground."
-            .to_owned();
-    TaskResult {
-        output: message.clone(),
-        ok: false,
-        status: SubagentStatus::Failed,
-        error: Some(message),
-        usage: None,
-    }
-}
-
 /// `finalAssistantReport` + `usageTotals`：最后一条有正文的 assistant 消息，按 round 汇总 usage。
-fn child_report_and_usage(store: &SessionStore) -> (String, Option<UsageSummary>) {
+pub fn child_report_and_usage(store: &SessionStore) -> (String, Option<UsageSummary>) {
     let mut report = String::new();
     let mut rounds: Vec<(String, [f64; 4])> = Vec::new();
     for entry in store.entries() {
@@ -3188,12 +4124,38 @@ fn usage_value(usage: &UsageSummary) -> JsValue {
 
 /// 子 runtime 的事件出口：每条事件都带上 `{ agentId, parentSessionId, agentDescription }`
 /// （对齐 Node `child.onEvent` 的转发），时钟 / id / 传输与父级共用。
-struct SubagentHost<'a> {
+pub struct SubagentHost<'a> {
     inner: &'a mut dyn TurnHost,
     meta: AgentEventMeta,
     task_config: Option<TaskConfig>,
     /// 宿主观测：子 Agent 的文件改动与 run_command 起止对（门禁证据的唯一来源）。
     observations: std::rc::Rc<std::cell::RefCell<governance::ChildObservations>>,
+    /// 单独中止这个子 Agent 的信号（父回合不受影响）。
+    cancel: Option<meow_providers::net::CancelToken>,
+    /// 用户插话通道（`POST /session/subagents/:id/steer` 的另一半）。
+    steer: Option<std::sync::mpsc::Receiver<SubagentSteer>>,
+}
+
+impl<'a> SubagentHost<'a> {
+    /// 后台子 Agent 用：把一个普通宿主包成「带 agentId/parentSessionId 事件元数据」的子宿主。
+    pub fn for_child(
+        inner: &'a mut dyn TurnHost,
+        meta: AgentEventMeta,
+        task_config: Option<TaskConfig>,
+        cancel: Option<meow_providers::net::CancelToken>,
+        steer: Option<std::sync::mpsc::Receiver<SubagentSteer>>,
+    ) -> Self {
+        Self {
+            inner,
+            meta,
+            task_config,
+            observations: std::rc::Rc::new(std::cell::RefCell::new(
+                governance::ChildObservations::default(),
+            )),
+            cancel,
+            steer,
+        }
+    }
 }
 
 impl TurnHost for SubagentHost<'_> {
@@ -3231,6 +4193,74 @@ impl TurnHost for SubagentHost<'_> {
 
     fn aborted(&self) -> bool {
         self.inner.aborted()
+            || self
+                .cancel
+                .as_ref()
+                .is_some_and(meow_providers::net::CancelToken::is_cancelled)
+    }
+
+    fn cancel_token(&self) -> Option<meow_providers::net::CancelToken> {
+        self.cancel.clone().or_else(|| self.inner.cancel_token())
+    }
+
+    fn take_steer_messages(&mut self) -> Vec<SubagentSteer> {
+        self.steer
+            .as_ref()
+            .map(|receiver| receiver.try_iter().collect())
+            .unwrap_or_default()
+    }
+
+    fn take_manual_compaction(&mut self) -> bool {
+        self.inner.take_manual_compaction()
+    }
+
+    fn note_context_usage(&mut self, usage: ContextUsageSnapshot) {
+        self.inner.note_context_usage(usage);
+    }
+
+    fn background_subagents_live(&self) -> u32 {
+        self.inner.background_subagents_live()
+    }
+
+    fn resolve_subagent_provider(&self, provider_id: &str) -> Option<Value> {
+        self.inner.resolve_subagent_provider(provider_id)
+    }
+
+    fn child_cancel(&mut self, agent_id: &str) -> Option<meow_providers::net::CancelToken> {
+        self.inner.child_cancel(agent_id)
+    }
+
+    fn child_steer(&mut self, agent_id: &str) -> Option<std::sync::mpsc::Receiver<SubagentSteer>> {
+        self.inner.child_steer(agent_id)
+    }
+
+    fn child_finished(&mut self, agent_id: &str) {
+        self.inner.child_finished(agent_id);
+    }
+
+    fn steer_delivered(&mut self, steer: &SubagentSteer) {
+        let session_id = self.meta.parent_session_id.clone().unwrap_or_default();
+        self.emit(MeowEvent::new(
+            meow_events::EventPayload::SubagentSteerDelivered(
+                meow_events::SubagentSteerDelivered {
+                    session_id,
+                    steer_id: steer.id.clone(),
+                    text: steer.text.clone(),
+                },
+            ),
+        ));
+    }
+
+    fn steer_dropped(&mut self, steer: &SubagentSteer, reason: meow_events::SteerDropReason) {
+        let session_id = self.meta.parent_session_id.clone().unwrap_or_default();
+        self.emit(MeowEvent::new(
+            meow_events::EventPayload::SubagentSteerDropped(meow_events::SubagentSteerDropped {
+                session_id,
+                steer_id: steer.id.clone(),
+                text: steer.text.clone(),
+                reason,
+            }),
+        ));
     }
 
     fn client(&self) -> Client {
@@ -3246,6 +4276,10 @@ impl TurnHost for SubagentHost<'_> {
 
     fn task_config(&self) -> Option<TaskConfig> {
         self.task_config.clone()
+    }
+
+    fn chat_mode(&self) -> &str {
+        self.inner.chat_mode()
     }
 
     fn subagent_role_config(&self, agent_type: &str) -> Option<SubagentRoleConfig> {
@@ -3934,6 +4968,44 @@ mod tests {
     use super::*;
 
     #[test]
+    fn ask_fallback_keeps_options_when_question_text_is_missing() {
+        let questions = ask_questions(&serde_json::json!({
+            "questions": [{ "options": [{ "label": "方案一", "description": "更稳妥" }, { "label": "方案二" }] }],
+        }));
+        assert_eq!(questions.len(), 1);
+        assert_eq!(questions[0].question, "请补充说明你的需求");
+        assert_eq!(questions[0].options, vec!["方案一", "方案二"]);
+        assert_eq!(
+            questions[0].descriptions.as_deref(),
+            Some(["更稳妥".to_owned(), String::new()].as_slice())
+        );
+        // 完全空输入仍然给纯文本卡片
+        let empty = ask_questions(&serde_json::json!({}));
+        assert_eq!(empty[0].options, Vec::<String>::new());
+    }
+
+    #[test]
+    fn classifies_empty_reasoning_output_limit_errors() {
+        use meow_providers::net::NetError;
+        let vendor = NetError::Transport(
+            "商汤小浣熊: an empty reply (the model answered nothing; try again) - cut at its length, the whole output spent on reasoning (the request's limit was 8192 tokens: raise max_tokens in the agent, or ask for less reasoning)"
+                .to_owned(),
+        );
+        assert!(is_empty_reasoning_output_limit(&vendor));
+        // 参数校验 / 纯传输空响应不能误判成输出上限
+        assert!(!is_empty_reasoning_output_limit(&NetError::Request {
+            status: 400,
+            body: "max_tokens is too large".to_owned(),
+        }));
+        assert!(!is_empty_reasoning_output_limit(&NetError::Transport(
+            "Empty reply from server".to_owned(),
+        )));
+        assert!(!is_empty_reasoning_output_limit(&NetError::Transport(
+            "max_tokens range validation failed".to_owned(),
+        )));
+    }
+
+    #[test]
     fn plan_validation_matches_the_node_messages() {
         use serde_json::json;
         assert_eq!(
@@ -4043,5 +5115,68 @@ mod tests {
 - a-3 [aborted] stopped one · general · 4s · stopped"
         );
         assert!(rows.ok);
+    }
+
+    /// 后台子 Agent 的完成结算：条目 / 事件 / 注记三件套一次组装好。
+    #[test]
+    fn background_completion_builds_the_finished_entry_event_and_note() {
+        use serde_json::json;
+        let request = BackgroundSubagentRequest {
+            parent_session_id: "parent".to_owned(),
+            agent_id: "agent".to_owned(),
+            call_id: "call-1".to_owned(),
+            description: "background sweep".to_owned(),
+            agent_type: "general".to_owned(),
+            prompt: "sweep".to_owned(),
+            started_at: "2026-01-01T00:00:00.000Z".to_owned(),
+            started_at_ms: 0.0,
+            initial_messages: Vec::new(),
+            background: true,
+            role: SubagentRoleConfig {
+                provider: json!({}),
+                system_prompt: String::new(),
+                tools: Vec::new(),
+                approval_mode: "auto".to_owned(),
+            },
+            child_path: PathBuf::from("agent.jsonl"),
+            workspace: None,
+            task_config: TaskConfig {
+                profile_name: "standard".to_owned(),
+                max_foreground: 1,
+                budget: 0,
+                max_depth: 1,
+                depth: 1,
+                sessions_dir: String::new(),
+                trace_id: String::new(),
+                allowed_roles: Vec::new(),
+                plan_steps: Vec::new(),
+            },
+            trace_id: String::new(),
+        };
+        let completion = request.completion(
+            SubagentStatus::Completed,
+            "all done".to_owned(),
+            None,
+            "2026-01-01T00:00:05.000Z".to_owned(),
+            5000,
+            None,
+        );
+        let entry = completion.entry.stringify().expect("entry serializes");
+        assert!(entry.contains("\"status\":\"completed\""), "{entry}");
+        assert!(entry.contains("\"background\":true"), "{entry}");
+        assert!(entry.contains("\"durationMs\":5000"), "{entry}");
+        let event = completion.event.to_json_string();
+        assert!(event.contains("\"type\":\"subagent_completed\""), "{event}");
+        assert!(event.contains("\"agentId\":\"agent\""), "{event}");
+        assert!(
+            completion.note.contains("Background subagent"),
+            "{}",
+            completion.note
+        );
+        assert!(
+            completion.note.contains("[agent id: agent]"),
+            "{}",
+            completion.note
+        );
     }
 }

@@ -499,9 +499,12 @@ pub async fn subagent_messages(
     let header = header.expect("header checked above");
 
     // Node: live ? "running" : openTurn ? "interrupted" : from(lastTurnEnd)。
-    // Rust 没有活跃子 Agent 注册表，live 恒为 false（见模块文档）。
+    // 活跃表 = 回合宿主登记的插话/中止通道；没有登记时退回转录里的 openTurn。
+    let live = crate::turn_host::child_is_running(&agent_id);
     let open = open_turn(entries);
-    let status = if open.is_some() {
+    let status = if live {
+        "running".to_owned()
+    } else if open.is_some() {
         "interrupted".to_owned()
     } else {
         status_from_turn(last_turn_end(entries).and_then(|entry| entry.get("status"))).to_owned()
@@ -576,13 +579,18 @@ pub async fn subagent_messages(
 
 /// `POST /session/subagents/:agentId/abort`（`server.ts:2894`）。
 ///
-/// 校验同 Node；活跃子 Agent 只存在于 Node 的内存 runtime，Rust 恒回 `409 not_running`。
+/// 前台子 Agent 在父回合线程里跑，但中止信号按 agentId 登记在
+/// [`crate::turn_host::cancel_child`]；取消后子回合以 aborted 收尾，父回合会收到
+/// 一条「Subagent aborted」工具回执（即 issue #14 要的“中断回报主会话”）。
 pub async fn subagent_abort(
     State(state): State<AppState>,
     UrlPath(agent_id): UrlPath<String>,
 ) -> Response {
     if current_session_id(&state).is_none() || !is_subagent_id(&agent_id) {
         return invalid_request("agentId must be a subagent session id.");
+    }
+    if crate::turn_host::cancel_child(&agent_id) {
+        return json_response(StatusCode::OK, &serde_json::json!({ "success": true }));
     }
     error(
         StatusCode::CONFLICT,
@@ -598,7 +606,8 @@ pub async fn subagent_abort(
 /// `POST /session/subagents/:agentId/steer`（`server.ts:2939`）。
 ///
 /// Node 的 `steerSubagent` 只在活跃表里找 id，找不到就是 `Subagent not found.`（404）。
-/// Rust 没有活跃表，所以校验通过后恒回这个错误分支。
+/// Rust 的活跃表是回合宿主登记的插话通道（按 agentId）；找到就投递并广播
+/// `subagent_steer_queued`，由子宿主在下一轮工具批次后注入并回 `delivered` / `dropped`。
 pub async fn subagent_steer(
     State(state): State<AppState>,
     UrlPath(agent_id): UrlPath<String>,
@@ -619,11 +628,29 @@ pub async fn subagent_steer(
     if message.is_empty() {
         return invalid_request("message must not be empty.");
     }
-    error(
-        StatusCode::NOT_FOUND,
-        "subagent_steer_failed",
-        "Subagent not found.",
-    )
+    let Some((steer_id, parent_session)) = crate::turn_host::steer_child(&agent_id, message) else {
+        return error(
+            StatusCode::NOT_FOUND,
+            "subagent_steer_failed",
+            "Subagent not found.",
+        );
+    };
+    let event = meow_events::MeowEvent::with_meta(
+        meow_events::EventPayload::SubagentSteerQueued(meow_events::SubagentSteerQueued {
+            session_id: parent_session.clone(),
+            steer_id,
+            text: message.to_owned(),
+        }),
+        meow_events::AgentEventMeta {
+            agent_id: Some(agent_id),
+            parent_session_id: Some(parent_session),
+            agent_description: None,
+        },
+    );
+    if let Ok(value) = serde_json::from_str::<serde_json::Value>(&event.to_json_string()) {
+        state.inner.events.publish(&value);
+    }
+    json_response(StatusCode::OK, &serde_json::json!({ "ok": true }))
 }
 
 // ---------------------------------------------------------------------------

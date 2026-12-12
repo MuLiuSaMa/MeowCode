@@ -72,7 +72,7 @@
       "content-type": "application/json",
       "anthropic-version": "2023-06-01",
       "x-request-id": "<request-id>",
-      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+      "user-agent": "MeowCode/1.7.0 (+https://github.com/MuLiuSaMa/MeowCode)"
     }
   ]
 }

@@ -17,7 +17,7 @@
   margin: -6px 0 12px;
   padding: 0 10px;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   line-height: 1.5;
 }
 
@@ -46,7 +46,7 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  border: 1px solid var(--border);
   background: transparent;
   color: var(--fg-subtle);
   font-family: inherit;
@@ -81,7 +81,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 10px var(--space-6);
   border-radius: var(--radius-md);
   background: var(--surface);
 }
@@ -125,7 +125,7 @@
 .mc-auto__rowsub {
   margin: 2px 0 0;
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -143,7 +143,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   font-family: inherit;
   font-size: var(--fs-sm);
   cursor: pointer;
@@ -160,7 +160,7 @@
 
 .mc-auto__empty {
   font-size: var(--fs-sm);
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   margin: 12px 0 0;
 }
 .mc-auto__error {
@@ -187,7 +187,7 @@
   resize: vertical;
   min-height: 84px;
   padding: 8px 10px;
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--fg);
@@ -248,8 +248,8 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  padding: var(--space-3) 10px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--fg);
@@ -264,16 +264,16 @@
 }
 .mc-datepicker__button > svg {
   flex-shrink: 0;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-datepicker__menu {
   position: fixed;
-  z-index: 500;
+  z-index: var(--z-menu);
   width: 280px;
   padding: 12px;
   background: var(--bg-elevated);
-  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
-  border-radius: var(--radius-lg, 14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
 }
 .mc-datepicker__head {
@@ -312,7 +312,7 @@
 .mc-datepicker__wd {
   padding: 2px 0;
   font-size: 11px;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
   text-align: center;
 }
 .mc-datepicker__day {
@@ -334,7 +334,7 @@
   background: var(--surface-hover);
 }
 .mc-datepicker__day[data-today="true"] {
-  border-color: var(--border-strong, rgba(128, 128, 128, 0.4));
+  border-color: var(--border-strong);
 }
 .mc-datepicker__day[data-selected="true"] {
   background: var(--brand);
@@ -349,7 +349,7 @@
   margin-top: 8px;
 }
 .mc-datepicker__today {
-  padding: 3px 10px;
+  padding: var(--space-1) 10px;
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
@@ -385,7 +385,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px dashed var(--border, rgba(128, 128, 128, 0.3));
+  border: 1px dashed var(--border);
   border-radius: var(--radius-md);
 }
 
@@ -394,7 +394,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-top: 14px;
+  margin-top: var(--space-6);
   max-height: 320px;
   overflow-y: auto;
   /* 滚动条出现时不挤压内容：始终预留槽位（同添加模型弹窗） */
@@ -404,8 +404,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 2px;
-  border-bottom: 1px solid var(--border, rgba(128, 128, 128, 0.15));
+  padding: var(--space-3) 2px;
+  border-bottom: 1px solid var(--border);
   font-size: var(--fs-sm);
 }
 .mc-auto__historyrow:last-child {
@@ -424,9 +424,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--fg-subtlest);
+  color: var(--fg-tertiary);
 }
 .mc-auto__historyrow .mc-btn {
   margin-left: auto;
   flex-shrink: 0;
+}
+
+/* 浮层根节点接收程序化焦点（usePopoverFocus），它是容器不是控件，不要焦点环 */
+.mc-datepicker__menu:focus,
+.mc-datepicker__menu:focus-visible {
+  outline: none;
 }

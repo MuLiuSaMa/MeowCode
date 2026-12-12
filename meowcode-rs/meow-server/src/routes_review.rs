@@ -463,11 +463,17 @@ async fn review_dispatch(state: AppState, target: ReviewTarget, plan: ReviewPlan
         .unwrap_or_else(|| "read-only".to_owned());
     let session_id = store.id().unwrap_or_default();
 
+    let context_usage_cell: crate::turn_host::ContextUsageCell =
+        std::sync::Arc::new(std::sync::Mutex::new(None));
+    let manual_compaction = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let mut host = match state.turn_host() {
         Ok(host) => host
             .with_task_runtime(runtime)
             .with_workspace(&target.cwd)
-            .with_trace_id(config.trace_id.clone()),
+            .with_trace_id(config.trace_id.clone())
+            .with_session_id(&session_id)
+            .with_context_usage_cell(context_usage_cell.clone())
+            .with_manual_compaction_cell(manual_compaction.clone()),
         Err(host_error) => {
             return error(
                 StatusCode::INTERNAL_SERVER_ERROR,
@@ -476,7 +482,13 @@ async fn review_dispatch(state: AppState, target: ReviewTarget, plan: ReviewPlan
             );
         }
     };
-    let runner = host.runner(&target.cwd, &runner_mode);
+    let runner = host
+        .runner(&target.cwd, &runner_mode)
+        .with_session_id(&session_id)
+        .with_session_search(sessions_dir.clone(), Some(session_id.clone()))
+        .with_context_usage_cell(context_usage_cell.clone())
+        .with_context_compaction_request(manual_compaction.clone())
+        .with_remote_jobs_if_configured();
 
     // Node `reviewChanges` 用 `randomUUID()` 造一条合成 tool call：
     // `{ description: "Review changes", prompt, agent_type: "reviewer" }`
@@ -537,8 +549,10 @@ async fn review_dispatch(state: AppState, target: ReviewTarget, plan: ReviewPlan
         &config,
         &mut task_state,
         &call,
+        false,
     )
-    .await;
+    .await
+    .map(meow_core::turn::TaskCallOutcome::into_done);
     let _ = log.flush();
     match outcome {
         Ok(result) => json_response(

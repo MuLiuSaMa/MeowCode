@@ -36,7 +36,6 @@
     "memory": "メモリ",
     "archive": "アーカイブ",
     "about": "情報",
-    "island": "AI 悬浮岛",
     "projects": "プロジェクト",
     "hooks": "Hooks",
     "dataImport": "データインポート",
@@ -51,6 +50,10 @@
     "usage": "使用統計",
     "webSearch": "ウェブ検索",
     "agents": "サブエージェント"
+  },
+  "botContributor": {
+    "field": "MeowCode-Bot と共同コミット",
+    "hint": "オンにすると GitHub の認可ページが開きます。オンの間、MeowCode 内の git コミットには Co-authored-by: MeowCode-Bot が付き、作者とコミッターはあなたのままです。"
   },
   "close": {
     "section": "ウィンドウを閉じるときの動作",
@@ -359,6 +362,8 @@
       "fetchEmpty": "モデルを取得できませんでした。",
       "fetchFailed": "モデル一覧の取得に失敗しました：{{message}}",
       "fetchAdded": "追加済み",
+      "fetchSelectAll": "すべて選択",
+      "fetchClear": "すべて選択解除",
       "fetchAdd": "選択を追加（{{count}}）",
       "modelSettings": "モデル設定",
       "modelSettingsDesc": "このモデルだけに適用されます。エンドポイント・キー・プロトコルは上部で設定します。",
@@ -375,17 +380,6 @@
       "extraBodyObject": "追加のリクエストボディは JSON オブジェクトにしてください",
       "extraBodyJson": "追加のリクエストボディが有効な JSON ではありません：{{message}}",
       "headerLine": "ヘッダーの形式が正しくありません：{{line}}"
-    }
-  },
-  "island": {
-    "section": "AI 悬浮岛",
-    "field": "启用悬浮岛",
-    "desc": "画面の上部中央にすべての実行中セッションの状態カプセルを表示します。ホバーでチャット小窓に展開し、そのまま入力や停止ができます。",
-    "model": {
-      "field": "アイランドのモデル",
-      "desc": "フローティングアイランドからメッセージを送ると、対象セッションはまずこのモデルに切り替わります（次のターンから適用。生成中のターンには影響せず、メインウィンドウでのモデル切り替えが優先されます）。未設定または利用不可の場合はセッションの現在のモデルに従います。",
-      "followMain": "セッションのモデルに従う",
-      "saveFailed": "アイランドのモデルを保存できませんでした"
     }
   },
   "hooks": {

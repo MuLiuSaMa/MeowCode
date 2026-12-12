@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { pluginSlotDefinition } from "../../../src/plugins/ui-slots";
+import { pluginSlotDefinition } from "../../../src/plugin-host/support/ui-slots";
 import type { SlotContribution, SlotEntry, SlotName } from "./types";
 
 /**

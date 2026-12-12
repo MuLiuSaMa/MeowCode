@@ -31,9 +31,15 @@ function previewOf(message: TimelineMessage, t: TFunction): string {
 export function MessageNavigator({
   scrollRef,
   messages,
+  onReveal,
+  renderKey,
 }: {
   scrollRef: RefObject<HTMLDivElement | null>;
   messages: TimelineMessage[];
+  /** 目标消息所在回合还没渲染（窗口化渲染）：请宿主展开后返回是否成功，再重试滚动 */
+  onReveal?: (key: string) => boolean;
+  /** 渲染窗口变化（展开更早回合）：重新测量锚点位置 */
+  renderKey?: number;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const { t } = useTranslation("shell");
@@ -85,12 +91,13 @@ export function MessageNavigator({
     setActiveIndex((prev) => (prev === active ? prev : active));
   }, [scrollRef]);
 
-  // 消息增删后重新测量（流式输出引起的高度变化走下面的 ResizeObserver）
+  // 消息增删后重新测量（流式输出引起的高度变化走下面的 ResizeObserver）；
+  // 渲染窗口展开更早回合时锚点集合变了，同样重测
   useLayoutEffect(() => {
     lastMeasureAt.current = performance.now();
     measure();
     updateActive();
-  }, [messages, measure, updateActive]);
+  }, [messages, measure, updateActive, renderKey]);
 
   // 滚动跟随高亮；内容高度变化（流式输出、窗口缩放）时重测
   useEffect(() => {
@@ -131,13 +138,27 @@ export function MessageNavigator({
   const jumpTo = useCallback(
     (key: string) => {
       const el = scrollRef.current;
-      const anchor = el?.querySelector<HTMLElement>(`[data-nl-key="${CSS.escape(key)}"]`);
-      if (!el || !anchor) return;
-      // 只滚消息流自己：scrollIntoView 会连带滚动 overflow:hidden 的祖先（聊天面板会被带偏）
-      const top = anchor.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop;
-      el.scrollTo({ top, behavior: "smooth" });
+      if (!el) return;
+      let tries = 0;
+      const seek = () => {
+        const anchor = el.querySelector<HTMLElement>(`[data-nl-key="${CSS.escape(key)}"]`);
+        if (!anchor) {
+          // 更早的回合可能还没挂载（窗口化渲染）：请宿主展开，再等几帧重试
+          if (tries === 0) onReveal?.(key);
+          if (tries < 12) {
+            tries += 1;
+            requestAnimationFrame(seek);
+          }
+          return;
+        }
+        // 只滚消息流自己：scrollIntoView 会连带滚动 overflow:hidden 的祖先（聊天面板会被带偏）
+        const top =
+          anchor.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop;
+        el.scrollTo({ top, behavior: "smooth" });
+      };
+      requestAnimationFrame(seek);
     },
-    [scrollRef],
+    [scrollRef, onReveal],
   );
 
   // 律动：把 24 个频段按刻度序均摊映射（刻度少时跨频段采样），逐帧写宽度变量

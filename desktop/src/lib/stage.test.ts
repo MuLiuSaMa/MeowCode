@@ -15,6 +15,12 @@ const CASES: Array<[string, StageInput, string, boolean]> = [
     false,
   ],
   [
+    "计划残留 in_progress 但回合已结束",
+    { kind: "plan", steps: [{ status: "completed" }, { status: "in_progress" }], streaming: false },
+    "machine/queued",
+    false,
+  ],
+  [
     "计划全完成",
     { kind: "plan", steps: [{ status: "completed" }, { status: "completed" }], streaming: false },
     "ended/completed",

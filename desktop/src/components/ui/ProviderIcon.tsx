@@ -51,6 +51,8 @@ export function ProviderIcon({
         src={icon.src}
         alt=""
         draggable={false}
+        loading="lazy"
+        decoding="async"
         style={{ filter: icon.invert ? "invert(1)" : undefined }}
       />
     </span>

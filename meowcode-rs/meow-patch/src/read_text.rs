@@ -13,7 +13,7 @@ use std::io::Read;
 use std::path::Path;
 
 use crate::text::{
-    MAX_TEXT_BYTES, ReadTextOutcome, TextFailure, TextFile, decode_utf8_strict, detect_line_ending,
+    MAX_TEXT_BYTES, ReadTextOutcome, TextFailure, TextFile, decode_text, detect_line_ending,
     looks_binary,
 };
 
@@ -54,8 +54,8 @@ pub fn read_text_file(file: &Path, head_only: bool) -> std::io::Result<ReadTextO
             size: info.len(),
         });
     }
-    // 截断后的多字节字符会让这里直接判 not-utf8——Node 同样如此，不能"宽容地"补齐
-    let Some(decoded) = decode_utf8_strict(bytes) else {
+    // 严格 UTF-8 失败时按 GB18030 再试一次（head-only 允许窗口切在多字节字符中间）
+    let Some((decoded, encoding)) = decode_text(bytes, head_only) else {
         return Ok(ReadTextOutcome::Failed {
             reason: TextFailure::NotUtf8,
             size: info.len(),
@@ -74,6 +74,7 @@ pub fn read_text_file(file: &Path, head_only: bool) -> std::io::Result<ReadTextO
             content: body,
             oversized: info.len() > read as u64,
             size: info.len(),
+            encoding,
         },
     })
 }
@@ -159,6 +160,22 @@ mod tests {
             panic!("headOnly 不该报错");
         };
         assert!(text.oversized);
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn gbk_text_is_decoded_and_keeps_its_encoding_marker() {
+        let dir = temp_dir("gbk");
+        let file = dir.join("gbk.txt");
+        let bytes = encoding_rs::GB18030.encode("中文\n第二行\n").0.into_owned();
+        fs::write(&file, &bytes).unwrap();
+        let ReadTextOutcome::Ok { file: text } = read_text_file(&file, false).unwrap() else {
+            panic!("GBK 应该能读");
+        };
+        assert_eq!(text.content, "中文\n第二行\n");
+        assert_eq!(text.encoding, crate::text::TextEncoding::Gb18030);
+        assert_eq!(text.ending, crate::text::LineEnding::Lf);
+        assert!(!text.bom);
         fs::remove_dir_all(&dir).unwrap();
     }
 

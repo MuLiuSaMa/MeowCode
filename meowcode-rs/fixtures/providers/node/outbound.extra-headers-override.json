@@ -46,7 +46,7 @@
       "content-type": "application/x-www-form-urlencoded",
       "x-custom": "1",
       "X-Request-Id": "fixed",
-      "user-agent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+      "user-agent": "MeowCode/1.7.0 (+https://github.com/MuLiuSaMa/MeowCode)"
     }
   ]
 }

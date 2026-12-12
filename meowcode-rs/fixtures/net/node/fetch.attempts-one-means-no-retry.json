@@ -3,7 +3,7 @@
   "calls": [
     {
       "requestId": "dbe2eaca-2e37-41c9-8b86-dcbc65d074a5",
-      "userAgent": "MeowCode/1.6.0 (+https://github.com/MuLiuSaMa/MeowCode)"
+      "userAgent": "MeowCode/1.7.0 (+https://github.com/MuLiuSaMa/MeowCode)"
     }
   ],
   "distinctRequestIds": 1,

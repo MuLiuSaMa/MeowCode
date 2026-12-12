@@ -57,10 +57,11 @@ export function normalizeBands(
   raw: Float32Array,
   prevPeak: number,
   out: Float32Array,
+  floor = PEAK_FLOOR,
 ): number {
   let frameMax = 0;
   for (const value of raw) frameMax = Math.max(frameMax, value);
-  const peak = frameMax > prevPeak ? frameMax : Math.max(PEAK_FLOOR, prevPeak * 0.995);
+  const peak = frameMax > prevPeak ? frameMax : Math.max(floor, prevPeak * 0.995);
   for (let i = 0; i < out.length; i++) {
     out[i] = Math.pow(Math.min(1, raw[i] / peak), 1.3);
   }
@@ -84,7 +85,42 @@ let starting = false;
 let unavailable = false;
 let ctx: AudioContext | null = null;
 let stream: MediaStream | null = null;
+/** MediaStreamAudioSourceNode 必须持有引用：内联创建、无人引用时可能被 GC，分析器从此收不到声音 */
+let sourceNode: MediaStreamAudioSourceNode | null = null;
 let rafId = 0;
+/** 最近一次采集失败的时间：用户手势重试时做冷却，避免连续弹采集 */
+let lastFailureAt = 0;
+/** 用户手势/窗口焦点重试只绑一次 */
+let retryBound = false;
+/** 同一次启用里只提示一次「采集不可用」，设备切换后自动重试不再刷提示 */
+let failureNotified = false;
+/** 走原生 WASAPI 助手：Windows 上优先，绕开 Chromium loopback 的耳机驱动问题 */
+let nativeMode = false;
+/** 采集启动令牌：StrictMode 退订/重订或窗口关闭时让旧 start 的结果失效 */
+let startToken = 0;
+/** StrictMode/HMR 会瞬间退订又重订：退订后晚一拍再真正停，别掐掉刚开始的采集 */
+let stopTimer: number | null = null;
+let nativeOff: (() => void) | null = null;
+/** 原生频段的量级比 Web byte-frequency 小两个数量级：独立峰值 + 更低地板 */
+let nativePeak = 0.02;
+
+function nativeAvailable(): boolean {
+  return window.meow?.audioPulseSupported === true;
+}
+
+function ingestNativeBands(bands: number[]): void {
+  for (let index = 0; index < BAND_COUNT; index += 1) {
+    const value = Number(bands[index]);
+    // 原生频段是线性幅度，量级比 Chromium 的 byte-frequency 小；抬一档再交给
+    // 共同的滚动峰值 AGC，安静的音乐也能看到刻度行程。
+    raw[index] = Number.isFinite(value) ? Math.min(1, Math.max(0, value * 20)) : 0;
+  }
+  nativePeak = normalizeBands(raw, nativePeak, agc, 0.02);
+  for (let index = 0; index < BAND_COUNT; index += 1) {
+    smooth[index] = smoothBand(smooth[index], agc[index]);
+  }
+  for (const listener of bandsListeners) listener(smooth);
+}
 
 const edges = bandEdges(512, BAND_COUNT); // fftSize 1024 → 512 个 bin
 const raw = new Float32Array(BAND_COUNT);
@@ -109,7 +145,40 @@ function tick(node: AnalyserNode, buffer: Uint8Array<ArrayBuffer>): void {
 }
 
 async function start(): Promise<void> {
+  const token = ++startToken;
   try {
+    if (nativeAvailable()) {
+      const bridge = window.meow;
+      nativeMode = true;
+      nativeOff = bridge.onAudioPulse((payload) => {
+        if (payload.type === "bands" && Array.isArray(payload.bands)) {
+          ingestNativeBands(payload.bands);
+          return;
+        }
+        if (payload.type === "error") {
+          console.warn("[audio-level] native helper failed:", payload.message);
+          unavailable = true;
+          lastFailureAt = Date.now();
+          if (!failureNotified && enabled && bandsListeners.size > 0) {
+            failureNotified = true;
+            window.dispatchEvent(new CustomEvent("meow:audio-pulse-failed"));
+          }
+          stopCapture();
+        }
+      });
+      const result = await bridge.audioPulseStart();
+      if (token !== startToken) return;
+      if (!result?.ok) {
+        nativeOff?.();
+        nativeOff = null;
+        nativeMode = false;
+        throw new Error(result?.error ?? "audio pulse helper failed");
+      }
+      running = true;
+      failureNotified = false;
+      notifyActive(true);
+      return;
+    }
     const media = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
     // 视频轨是 getDisplayMedia 的强制要求，拿到就停掉，只留回环音频
     for (const track of media.getVideoTracks()) track.stop();
@@ -124,6 +193,13 @@ async function start(): Promise<void> {
       return;
     }
     stream = new MediaStream([audioTrack]);
+    // 音频设备切换 / 回环被系统结束时自动重建采集（暂停状态由手势恢复）
+    audioTrack.addEventListener("ended", () => {
+      if (!enabled || bandsListeners.size === 0 || !running) return;
+      stopCapture();
+      unavailable = false;
+      sync();
+    });
     const audioCtx = new AudioContext();
     ctx = audioCtx;
     if (audioCtx.state === "suspended") {
@@ -135,13 +211,23 @@ async function start(): Promise<void> {
     }
     const node = audioCtx.createAnalyser();
     node.fftSize = 1024;
-    audioCtx.createMediaStreamSource(stream).connect(node);
+    sourceNode = audioCtx.createMediaStreamSource(stream);
+    sourceNode.connect(node);
     // 回环音频绝不连 destination：分析后再播回去会双重出声
     tick(node, new Uint8Array(node.frequencyBinCount));
     running = true;
+    failureNotified = false;
     notifyActive(true);
-  } catch {
+  } catch (error) {
+    // 启动早期（还没有用户手势）或系统音频设备切换时 getDisplayMedia 可能被拒；
+    // 不能把「不可用」永久钉死，等下一次点击/窗口聚焦再试。
     unavailable = true;
+    lastFailureAt = Date.now();
+    console.warn("[audio-level] loopback capture failed:", error);
+    if (!failureNotified && enabled && bandsListeners.size > 0) {
+      failureNotified = true;
+      window.dispatchEvent(new CustomEvent("meow:audio-pulse-failed"));
+    }
     stopCapture();
   } finally {
     starting = false;
@@ -149,6 +235,17 @@ async function start(): Promise<void> {
 }
 
 function stopCapture(): void {
+  startToken += 1;
+  if (stopTimer !== null) {
+    window.clearTimeout(stopTimer);
+    stopTimer = null;
+  }
+  if (nativeMode || nativeOff) {
+    nativeMode = false;
+    nativeOff?.();
+    nativeOff = null;
+    void window.meow.audioPulseStop().catch(() => undefined);
+  }
   if (rafId) {
     cancelAnimationFrame(rafId);
     rafId = 0;
@@ -156,6 +253,10 @@ function stopCapture(): void {
   if (running) {
     running = false;
     notifyActive(false);
+  }
+  if (sourceNode) {
+    sourceNode.disconnect();
+    sourceNode = null;
   }
   if (stream) {
     for (const track of stream.getTracks()) track.stop();
@@ -167,21 +268,87 @@ function stopCapture(): void {
   }
   smooth.fill(0);
   peak = PEAK_FLOOR;
+  nativePeak = 0.02;
+}
+
+/** Chromium 的 getDisplayMedia 需要用户激活；Electron 自动放行采集也绕不开这一层。 */
+function hasUserActivation(): boolean {
+  const activation = (
+    navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }
+  ).userActivation;
+  return !activation || activation.hasBeenActive;
+}
+
+/**
+ * 用户手势 / 窗口回到前台时解除「不可用」并重试。
+ * 启动瞬间 nav 可能在用户还没点过窗口时就挂载，getDisplayMedia 会被 Chromium 的
+ * 用户激活要求拒绝；旧实现把 unavailable 永久置位，之后怎么点都不会再采集。
+ * 这里在任意 pointerdown / keydown / focus / 回到可见时做一次带冷却的重试。
+ */
+function bindActivationRetry(): void {
+  if (retryBound) return;
+  retryBound = true;
+  const retry = () => {
+    if (!enabled || bandsListeners.size === 0 || running || starting) return;
+    if (unavailable) {
+      if (Date.now() - lastFailureAt < 5_000) return;
+      unavailable = false;
+    }
+    sync();
+  };
+  window.addEventListener("pointerdown", retry, { passive: true });
+  window.addEventListener("keydown", retry);
+  window.addEventListener("focus", retry);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) retry();
+  });
+  // 换默认播放设备/插拔耳机：立刻解除不可用并重试（Chrome 的回环采集失败
+  // 常见于某些耳机驱动；切到别的输出设备后无需重启应用）
+  navigator.mediaDevices?.addEventListener("devicechange", () => {
+    if (!enabled || bandsListeners.size === 0) return;
+    if (nativeMode || nativeOff) {
+      // 原生助手在默认输出切换后要重新拉起（旧的 loopback 绑定旧端点）
+      stopCapture();
+      unavailable = false;
+      sync();
+      return;
+    }
+    if (running || starting) return;
+    unavailable = false;
+    sync();
+  });
 }
 
 /** 有开关且有订阅者才真正采集；否则确保已停 */
 function sync(): void {
+  bindActivationRetry();
+  if (enabled && ctx?.state === "suspended") {
+    void ctx.resume().catch(() => undefined);
+  }
   const shouldRun = enabled && bandsListeners.size > 0;
-  if (shouldRun && !running && !starting && !unavailable) {
-    starting = true;
-    void start();
+  if (shouldRun) {
+    if (stopTimer !== null) {
+      window.clearTimeout(stopTimer);
+      stopTimer = null;
+    }
+    // 原生可用就不允许 Web loopback 占着：早期启动/HMR 可能已经拉起了 Web 采集
+    if (nativeAvailable() && running && !nativeMode) {
+      stopCapture();
+    }
+    const canStart = nativeAvailable() || hasUserActivation();
+    if (!running && !starting && !unavailable && canStart) {
+      starting = true;
+      void start();
+    }
+    return;
   }
-  if (!shouldRun && starting) {
-    // 异步放行尚未回来：start() 里会在拿到流后自行丢弃
-    stopCapture();
-  }
-  if (!shouldRun && running) {
-    stopCapture();
+  // 没有订阅者：晚一拍再停。React StrictMode 挂载时会 setup→cleanup→setup，
+  // 立刻停会把刚开始的音频采集（含 host 的 ready 等待）一起取消。
+  if ((running || starting) && stopTimer === null) {
+    stopTimer = window.setTimeout(() => {
+      stopTimer = null;
+      if (bandsListeners.size === 0) stopCapture();
+    }, 250);
   }
 }
 
@@ -189,7 +356,10 @@ function sync(): void {
 export function setAudioPulseEnabled(next: boolean): void {
   if (enabled === next) return;
   enabled = next;
-  if (next) unavailable = false;
+  if (next) {
+    unavailable = false;
+    failureNotified = false;
+  }
   sync();
 }
 
@@ -214,3 +384,13 @@ export function subscribeAudioLevel(
     sync();
   };
 }
+
+
+// 渲染层重载/关闭时主动停掉原生助手，避免主进程里留下一个孤儿采集进程。
+// Node 单测也会导入本模块，那里没有 window。
+if (typeof window !== "undefined") {
+  window.addEventListener("beforeunload", () => stopCapture());
+}
+if (import.meta.hot) import.meta.hot.dispose(() => stopCapture());
+
+
