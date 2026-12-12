@@ -431,12 +431,20 @@ fn find_executable_matches_node() {
     let path_env = executable["pathEnv"].as_str().expect("pathEnv");
     let pathext = executable["pathext"].as_str();
 
+    // 录制机的 D:\nodejs 在别的机器上不存在：换成本机临时目录里的同名文件，
+    // 语义不变（带分隔符的直接判存在 / PATH 命中补 PATHEXT / 找不到给 null）。
+    let workspace = TempDir::new("find-executable");
+    workspace.write("nodejs/node.EXE", "");
+    let node_dir = format!("{}\\nodejs", workspace.path());
+    let swap = |text: &str| text.replace("D:\\nodejs", &node_dir);
+    let path_env = swap(path_env);
+
     for case in executable["cases"].as_array().expect("cases") {
-        let command = case["command"].as_str().expect("command");
-        let expected = case["expected"].as_str();
+        let command = swap(case["command"].as_str().expect("command"));
+        let expected = case["expected"].as_str().map(swap);
         assert_eq!(
-            find_executable_in(command, path_env, pathext, true).as_deref(),
-            expected,
+            find_executable_in(&command, &path_env, pathext, true).as_deref(),
+            expected.as_deref(),
             "findExecutable({command})"
         );
     }
