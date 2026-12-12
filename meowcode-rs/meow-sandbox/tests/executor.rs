@@ -554,6 +554,8 @@ fn timeout_kills_the_whole_process_tree() {
     // 起子进程用 .NET ProcessStartInfo（UseShellExecute=false）而不是 Start-Process：
     // 后者带 -WindowStyle 时走 ShellExecute，在 CI 的服务会话里起不来；
     // 可执行文件直接取父进程自己的路径，不依赖子进程拿到的 PATH。
+    // 不能设 CreateNoWindow：沙箱的受限令牌下 CREATE_NO_WINDOW 会破坏 DLL 初始化，
+    // 进程创建成功但启动即挂（既没有 pid 文件也没有异常）。隐藏窗口用 WindowStyle。
     let spawn = |script: &str| {
         format!(
             concat!(
@@ -563,8 +565,10 @@ fn timeout_kills_the_whole_process_tree() {
                 "  $psi.Arguments = '-NoProfile -ExecutionPolicy Bypass -File {script}'\n",
                 "  $psi.WorkingDirectory = $PSScriptRoot\n",
                 "  $psi.UseShellExecute = $false\n",
-                "  $psi.CreateNoWindow = $true\n",
-                "  [System.Diagnostics.Process]::Start($psi) | Out-Null\n",
+                "  $psi.WindowStyle = 'Hidden'\n",
+                "  $proc = [System.Diagnostics.Process]::Start($psi)\n",
+                "  Set-Content -Path (Join-Path $PSScriptRoot '{script}.spawned') ",
+                "-Value $proc.Id\n",
                 "}} catch {{\n",
                 "  Set-Content -Path (Join-Path $PSScriptRoot 'spawn-error.txt') ",
                 "-Value $_.Exception.Message\n",
@@ -631,13 +635,23 @@ fn timeout_kills_the_whole_process_tree() {
     request["pidFiles"] = json!(["parent.pid", "child.pid", "grandchild.pid"]);
 
     let rust = rust_run(&fixture, &request);
-    let spawn_error =
-        std::fs::read_to_string(fixture.workspace.join("spawn-error.txt")).unwrap_or_default();
+    let read = |name: &str| {
+        std::fs::read_to_string(fixture.workspace.join(name))
+            .unwrap_or_default()
+            .trim()
+            .to_owned()
+    };
+    let spawn_error = read("spawn-error.txt");
+    let spawned = format!(
+        "child={} grandchild={}",
+        read("child.ps1.spawned"),
+        read("grandchild.ps1.spawned")
+    );
     assert!(rust.timed_out, "必须超时：{}", describe(&rust));
     assert_eq!(rust.code, None, "超时不能回退出码");
     assert!(
         rust.checked_pids.len() >= 3,
-        "应该记到父/子/孙三个 pid（spawn 报错：{spawn_error}）：{}",
+        "应该记到父/子/孙三个 pid（spawn 报错：{spawn_error}；spawner 记到：{spawned}）：{}",
         describe(&rust)
     );
     assert!(
