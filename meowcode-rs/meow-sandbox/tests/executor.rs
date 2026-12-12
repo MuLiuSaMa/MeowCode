@@ -551,6 +551,28 @@ fn timeout_kills_the_whole_process_tree() {
     let _guard = serial();
     let fixture = Fixture::new("tree");
     // 每层各自写自己的 pid 文件：没有跨进程写同一个文件，顺序与先后都不影响结果。
+    // 起子进程用 .NET ProcessStartInfo（UseShellExecute=false）而不是 Start-Process：
+    // 后者带 -WindowStyle 时走 ShellExecute，在 CI 的服务会话里起不来；
+    // 可执行文件直接取父进程自己的路径，不依赖子进程拿到的 PATH。
+    let spawn = |script: &str| {
+        format!(
+            concat!(
+                "try {{\n",
+                "  $psi = New-Object System.Diagnostics.ProcessStartInfo\n",
+                "  $psi.FileName = (Get-Process -Id $PID).Path\n",
+                "  $psi.Arguments = '-NoProfile -ExecutionPolicy Bypass -File {script}'\n",
+                "  $psi.WorkingDirectory = $PSScriptRoot\n",
+                "  $psi.UseShellExecute = $false\n",
+                "  $psi.CreateNoWindow = $true\n",
+                "  [System.Diagnostics.Process]::Start($psi) | Out-Null\n",
+                "}} catch {{\n",
+                "  Set-Content -Path (Join-Path $PSScriptRoot 'spawn-error.txt') ",
+                "-Value $_.Exception.Message\n",
+                "}}\n",
+            ),
+            script = script
+        )
+    };
     std::fs::write(
         fixture.workspace.join("grandchild.ps1"),
         concat!(
@@ -561,24 +583,26 @@ fn timeout_kills_the_whole_process_tree() {
     .expect("write grandchild.ps1");
     std::fs::write(
         fixture.workspace.join("child.ps1"),
-        concat!(
-            "Set-Content -Path (Join-Path $PSScriptRoot 'child.pid') -Value $PID\n",
-            "Start-Process -FilePath 'powershell.exe' -ArgumentList ",
-            "'-NoProfile','-ExecutionPolicy','Bypass','-File','grandchild.ps1' ",
-            "-WorkingDirectory $PSScriptRoot -WindowStyle Hidden\n",
-            "Start-Sleep -Seconds 180\n",
+        format!(
+            concat!(
+                "Set-Content -Path (Join-Path $PSScriptRoot 'child.pid') -Value $PID\n",
+                "{spawn}",
+                "Start-Sleep -Seconds 180\n",
+            ),
+            spawn = spawn("grandchild.ps1")
         ),
     )
     .expect("write child.ps1");
     std::fs::write(
         fixture.workspace.join("parent.ps1"),
-        concat!(
-            "Set-Content -Path (Join-Path $PSScriptRoot 'parent.pid') -Value $PID\n",
-            "Start-Process -FilePath 'powershell.exe' -ArgumentList ",
-            "'-NoProfile','-ExecutionPolicy','Bypass','-File','child.ps1' ",
-            "-WorkingDirectory $PSScriptRoot -WindowStyle Hidden\n",
-            "Write-Output 'spawned'\n",
-            "Start-Sleep -Seconds 180\n",
+        format!(
+            concat!(
+                "Set-Content -Path (Join-Path $PSScriptRoot 'parent.pid') -Value $PID\n",
+                "{spawn}",
+                "Write-Output 'spawned'\n",
+                "Start-Sleep -Seconds 180\n",
+            ),
+            spawn = spawn("child.ps1")
         ),
     )
     .expect("write parent.ps1");
@@ -607,11 +631,13 @@ fn timeout_kills_the_whole_process_tree() {
     request["pidFiles"] = json!(["parent.pid", "child.pid", "grandchild.pid"]);
 
     let rust = rust_run(&fixture, &request);
+    let spawn_error =
+        std::fs::read_to_string(fixture.workspace.join("spawn-error.txt")).unwrap_or_default();
     assert!(rust.timed_out, "必须超时：{}", describe(&rust));
     assert_eq!(rust.code, None, "超时不能回退出码");
     assert!(
         rust.checked_pids.len() >= 3,
-        "应该记到父/子/孙三个 pid：{}",
+        "应该记到父/子/孙三个 pid（spawn 报错：{spawn_error}）：{}",
         describe(&rust)
     );
     assert!(
