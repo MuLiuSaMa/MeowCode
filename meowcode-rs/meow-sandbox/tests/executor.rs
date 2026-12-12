@@ -560,15 +560,20 @@ fn timeout_kills_the_whole_process_tree() {
         format!(
             concat!(
                 "try {{\n",
+                "  $root = $PSScriptRoot\n",
+                "  $target = Join-Path $root '{script}'\n",
                 "  $psi = New-Object System.Diagnostics.ProcessStartInfo\n",
                 "  $psi.FileName = (Get-Process -Id $PID).Path\n",
-                "  $psi.Arguments = '-NoProfile -ExecutionPolicy Bypass -File {script}'\n",
-                "  $psi.WorkingDirectory = $PSScriptRoot\n",
+                "  $psi.Arguments = '-NoProfile -ExecutionPolicy Bypass -File \"' + $target + '\"'\n",
+                "  $psi.WorkingDirectory = $root\n",
                 "  $psi.UseShellExecute = $false\n",
                 "  $psi.WindowStyle = 'Hidden'\n",
                 "  $proc = [System.Diagnostics.Process]::Start($psi)\n",
-                "  Set-Content -Path (Join-Path $PSScriptRoot '{script}.spawned') ",
-                "-Value $proc.Id\n",
+                "  Start-Sleep -Seconds 3\n",
+                "  $state = if ($proc.HasExited) {{ \"exited=$($proc.ExitCode)\" }} ",
+                "else {{ 'running' }}\n",
+                "  Set-Content -Path (Join-Path $root '{script}.spawned') ",
+                "-Value \"$($proc.Id) $state root=$root\"\n",
                 "}} catch {{\n",
                 "  Set-Content -Path (Join-Path $PSScriptRoot 'spawn-error.txt') ",
                 "-Value $_.Exception.Message\n",
@@ -642,21 +647,39 @@ fn timeout_kills_the_whole_process_tree() {
             .to_owned()
     };
     let spawn_error = read("spawn-error.txt");
-    let spawned = format!(
-        "child={} grandchild={}",
-        read("child.ps1.spawned"),
-        read("grandchild.ps1.spawned")
-    );
+    let child_spawned = read("child.ps1.spawned");
+    let grandchild_spawned = read("grandchild.ps1.spawned");
     assert!(rust.timed_out, "必须超时：{}", describe(&rust));
     assert_eq!(rust.code, None, "超时不能回退出码");
+    // 父/子自己报 pid；孙进程用 spawn 方记下的 pid —— 它在受限令牌下未必写得动文件，
+    // 而这条契约要验的是「三层进程树存在且超时后全死」，不是孙进程能不能落盘。
     assert!(
-        rust.checked_pids.len() >= 3,
-        "应该记到父/子/孙三个 pid（spawn 报错：{spawn_error}；spawner 记到：{spawned}）：{}",
+        rust.checked_pids.len() >= 2,
+        "至少记到父/子两个 pid（spawn 报错：{spawn_error}；spawner 记到：child={child_spawned} \
+         grandchild={grandchild_spawned}）：{}",
         describe(&rust)
     );
+    let grandchild_pid: u32 = grandchild_spawned
+        .split_whitespace()
+        .next()
+        .and_then(|value| value.parse().ok())
+        .unwrap_or_else(|| {
+            panic!(
+                "孙进程必须被拉起（spawn 报错：{spawn_error}；child={child_spawned} \
+                 grandchild={grandchild_spawned}）"
+            )
+        });
     assert!(
-        rust.leftover_pids.is_empty(),
-        "超时后进程树必须被杀干净：{}",
+        grandchild_spawned.contains("running"),
+        "孙进程必须真的在跑：{grandchild_spawned}（spawn 报错：{spawn_error}）"
+    );
+    let mut leftover = rust.leftover_pids.clone();
+    if process_running(grandchild_pid) {
+        leftover.push(grandchild_pid);
+    }
+    assert!(
+        leftover.is_empty(),
+        "超时后进程树必须被杀干净（残留 {leftover:?}）：{}",
         describe(&rust)
     );
     fixture.cleanup();
