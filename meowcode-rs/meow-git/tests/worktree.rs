@@ -247,8 +247,11 @@ struct Normalize {
 
 impl Normalize {
     fn new(root: &Path) -> Self {
+        // Windows 的临时目录可能是 8.3 短路径（CI 的 RUNNER~1），而 git 输出长路径；
+        // 先规范成长路径，再连同正/反斜杠两种写法一起替换。
+        let canonical = std::fs::canonicalize(root).unwrap_or_else(|_| root.to_path_buf());
         Self {
-            root: root.to_string_lossy().into_owned(),
+            root: strip_verbatim(&canonical.to_string_lossy()),
             ids: Vec::new(),
         }
     }

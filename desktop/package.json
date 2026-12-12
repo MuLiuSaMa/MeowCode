@@ -95,6 +95,7 @@
     },
     "files": [
       "*.cjs",
+      "godot-mcp/**/*.cjs",
       "!brand-packaged.cjs",
       "renderer/**/*",
       "package.json"
