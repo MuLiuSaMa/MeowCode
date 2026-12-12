@@ -173,7 +173,10 @@ fn temp_root(name: &str) -> PathBuf {
     ));
     let _ = fs::remove_dir_all(&root);
     fs::create_dir_all(&root).expect("temp root");
-    root
+    // CI 的临时目录可能是 8.3 短路径（RUNNER~1）：git 会把它打印成长路径，而被测代码
+    // 原样回显我们传进去的短路径，两边对不上就整体 drift。统一成长路径再往下用。
+    let canonical = fs::canonicalize(&root).unwrap_or_else(|_| root.clone());
+    PathBuf::from(strip_verbatim(&canonical.to_string_lossy()))
 }
 
 fn materialize(root: &Path, files: &BTreeMap<String, String>) {
@@ -241,17 +244,25 @@ fn run_setup(root: &Path, case: &Case) {
 }
 
 struct Normalize {
-    root: String,
+    roots: Vec<String>,
     ids: Vec<(String, String)>,
 }
 
 impl Normalize {
     fn new(root: &Path) -> Self {
-        // Windows 的临时目录可能是 8.3 短路径（CI 的 RUNNER~1），而 git 输出长路径；
-        // 先规范成长路径，再连同正/反斜杠两种写法一起替换。
+        // Windows 的临时目录可能是 8.3 短路径（CI 的 RUNNER~1）：git 打印长路径，被测代码
+        // 原样回显传进去的那一个。两种写法都登记，替换时谁出现就替换谁。
         let canonical = std::fs::canonicalize(root).unwrap_or_else(|_| root.to_path_buf());
+        let mut roots: Vec<String> = Vec::new();
+        for candidate in [canonical.to_string_lossy(), root.to_string_lossy()] {
+            let candidate = strip_verbatim(&candidate);
+            if !roots.contains(&candidate) {
+                roots.push(candidate);
+            }
+        }
+        roots.sort_by_key(|text| std::cmp::Reverse(text.len()));
         Self {
-            root: strip_verbatim(&canonical.to_string_lossy()),
+            roots,
             ids: Vec::new(),
         }
     }
@@ -272,8 +283,10 @@ impl Normalize {
         for (concrete, label) in ids {
             out = out.replace(&concrete, &label);
         }
-        out = out.replace(&self.root, "<root>");
-        out = out.replace(&self.root.replace('\\', "/"), "<root>");
+        for root in &self.roots {
+            out = out.replace(root, "<root>");
+            out = out.replace(&root.replace('\\', "/"), "<root>");
+        }
         replace_generated_ids(&out)
     }
 

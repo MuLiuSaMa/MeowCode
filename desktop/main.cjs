@@ -2422,11 +2422,65 @@ function waitForServerReady() {
   });
 }
 
+/**
+ * 首轮 Rust sidecar 的启动信号。渲染层在窗口创建后立刻发 `/sessions` 等请求；
+ * strict 主路下此时旁路可能还没开始拉起，`urlOrWait()` 会立刻返回 null 并弹
+ * "Rust sidecar is primary … did not serve the request"。
+ *
+ * 这里只等旁路自身就绪，不等 Node 宿主整轮启动：旁路 20–40ms 就能接请求，
+ * 等 Node 会把首屏白白拖慢到 700ms 以上，而且 Node ready 也不代表旁路 ready。
+ */
+let firstSidecarBoot = null;
+let firstSidecarBootSettled = false;
+const firstSidecarBootWaiters = new Set();
+
+function settleFirstSidecarBoot() {
+  if (firstSidecarBootSettled) return;
+  firstSidecarBootSettled = true;
+  for (const resolve of firstSidecarBootWaiters) resolve();
+  firstSidecarBootWaiters.clear();
+}
+
+function noteFirstSidecarBoot(promise) {
+  if (firstSidecarBoot) return;
+  firstSidecarBoot = promise;
+  for (const resolve of firstSidecarBootWaiters) resolve();
+  firstSidecarBootWaiters.clear();
+  void promise.then(settleFirstSidecarBoot, settleFirstSidecarBoot);
+}
+
+async function awaitFirstSidecarBoot() {
+  if (firstSidecarBootSettled) return;
+  const deadline = Date.now() + SERVER_READY_TIMEOUT_MS;
+  if (!firstSidecarBoot) {
+    await new Promise((resolve) => {
+      firstSidecarBootWaiters.add(resolve);
+      const timer = setTimeout(resolve, SERVER_READY_TIMEOUT_MS);
+      timer.unref?.();
+    });
+  }
+  if (!firstSidecarBoot || firstSidecarBootSettled) return;
+  const remaining = Math.max(0, deadline - Date.now());
+  await Promise.race([
+    firstSidecarBoot.catch(() => undefined),
+    new Promise((resolve) => {
+      const timer = setTimeout(resolve, remaining);
+      timer.unref?.();
+    }),
+  ]);
+}
+
 function startServer() {
   const run = serverStartChain.then(
     () => bootServerOnce(),
     () => bootServerOnce(),
   );
+  // 启动链结束（成功或失败）都没拉过旁路：放行等旁路的请求，让它们照常报错，
+  // 而不是干等 15s 超时。拉过的话仍以旁路自身落定为准（它有 15s 自带超时）。
+  const settleIfNeverStarted = () => {
+    if (!firstSidecarBoot) settleFirstSidecarBoot();
+  };
+  void run.then(settleIfNeverStarted, settleIfNeverStarted);
   // 队列本身吞掉失败：一次失败不能让后续启动永远被拒绝
   serverStartChain = run.then(
     () => undefined,
@@ -2520,7 +2574,8 @@ async function bootServerOnce() {
   // 旁路要先并行拉起：它 20–40ms 就绪，而 Node 要 700ms 以上；等 Node 就绪再拉的话，
   // 首屏那段时间的只读请求全落在 Node 上，冷启动收益等于白丢。
   const startWithSidecar = async () => {
-    void rustSidecar.start(serverEnv, { cwd: serverCwd }).catch(() => undefined);
+    const sidecarStart = rustSidecar.start(serverEnv, { cwd: serverCwd }).catch(() => null);
+    noteFirstSidecarBoot(sidecarStart);
     return await spawn();
   };
 
@@ -2627,6 +2682,7 @@ async function agentRequest(pathname, init = {}) {
     sidecar: rustSidecar,
     env: process.env,
     waitMs: SIDECAR_WAIT_MS,
+    waitForSidecar: awaitFirstSidecarBoot,
     nodeBase: () => Promise.resolve(serverUrl),
   });
   if (route.unavailable) {
@@ -2709,6 +2765,7 @@ async function startEventStream() {
         sidecar: rustSidecar,
         env: process.env,
         waitMs: SIDECAR_WAIT_MS,
+        waitForSidecar: awaitFirstSidecarBoot,
         nodeBase: () => Promise.resolve(serverUrl),
       });
       if (route.unavailable) {
@@ -3041,6 +3098,7 @@ async function promptSession(sessionId, message) {
     sidecar: rustSidecar,
     env: process.env,
     waitMs: SIDECAR_WAIT_MS,
+    waitForSidecar: awaitFirstSidecarBoot,
     nodeBase: waitForServerReady,
   });
   if (route.unavailable) {
@@ -3683,6 +3741,14 @@ function createWindow() {
 }
 
 ipcMain.handle("meow:request", async (_event, requestPath, init) => {
+  // 退出流程里 sidecar / Node 宿主都已经在停，别再把请求判成 sidecar_unavailable。
+  if (appShutdownInFlight || isQuitting) {
+    return {
+      ok: false,
+      status: 503,
+      body: { error: { code: "shutting_down", message: "App is shutting down." } },
+    };
+  }
   // Rust 旁路只接管路由表里的路由。旁路还在启动中时等它一小会儿（它 20–40ms 就绪，
   // Node 要 700ms 以上），等不到才回落到 Node 服务端。
   // 主路模式（MEOWCODE_SIDECAR_PRIMARY=1）下，命中路由表却拿不到旁路地址时**不回落**，
@@ -3693,6 +3759,7 @@ ipcMain.handle("meow:request", async (_event, requestPath, init) => {
     sidecar: rustSidecar,
     env: process.env,
     waitMs: SIDECAR_WAIT_MS,
+    waitForSidecar: awaitFirstSidecarBoot,
     nodeBase: waitForServerReady,
   });
   if (route.unavailable) return { ok: false, status: 502, body: route.unavailable };
@@ -6522,12 +6589,13 @@ ipcMain.handle("meow:automations-open-session", (_event, sessionId) => {
   void focusSessionFromNotification(String(sessionId ?? ""));
 });
 
-// 单实例：两个进程共享 settings.json 和会话 JSONL 会互相覆盖
-const hasSingleInstanceLock = app.requestSingleInstanceLock();
-if (!hasSingleInstanceLock) {
-  app.quit();
-} else {
+// 单实例：两个进程共享 settings.json 和会话 JSONL 会互相覆盖。
+// 旧实例优雅退出（sidecar 最多 3s + Node 宿主最多 3s）期间仍持锁，立刻 quit 会让
+// 「关掉马上重开」直接闪退；这里等锁释放再启动。
+function startApp() {
   app.on("second-instance", () => {
+    // 关闭流程中别再把窗口拉起来：sidecar 已经停了，渲染层一发请求就是 502。
+    if (appShutdownInFlight || isQuitting) return;
     if (!mainWindow || mainWindow.isDestroyed()) {
       createWindow();
       return;
@@ -6607,6 +6675,13 @@ if (!hasSingleInstanceLock) {
       // macOS 应用菜单：保证输入框与 webview 的 Cmd+C/V/X/A/Z 正常，且不暴露 DevTools 入口
       Menu.setApplicationMenu(Menu.buildFromTemplate(buildMacApplicationMenuTemplate()));
     }
+    // 两个桥接与窗口创建并行启动：server 启动要等它们的 baseUrl，串行等会把首屏拖慢。
+    const browserHostReady = browserHost.start().catch((error) => {
+      console.error("[MeowCode] Failed to start browser host:", error);
+    });
+    const computerHostReady = computerHost.start().catch((error) => {
+      console.error("[MeowCode] Failed to start computer host:", error);
+    });
     createWindow();
     createTray();
     // Windows toast 的输入框回复：注册一次全局激活回调（冷启动也走这里）
@@ -6656,18 +6731,8 @@ if (!hasSingleInstanceLock) {
       async () => (await sponsorsController?.refresh()) ?? null,
     );
     sponsorsController.start();
-    try {
-      await browserHost.start();
-    } catch (error) {
-      // 桥起不来不阻塞应用启动：agent 侧浏览器工具会自动降级为不可用
-      console.error("[MeowCode] Failed to start browser host:", error);
-    }
-    try {
-      await computerHost.start();
-    } catch (error) {
-      // 桥起不来不阻塞应用启动：agent 侧电脑控制工具会自动降级为不可用
-      console.error("[MeowCode] Failed to start computer host:", error);
-    }
+    // 桥起不来不阻塞应用启动：agent 侧浏览器/电脑控制工具会自动降级为不可用。
+    await Promise.all([browserHostReady, computerHostReady]);
     if (process.platform === "darwin") {
       // 从 Finder / Dock 启动时继承登录 shell 的完整 PATH（Homebrew / nvm 等），供 agent server、终端与 LSP 使用
       await syncMacLoginShellPath();
@@ -6697,6 +6762,23 @@ if (!hasSingleInstanceLock) {
   });
 }
 
+// 旧实例一进入退出流程就交锁（见 before-quit），所以正常「关掉马上重开」第一把就能拿到。
+// 这里只兜底极窄的竞态：新进程比旧进程的 before-quit 早到几百毫秒以内。
+// 不做长轮询——真有实例在跑时，每次失败都会通知对方抢焦点，拖久了反而是骚扰。
+const SINGLE_INSTANCE_LOCK_RETRIES = 5;
+const SINGLE_INSTANCE_LOCK_RETRY_MS = 150;
+void (async () => {
+  for (let attempt = 0; attempt < SINGLE_INSTANCE_LOCK_RETRIES; attempt += 1) {
+    if (app.requestSingleInstanceLock()) {
+      startApp();
+      return;
+    }
+    if (attempt === SINGLE_INSTANCE_LOCK_RETRIES - 1) break;
+    await new Promise((resolve) => setTimeout(resolve, SINGLE_INSTANCE_LOCK_RETRY_MS));
+  }
+  app.quit();
+})();
+
 app.on("window-all-closed", () => {
   // 「缩小到托盘」时窗口是 hide() 不是 close()，不会走到这里；
   // 只有全部窗口真的关闭（直接关闭 / 真退出）才会 quit。
@@ -6708,6 +6790,10 @@ let appShutdownInFlight = false;
 app.on("before-quit", (event) => {
   flushWindowState();
   flushUiState();
+  // 立刻交出单实例锁：优雅关停（sidecar + Node 宿主）最长要 6s，不放锁的话，
+  // 「关掉马上重开」的新实例会判定已有实例在跑而直接退出（闪退）。
+  // 窗口状态已经落盘，放锁不会让旧实例再多写东西。
+  app.releaseSingleInstanceLock?.();
   // 把采样缓冲刷盘（最多丢最近 60s，异步失败不影响退出）
   void perfMonitor?.stop();
   perfMonitor = null;
@@ -6727,6 +6813,10 @@ app.on("before-quit", (event) => {
     audioPulseHost.stop();
     noticeController?.stop();
     sponsorsController?.stop();
+    // 先把窗口销毁掉：退出期间渲染层不会再发请求，sidecar 停掉也不会弹 502。
+    for (const window of BrowserWindow.getAllWindows()) {
+      if (!window.isDestroyed()) window.destroy();
+    }
     void stopServer().finally(() => {
       quitAfterShutdown = true;
       app.quit();

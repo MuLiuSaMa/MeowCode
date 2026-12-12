@@ -15,6 +15,7 @@ const {
   sidecarUnavailableBody,
   sidecarFailureBody,
   routeRequest,
+  eventStreamBase,
 } = requireFromTest("./rust-sidecar.cjs");
 
 /**
@@ -580,6 +581,82 @@ describe("sidecar primary mode", () => {
     expect(sidecarPrimaryMode({ MEOWCODE_SIDECAR_PRIMARY: "graceful" })).toBe("graceful");
     expect(sidecarPrimaryMode({ MEOWCODE_SIDECAR_PRIMARY: "1" })).toBe("strict");
     expect(sidecarPrimaryMode({ MEOWCODE_SIDECAR_PRIMARY: "off" })).toBe("off");
+  });
+
+  it("waits for the first sidecar boot in strict mode before giving up", async () => {
+    // 首屏请求早于旁路拉起：等闸门放行后再看一眼，旁路此时已经就绪
+    const { sidecar, start } = await fakeSidecar();
+    let waited = 0;
+    const route = await routeRequest({
+      requestPath: "/sessions",
+      init: undefined,
+      sidecar,
+      env: { MEOWCODE_SIDECAR_PRIMARY: "1" },
+      waitMs: 0,
+      nodeBase,
+      waitForSidecar: async () => {
+        waited += 1;
+        await start();
+      },
+    });
+    expect(waited).toBe(1);
+    expect(route).toEqual({ base: "http://127.0.0.1:49999", via: "sidecar" });
+  });
+
+  it("still reports 502 in strict mode when the sidecar never came up after waiting", async () => {
+    const { sidecar } = await fakeSidecar("exit");
+    let waited = 0;
+    const route = await routeRequest({
+      requestPath: "/sessions",
+      init: undefined,
+      sidecar,
+      env: { MEOWCODE_SIDECAR_PRIMARY: "1" },
+      waitMs: 0,
+      nodeBase,
+      waitForSidecar: async () => {
+        waited += 1;
+      },
+    });
+    expect(waited).toBe(1);
+    expect(route.via).toBe("sidecar-primary");
+    expect(route.unavailable.error.code).toBe("sidecar_unavailable");
+    expect(route.unavailable.error.reason).toBe("not_ready");
+  });
+
+  it("does not wait for the first boot when the primary switch is off", async () => {
+    // 回落档不等：等闸门只会把 Node 兜底白拖慢
+    const { sidecar } = await fakeSidecar("exit");
+    let waited = 0;
+    const route = await routeRequest({
+      requestPath: "/sessions",
+      init: undefined,
+      sidecar,
+      env: { MEOWCODE_SIDECAR_PRIMARY: "off" },
+      waitMs: 10,
+      nodeBase,
+      waitForSidecar: async () => {
+        waited += 1;
+      },
+    });
+    expect(waited).toBe(0);
+    expect(route).toEqual({ base: "http://127.0.0.1:40000", via: "node" });
+  });
+
+  it("hands the first-boot gate to the event stream", async () => {
+    const { sidecar, start } = await fakeSidecar();
+    let waited = 0;
+    const route = await eventStreamBase({
+      sidecar,
+      env: { MEOWCODE_SIDECAR_PRIMARY: "1" },
+      waitMs: 0,
+      nodeBase,
+      waitForSidecar: async () => {
+        waited += 1;
+        await start();
+      },
+    });
+    expect(waited).toBe(1);
+    expect(route).toEqual({ base: "http://127.0.0.1:49999", via: "sidecar" });
   });
 
   it("keeps the query token out of the diagnostic body", async () => {

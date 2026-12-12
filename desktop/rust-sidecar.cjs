@@ -347,12 +347,19 @@ async function routeRequest({
   env = process.env,
   waitMs = 0,
   nodeBase,
+  waitForSidecar,
 }) {
   const targeted =
     typeof requestPath === "string" &&
     (shouldUseSidecar(requestPath, init) || primaryReroute(requestPath, init, env));
   if (!targeted) return { base: await nodeBase(), via: "node" };
-  const base = await sidecar?.urlOrWait?.(waitMs);
+  let base = await sidecar?.urlOrWait?.(waitMs);
+  // 首屏请求可能早于旁路拉起：strict 下等首轮旁路启动落定再判定，
+  // 避免把「还没开始拉」误报成 sidecar_unavailable。
+  if (!base && sidecarPrimaryMode(env) === "strict" && typeof waitForSidecar === "function") {
+    await waitForSidecar();
+    base = await sidecar?.urlOrWait?.(0);
+  }
   if (base) return { base, via: "sidecar" };
   // strict：主路验收模式，不回落；graceful / off：功能优先，回落 Node
   if (sidecarPrimaryMode(env) !== "strict") return { base: await nodeBase(), via: "node" };
@@ -377,7 +384,7 @@ async function routeRequest({
  *   `meow:request` 的 502 同口径），调用方据此重试而**不回落 Node**——回落到 Node 会
  *   订阅一个不跑回合的进程，界面永远收不到事件。
  */
-function eventStreamBase({ sidecar, env = process.env, waitMs = 0, nodeBase }) {
+function eventStreamBase({ sidecar, env = process.env, waitMs = 0, nodeBase, waitForSidecar }) {
   return routeRequest({
     requestPath: "/event",
     init: { method: "GET" },
@@ -385,6 +392,7 @@ function eventStreamBase({ sidecar, env = process.env, waitMs = 0, nodeBase }) {
     env,
     waitMs,
     nodeBase,
+    waitForSidecar,
   });
 }
 
