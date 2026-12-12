@@ -364,6 +364,10 @@ function recordFileUrls() {
     "D:\\a\\b\\c.ts",
     "D:\\emoji😀.ts",
     "D:\\tab\there.ts",
+    "D:\\a[b]c.ts",
+    "D:\\a^b.ts",
+    "D:\\a|b.ts",
+    "D:\\Users\\RUNNER~1\\a.ts",
   ];
   return {
     cases: inputs.map((input) => ({

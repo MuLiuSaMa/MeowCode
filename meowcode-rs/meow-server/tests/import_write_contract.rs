@@ -87,7 +87,12 @@ fn load_recording(name: &str) -> Recording {
             path.display()
         )
     });
-    serde_json::from_str(&text).expect("recording must parse")
+    let mut recording: Recording = serde_json::from_str(&text).expect("recording must parse");
+    // 录制值取决于录制机的临时目录长度，与 Rust 侧同一口径换成占位符
+    for content in recording.tree.values_mut() {
+        *content = replace_number_field(content, "size", "<size>");
+    }
+    recording
 }
 
 /// 用例专属的临时根目录。
@@ -224,6 +229,36 @@ fn read_text(path: &Path) -> String {
         .unwrap_or_default()
 }
 
+/// `index.json` 里每个条目的 `size` 必须等于它索引的会话文件字节数。
+/// 录制值取决于录制机的临时目录长度，所以这里对盘上文件自洽，而不是比录制数值。
+fn index_size_mismatches(root: &Path) -> Vec<String> {
+    let sessions = root.join("sessions");
+    let Ok(text) = std::fs::read_to_string(sessions.join("index.json")) else {
+        return Vec::new();
+    };
+    let Ok(value) = serde_json::from_str::<Value>(&text) else {
+        return Vec::new();
+    };
+    let Some(files) = value.get("files").and_then(Value::as_object) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for (name, entry) in files {
+        let Some(size) = entry.get("size").and_then(Value::as_u64) else {
+            continue;
+        };
+        match std::fs::metadata(sessions.join(name)) {
+            Ok(meta) if meta.len() == size => {}
+            Ok(meta) => out.push(format!(
+                "index.json 的 {name}：size={size}，盘上 {} 字节",
+                meta.len()
+            )),
+            Err(error) => out.push(format!("index.json 的 {name} 读不到：{error}")),
+        }
+    }
+    out
+}
+
 fn walk(dir: &Path, prefix: &str, out: &mut BTreeMap<String, String>) {
     let Ok(entries) = std::fs::read_dir(dir) else {
         return;
@@ -312,7 +347,10 @@ fn normalize_tree_text(
     out = replace_quoted_value(&out, "timestamp", "<timestamp>");
     out = replace_quoted_value(&out, "addedAt", "<addedAt>");
     out = replace_quoted_value(&out, "updatedAt", "<updatedAt>");
-    replace_number_field(&out, "mtimeMs", "<mtimeMs>")
+    out = replace_number_field(&out, "mtimeMs", "<mtimeMs>");
+    // 会话头里的 `cwd` 是绝对路径，根目录长短会落到 `size` 上：录制值只对录制机成立，
+    // 逐字节比会随临时目录长度漂移。数值本身改由 `index_size_mismatches` 对盘上文件自洽。
+    replace_number_field(&out, "size", "<size>")
 }
 
 /// `"id"` / `"parentId"` 的值按首次出现顺序编号（跨文件共用一张表）。
@@ -501,10 +539,12 @@ async fn run_case(
     };
     normalize_body(&mut body, &root_text, &table.root_placeholder);
     let tree = read_tree(&root);
+    let size_mismatches = index_size_mismatches(&root);
     let emitted = frames.lock().unwrap().clone();
     let _ = std::fs::remove_dir_all(&root);
 
     let mut mismatches = Vec::new();
+    mismatches.extend(size_mismatches);
     if status != recording.status {
         mismatches.push(format!(
             "status: Node {}, Rust {status}\n  body: {body}",
@@ -666,6 +706,6 @@ fn tree_normalization_masks_every_volatile_value() {
     let normalized = normalize_tree_text(index, root, &sanitized, &mut id_map, true);
     assert_eq!(
         normalized,
-        r#"{"version":1,"files":{"a.jsonl":{"id":"<id-0>","updatedAt":"<updatedAt>","size":12,"mtimeMs":<mtimeMs>}}}"#
+        r#"{"version":1,"files":{"a.jsonl":{"id":"<id-0>","updatedAt":"<updatedAt>","size":<size>,"mtimeMs":<mtimeMs>}}}"#
     );
 }

@@ -43,6 +43,22 @@
     {
       "input": "D:\\tab\there.ts",
       "href": "file:///D:/tab%09here.ts"
+    },
+    {
+      "input": "D:\\a[b]c.ts",
+      "href": "file:///D:/a%5Bb%5Dc.ts"
+    },
+    {
+      "input": "D:\\a^b.ts",
+      "href": "file:///D:/a%5Eb.ts"
+    },
+    {
+      "input": "D:\\a|b.ts",
+      "href": "file:///D:/a%7Cb.ts"
+    },
+    {
+      "input": "D:\\Users\\RUNNER~1\\a.ts",
+      "href": "file:///D:/Users/RUNNER%7E1/a.ts"
     }
   ]
 }
