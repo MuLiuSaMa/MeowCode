@@ -66,10 +66,13 @@ fn resolve_ripgrep(recorded: &str) -> String {
     if Path::new(recorded).is_file() {
         return recorded.to_string();
     }
-    let workspace_root = repo_root()
+    // `repo_root()` 末尾带 `..`，不能再对它取 parent；这里从 crate 目录往上两级。
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let workspace_root = manifest
         .parent()
+        .and_then(Path::parent)
         .map(Path::to_path_buf)
-        .unwrap_or_else(repo_root);
+        .unwrap_or_else(|| manifest.to_path_buf());
     let package = Path::new("node_modules")
         .join("@vscode")
         .join("ripgrep-win32-x64")
@@ -300,6 +303,11 @@ fn apply_setup(workspace: &Path, setup: &Value) {
 /// 沙箱用例的外部落点：文件存在、目录不存在（`mkdir` 才会真的去创建并撞上沙箱）。
 fn prepare_outside(meta: &Map<String, Value>) {
     if let Some(path) = meta.get("outsidePath").and_then(Value::as_str) {
+        // 录像里的路径属于录制机。CI 上没有这个父目录，写失败会让沙箱用例
+        // 从「EPERM 被拦」退化成「ENOENT 文件不存在」，先补目录。
+        if let Some(parent) = Path::new(path).parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
         let _ = std::fs::write(path, "outside\n");
     }
     if let Some(path) = meta.get("outsideDir").and_then(Value::as_str) {
