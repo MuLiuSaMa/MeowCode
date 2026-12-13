@@ -57,6 +57,49 @@ fn load(group: &str) -> Fixture {
     Fixture { meta, cases }
 }
 
+/// 录像里的 rg 绝对路径属于录制机（`D:\MeowCode\node_modules\...`）。
+///
+/// CI 的 checkout 在别的盘/别的目录，那个路径必然不存在；直接拿来 spawn 会让
+/// 所有搜索用例整组失败。这里按仓库里的 pnpm 布局找回同一个包（版本由 lockfile 钉死），
+/// 再退回 PATH —— 契约要的是同一个二进制，不是同一个绝对路径。
+fn resolve_ripgrep(recorded: &str) -> String {
+    if Path::new(recorded).is_file() {
+        return recorded.to_string();
+    }
+    let workspace_root = repo_root()
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(repo_root);
+    let package = Path::new("node_modules")
+        .join("@vscode")
+        .join("ripgrep-win32-x64")
+        .join("bin")
+        .join("rg.exe");
+    let mut candidates = vec![workspace_root.join(&package)];
+    let pnpm = workspace_root.join("node_modules").join(".pnpm");
+    if let Ok(entries) = std::fs::read_dir(&pnpm) {
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if name.starts_with("@vscode+ripgrep-win32-x64@") {
+                candidates.push(entry.path().join("node_modules").join(&package));
+            }
+        }
+    }
+    if let Some(found) = candidates.into_iter().find(|path| path.is_file()) {
+        return found.to_string_lossy().into_owned();
+    }
+    let binary = if cfg!(windows) { "rg.exe" } else { "rg" };
+    if let Ok(path) = std::env::var("PATH") {
+        for directory in std::env::split_paths(&path) {
+            let candidate = directory.join(binary);
+            if candidate.is_file() {
+                return candidate.to_string_lossy().into_owned();
+            }
+        }
+    }
+    recorded.to_string()
+}
+
 // ---------------------------------------------------------------------------
 // 归一化（与录制器的 `normalizeText` / `normalizeToolOutputNames` 一一对应）
 // ---------------------------------------------------------------------------
@@ -67,6 +110,21 @@ fn normalize_tool_output_names(text: &str) -> String {
     )
     .expect("静态模式");
     re.replace_all(text, "$1-<STAMP>-<RAND>.log").into_owned()
+}
+
+/// Node 报错栈里的版本号和内部行号属于运行时，不是契约。
+///
+/// 录像是在 `v24.21.0` 上录的；CI 的 setup-node 会随 24.x 补丁升级，开发机的 PATH
+/// 里甚至可能是 v22 —— 同一个错误，`node:fs:2482` 会变成 `node:fs:2430`。
+/// 归一化掉这些漂移，剩下的错误码、errno、syscall 和路径仍然逐字节比。
+fn normalize_node_runtime(text: &str) -> String {
+    let version = regex::Regex::new(r"Node\.js v\d+\.\d+\.\d+").expect("静态模式");
+    let out = version.replace_all(text, "Node.js v<VERSION>").into_owned();
+    let frame = regex::Regex::new(r"\bnode:([A-Za-z0-9_./]+):(\d+):(\d+)").expect("静态模式");
+    let out = frame.replace_all(&out, "node:$1:<LINE>:<COL>").into_owned();
+    // 代码框首行只有 `node:fs:2482`，没有列号
+    let bare = regex::Regex::new(r"\bnode:([A-Za-z0-9_./]+):(\d+)\b").expect("静态模式");
+    bare.replace_all(&out, "node:$1:<LINE>").into_owned()
 }
 
 struct Normalizer {
@@ -93,7 +151,7 @@ impl Normalizer {
     }
 
     fn text(&self, input: &str) -> String {
-        let mut out = input.to_string();
+        let mut out = normalize_node_runtime(input);
         if !self.workspace.is_empty() {
             out = out.replace(&self.workspace, "<WS>");
             out = out.replace(&self.workspace.replace('\\', "\\\\"), "<WS>");
@@ -625,7 +683,7 @@ fn run_tool_case(fixture: &Fixture, case: &Value, failures: &mut Vec<String>) {
     compare(
         &format!("{id} · ToolResult"),
         &normalizer.value(&actual),
-        &expected,
+        &normalizer.value(&expected),
         failures,
     );
 
@@ -717,7 +775,7 @@ fn run_sequence_case(fixture: &Fixture, case: &Value, failures: &mut Vec<String>
     compare(
         &format!("{id} · 序列回执"),
         &Value::Array(remapped),
-        &expected,
+        &normalizer.value(&expected),
         failures,
     );
     let tree = snapshot_tree(&workspace, false);
@@ -738,10 +796,18 @@ fn run_sequence_case(fixture: &Fixture, case: &Value, failures: &mut Vec<String>
 fn run_group(group: &str) -> usize {
     let _guard = serial();
     let fixture = load(group);
-    // 两侧必须用同一份 rg（Node 从 @vscode/ripgrep 解析，Rust 没有这个模块）
+    // 两侧必须用同一份 rg（Node 从 @vscode/ripgrep 解析，Rust 没有这个模块）。
+    // 录像里记的是录制机的绝对路径，换台机器（CI）就不存在了，先按仓库布局找回同一份。
     if let Some(rg) = fixture.meta.get("ripgrepPath").and_then(Value::as_str) {
-        unsafe { std::env::set_var("MEOWCODE_RIPGREP_PATH", rg) };
+        unsafe { std::env::set_var("MEOWCODE_RIPGREP_PATH", resolve_ripgrep(rg)) };
     }
+    // 码页同理：录像在中文 Windows 上录，CI 是 en-US。回放固定成录像的码页。
+    meow_tool_exec::encoding::set_legacy_output_label_for_tests(
+        fixture
+            .meta
+            .get("legacyOutputLabel")
+            .and_then(Value::as_str),
+    );
     let mut failures: Vec<String> = Vec::new();
     for case in &fixture.cases {
         match case.get("kind").and_then(Value::as_str).unwrap_or("") {

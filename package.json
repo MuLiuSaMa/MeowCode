@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "build:agent": "tsc -p tsconfig.json",
-    "test:rust": "cargo test --workspace --manifest-path meowcode-rs/Cargo.toml",
+    "test:rust": "cargo test --workspace --manifest-path meowcode-rs/Cargo.toml --no-fail-fast",
     "typecheck:protocol": "tsc -p meowcode-rs/meow-protocol/bindings/tsconfig.json",
     "dev:server": "tsx watch src/server/server.ts",
     "dev:desktop": "pnpm --filter @meowcode/desktop dev",

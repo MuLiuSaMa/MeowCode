@@ -38,6 +38,18 @@ pub fn reset_legacy_output_label_for_tests() {
         .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
 }
 
+/// 测试用：把码页钉死成录制时的值。
+///
+/// 契约录像是中文 Windows（936 → gb18030）录的，CI 的 en-US runner 是 437/65001，
+/// 同一段 GBK 字节会解出不同的字符。回放时按录像的码页解码，比的是解码逻辑本身，
+/// 而不是跑测试的机器装了什么语言包。
+pub fn set_legacy_output_label_for_tests(label: Option<&str>) {
+    *legacy_cache()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner()) =
+        Some(label.map(std::string::ToString::to_string));
+}
+
 /// `getLegacyOutputLabel()`：非 Windows 直接 `undefined`。
 pub fn get_legacy_output_label() -> Option<String> {
     if !cfg!(windows) {

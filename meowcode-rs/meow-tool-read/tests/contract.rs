@@ -20,6 +20,51 @@ use serde_json::Value;
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../fixtures/tool-read");
 const TOOL_OUTPUT_DIR: &str = ".meowcode/tool-output";
 
+/// 录像里的 rg 绝对路径属于录制机（`D:\MeowCode\node_modules\...`）。
+///
+/// CI 的 checkout 在别的盘/别的目录，那个路径必然不存在；直接拿来 spawn 会让所有
+/// 搜索用例整组失败。这里按仓库里的 pnpm 布局找回同一个包（版本由 lockfile 钉死），
+/// 再退回 PATH —— 契约要的是同一个二进制，不是同一个绝对路径。
+fn resolve_ripgrep(recorded: &str) -> String {
+    if Path::new(recorded).is_file() {
+        return recorded.to_string();
+    }
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let workspace_root = manifest
+        .parent()
+        .and_then(Path::parent)
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| manifest.to_path_buf());
+    let package = Path::new("node_modules")
+        .join("@vscode")
+        .join("ripgrep-win32-x64")
+        .join("bin")
+        .join("rg.exe");
+    let mut candidates = vec![workspace_root.join(&package)];
+    let pnpm = workspace_root.join("node_modules").join(".pnpm");
+    if let Ok(entries) = std::fs::read_dir(&pnpm) {
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if name.starts_with("@vscode+ripgrep-win32-x64@") {
+                candidates.push(entry.path().join("node_modules").join(&package));
+            }
+        }
+    }
+    if let Some(found) = candidates.into_iter().find(|path| path.is_file()) {
+        return found.to_string_lossy().into_owned();
+    }
+    let binary = if cfg!(windows) { "rg.exe" } else { "rg" };
+    if let Ok(path) = std::env::var("PATH") {
+        for directory in std::env::split_paths(&path) {
+            let candidate = directory.join(binary);
+            if candidate.is_file() {
+                return candidate.to_string_lossy().into_owned();
+            }
+        }
+    }
+    recorded.to_string()
+}
+
 // ---------------------------------------------------------------------------
 // SHA-256（落盘产物的内容指纹；不加新依赖）
 // ---------------------------------------------------------------------------
@@ -612,9 +657,9 @@ fn read_tools_match_node() {
     let ripgrep = fixture["meta"]["ripgrepPath"]
         .as_str()
         .expect("meta.ripgrepPath");
-    // 两边必须是同一个 rg 二进制
+    // 两边必须是同一个 rg 二进制；录像里记的是录制机的绝对路径，换机器要按仓库布局找回
     unsafe {
-        std::env::set_var("MEOWCODE_RIPGREP_PATH", ripgrep);
+        std::env::set_var("MEOWCODE_RIPGREP_PATH", resolve_ripgrep(ripgrep));
     }
     // rg 的并行遍历让「多文件命中」的顺序不稳定；录制与比对都在同一份 `--sort=path`
     // 配置下跑（两边环境一致，移植代码本身不传这个参数）。
