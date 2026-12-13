@@ -92,7 +92,34 @@ fn load_recording(name: &str) -> Recording {
     for content in recording.tree.values_mut() {
         *content = replace_number_field(content, "size", "<size>");
     }
+    adapt_missing_source_cwd(&mut recording);
     recording
+}
+
+/// zcode fixture 里写死的来源 cwd 是录制机上的真实目录（`D:\NexBox`）。别的机器上它不存在，
+/// 实现按产品语义回落到当前工作区；录制的期望树也要按同一分支改写，否则这条用例只在
+/// 有该目录的机器上成立。回落形态与其它用例的录制一致（`_<root>-workspace.jsonl`）。
+const ZCODE_SOURCE_CWD: &str = r"D:\NexBox";
+
+fn adapt_missing_source_cwd(recording: &mut Recording) {
+    // 本地没有「D:\NexBox 不存在」的机器：留一个开关手动走该分支验证改写（CI 不设）。
+    let forced = std::env::var_os("MEOW_IMPORT_WRITE_FORCE_MISSING_SOURCE_CWD").is_some();
+    if !forced && std::path::Path::new(ZCODE_SOURCE_CWD).exists() {
+        return;
+    }
+    let from_segment = format!("_{}.jsonl", sanitize_cwd(ZCODE_SOURCE_CWD));
+    let to_segment = "_<root>-workspace.jsonl";
+    for content in recording.tree.values_mut() {
+        *content = content
+            .replace(r"D:\\NexBox", r"<root>\\workspace")
+            .replace(ZCODE_SOURCE_CWD, r"<root>\workspace")
+            .replace(&from_segment, to_segment);
+    }
+    let tree = std::mem::take(&mut recording.tree);
+    recording.tree = tree
+        .into_iter()
+        .map(|(key, content)| (key.replace(&from_segment, to_segment), content))
+        .collect();
 }
 
 /// 用例专属的临时根目录。
