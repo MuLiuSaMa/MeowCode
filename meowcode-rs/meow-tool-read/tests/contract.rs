@@ -545,17 +545,35 @@ fn run_read_state(case: &Value, root: &Path) -> Vec<Value> {
     results
 }
 
+/// `canonicalize` 在 Windows 上带 `\\?\` 前缀；工具回显的路径没有。
+fn strip_verbatim(text: &str) -> String {
+    if let Some(rest) = text.strip_prefix(r"\\?\UNC\") {
+        return format!(r"\\{rest}");
+    }
+    text.strip_prefix(r"\\?\").unwrap_or(text).to_owned()
+}
+
 fn roots_of(root: &Path) -> Vec<(String, &'static str)> {
     let lexical = root.to_string_lossy().into_owned();
     let real = std::fs::canonicalize(root)
-        .map(|path| path.to_string_lossy().into_owned())
+        .map(|path| strip_verbatim(&path.to_string_lossy()))
         .unwrap_or_else(|_| lexical.clone());
     // 越界用例会回显父目录的绝对路径：父目录也归一化，否则 PID 一变就红
     let base = root
         .parent()
         .map(|path| path.to_string_lossy().into_owned())
         .unwrap_or_default();
-    vec![(lexical, "<WS>"), (real, "<WS>"), (base, "<BASE>")]
+    let base_real = (!base.is_empty())
+        .then(|| std::fs::canonicalize(&base).ok())
+        .flatten()
+        .map(|path| strip_verbatim(&path.to_string_lossy()))
+        .unwrap_or_else(|| base.clone());
+    vec![
+        (lexical, "<WS>"),
+        (real, "<WS>"),
+        (base, "<BASE>"),
+        (base_real, "<BASE>"),
+    ]
 }
 
 fn build_options<'a>(

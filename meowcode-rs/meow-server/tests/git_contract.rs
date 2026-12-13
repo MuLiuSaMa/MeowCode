@@ -151,7 +151,17 @@ fn temp_root(name: &str) -> PathBuf {
         std::env::temp_dir().join(format!("meow-git-contract-{name}-{}", std::process::id()));
     remove_tree(&root);
     std::fs::create_dir_all(&root).unwrap();
-    root
+    // CI 的临时目录可能是 8.3 短路径（RUNNER~1）：git / 服务端会把仓库根规范成长路径，
+    // 而响应里的 `root` 要跟这里替换的字符串逐字对上。统一成长路径再往下用。
+    let canonical = std::fs::canonicalize(&root).unwrap_or_else(|_| root.clone());
+    PathBuf::from(strip_verbatim(&canonical.to_string_lossy()))
+}
+
+fn strip_verbatim(text: &str) -> String {
+    if let Some(rest) = text.strip_prefix(r"\\?\UNC\") {
+        return format!(r"\\{rest}");
+    }
+    text.strip_prefix(r"\\?\").unwrap_or(text).to_owned()
 }
 
 fn substitute(text: &str, root: &str) -> String {
