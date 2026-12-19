@@ -85,6 +85,12 @@ export function SideChatTab({
   } | null>(null);
   const [queuedPrompts, setQueuedPrompts] = useState<QueuedPrompt[]>([]);
   const queuedPromptsRef = useRef<QueuedPrompt[]>([]);
+  const [steeringQueueId, setSteeringQueueId] = useState<string | null>(null);
+  const steeringQueueIdRef = useRef<string | null>(null);
+  const setSteering = useCallback((id: string | null) => {
+    steeringQueueIdRef.current = id;
+    setSteeringQueueId(id);
+  }, []);
   /** 正在输入框里编辑的排队消息：文本独立于草稿 */
   const [queuedEdit, setQueuedEdit] = useState<{ id: string; text: string } | null>(null);
   const queuedEditRef = useRef<{ id: string; text: string } | null>(null);
@@ -120,6 +126,8 @@ export function SideChatTab({
   }, [activeProviderId]);
 
   const sideProvider = providers.find((item) => item.id === providerId);
+  /** 会话记住的 provider 已被删除或停用：不静默换模型，先让用户重新选择 */
+  const sideProviderUnavailable = Boolean(providerId) && (!sideProvider || sideProvider.enabled === false);
 
   const refreshContext = useCallback(async () => {
     try {
@@ -141,12 +149,14 @@ export function SideChatTab({
   const dropQueuedPrompt = useCallback((id: string) => {
     queuedPromptsRef.current = queuedPromptsRef.current.filter((item) => item.id !== id);
     setQueuedPrompts(queuedPromptsRef.current);
-  }, []);
+    if (steeringQueueIdRef.current === id) setSteering(null);
+  }, [setSteering]);
 
   const clearQueuedPrompts = useCallback(() => {
     queuedPromptsRef.current = [];
     setQueuedPrompts([]);
-  }, []);
+    setSteering(null);
+  }, [setSteering]);
 
   const beginQueuedEdit = useCallback(
     (id: string) => {
@@ -189,12 +199,13 @@ export function SideChatTab({
     const item = queuedPromptsRef.current.find((entry) => entry.id === id);
     queuedPromptsRef.current = queuedPromptsRef.current.filter((entry) => entry.id !== id);
     setQueuedPrompts(queuedPromptsRef.current);
+    if (steeringQueueIdRef.current === id) setSteering(null);
     if (!item) return;
     setTimeline((items) => [
       ...items,
       { kind: "message", key: nextSideKey("user"), role: "user", content: item.text },
     ]);
-  }, []);
+  }, [setSteering]);
 
   const removeQueuedPrompt = useCallback(
     async (id: string) => {
@@ -213,13 +224,28 @@ export function SideChatTab({
 
   const steerQueuedPrompt = useCallback(
     async (id: string) => {
+      if (steeringQueueIdRef.current) return;
+      setSteering(id);
       try {
         await api("/side/session/steer", { method: "POST", body: JSON.stringify({ id }) });
+        const items = queuedPromptsRef.current;
+        if (items.some((item) => item.id === id)) {
+          const target = items.find((item) => item.id === id);
+          if (target) {
+            queuedPromptsRef.current = [target, ...items.filter((item) => item.id !== id)];
+            setQueuedPrompts(queuedPromptsRef.current);
+          }
+        } else if (steeringQueueIdRef.current === id) {
+          setSteering(null);
+        }
       } catch (error) {
-        pushError(error instanceof Error ? error.message : String(error));
+        if (steeringQueueIdRef.current === id) setSteering(null);
+        if (queuedPromptsRef.current.some((item) => item.id === id)) {
+          pushError(error instanceof Error ? error.message : String(error));
+        }
       }
     },
-    [pushError],
+    [pushError, setSteering],
   );
 
 
@@ -556,6 +582,7 @@ export function SideChatTab({
     // steer 模式：回合进行中发送直接中断当前对话（服务端 interrupt），不进队列
     const steerInterrupt = streaming && interjectMode === "steer";
     let queueId: string | undefined;
+    let userKey: string | undefined;
     if (streaming && !steerInterrupt) {
       queueId = nextSideKey("queued");
       enqueueQueuedPrompt({ id: queueId, text });
@@ -565,11 +592,13 @@ export function SideChatTab({
         dataUrl,
         ...(name ? { name } : {}),
       }));
+      const key = nextSideKey("user");
+      userKey = key;
       setTimeline((items) => [
         ...items,
         {
           kind: "message",
-          key: nextSideKey("user"),
+          key,
           role: "user",
           content: text,
           ...(timelineImages?.length ? { images: timelineImages } : {}),
@@ -598,6 +627,8 @@ export function SideChatTab({
       }
     } catch (error) {
       if (queueId) dropQueuedPrompt(queueId);
+      if (userKey) setTimeline((items) => items.filter((item) => item.key !== userKey));
+      setInput((current) => (current ? current : text));
       pushError(error instanceof Error ? error.message : String(error));
       if (!streaming) setStreaming(false);
     }
@@ -669,20 +700,23 @@ export function SideChatTab({
   const changeActiveProvider = useCallback(
     async (nextId: string) => {
       if (!providers.some((item) => item.id === nextId)) return;
+      const previous = providerId;
       setProviderId(nextId);
       try {
         await api("/side/session/model", { method: "PUT", body: JSON.stringify({ provider: nextId }) });
       } catch (error) {
+        setProviderId((current) => (current === nextId ? previous : current));
         pushError(error instanceof Error ? error.message : String(error));
       }
     },
-    [providers, pushError],
+    [providers, providerId, pushError],
   );
 
   const changeEffort = useCallback(
     async (value: string) => {
       const target = providers.find((item) => item.id === providerId);
       if (!target) return;
+      const previous = sideEffort;
       setSideEffort(value);
       try {
         await api("/side/session/model", {
@@ -694,10 +728,11 @@ export function SideChatTab({
           }),
         });
       } catch (error) {
+        setSideEffort((current) => (current === value ? previous : current));
         pushError(error instanceof Error ? error.message : String(error));
       }
     },
-    [providers, providerId, pushError],
+    [providers, providerId, sideEffort, pushError],
   );
 
   const newSession = useCallback(async () => {
@@ -793,9 +828,10 @@ export function SideChatTab({
         onSend={(images, overrideText) => void send(overrideText, undefined, images)}
         onError={pushError}
         onStop={stop}
-        disabled={!sideId}
+        disabled={!sideId || sideProviderUnavailable}
         streaming={streaming}
         queuedPrompts={queuedPrompts}
+        steeringQueuedId={steeringQueueId}
         onSteerQueued={(id) => void steerQueuedPrompt(id)}
 
         onRemoveQueued={(id) => void removeQueuedPrompt(id)}
@@ -820,7 +856,11 @@ export function SideChatTab({
         activeProviderId={providerId}
         onChangeActiveProvider={(id) => void changeActiveProvider(id)}
         onManageModels={onManageModels}
-        model={sideProvider?.displayName || sideProvider?.model || t("sidechat.noModel")}
+        model={
+          sideProviderUnavailable
+            ? t("sidechat.noModel")
+            : sideProvider?.displayName || sideProvider?.model || t("sidechat.noModel")
+        }
         effort={sideEffort}
         onChangeEffort={(value) => void changeEffort(value)}
         permissionMode={permissionMode}

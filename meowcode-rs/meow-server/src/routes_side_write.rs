@@ -370,16 +370,18 @@ fn recovered_session_mode(entries: &[JsValue]) -> String {
 }
 
 // ---------------------------------------------------------------------------
-// 侧 runtime：provider 快照 / 激活项 / 审批模式 / 会话模式
+// 侧 runtime：实时 provider / 会话自己的模型选择 / 审批模式 / 会话模式
 // ---------------------------------------------------------------------------
 
 /// 一个 sessions 目录的侧 runtime（↔ Node 的 `sideRuntime` 单例）。
 struct SideRuntime {
-    /// `ensureSideRuntime()` 时对 `providers` 的深拷贝；运行中 `PUT /config/providers`
-    /// 不会同步到侧栏（`server.ts:1196-1212` 只传一次）。
-    providers: Mutex<Vec<Value>>,
-    /// ↔ `AgentRuntime.providerId`（`MEOWCODE_PROVIDER_ID` 初值；`setModel` / `setActiveProvider` 改写）。
+    /// 这条侧边会话选中的 provider id。定义不在这里缓存：每次解析都实时读全局
+    /// `provider_registry`，设置页新增 / 修改 / 删除模型后下一回合立即生效。
     provider_id: Mutex<Option<String>>,
+    /// 这条会话自己覆盖的模型 id；`None` = 跟随该 provider 的全局配置。
+    model_override: Mutex<Option<String>>,
+    /// `None` = 未覆盖；`Some(None)` = 显式清掉思考强度；`Some(Some(v))` = 覆盖值。
+    effort_override: Mutex<Option<Option<String>>>,
     /// ↔ `currentApprovalMode`（会话恢复或 `PUT /side/session/permissions` 改写）。
     approval_mode: Mutex<String>,
     /// ↔ `currentSessionMode`（会话恢复或 `PUT /side/session/mode` 改写）。
@@ -391,16 +393,16 @@ struct SideRuntime {
 impl SideRuntime {
     fn new() -> Self {
         Self {
-            providers: Mutex::new(read_providers()),
-            provider_id: Mutex::new(std::env::var("MEOWCODE_PROVIDER_ID").ok()),
+            provider_id: Mutex::new(None),
+            model_override: Mutex::new(None),
+            effort_override: Mutex::new(None),
             approval_mode: Mutex::new("auto".to_owned()),
             chat_mode: Mutex::new("default".to_owned()),
             restored: Mutex::new(false),
         }
     }
 
-    /// 首次侧栏请求时按指针恢复审批 / 会话模式（↔ 启动时 `restoreSideRuntime` →
-    /// `switchSession` 的 `recoverSession`，`runtime.ts:2628-2630`）。
+    /// 首次侧栏请求时按指针恢复审批 / 会话模式与模型选择（↔ 重启后恢复会话）。
     fn ensure_restored(&self, state: &AppState) {
         let mut restored = self
             .restored
@@ -430,32 +432,75 @@ impl SideRuntime {
             .chat_mode
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner()) = recovered_session_mode(entries);
+        if let Some(provider_id) = last_setting(&store, "providerId") {
+            self.set_provider_selection(Some(provider_id));
+        }
+        *self
+            .model_override
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) =
+            last_setting(&store, "model").filter(|model| !model.is_empty());
+        *self
+            .effort_override
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) =
+            last_setting(&store, "reasoningEffort")
+                .map(|effort| (!effort.is_empty()).then_some(effort));
     }
 
-    /// Node 的 `activeProvider()`：配置项（未停用）→ 第一个启用的 → 配置项本身 → 第一项。
-    fn active_provider(&self) -> Option<Value> {
-        let providers = self
-            .providers
+    /// 把会话自己的模型 / 思考强度覆盖应用到实时的 provider 配置上。
+    fn with_overrides(&self, provider: &mut Value) {
+        let model = self
+            .model_override
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
-        let provider_id = self
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone();
+        let effort = self
+            .effort_override
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone();
+        let Some(record) = provider.as_object_mut() else {
+            return;
+        };
+        if let Some(model) = model.filter(|model| !model.is_empty()) {
+            record.insert("model".to_owned(), Value::from(model));
+        }
+        match effort {
+            Some(Some(effort)) => {
+                record.insert("reasoningEffort".to_owned(), Value::from(effort));
+            }
+            Some(None) => {
+                record.remove("reasoningEffort");
+            }
+            None => {}
+        }
+    }
+
+    /// 实时解析当前会话的 provider。已选中的 provider 被删/停用时返回 `None`，
+    /// 不静默回落到别的模型；只有从未选择过时才跟随全局激活项。
+    fn active_provider(&self) -> Option<Value> {
+        let selected = self
             .provider_id
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
-        let configured = provider_id.as_deref().and_then(|id| {
-            providers
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone()
+            .filter(|id| !id.is_empty());
+        let live = crate::provider_registry::providers();
+        let mut provider = match selected {
+            Some(id) => live
                 .iter()
-                .find(|provider| provider.get("id").and_then(Value::as_str) == Some(id))
-        });
-        configured
-            .filter(|provider| provider_enabled(provider))
-            .or_else(|| providers.iter().find(|provider| provider_enabled(provider)))
-            .or(configured)
-            .or_else(|| providers.first())
-            .cloned()
+                .find(|provider| provider.get("id").and_then(Value::as_str) == Some(id.as_str()))
+                .cloned()
+                .filter(provider_enabled)?,
+            None => crate::provider_registry::active_provider()
+                .or_else(|| live.iter().find(|provider| provider_enabled(provider)).cloned())?,
+        };
+        self.with_overrides(&mut provider);
+        Some(provider)
     }
 
-    /// `activeProviderId` getter（`runtime.ts:2728-2734`）：跳过错用项，未配置时为空串。
+    /// `activeProviderId` getter（`runtime.ts:2728-2734`）：未配置或原模型失效时为空串。
     fn active_provider_id(&self) -> String {
         self.active_provider()
             .and_then(|provider| {
@@ -488,19 +533,42 @@ impl SideRuntime {
             .unwrap_or_else(|poisoned| poisoned.into_inner()) = mode.to_owned();
     }
 
-    fn set_provider_id(&self, id: String) {
+    fn set_provider_selection(&self, id: Option<String>) {
         *self
             .provider_id
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(id);
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = id;
+    }
+
+    fn set_model_override(&self, model: String) {
+        *self
+            .model_override
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(model);
+    }
+
+    fn set_effort_override(&self, effort: Option<String>) {
+        *self
+            .effort_override
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) =
+            Some(effort.filter(|value| !value.is_empty()));
+    }
+
+    fn clear_model_overrides(&self) {
+        *self
+            .model_override
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
+        *self
+            .effort_override
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
     }
 
     /// `setActiveProvider(providerId)`：不存在 / 已停用都抛错，错误由调用方转成 400。
     fn set_active_provider(&self, provider_id: &str) -> Result<(), String> {
-        let providers = self
-            .providers
-            .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let providers = crate::provider_registry::providers();
         let index = providers
             .iter()
             .position(|provider| provider.get("id").and_then(Value::as_str) == Some(provider_id))
@@ -508,7 +576,8 @@ impl SideRuntime {
         if providers[index].get("enabled").and_then(Value::as_bool) == Some(false) {
             return Err(format!("Provider is disabled: {provider_id}"));
         }
-        self.set_provider_id(provider_id.to_owned());
+        self.set_provider_selection(Some(provider_id.to_owned()));
+        self.clear_model_overrides();
         Ok(())
     }
 }
@@ -540,143 +609,18 @@ fn runtime_for_state(state: &AppState) -> Arc<SideRuntime> {
     runtime_for(state.inner.catalog.sessions_dir())
 }
 
-// ---------------------------------------------------------------------------
-// provider（`readProvidersFromEnv` + magpie 覆盖层，启动快照）
-// ---------------------------------------------------------------------------
-
-fn env_providers() -> Vec<Value> {
-    let raw = std::env::var("MEOWCODE_PROVIDERS").unwrap_or_default();
-    serde_json::from_str::<Value>(&raw)
-        .ok()
-        .and_then(|value| value.as_array().cloned())
-        .unwrap_or_default()
-}
-
-/// `^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)`（大小写不敏感）。
-fn is_loopback_base_url(url: &str) -> bool {
-    let lower = url.to_ascii_lowercase();
-    let Some(rest) = lower
-        .strip_prefix("http://")
-        .or_else(|| lower.strip_prefix("https://"))
-    else {
-        return false;
-    };
-    let rest = if let Some(rest) = rest.strip_prefix("127.0.0.1") {
-        rest
-    } else if let Some(rest) = rest.strip_prefix("localhost") {
-        rest
-    } else if let Some(rest) = rest.strip_prefix("[::1]") {
-        rest
-    } else {
-        return false;
-    };
-    if rest.is_empty() || rest.starts_with('/') {
-        return true;
-    }
-    let Some(port) = rest.strip_prefix(':') else {
-        return false;
-    };
-    let digits = port.bytes().take_while(u8::is_ascii_digit).count();
-    if digits == 0 {
-        return false;
-    }
-    let tail = &port[digits..];
-    tail.is_empty() || tail.starts_with('/')
-}
-
-fn js_string_field(record: &Map<String, Value>, key: &str) -> String {
-    record
-        .get(key)
-        .and_then(Value::as_str)
-        .map(meow_store::js::trim_js)
-        .unwrap_or_default()
-        .to_owned()
-}
-
-/// `readMagpieProviders()`：只保留选择 provider 真正读到的字段。
-fn magpie_providers() -> Vec<Value> {
-    let Ok(file) = std::env::var("MEOWCODE_MAGPIE_FILE") else {
-        return Vec::new();
-    };
-    if file.is_empty() {
-        return Vec::new();
-    }
-    let Ok(raw) = std::fs::read_to_string(file) else {
-        return Vec::new();
-    };
-    let Ok(Value::Object(root)) = serde_json::from_str::<Value>(&raw) else {
-        return Vec::new();
-    };
-    let Some(list) = root.get("providers").and_then(Value::as_array) else {
-        return Vec::new();
-    };
-    let prefs = std::env::var("MEOWCODE_PROVIDER_PREFS")
-        .ok()
-        .and_then(|raw| serde_json::from_str::<Value>(&raw).ok())
-        .filter(Value::is_object);
-
-    let mut out: Vec<Value> = Vec::new();
-    let mut seen: Vec<String> = Vec::new();
-    for item in list {
-        let Some(record) = item.as_object() else {
-            continue;
-        };
-        let id = js_string_field(record, "id");
-        let model = js_string_field(record, "model");
-        let base_url = js_string_field(record, "baseUrl");
-        if !id.starts_with("magpie/")
-            || seen.contains(&id)
-            || model.is_empty()
-            || !is_loopback_base_url(&base_url)
-        {
-            continue;
-        }
-        seen.push(id.clone());
-        let mut provider = Map::new();
-        provider.insert("id".to_owned(), Value::String(id.clone()));
-        provider.insert("baseUrl".to_owned(), Value::String(base_url));
-        provider.insert("model".to_owned(), Value::String(model));
-        provider.insert(
-            "protocol".to_owned(),
-            Value::String("openai-chat-completions".to_owned()),
-        );
-        provider.insert(
-            "enabled".to_owned(),
-            Value::Bool(record.get("enabled").and_then(Value::as_bool) != Some(false)),
-        );
-        if let Some(effort) = prefs
-            .as_ref()
-            .and_then(|prefs| prefs.get(id.as_str()))
-            .and_then(|preference| preference.get("reasoningEffort"))
-            .filter(|effort| js_truthy(effort))
-        {
-            provider.insert("reasoningEffort".to_owned(), effort.clone());
-        }
-        out.push(Value::Object(provider));
-    }
-    out
-}
-
-/// `readProvidersFromEnv()`：env 列表 + magpie 覆盖层（同 id 后者胜）。
-fn read_providers() -> Vec<Value> {
-    let mut providers = env_providers();
-    let magpie = magpie_providers();
-    if magpie.is_empty() {
-        return providers;
-    }
-    let ids: Vec<String> = magpie
-        .iter()
-        .filter_map(|provider| provider.get("id").and_then(Value::as_str))
-        .map(str::to_owned)
-        .collect();
-    providers.retain(|provider| {
-        provider
-            .get("id")
-            .and_then(Value::as_str)
-            .is_none_or(|id| !ids.iter().any(|magpie_id| magpie_id == id))
-    });
-    providers.extend(magpie);
-    providers
+/// `GET /side/session` 的 `providerId`：以侧边会话自己的选择为准。
+/// 选择已被删/停用时仍返回这个 id，前端据此显示“未配置”，而不是让调用方拿空串去猜。
+pub(crate) fn active_provider_id_for(state: &AppState) -> String {
+    let runtime = runtime_for_state(state);
+    runtime.ensure_restored(state);
+    runtime
+        .provider_id
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone()
+        .filter(|id| !id.is_empty())
+        .unwrap_or_else(|| runtime.active_provider_id())
 }
 
 fn provider_enabled(provider: &Value) -> bool {
@@ -1346,7 +1290,17 @@ async fn run_turn_job(
         return;
     };
     let Some(provider) = runtime.active_provider() else {
-        eprintln!("[meow-server] side turn for {session_id} skipped: no configured model provider");
+        let reason = crate::routes_prompt::conversation_provider_error(session.store());
+        crate::routes_prompt::reject_turn(
+            session,
+            events,
+            &input.text,
+            input.queue_id.as_deref(),
+            &input.images,
+            &input.documents,
+            None,
+            &reason,
+        );
         return;
     };
     let approval = approval_mode(session.store());
@@ -1679,12 +1633,25 @@ pub async fn side_session_new(State(state): State<AppState>, body: Bytes) -> Res
     // `newSession` 把审批模式与会话模式显式回到默认（`runtime.ts:2524-2530`）。
     runtime.set_approval_mode("auto");
     runtime.set_chat_mode("default");
+    let mut explicit_provider = false;
     if let Some(provider_id) = value
         .get("providerId")
         .and_then(Value::as_str)
         .filter(|id| !id.is_empty())
     {
-        let _ = runtime.set_active_provider(provider_id);
+        explicit_provider = runtime.set_active_provider(provider_id).is_ok();
+    } else {
+        let current = runtime
+            .active_provider()
+            .and_then(|provider| provider.get("id").and_then(Value::as_str).map(str::to_owned));
+        runtime.set_provider_selection(current);
+        runtime.clear_model_overrides();
+    }
+    // 显式选了 provider 才把初始选择落进会话设置；没选时沿用隐式激活项，
+    // 不在新会话里多写一条权限/模式快照（保持既有会话文件形状）。
+    if explicit_provider && let Some(active) = runtime.active_provider() {
+        let settings = persist_settings(&runtime.approval_mode(), &active);
+        append_settings(&file_path, &settings);
     }
 
     let mut object = JsObject::new();
@@ -2258,12 +2225,7 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
     // `String(body.provider ?? "")`：setModel / setReasoningEffort 的入参。
     let provider_text = js_string_or_empty(provider_value);
 
-    let providers = runtime
-        .providers
-        .lock()
-        .unwrap_or_else(|poisoned| poisoned.into_inner())
-        .clone();
-    let mut working = providers.clone();
+    let mut working = crate::provider_registry::providers();
 
     if has_model {
         let Some(index) = working.iter().position(|provider| {
@@ -2271,10 +2233,12 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
         }) else {
             return invalid_request(format!("Unknown provider: {provider_text}"));
         };
-        if let (Some(model), Value::Object(provider)) = (model_id, &mut working[index]) {
-            provider.insert("model".to_owned(), model.clone());
+        let model = js_string_or_empty(model_id);
+        if let Value::Object(provider) = &mut working[index] {
+            provider.insert("model".to_owned(), Value::from(model.clone()));
         }
-        runtime.set_provider_id(provider_text.clone());
+        runtime.set_provider_selection(Some(provider_text.clone()));
+        runtime.set_model_override(model);
     } else if let Some(raw_provider) = provider_value.filter(|value| js_truthy(value)) {
         // `setActiveProvider(body.provider)`：严格相等，raw 值必须本身是字符串才能命中。
         let matched = raw_provider.as_str().and_then(|id| {
@@ -2291,7 +2255,19 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
                 js_value_text(raw_provider)
             ));
         }
-        runtime.set_provider_id(js_value_text(raw_provider));
+        let next_provider = js_value_text(raw_provider);
+        let same_provider = runtime
+            .provider_id
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .as_deref()
+            == Some(next_provider.as_str());
+        runtime.set_provider_selection(Some(next_provider));
+        // 只在「换到另一家 provider」时清掉会话自己的 model/effort 覆盖；
+        // 原 Node 对同一个 provider 对象只调 setReasoningEffort，不会把刚设的 model 还原。
+        if !(same_provider && value.get("reasoningEffort").is_some()) {
+            runtime.clear_model_overrides();
+        }
     }
 
     let mut lines: Vec<JsValue> = Vec::new();
@@ -2299,24 +2275,37 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
     let configured = working.iter().position(|provider| {
         provider.get("id").and_then(Value::as_str) == Some(provider_text.as_str())
     });
-    if has_model && let Some(active) = resolve_active(&working, configured) {
-        lines.push(persist_settings(&approval, &working[active]));
+    if has_model && let Some(index) = configured {
+        runtime.with_overrides(&mut working[index]);
+        if let Some(active) = resolve_active(&working, Some(index)) {
+            lines.push(persist_settings(&approval, &working[active]));
+        }
+    }
+    // 只切 provider（没有 modelId / effort）也要记进这条侧边会话，重开后仍是这个选择。
+    if !has_model
+        && value.get("reasoningEffort").is_none()
+        && let Some(index) = configured
+    {
+        lines.push(persist_settings(&approval, &working[index]));
     }
     if let Some(effort) = value.get("reasoningEffort") {
         let Some(index) = configured else {
             return invalid_request(format!("Unknown provider: {provider_text}"));
         };
+        runtime.with_overrides(&mut working[index]);
+        let effort_text = js_string_or_empty(Some(effort));
         if let Value::Object(provider) = &mut working[index] {
             match effort {
                 value if js_truthy(value) => {
-                    provider.insert("reasoningEffort".to_owned(), value.clone());
+                    provider.insert("reasoningEffort".to_owned(), Value::from(effort_text.clone()));
                 }
                 _ => {
                     provider.remove("reasoningEffort");
                 }
             }
         }
-        if let Some(active) = resolve_active(&working, configured) {
+        runtime.set_effort_override((!effort_text.is_empty()).then_some(effort_text));
+        if let Some(active) = resolve_active(&working, Some(index)) {
             lines.push(persist_settings(&approval, &working[active]));
         }
     }
@@ -2330,11 +2319,6 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
             let _ = store.close();
         }
     }
-    // 内存里的 provider 表也前进（Node 的 `setModel` / `setActiveProvider` 直接改对象）。
-    *runtime
-        .providers
-        .lock()
-        .unwrap_or_else(|poisoned| poisoned.into_inner()) = working;
     success()
 }
 

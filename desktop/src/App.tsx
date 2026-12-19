@@ -698,13 +698,26 @@ export default function App() {
   const streaming = Boolean(session && runningSessionIds.includes(session.id));
   const [queuedPrompts, setQueuedPrompts] = useState<QueuedPrompt[]>([]);
   const queuedPromptsRef = useRef<QueuedPrompt[]>([]);
+  /** 正在请求“立即发送”的排队项：成功后等待 message_start 带 queuedId 交付 */
+  const [steeringQueueId, setSteeringQueueId] = useState<string | null>(null);
+  const steeringQueueIdRef = useRef<string | null>(null);
+  const setSteering = useCallback((id: string | null) => {
+    steeringQueueIdRef.current = id;
+    setSteeringQueueId(id);
+  }, []);
   /** 本地队列版本：加载/对账期间用户增删了排队项，就不再用旧快照覆盖 */
   const queueVersionRef = useRef(0);
   const replaceQueuedPrompts = useCallback((items: QueuedPrompt[]) => {
     queueVersionRef.current += 1;
     queuedPromptsRef.current = items;
     setQueuedPrompts(items);
-  }, []);
+    if (
+      steeringQueueIdRef.current &&
+      !items.some((item) => item.id === steeringQueueIdRef.current)
+    ) {
+      setSteering(null);
+    }
+  }, [setSteering]);
   /** 正在输入框里编辑的排队消息：文本独立于会话草稿，取消/提交后草稿原样保留 */
   const [queuedEdit, setQueuedEdit] = useState<{
     id: string;
@@ -2237,13 +2250,15 @@ export default function App() {
     queueVersionRef.current += 1;
     queuedPromptsRef.current = queuedPromptsRef.current.filter((item) => item.id !== id);
     setQueuedPrompts(queuedPromptsRef.current);
-  }, []);
+    if (steeringQueueIdRef.current === id) setSteering(null);
+  }, [setSteering]);
 
   const clearQueuedPrompts = useCallback(() => {
     queueVersionRef.current += 1;
     queuedPromptsRef.current = [];
     setQueuedPrompts([]);
-  }, []);
+    setSteering(null);
+  }, [setSteering]);
 
   /** 服务端告诉前端某个排队项已开始执行：把它从队列移到时间线。 */
   const completeQueuedPrompt = useCallback((id: string) => {
@@ -2251,12 +2266,13 @@ export default function App() {
     queueVersionRef.current += 1;
     queuedPromptsRef.current = queuedPromptsRef.current.filter((entry) => entry.id !== id);
     setQueuedPrompts(queuedPromptsRef.current);
+    if (steeringQueueIdRef.current === id) setSteering(null);
     if (!item) return;
     setTimeline((items) => [
       ...items,
       { kind: "message", key: nextKey("user"), role: "user", content: item.text },
     ]);
-  }, []);
+  }, [setSteering]);
 
   const removeQueuedPrompt = useCallback(
     async (id: string) => {
@@ -2275,13 +2291,29 @@ export default function App() {
 
   const steerQueuedPrompt = useCallback(
     async (id: string) => {
+      if (steeringQueueIdRef.current) return;
+      setSteering(id);
       try {
         await api("/session/steer", { method: "POST", body: JSON.stringify({ id }) });
+        const items = queuedPromptsRef.current;
+        if (items.some((item) => item.id === id)) {
+          queueVersionRef.current += 1;
+          const target = items.find((item) => item.id === id);
+          if (target) {
+            queuedPromptsRef.current = [target, ...items.filter((item) => item.id !== id)];
+            setQueuedPrompts(queuedPromptsRef.current);
+          }
+        } else if (steeringQueueIdRef.current === id) {
+          setSteering(null);
+        }
       } catch (err) {
-        pushError(err instanceof Error ? err.message : String(err));
+        if (steeringQueueIdRef.current === id) setSteering(null);
+        if (queuedPromptsRef.current.some((item) => item.id === id)) {
+          pushError(err instanceof Error ? err.message : String(err));
+        }
       }
     },
-    [pushError],
+    [pushError, setSteering],
   );
 
 
@@ -4100,6 +4132,10 @@ export default function App() {
       if (queueId) dropQueuedPrompt(queueId);
       // 请求没被受理：撤掉乐观消息/队列项，输入还给用户
       if (!bare) setInput((current) => (current ? current : text));
+      if (interrupt) {
+        // 直接插话的乐观气泡没有 queueId 可撤，失败时按发送 key 精确移除。
+        setTimeline((items) => items.filter((item) => item.key !== userKey));
+      }
       if (!queued) {
         setTimeline((items) => items.filter((item) => item.key !== userKey));
         if (targetSessionId) removeRunningSession(targetSessionId);
@@ -5899,8 +5935,8 @@ export default function App() {
   );
 
   const canUse = useMemo(
-    () => Boolean(session && providers.length && workspaceAvailable !== false),
-    [session, providers, workspaceAvailable],
+    () => Boolean(session && providers.length && activeProvider && workspaceAvailable !== false),
+    [session, providers, activeProvider, workspaceAvailable],
   );
   /** 全新会话：输入框居中、标题上移，并在下方显示建议轮播 */
   const emptyConversation = Boolean(
@@ -6449,6 +6485,7 @@ export default function App() {
               disabled={!canUse || sessionSwitching || worktreeBusy}
               streaming={streaming}
               queuedPrompts={queuedPrompts}
+              steeringQueuedId={steeringQueueId}
               onSteerQueued={(id) => void steerQueuedPrompt(id)}
 
               onRemoveQueued={(id) => void removeQueuedPrompt(id)}

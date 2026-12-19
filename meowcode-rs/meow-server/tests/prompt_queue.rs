@@ -430,3 +430,58 @@ async fn prompts_queued_behind_a_running_turn_are_persisted_and_delivered() {
         );
     }
 }
+
+#[tokio::test]
+async fn interrupt_prompt_aborts_the_running_turn_and_jumps_the_queue() {
+    stub_provider();
+    let root = temp_root("interrupt");
+    let session_path = prepare_session(&root);
+    let app = app(&root);
+    let hub = &app.state.inner.events;
+    let session_id = session_id_of(&session_path);
+
+    let (status, body) = post(&app, "/session/prompt", &json!({ "message": "slow turn" })).await;
+    assert_eq!(u16::from(status), 202, "prompt A: {body}");
+    wait_for_entries(&session_path, "turn_start", 1).await;
+
+    let (status, body) = post(
+        &app,
+        "/session/prompt",
+        &json!({ "message": "normal follow-up", "queueId": "q-normal" }),
+    )
+    .await;
+    assert_eq!(u16::from(status), 202, "normal queued prompt: {body}");
+
+    let (status, body) = post(
+        &app,
+        "/session/prompt",
+        &json!({ "message": "jump now", "queueId": "q-jump", "interrupt": true }),
+    )
+    .await;
+    assert_eq!(u16::from(status), 202, "interrupting prompt: {body}");
+
+    wait_for_turn_completes(hub, &session_id, 3).await;
+    let all = wait_for_entries(&session_path, "turn_end", 3).await;
+    let starts: Vec<&Value> = all
+        .iter()
+        .filter(|entry| entry["type"] == "turn_start")
+        .collect();
+    let ids: Vec<&str> = starts
+        .iter()
+        .map(|entry| {
+            entry["queueId"]
+                .as_str()
+                .or_else(|| entry["text"].as_str())
+                .unwrap_or_default()
+        })
+        .collect();
+    assert_eq!(
+        ids,
+        ["slow turn", "q-jump", "q-normal"],
+        "interrupt aborts only the current turn and runs the jumped item before older queue entries"
+    );
+    let ends: Vec<&Value> = all.iter().filter(|entry| entry["type"] == "turn_end").collect();
+    assert_eq!(ends[0]["status"], "aborted");
+    assert_eq!(ends[1]["status"], "completed");
+    assert_eq!(ends[2]["status"], "completed");
+}

@@ -289,6 +289,7 @@ pub async fn session_prompt(State(state): State<AppState>, body: Bytes) -> Respo
         .map(str::trim)
         .filter(|id| !id.is_empty())
         .map(str::to_owned);
+    let interrupt = body.get("interrupt").and_then(Value::as_bool) == Some(true);
     enqueue(
         state.inner.events.clone(),
         state.approvals(),
@@ -297,6 +298,7 @@ pub async fn session_prompt(State(state): State<AppState>, body: Bytes) -> Respo
         prompt_text,
         attachments.images,
         attachments.documents,
+        interrupt,
     );
     json_response(
         StatusCode::ACCEPTED,
@@ -642,10 +644,19 @@ pub struct SessionQueue {
     spool: SessionWriteSpool,
     /// 上一回合以 error 结束时暂停自动交付；用户下次主动发消息时恢复。
     paused: std::sync::atomic::AtomicBool,
+    /// 当前回合与「这次中止由插队触发」标记在同一把锁下切换：
+    /// 插队移动队列项、置位并中止时，回合线程不能同时在开始/结束下一回合。
+    turn: Mutex<TurnState>,
+}
+
+#[derive(Default)]
+struct TurnState {
     /// 这条会话的回合线程正在跑一个回合（`/session/steer` 判定「有没有可插话的回合」）。
-    running: std::sync::atomic::AtomicBool,
+    running: bool,
+    /// 正在跑的排队项 id；普通直接消息没有 queueId 时为空。
+    running_id: Option<String>,
     /// 这次「中止」是插话引起的：跑完当前回合后保留队列，从队首继续。
-    steer_pending: std::sync::atomic::AtomicBool,
+    steer_pending: bool,
 }
 
 impl SessionQueue {
@@ -655,44 +666,99 @@ impl SessionQueue {
             in_flight: std::sync::atomic::AtomicUsize::new(0),
             spool: SessionWriteSpool::default(),
             paused: std::sync::atomic::AtomicBool::new(false),
-            running: std::sync::atomic::AtomicBool::new(false),
-            steer_pending: std::sync::atomic::AtomicBool::new(false),
+            turn: Mutex::new(TurnState::default()),
         }
     }
 
-    fn set_running(&self, running: bool) {
-        self.running
-            .store(running, std::sync::atomic::Ordering::SeqCst);
+    fn begin_turn(&self, queue_id: Option<String>) {
+        let mut turn = self
+            .turn
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        turn.running = true;
+        turn.running_id = queue_id;
+        turn.steer_pending = false;
+    }
+
+    fn finish_turn(&self, status: &str) {
+        let mut turn = self
+            .turn
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let pending = std::mem::take(&mut turn.steer_pending);
+        turn.running = false;
+        turn.running_id = None;
+        match (status, pending) {
+            // 插话引起的中止要保留队列（队首就是刚插进来的那条）；
+            // 用户点「停止」则按 Node 清空剩余排队项。清空仍在回合锁内，
+            // 避免刚入队/插队的消息在 running 已置假后被一起清掉。
+            ("aborted", false) => {
+                self.clear("discarded");
+                self.set_paused(false);
+            }
+            // 旧回合自然失败但用户已经要求插队：让新消息继续，不因旧失败卡住队列。
+            ("error", false) => self.set_paused(true),
+            _ => self.set_paused(false),
+        }
     }
 
     fn running(&self) -> bool {
-        self.running.load(std::sync::atomic::Ordering::SeqCst)
+        self.turn
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .running
     }
 
-    /// `steerQueuedPrompt` 的队列部分（`runtime.ts:3616-3641`）：把指定排队项移到队首，
-    /// 由调用方随后中止当前回合；回合线程看到 `steer_pending` 后保留队列继续跑。
-    pub(crate) fn steer(&self, id: &str) -> Result<(), String> {
+    /// `POST /session/steer`：把指定排队项移到队首，并在仍持有回合锁时中止当前回合。
+    /// 中止动作放在锁内，避免当前回合刚好结束、下一回合已经启动却被误杀。
+    pub(crate) fn steer(&self, id: &str, abort: impl FnOnce()) -> Result<(), String> {
+        let mut turn = self
+            .turn
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let mut items = self
+            .items
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        if turn.running && turn.running_id.as_deref() == Some(id) {
+            return Ok(());
+        }
+        let Some(index) = items.iter().position(|item| item.id == id) else {
+            return Err("Queued prompt not found.".to_owned());
+        };
+        if !turn.running {
+            return Err("No active turn to steer.".to_owned());
+        }
+        let item = items.remove(index).expect("index was just found");
+        items.push_front(item);
+        turn.steer_pending = true;
+        abort();
+        Ok(())
+    }
+
+    /// `POST /session/prompt { interrupt: true }` 的忙碌分支：新消息已入队，移到队首；
+    /// 有回合在跑就中止它，没有（回合刚好收尾）则只排到队首，等线程取走。
+    pub(crate) fn prioritize(&self, id: &str, abort: impl FnOnce()) {
+        let mut turn = self
+            .turn
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
         let mut items = self
             .items
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
         let Some(index) = items.iter().position(|item| item.id == id) else {
-            return Err("Queued prompt not found.".to_owned());
+            return;
         };
-        if !self.running() {
-            return Err("No active turn to steer.".to_owned());
+        if turn.running && turn.running_id.as_deref() == Some(id) {
+            return;
         }
         let item = items.remove(index).expect("index was just found");
         items.push_front(item);
-        self.steer_pending
-            .store(true, std::sync::atomic::Ordering::SeqCst);
-        Ok(())
-    }
-
-    /// 消费「插话中止」标记：true = 这次 aborted 不要清空队列。
-    fn take_steer_pending(&self) -> bool {
-        self.steer_pending
-            .swap(false, std::sync::atomic::Ordering::SeqCst)
+        if turn.running {
+            turn.steer_pending = true;
+            abort();
+        }
     }
 
     pub(crate) fn in_flight(&self) -> usize {
@@ -849,13 +915,22 @@ impl SessionQueue {
         items.remove(index)
     }
 
-    /// 轮到一条排队项：取**队首**。队列的唤醒 job 只在入队时投递一次、不随 `reorder` /
-    /// `steer` 重发，所以执行顺序必须以队列本身为准；`take(id)` 只用于按 id 撤回。
+    /// 轮到一条排队项：取**队首**并登记为当前回合。队列的唤醒 job 只在入队时投递一次、
+    /// 不随 `reorder` / `steer` 重发，所以执行顺序必须以队列本身为准；`take(id)` 只用于按 id 撤回。
     fn take_front(&self) -> Option<QueuedPrompt> {
-        self.items
+        let mut turn = self
+            .turn
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let item = self
+            .items
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
-            .pop_front()
+            .pop_front()?;
+        turn.running = true;
+        turn.running_id = Some(item.id.clone());
+        turn.steer_pending = false;
+        Some(item)
     }
 }
 
@@ -1028,6 +1103,7 @@ fn enqueue(
     mut text: String,
     mut images: Vec<Value>,
     mut documents: Vec<Value>,
+    interrupt: bool,
 ) {
     let mut table = actors()
         .lock()
@@ -1040,7 +1116,7 @@ fn enqueue(
             })
             .clone();
         let resuming = fresh.queue.paused() && fresh.queue.in_flight() == 0;
-        let job = submit(&fresh, queue_id, text, images, documents);
+        let job = submit(&fresh, queue_id, text, images, documents, interrupt);
         let direct = matches!(&job, TurnJob::Direct { .. });
         if direct && fresh.queue.paused() {
             fresh.queue.set_paused(false);
@@ -1085,11 +1161,24 @@ fn submit(
     text: String,
     images: Vec<Value>,
     documents: Vec<Value>,
+    interrupt: bool,
 ) -> TurnJob {
     let job = if handle.queue.in_flight() > 0 {
-        TurnJob::Queued {
-            id: handle.queue.push(queue_id, text, images, documents),
+        let id = handle.queue.push(queue_id, text, images, documents);
+        if interrupt {
+            let session_id = handle
+                .session_id
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner())
+                .clone();
+            handle.queue.prioritize(&id, || {
+                if let Some(session_id) = session_id.as_deref() {
+                    abort_session(session_id);
+                    crate::turn_host::cancel_children_of(session_id);
+                }
+            });
         }
+        TurnJob::Queued { id }
     } else {
         TurnJob::Direct {
             queue_id,
@@ -1223,7 +1312,7 @@ fn actor_loop(
                 images,
                 documents,
             } => {
-                queue.set_running(true);
+                queue.begin_turn(queue_id.clone());
                 let status = runtime.block_on(run_job(
                     loaded,
                     &events,
@@ -1234,33 +1323,12 @@ fn actor_loop(
                     &actor_tx,
                     TurnInput::new(queue_id, text, images, documents),
                 ));
-                queue.set_running(false);
-                match status {
-                    // 失败不自动交付后面的排队消息：保留队列，等用户下一次主动发送。
-                    "error" => {
-                        // 回合没走到插话中止点：清掉可能残留的标记。
-                        let _ = queue.take_steer_pending();
-                        queue.set_paused(true);
-                    }
-                    "aborted" => {
-                        // 插话引起的中止要保留队列（队首就是刚插进来的那条）；
-                        // 用户点「停止」则按 Node 清空剩余排队项。
-                        if !queue.take_steer_pending() {
-                            queue.clear("discarded");
-                        }
-                        queue.set_paused(false);
-                    }
-                    _ => {
-                        let _ = queue.take_steer_pending();
-                        queue.set_paused(false);
-                    }
-                }
+                queue.finish_turn(status);
             }
             TurnJob::Queued { .. } => {
                 // 队列的唤醒 job 只在入队时投递一次；执行顺序以队列本身为准
                 //（`reorder` / `steer` 改的是队列顺序，不会重发 job）。
                 if let Some(item) = queue.take_front() {
-                    queue.set_running(true);
                     let status = runtime.block_on(run_job(
                         loaded,
                         &events,
@@ -1271,23 +1339,7 @@ fn actor_loop(
                         &actor_tx,
                         TurnInput::new(Some(item.id), item.text, item.images, item.documents),
                     ));
-                    queue.set_running(false);
-                    match status {
-                        "error" => {
-                            let _ = queue.take_steer_pending();
-                            queue.set_paused(true);
-                        }
-                        "aborted" => {
-                            if !queue.take_steer_pending() {
-                                queue.clear("discarded");
-                            }
-                            queue.set_paused(false);
-                        }
-                        _ => {
-                            let _ = queue.take_steer_pending();
-                            queue.set_paused(false);
-                        }
-                    }
+                    queue.finish_turn(status);
                 }
             }
             TurnJob::BackgroundDone { completion } => {
@@ -1330,7 +1382,7 @@ fn actor_loop(
                 continue;
             }
             TurnJob::SubagentResume { agent_id, message } => {
-                queue.set_running(true);
+                queue.begin_turn(None);
                 runtime.block_on(run_subagent_resume_job(
                     loaded,
                     &events,
@@ -1341,7 +1393,7 @@ fn actor_loop(
                     &agent_id,
                     &message,
                 ));
-                queue.set_running(false);
+                queue.finish_turn("completed");
             }
         }
         queue.untrack();
@@ -1420,7 +1472,7 @@ fn publish_event(events: &EventHub, event: meow_events::MeowEvent) {
 /// 路由已经回过 202，所以这里必须把「用户消息 + turn_start + turn_end(error)」落盘，
 /// 并广播 error / turn_complete；否则界面会永远停在「运行中」，用户也不知道原因。
 #[allow(clippy::too_many_arguments)]
-fn reject_turn(
+pub(crate) fn reject_turn(
     session: &mut HostSession,
     events: &Arc<EventHub>,
     text: &str,
@@ -1957,7 +2009,7 @@ fn turn_provider(store: &SessionStore) -> Option<Value> {
 }
 
 /// 回合拿不到服务商时的可读原因：区分「从没配过」与「这条对话的模型被删了」。
-fn conversation_provider_error(store: &SessionStore) -> String {
+pub(crate) fn conversation_provider_error(store: &SessionStore) -> String {
     match (
         last_setting(store, "providerId"),
         last_setting(store, "model"),
@@ -2630,19 +2682,28 @@ WORKSPACE RULE MARKER"
         let queue = SessionQueue::new();
         queued(&queue, "a");
         queued(&queue, "b");
-        assert_eq!(queue.steer("b"), Err("No active turn to steer.".to_owned()));
-        queue.set_running(true);
         assert_eq!(
-            queue.steer("missing"),
+            queue.steer("b", || {}),
+            Err("No active turn to steer.".to_owned())
+        );
+        queue.begin_turn(None);
+        assert_eq!(
+            queue.steer("missing", || {}),
             Err("Queued prompt not found.".to_owned())
         );
-        assert!(queue.steer("b").is_ok());
+        let mut aborted = false;
+        assert!(queue.steer("b", || aborted = true).is_ok());
+        assert!(aborted);
         assert_eq!(ids(&queue), ["b", "a"]);
-        assert!(queue.take_steer_pending());
-        assert!(!queue.take_steer_pending());
+        queue.finish_turn("aborted");
+        assert_eq!(ids(&queue), ["b", "a"]);
         assert_eq!(queue.take_front().map(|item| item.id), Some("b".to_owned()));
+        queue.finish_turn("completed");
+        assert_eq!(ids(&queue), ["a"]);
         // 普通停止没有插话标记，仍会清空队列。
-        assert!(!queue.take_steer_pending());
+        queue.begin_turn(None);
+        queue.finish_turn("aborted");
+        assert!(ids(&queue).is_empty());
     }
 
     #[test]

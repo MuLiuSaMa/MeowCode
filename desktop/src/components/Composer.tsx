@@ -391,6 +391,7 @@ export function Composer({
   disabled,
   streaming,
   queuedPrompts,
+  steeringQueuedId,
   onSteerQueued,
   onRemoveQueued,
   onReorderQueued,
@@ -488,6 +489,8 @@ export function Composer({
   streaming: boolean;
   /** 运行中排队等待发送的消息 */
   queuedPrompts: QueuedPrompt[];
+  /** 正在请求“立即发送”的排队项 */
+  steeringQueuedId?: string | null;
   onSteerQueued: (id: string) => void;
   onRemoveQueued: (id: string) => void;
   /** 拖动排序：把 id 移到 beforeId 之前（null = 队尾） */
@@ -2028,9 +2031,15 @@ export function Composer({
                           type="button"
                           className="mc-queued__action mc-queued__action--steer"
                           title={t("queue.steerTitle")}
+                          disabled={Boolean(steeringQueuedId)}
+                          aria-busy={steeringQueuedId === item.id || undefined}
                           onClick={() => onSteerQueued(item.id)}
                         >
-                          <LuArrowUp size={12} />
+                          {steeringQueuedId === item.id ? (
+                            <LuLoaderCircle size={12} className="mc-queued__spin" />
+                          ) : (
+                            <LuArrowUp size={12} />
+                          )}
                           {t("queue.steer")}
                         </button>
                         <button

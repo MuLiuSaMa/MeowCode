@@ -954,15 +954,15 @@ pub async fn session_steer(State(state): State<AppState>, body: Bytes) -> Respon
             "Queued prompt not found.",
         );
     };
-    match queue.steer(&id) {
-        Ok(()) => {
-            // 插话 = 中止当前回合、把这条移到队首立刻执行；子 Agent 一并中止。
-            if let Some(session_id) = current_session_id(&state) {
-                routes_prompt::abort_session(&session_id);
-                crate::turn_host::cancel_children_of(&session_id);
-            }
-            success()
+    let session_id = current_session_id(&state);
+    match queue.steer(&id, || {
+        // 插话 = 中止当前回合、把这条移到队首立刻执行；子 Agent 一并中止。
+        if let Some(session_id) = session_id.as_deref() {
+            routes_prompt::abort_session(session_id);
+            crate::turn_host::cancel_children_of(session_id);
         }
+    }) {
+        Ok(_) => success(),
         Err(message) => error(StatusCode::CONFLICT, "not_steerable", message),
     }
 }

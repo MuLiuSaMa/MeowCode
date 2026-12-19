@@ -146,153 +146,6 @@ fn load_side_session(state: &AppState) -> Option<SideSession> {
 }
 
 // ---------------------------------------------------------------------------
-// provider（`GET /side/session` 的 providerId）
-// ---------------------------------------------------------------------------
-
-fn providers_from_env() -> Vec<serde_json::Value> {
-    crate::provider_registry::providers()
-}
-
-/// `^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)`。
-fn is_loopback_base_url(url: &str) -> bool {
-    let lower = url.to_ascii_lowercase();
-    for host in [
-        "http://127.0.0.1",
-        "http://localhost",
-        "http://[::1]",
-        "https://127.0.0.1",
-        "https://localhost",
-        "https://[::1]",
-    ] {
-        let Some(rest) = lower.strip_prefix(host) else {
-            continue;
-        };
-        if rest.is_empty() || rest.starts_with('/') {
-            return true;
-        }
-        let Some(port) = rest.strip_prefix(':') else {
-            continue;
-        };
-        let digits = port.split('/').next().unwrap_or_default();
-        if !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit()) {
-            return true;
-        }
-    }
-    false
-}
-
-/// `readMagpieProviders()` 里与「选中哪个 provider」有关的部分：id / enabled。
-fn magpie_providers() -> Vec<serde_json::Value> {
-    let Ok(file) = std::env::var("MEOWCODE_MAGPIE_FILE") else {
-        return Vec::new();
-    };
-    if file.is_empty() {
-        return Vec::new();
-    }
-    let Ok(raw) = std::fs::read_to_string(file) else {
-        return Vec::new();
-    };
-    let Ok(parsed) = serde_json::from_str::<serde_json::Value>(&raw) else {
-        return Vec::new();
-    };
-    let Some(list) = parsed.get("providers").and_then(|value| value.as_array()) else {
-        return Vec::new();
-    };
-    let mut out = Vec::new();
-    let mut seen = Vec::new();
-    for item in list {
-        let Some(record) = item.as_object() else {
-            continue;
-        };
-        let id = record
-            .get("id")
-            .and_then(|value| value.as_str())
-            .map(str::trim)
-            .unwrap_or_default();
-        let model = record
-            .get("model")
-            .and_then(|value| value.as_str())
-            .map(str::trim)
-            .unwrap_or_default();
-        let base_url = record
-            .get("baseUrl")
-            .and_then(|value| value.as_str())
-            .map(str::trim)
-            .unwrap_or_default();
-        if !id.starts_with("magpie/")
-            || model.is_empty()
-            || !is_loopback_base_url(base_url)
-            || seen.iter().any(|seen_id| seen_id == id)
-        {
-            continue;
-        }
-        seen.push(id.to_owned());
-        let mut provider = JsObject::new();
-        provider.set("id", JsValue::from(id));
-        provider.set(
-            "enabled",
-            JsValue::Bool(record.get("enabled").and_then(|value| value.as_bool()) != Some(false)),
-        );
-        out.push(serde_json::Value::Object(
-            provider
-                .iter()
-                .map(|(key, value)| (key.to_owned(), js_to_serde(value)))
-                .collect(),
-        ));
-    }
-    out
-}
-
-fn js_to_serde(value: &JsValue) -> serde_json::Value {
-    serde_json::from_str(&value.stringify().unwrap_or_else(|| "null".to_owned()))
-        .unwrap_or(serde_json::Value::Null)
-}
-
-/// Node 的 `readProvidersFromEnv()`：env 列表 + magpie 覆盖层（同 id 后者胜）。
-fn read_providers() -> Vec<serde_json::Value> {
-    let mut providers = providers_from_env();
-    let magpie = magpie_providers();
-    if magpie.is_empty() {
-        return providers;
-    }
-    let ids: Vec<String> = magpie
-        .iter()
-        .filter_map(|provider| provider.get("id").and_then(|value| value.as_str()))
-        .map(str::to_owned)
-        .collect();
-    providers.retain(|provider| {
-        provider
-            .get("id")
-            .and_then(|value| value.as_str())
-            .is_none_or(|id| !ids.iter().any(|magpie_id| magpie_id == id))
-    });
-    providers.extend(magpie);
-    providers
-}
-
-/// `activeProviderId` getter：配置项（启用）→ 第一个启用的 → 列表第一个。
-fn active_provider_id() -> String {
-    let providers = read_providers();
-    let provider_id = std::env::var("MEOWCODE_PROVIDER_ID").unwrap_or_default();
-    let enabled = |provider: &&serde_json::Value| {
-        provider.get("enabled").and_then(|value| value.as_bool()) != Some(false)
-    };
-    let chosen = providers
-        .iter()
-        .find(|provider| {
-            enabled(provider)
-                && provider.get("id").and_then(|value| value.as_str()) == Some(provider_id.as_str())
-        })
-        .or_else(|| providers.iter().find(enabled))
-        .or_else(|| providers.first());
-    chosen
-        .and_then(|provider| provider.get("id"))
-        .and_then(|value| value.as_str())
-        .unwrap_or_default()
-        .to_owned()
-}
-
-// ---------------------------------------------------------------------------
 // 会话文件投影
 // ---------------------------------------------------------------------------
 
@@ -587,7 +440,10 @@ pub async fn side_session(State(state): State<AppState>) -> Response {
         "filePath",
         JsValue::from(current.file_path.to_string_lossy().into_owned()),
     );
-    object.set("providerId", JsValue::from(active_provider_id()));
+    object.set(
+        "providerId",
+        JsValue::from(crate::routes_side_write::active_provider_id_for(&state)),
+    );
     object.set(
         "approvalMode",
         JsValue::from(recovered_approval_mode(&current.entries)),

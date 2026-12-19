@@ -348,6 +348,15 @@
   background: var(--surface-hover);
 }
 
+.mc-queued__action:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.mc-queued__spin {
+  animation: mc-spin 0.9s linear infinite;
+}
+
 .mc-queued__action--danger:hover {
   color: var(--danger);
 }
