@@ -493,8 +493,11 @@ impl SideRuntime {
                 .find(|provider| provider.get("id").and_then(Value::as_str) == Some(id.as_str()))
                 .cloned()
                 .filter(provider_enabled)?,
-            None => crate::provider_registry::active_provider()
-                .or_else(|| live.iter().find(|provider| provider_enabled(provider)).cloned())?,
+            None => crate::provider_registry::active_provider().or_else(|| {
+                live.iter()
+                    .find(|provider| provider_enabled(provider))
+                    .cloned()
+            })?,
         };
         self.with_overrides(&mut provider);
         Some(provider)
@@ -614,13 +617,14 @@ fn runtime_for_state(state: &AppState) -> Arc<SideRuntime> {
 pub(crate) fn active_provider_id_for(state: &AppState) -> String {
     let runtime = runtime_for_state(state);
     runtime.ensure_restored(state);
-    runtime
-        .provider_id
-        .lock()
-        .unwrap_or_else(|poisoned| poisoned.into_inner())
-        .clone()
-        .filter(|id| !id.is_empty())
-        .unwrap_or_else(|| runtime.active_provider_id())
+    let selected = {
+        let guard = runtime
+            .provider_id
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        guard.clone().filter(|id| !id.is_empty())
+    };
+    selected.unwrap_or_else(|| runtime.active_provider_id())
 }
 
 fn provider_enabled(provider: &Value) -> bool {
@@ -1641,9 +1645,12 @@ pub async fn side_session_new(State(state): State<AppState>, body: Bytes) -> Res
     {
         explicit_provider = runtime.set_active_provider(provider_id).is_ok();
     } else {
-        let current = runtime
-            .active_provider()
-            .and_then(|provider| provider.get("id").and_then(Value::as_str).map(str::to_owned));
+        let current = runtime.active_provider().and_then(|provider| {
+            provider
+                .get("id")
+                .and_then(Value::as_str)
+                .map(str::to_owned)
+        });
         runtime.set_provider_selection(current);
         runtime.clear_model_overrides();
     }
@@ -2226,6 +2233,7 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
     let provider_text = js_string_or_empty(provider_value);
 
     let mut working = crate::provider_registry::providers();
+    let mut provider_changed = false;
 
     if has_model {
         let Some(index) = working.iter().position(|provider| {
@@ -2262,6 +2270,7 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
             .unwrap_or_else(|poisoned| poisoned.into_inner())
             .as_deref()
             == Some(next_provider.as_str());
+        provider_changed = !same_provider;
         runtime.set_provider_selection(Some(next_provider));
         // 只在「换到另一家 provider」时清掉会话自己的 model/effort 覆盖；
         // 原 Node 对同一个 provider 对象只调 setReasoningEffort，不会把刚设的 model 还原。
@@ -2281,8 +2290,10 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
             lines.push(persist_settings(&approval, &working[active]));
         }
     }
-    // 只切 provider（没有 modelId / effort）也要记进这条侧边会话，重开后仍是这个选择。
+    // 真正换到另一家 provider（没有 modelId / effort）时也记进这条侧边会话，重开后仍是这个选择；
+    // 重复选择同一家不额外落盘，保持既有会话文件形状。
     if !has_model
+        && provider_changed
         && value.get("reasoningEffort").is_none()
         && let Some(index) = configured
     {
@@ -2297,7 +2308,10 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
         if let Value::Object(provider) = &mut working[index] {
             match effort {
                 value if js_truthy(value) => {
-                    provider.insert("reasoningEffort".to_owned(), Value::from(effort_text.clone()));
+                    provider.insert(
+                        "reasoningEffort".to_owned(),
+                        Value::from(effort_text.clone()),
+                    );
                 }
                 _ => {
                     provider.remove("reasoningEffort");

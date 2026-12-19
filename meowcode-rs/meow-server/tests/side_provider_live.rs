@@ -130,7 +130,9 @@ async fn side_session_tracks_live_provider_updates_and_never_falls_back() {
     let (status, current) = request(&app, Method::GET, "/side/session", None).await;
     assert_eq!(status, StatusCode::OK, "side session: {current}");
     assert_eq!(current["providerId"], "p2", "side selection is remembered");
-    let file_path = created["filePath"].as_str().expect("created side file path");
+    let file_path = created["filePath"]
+        .as_str()
+        .expect("created side file path");
     let persisted = std::fs::read_to_string(file_path).expect("read side session file");
     assert!(
         persisted.lines().any(|line| {
@@ -174,7 +176,10 @@ async fn side_session_tracks_live_provider_updates_and_never_falls_back() {
         }
         tokio::time::sleep(std::time::Duration::from_millis(25)).await;
     }
-    assert_eq!(last_turn["status"], "error", "turn should fail: {last_turn}");
+    assert_eq!(
+        last_turn["status"], "error",
+        "turn should fail: {last_turn}"
+    );
     let message = last_turn["error"].as_str().unwrap_or_default();
     assert!(
         message.contains("no longer configured"),

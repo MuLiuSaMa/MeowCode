@@ -1095,6 +1095,7 @@ pub(crate) fn submit_subagent_resume(
 ///
 /// 会话忙（有回合在跑或在通道里等着）时走 Node `prompt()` 的入队分支：登记排队项、把
 /// `queued_prompt` 交给会话线程落盘；否则直接起回合。
+#[allow(clippy::too_many_arguments)]
 fn enqueue(
     events: Arc<EventHub>,
     approvals: Arc<ApprovalBroker>,

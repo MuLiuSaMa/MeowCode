@@ -480,7 +480,10 @@ async fn interrupt_prompt_aborts_the_running_turn_and_jumps_the_queue() {
         ["slow turn", "q-jump", "q-normal"],
         "interrupt aborts only the current turn and runs the jumped item before older queue entries"
     );
-    let ends: Vec<&Value> = all.iter().filter(|entry| entry["type"] == "turn_end").collect();
+    let ends: Vec<&Value> = all
+        .iter()
+        .filter(|entry| entry["type"] == "turn_end")
+        .collect();
     assert_eq!(ends[0]["status"], "aborted");
     assert_eq!(ends[1]["status"], "completed");
     assert_eq!(ends[2]["status"], "completed");
