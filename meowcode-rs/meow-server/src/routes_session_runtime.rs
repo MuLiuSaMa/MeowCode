@@ -140,22 +140,8 @@ fn load_entries(path: &Path) -> Option<Vec<JsValue>> {
 
 /// Node 的 `activeProvider()`（`runtime.ts:10272`）：配置项没被停用就用它，否则第一个启用的，
 /// 再否则退回配置项本身；一个都没有时 Node 抛错，`getContextUsage` 捕到后窗口按 `null`。
-///
-/// 与 `routes_prompt::active_provider` 逐字相同——那个是私有函数，这里不能再从那边借。
 fn active_provider() -> Option<Value> {
-    let providers = crate::routes_prompt::providers_from_env();
-    let provider_id = std::env::var("MEOWCODE_PROVIDER_ID").unwrap_or_default();
-    let enabled =
-        |provider: &Value| provider.get("enabled").and_then(Value::as_bool) != Some(false);
-    let configured = providers
-        .iter()
-        .find(|provider| provider.get("id").and_then(Value::as_str) == Some(provider_id.as_str()));
-    configured
-        .filter(|provider| enabled(provider))
-        .or_else(|| providers.iter().find(|provider| enabled(provider)))
-        .or(configured)
-        .or_else(|| providers.first())
-        .cloned()
+    crate::provider_registry::active_provider()
 }
 
 /// `provider.contextWindow ?? null` / `provider?.maxTokens`。
@@ -358,22 +344,24 @@ pub fn context_usage(inputs: &ContextUsageInputs<'_>) -> Value {
 
 /// `GET /session/context` → `runtime.getContextUsage()`。
 pub async fn session_context(State(state): State<AppState>) -> Response {
-    let provider = active_provider();
-    let context_window = provider_number(provider.as_ref(), "contextWindow");
-    let max_tokens = provider_number(provider.as_ref(), "maxTokens");
-    let without_session = || {
-        respond_value(context_usage(&ContextUsageInputs {
-            context_window,
-            max_tokens,
-            session: None,
-        }))
-    };
     let Some(path) = current_session_file(&state) else {
-        return without_session();
+        let provider = active_provider();
+        return respond_value(context_usage(&ContextUsageInputs {
+            context_window: provider_number(provider.as_ref(), "contextWindow"),
+            max_tokens: provider_number(provider.as_ref(), "maxTokens"),
+            session: None,
+        }));
     };
     let entries = match tokio::task::spawn_blocking(move || load_entries(&path)).await {
         Ok(Some(entries)) => entries,
-        Ok(None) => return without_session(),
+        Ok(None) => {
+            let provider = active_provider();
+            return respond_value(context_usage(&ContextUsageInputs {
+                context_window: provider_number(provider.as_ref(), "contextWindow"),
+                max_tokens: provider_number(provider.as_ref(), "maxTokens"),
+                session: None,
+            }));
+        }
         Err(_) => {
             return error(
                 StatusCode::INTERNAL_SERVER_ERROR,
@@ -382,13 +370,18 @@ pub async fn session_context(State(state): State<AppState>) -> Response {
             );
         }
     };
+    // 窗口 / 输出预留取本会话记住的模型（Node 的 runtime.activeProvider），
+    // 不是全局激活项；否则旧会话切了模型后占用估算会按错的窗口算。
+    let provider = crate::routes_prompt::provider_for_entries(&entries);
+    let context_window = provider_number(provider.as_ref(), "contextWindow");
+    let max_tokens = provider_number(provider.as_ref(), "maxTokens");
 
     let effective = effective_messages(&entries);
     let anchor = last_chat_usage_anchor(&entries).map(|anchor| ContextUsageAnchor {
         input_tokens: anchor.input_tokens,
         message_count: anchor.message_count as f64,
     });
-    let tools = active_tool_definitions(&state).await;
+    let tools = active_tool_definitions(&state, provider.as_ref()).await;
     // 指令段与增量段同样是 system 的一部分：漏算会让占用估算偏低、压缩阈值偏晚
     // （`runtime.ts:3189`）。装配入口与回合共用 `routes_prompt::system_parts`。
     let (_, cwd) = header_facts(&entries);
@@ -396,7 +389,10 @@ pub async fn session_context(State(state): State<AppState>) -> Response {
     let parts = (!cwd.is_empty()).then(|| {
         let workspace = std::path::PathBuf::from(&cwd);
         let approval_mode = crate::routes_prompt::approval_mode_from(&entries);
-        crate::routes_prompt::system_parts(&entries, &workspace, &home, &approval_mode)
+        let mut parts =
+            crate::routes_prompt::system_parts(&entries, &workspace, &home, &approval_mode);
+        crate::routes_prompt::prepend_harness_prompt(&mut parts, &entries, &workspace);
+        parts
     });
     let usage = context_usage(&ContextUsageInputs {
         context_window,
@@ -471,31 +467,53 @@ pub fn tools_payload(definitions: &Value) -> Value {
 /// Node 的 `?session=` 只用来挑 runtime；Rust 旁路所有会话共用同一份静态目录，
 /// 查询参数因此不参与计算（传什么都回同一份）。
 pub async fn session_tools(State(state): State<AppState>) -> Response {
-    respond_value(tools_payload(&active_tool_definitions(&state).await))
+    let provider = current_session_file(&state)
+        .and_then(|path| SessionStore::load(&path).ok())
+        .and_then(|store| crate::routes_prompt::provider_for_entries(store.entries()));
+    respond_value(tools_payload(
+        &active_tool_definitions(&state, provider.as_ref()).await,
+    ))
 }
 
 /// 本会话真正会发给模型的工具目录：`tool_catalog()`（含 web 能力门禁）+ 按会话档位
 /// 重写的 `task` + `admit`（治理默认开启）+ 插件三件套，与回合的装配同口径。
 /// MCP 动态工具只随宿主的 MCP 注册表存在，路由这层没有那份状态。
-async fn active_tool_definitions(state: &AppState) -> Value {
-    let catalog = match current_session_file(state).and_then(|path| SessionStore::load(&path).ok())
-    {
-        Some(store) => {
-            let provider = active_provider().unwrap_or(Value::Null);
-            let runtime = crate::task_runtime::production(
-                &store,
-                state.inner.catalog.sessions_dir(),
-                provider,
-            );
-            crate::task_runtime::tool_catalog_with_task(&runtime)
-        }
-        None => crate::routes_prompt::tool_catalog(),
-    };
+async fn active_tool_definitions(state: &AppState, provider: Option<&Value>) -> Value {
+    let (catalog, profile_tools) =
+        match current_session_file(state).and_then(|path| SessionStore::load(&path).ok()) {
+            Some(store) => {
+                let provider = provider
+                    .cloned()
+                    .or_else(|| crate::routes_prompt::provider_for_entries(store.entries()))
+                    .unwrap_or(Value::Null);
+                let runtime = crate::task_runtime::production(
+                    &store,
+                    state.inner.catalog.sessions_dir(),
+                    provider,
+                );
+                let profile_tools = runtime.profile_tools.clone();
+                (
+                    crate::task_runtime::tool_catalog_with_task(&runtime),
+                    profile_tools,
+                )
+            }
+            None => (crate::routes_prompt::tool_catalog(), None),
+        };
     let mut tools = Value::Array(catalog);
     if let Some(list) = tools.as_array_mut() {
         list.push(meow_core::governance::admit_tool_definition());
-        // 插件动态工具排最后，与回合 `host.tools(...)` 同序
-        list.extend(crate::routes_prompt::plugin_tool_definitions_async().await);
+        // 插件动态工具排最后，与回合 `host.tools(...)` 同序，同样受档位白名单约束
+        list.extend(
+            crate::routes_prompt::plugin_tool_definitions_async()
+                .await
+                .into_iter()
+                .filter(|tool| {
+                    crate::task_runtime::profile_allows_name(
+                        profile_tools.as_deref(),
+                        crate::task_runtime::tool_name(tool),
+                    )
+                }),
+        );
     }
     tools
 }

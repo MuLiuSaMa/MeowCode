@@ -1156,10 +1156,12 @@ fn parse_body(body: &Bytes) -> Result<Value, Response> {
 ///
 /// 辅助模型 id 来自 [`RuntimeSettings::aux_provider`]（`PUT /config/aux-model` 热切换），
 /// env 只在 `RuntimeSettings` 构造时作初值；provider 表仍与 `/session/prompt` 同源。
-fn utility_provider() -> Option<Value> {
+/// 辅助任务 provider：`auxProvider() ?? runtime.activeProvider()`，回落模型取调用方给的
+/// runtime 当前 provider（会话 / 侧栏各自记住的模型），不是全局激活项。
+fn utility_provider_from(active: Option<Value>) -> Option<Value> {
     // provider 表走进程内注册表（`PUT /config/providers` 会热替换；env 只在播种时读）。
     let providers = crate::provider_registry::providers();
-    let provider_id = crate::provider_registry::active_provider()
+    let provider_id = active
         .and_then(|provider| {
             provider
                 .get("id")
@@ -1407,11 +1409,17 @@ pub async fn session_suggestion(State(state): State<AppState>, body: Bytes) -> R
         Ok(path) => path,
         Err(response) => return response,
     };
-    let Some(entries) = load_entries(path).await else {
+    let Some(entries) = load_entries(path.clone()).await else {
         return suggestion_response(None);
     };
-    // Node 在 plan 模式 / 有待审批 / 有待回答时直接不给建议；磁盘上只有 mode 可查。
-    if session_mode(&entries) == "plan" {
+    // Node `suggestNextPrompt`：回合运行中 / 压缩中 / plan 模式 / 有待审批 / 有待回答时
+    // 直接不给建议（不发起一次性模型请求）。
+    if session_mode(&entries) == "plan"
+        || crate::routes_session_compact::is_compacting_session(&session_id)
+        || crate::routes_prompt::session_queue(&path).is_some_and(|queue| queue.in_flight() > 0)
+        || crate::approvals::shared().pending_for_session(&session_id)
+        || crate::ask_broker::shared().pending_for_session(&session_id)
+    {
         return suggestion_response(None);
     }
     let messages = effective_messages(&entries);
@@ -1421,7 +1429,10 @@ pub async fn session_suggestion(State(state): State<AppState>, body: Bytes) -> R
     let Some(transcript) = build_suggestion_transcript(&messages) else {
         return suggestion_response(None);
     };
-    let Some(provider) = utility_provider() else {
+    // 目标会话的 runtime：建议请求的回落 provider 是会话当前模型。
+    let Some(provider) =
+        utility_provider_from(crate::routes_prompt::provider_for_entries(&entries))
+    else {
         return suggestion_response(None);
     };
     let suggestion = match call_model(
@@ -1520,7 +1531,7 @@ async fn generate_polish(provider: &Value, text: &str) -> Result<String, PolishF
 }
 
 /// `POST /prompt/polish`（↔ `server.ts:4588`，`prompt-polish.ts:78`）。
-pub async fn prompt_polish(State(_state): State<AppState>, body: Bytes) -> Response {
+pub async fn prompt_polish(State(state): State<AppState>, body: Bytes) -> Response {
     let value = match parse_body(&body) {
         Ok(value) => value,
         Err(response) => return response,
@@ -1542,7 +1553,18 @@ pub async fn prompt_polish(State(_state): State<AppState>, body: Bytes) -> Respo
             return invalid_request("side must be a boolean.");
         }
     }
-    let Some(provider) = utility_provider() else {
+    // `target = body.side === true ? sideRuntime : runtime`：回落 provider 取目标 runtime 的
+    // 当前模型（侧边用侧边会话的选择，主路径用当前会话记住的模型）。
+    let active = if value.get("side").and_then(Value::as_bool) == Some(true) {
+        crate::routes_side_write::side_active_provider(&state)
+    } else {
+        let current = meow_store::history::current_session_file(state.inner.catalog.sessions_dir());
+        match current.and_then(|path| SessionStore::load(&path).ok()) {
+            Some(store) => crate::routes_prompt::provider_for_entries(store.entries()),
+            None => crate::provider_registry::active_provider(),
+        }
+    };
+    let Some(provider) = utility_provider_from(active) else {
         return polish_failed("No configured model provider.");
     };
     match generate_polish(&provider, &text).await {
@@ -1788,7 +1810,9 @@ pub async fn learning_consolidate(State(state): State<AppState>) -> Response {
     else {
         return applied_response(Vec::new());
     };
-    let Some(provider) = utility_provider() else {
+    let Some(provider) =
+        utility_provider_from(crate::routes_prompt::provider_for_entries(&entries))
+    else {
         return applied_response(Vec::new());
     };
     let ops = generate_learning_ops(&provider, plan.system, &plan.user).await;

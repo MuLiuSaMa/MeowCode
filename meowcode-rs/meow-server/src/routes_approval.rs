@@ -20,7 +20,7 @@ use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::Response;
 
-use meow_core::approval::ApprovalDecision;
+use meow_core::approval::{ApprovalDecision, ApprovalRemember};
 use meow_protocol::ErrorBody;
 use meow_session::RandomIds;
 use meow_session::json::{JsObject, JsValue};
@@ -167,8 +167,15 @@ pub async fn approval_response(State(state): State<AppState>, body: Bytes) -> Re
         .map(str::trim)
         .filter(|feedback| !feedback.is_empty())
         .map(str::to_owned);
+    let remember = value
+        .get("remember")
+        .and_then(|remember| remember.as_str())
+        .and_then(ApprovalRemember::parse);
     let decision = if approved {
-        ApprovalDecision::Approved
+        match remember {
+            Some(remember) => ApprovalDecision::ApprovedWithRemember { remember },
+            None => ApprovalDecision::Approved,
+        }
     } else {
         ApprovalDecision::Denied { feedback }
     };

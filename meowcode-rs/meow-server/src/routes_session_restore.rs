@@ -5,9 +5,7 @@
 //! 标题条目，键序与 Node 的 `JSON.stringify` 一致（`meow_session::json` 保证）。
 //!
 //! 与 Node 的已知偏差：
-//! - `findRuntimeForSessionFile` + `hasPendingWork` 的 409 `session_busy` 无法判定
-//!   （Rust 没有常驻回合状态），这里总是放行；
-//! - `rememberActiveSession` 写 `state.json` 失败被忽略（Node 会让请求失败）；
+//! - 409 `session_busy` 已接线队列 / 活跃子 Agent / 后台命令，压缩 / 待审批暂未细分到会话；
 //! - 文件系统错误文案来自 std::io，不是 Node 的 `code: message` 形态。
 
 use std::io::Write;
@@ -67,6 +65,13 @@ pub async fn restore_checkpoint(State(state): State<AppState>, body: Bytes) -> R
             "No session to restore from.",
         );
     };
+    if crate::routes_session_manage::session_has_pending_work(&file_path) {
+        return error(
+            StatusCode::CONFLICT,
+            "session_busy",
+            "该会话还在生成、排队或等待审批，停止后再恢复检查点。",
+        );
+    }
     let source = match SessionStore::load(&file_path) {
         Ok(store) => store,
         Err(failure) => {
@@ -93,12 +98,21 @@ pub async fn restore_checkpoint(State(state): State<AppState>, body: Bytes) -> R
         .is_some_and(|value| matches!(value, Value::Bool(true)));
     match derive_session(&sessions_dir, &source, &checkpoint_id, preserve) {
         Ok(derived) => {
-            // `await rememberActiveSession(session)`
-            let _ = meow_store::session_state::SessionStateStore::new(&sessions_dir).update(
-                meow_store::session_state::SessionStatePatch::last_session_file(
-                    derived.file_path.to_string_lossy().into_owned(),
-                ),
-            );
+            // `await rememberActiveSession(session)`：Node 写在 try 里，失败会落到
+            // `restore_failed` 500，不能像 branch 那样吞掉（否则新会话没被激活）。
+            if let Err(failure) = meow_store::session_state::SessionStateStore::new(&sessions_dir)
+                .update(
+                    meow_store::session_state::SessionStatePatch::last_session_file(
+                        derived.file_path.to_string_lossy().into_owned(),
+                    ),
+                )
+            {
+                return error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "restore_failed",
+                    failure.to_string(),
+                );
+            }
             let mut out = JsObject::new();
             out.set("id", JsValue::from(derived.id));
             out.set("cwd", JsValue::from(derived.cwd));

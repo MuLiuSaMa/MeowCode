@@ -13,7 +13,7 @@
 //! 启动时读的是同一组；这里用 `OnceLock` 只写一次，避免并行用例互相覆盖。
 
 use std::path::PathBuf;
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 
 use axum::Router;
 use axum::body::Body;
@@ -68,14 +68,22 @@ fn init_env() {
     });
 }
 
+/// 运行态 provider 注册表是进程级单例：每个用例开头会重播它，并行跑会互相串味，
+/// 所以 fixture 生命周期内串行（用例都很短）。
+static REGISTRY_SERIAL: Mutex<()> = Mutex::new(());
+
 struct Fixture {
     router: Router,
     state: AppState,
     root: PathBuf,
     session: PathBuf,
+    _serial: MutexGuard<'static, ()>,
 }
 
 fn fixture(name: &str) -> Fixture {
+    let serial = REGISTRY_SERIAL
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
     init_env();
     // 运行时服务商表是进程级单例：每个用例开头重播，等价于 Node 的「新进程」。
     meow_server::provider_registry::reseed_from_env();
@@ -112,6 +120,7 @@ fn fixture(name: &str) -> Fixture {
         state,
         root,
         session,
+        _serial: serial,
     }
 }
 
@@ -687,7 +696,7 @@ async fn reasoning_effort_appends_a_second_entry() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(
         f.last_settings_tail(),
-        r#","approvalMode":"auto","providerId":"p2","model":"m2"}"#
+        r#","approvalMode":"auto","providerId":"p2","model":"m9"}"#
     );
     cleanup(f);
 }

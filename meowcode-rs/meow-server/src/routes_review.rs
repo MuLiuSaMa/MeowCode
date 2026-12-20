@@ -437,7 +437,8 @@ async fn review_dispatch(state: AppState, target: ReviewTarget, plan: ReviewPlan
     };
     // 没有可用 provider 时子 Agent 起不来：与改造前的 500 文案保持一致
     // （测试环境不配置 `MEOWCODE_PROVIDERS`，这条分支仍走 `Review is not available...`）。
-    let Some(provider) = crate::provider_registry::active_provider() else {
+    // 目标会话记住的模型优先（Node 调的是 target runtime 的 reviewChanges）。
+    let Some(provider) = crate::routes_prompt::provider_for_entries(store.entries()) else {
         return error(
             StatusCode::INTERNAL_SERVER_ERROR,
             "review_failed",
@@ -482,9 +483,13 @@ async fn review_dispatch(state: AppState, target: ReviewTarget, plan: ReviewPlan
             );
         }
     };
+    host.set_hook_modes(&approval_mode, &crate::routes_prompt::chat_mode(&store));
     let runner = host
         .runner(&target.cwd, &runner_mode)
+        .with_web_provider(&provider, Some(&plan.prompt))
         .with_session_id(&session_id)
+        .with_vision(crate::provider_registry::accepts_images(Some(&provider)))
+        .with_pdf_documents(crate::provider_registry::accepts_pdf(Some(&provider)))
         .with_session_search(sessions_dir.clone(), Some(session_id.clone()))
         .with_context_usage_cell(context_usage_cell.clone())
         .with_context_compaction_request(manual_compaction.clone())

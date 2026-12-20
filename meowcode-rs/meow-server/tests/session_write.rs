@@ -952,3 +952,111 @@ mod steer_and_discard {
         assert!(saw_conflict, "cases.json has no 409 case");
     }
 }
+
+// ---------------------------------------------------------------------------
+// POST /session/new + worktree
+// ---------------------------------------------------------------------------
+
+async fn post_path(app: &App, path: &str, body: &str) -> (StatusCode, String) {
+    let response = app
+        .router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri(path)
+                .header(header::AUTHORIZATION, format!("Bearer {TOKEN}"))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(body.to_owned()))
+                .unwrap(),
+        )
+        .await
+        .expect("router responds");
+    let status = response.status();
+    let bytes = response
+        .into_body()
+        .collect()
+        .await
+        .expect("body collects")
+        .to_bytes();
+    (status, String::from_utf8_lossy(&bytes).into_owned())
+}
+
+fn git(repo: &std::path::Path, args: &[&str]) {
+    let status = std::process::Command::new("git")
+        .args(args)
+        .current_dir(repo)
+        .env("GIT_AUTHOR_NAME", "MeowCode")
+        .env("GIT_AUTHOR_EMAIL", "contract@meowcode.invalid")
+        .env("GIT_COMMITTER_NAME", "MeowCode")
+        .env("GIT_COMMITTER_EMAIL", "contract@meowcode.invalid")
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .status()
+        .expect("git starts");
+    assert!(status.success(), "git {args:?} failed");
+}
+
+#[tokio::test]
+async fn session_new_with_worktree_creates_branch_checkout_and_session_header() {
+    let (app, root) = app();
+    let workspace = root.join("workspace");
+    git(&workspace, &["init", "-q", "-b", "main"]);
+    std::fs::write(workspace.join("a.txt"), "hello\n").unwrap();
+    git(&workspace, &["add", "-A"]);
+    git(&workspace, &["commit", "-q", "-m", "init"]);
+    // 主工作区脏：worktree 仍基于 HEAD，但响应要带 worktreeDirty
+    std::fs::write(workspace.join("dirty.txt"), "dirty\n").unwrap();
+
+    let body = serde_json::json!({
+        "cwd": workspace.to_string_lossy(),
+        "worktree": true,
+    })
+    .to_string();
+    let (status, response) = post_path(&app, "/session/new", &body).await;
+    assert_eq!(status, StatusCode::OK, "{response}");
+    let payload: serde_json::Value = serde_json::from_str(&response).unwrap();
+    let worktree = &payload["worktree"];
+    let worktree_path = worktree["path"].as_str().expect("worktree path");
+    assert_eq!(payload["cwd"], worktree_path, "{response}");
+    assert_eq!(payload["messages"], serde_json::json!([]));
+    assert_eq!(payload["worktreeDirty"], serde_json::json!(true));
+    assert!(
+        worktree["branch"]
+            .as_str()
+            .unwrap_or_default()
+            .starts_with("meowcode/"),
+        "{response}"
+    );
+    assert_eq!(
+        payload.as_object().unwrap().keys().collect::<Vec<_>>(),
+        vec![
+            "id",
+            "cwd",
+            "filePath",
+            "messages",
+            "worktree",
+            "worktreeDirty"
+        ]
+    );
+    assert!(std::path::Path::new(worktree_path).join("a.txt").is_file());
+    // 会话头里落着 worktree 元数据
+    let session_path = std::path::PathBuf::from(payload["filePath"].as_str().unwrap());
+    let content = std::fs::read_to_string(&session_path).unwrap();
+    let header: serde_json::Value = serde_json::from_str(content.lines().next().unwrap()).unwrap();
+    assert_eq!(header["cwd"], worktree_path);
+    assert_eq!(&header["worktree"], worktree);
+
+    // 非仓库：400 worktree_failed，不落新会话
+    let other = root.join("not-a-repo");
+    std::fs::create_dir_all(&other).unwrap();
+    let before = std::fs::read_dir(root.join("sessions")).unwrap().count();
+    let body = serde_json::json!({ "cwd": other.to_string_lossy(), "worktree": true }).to_string();
+    let (status, response) = post_path(&app, "/session/new", &body).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{response}");
+    let error: serde_json::Value = serde_json::from_str(&response).unwrap();
+    assert_eq!(error["error"]["code"], "worktree_failed", "{response}");
+    let after = std::fs::read_dir(root.join("sessions")).unwrap().count();
+    assert_eq!(before, after, "worktree failure must not create a session");
+
+    let _ = std::fs::remove_dir_all(root);
+}

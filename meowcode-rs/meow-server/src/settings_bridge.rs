@@ -8,7 +8,7 @@
 
 use std::path::Path;
 
-use meow_session::json::{JsString, JsValue};
+use meow_session::json::JsValue;
 use serde_json::Value;
 
 use crate::provider_registry::{MAX_FALLBACK_HOPS, plan_fallbacks};
@@ -200,8 +200,7 @@ pub fn speech_style_body(style: SpeechStyle) -> Option<&'static str> {
 /// - `Some((note, true))`：当前风格与历史最后一条注记不同，Node 会
 ///   `appendContextNote(..., "style")`（tafei/dazui，或从 tafei/dazui 切回 normal 时的中和注记）；
 /// - `Some((note, false))`：与历史一致，Node 不重复追加，但它的 `effectiveMessages` 仍会在
-///   每回合重放那条旧注记；Rust 的 `history_messages` 不投影 `context_note`，所以调用方要
-///   把正文再放进本回合消息尾部，效果等价。
+///   每回合重放那条旧注记；Rust 的 `history_messages` 同样按 `effectiveMessages` 投影。
 pub fn speech_style_turn(
     settings: &RuntimeSettings,
     entries: &[JsValue],
@@ -231,17 +230,17 @@ pub fn speech_style_note(settings: &RuntimeSettings, entries: &[JsValue]) -> Opt
 }
 
 /// `lastSpeechStyleFrom(session.effectiveMessages)`（`runtime.ts:257-269`）：只看最近 30 条。
+///
+/// 必须走 `effective_messages` 的投影：压缩后位于压缩点之前的旧注记已不在有效历史里，
+/// 仍在原始条目里会错误地挡住重新追加。
 fn last_speech_style(entries: &[JsValue]) -> String {
-    let mut window = 0usize;
-    for entry in entries.iter().rev() {
-        let Some(content) = effective_user_content(entry) else {
+    let messages = meow_core::compaction_hook::effective_messages(entries);
+    let start = messages.len().saturating_sub(30);
+    for message in messages[start..].iter().rev() {
+        if message.get("role").and_then(Value::as_str) != Some("user") {
             continue;
-        };
-        window += 1;
-        if window > 30 {
-            break;
         }
-        let Some(content) = content else {
+        let Some(content) = message.get("content").and_then(Value::as_str) else {
             continue;
         };
         if let Some(rest) = content.strip_prefix(SPEECH_STYLE_PREFIX) {
@@ -249,40 +248,6 @@ fn last_speech_style(entries: &[JsValue]) -> String {
         }
     }
     "normal".to_owned()
-}
-
-/// `None` = 不是有效历史消息；`Some(None)` = 是消息但不是 user 字符串正文；
-/// `Some(Some(text))` = user 的字符串正文。
-fn effective_user_content(entry: &JsValue) -> Option<Option<String>> {
-    let kind = entry
-        .get("type")
-        .and_then(JsValue::as_string)
-        .map(JsString::to_string_lossy);
-    match kind.as_deref() {
-        Some("context_note") => Some(
-            entry
-                .get("content")
-                .and_then(JsValue::as_string)
-                .map(JsString::to_string_lossy),
-        ),
-        Some("message") => {
-            let message = entry.get("message")?;
-            let role = message
-                .get("role")
-                .and_then(JsValue::as_string)
-                .map(JsString::to_string_lossy);
-            if role.as_deref() != Some("user") {
-                return Some(None);
-            }
-            Some(
-                message
-                    .get("content")
-                    .and_then(JsValue::as_string)
-                    .map(JsString::to_string_lossy),
-            )
-        }
-        _ => None,
-    }
 }
 
 /// 正则 `\[speech style\]\s+(\S+)` 的第二组。
@@ -587,6 +552,20 @@ mod tests {
         }
         settings.set_speech_style(SpeechStyle::Tafei);
         assert!(speech_style_note(&settings, &entries).is_some());
+
+        // 压缩点把旧语色注记挤出有效历史：必须重新追加，不能因为原始条目里还有就当已存在。
+        let mut compacted = vec![note_entry(&note), user_entry("earlier")];
+        compacted.push(
+            meow_session::json::JsValue::parse(
+                r#"{"type":"compaction_summary","summary":"s","keepRecentMessages":0}"#,
+            )
+            .expect("summary entry"),
+        );
+        compacted.push(user_entry("after compaction"));
+        let (replayed, persist) =
+            speech_style_turn(&settings, &compacted).expect("must re-append after compaction");
+        assert_eq!(replayed, note);
+        assert!(persist);
     }
 
     #[test]

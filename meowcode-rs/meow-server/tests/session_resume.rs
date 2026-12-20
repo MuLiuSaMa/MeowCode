@@ -728,9 +728,12 @@ async fn prompt_route_recovers_before_building_the_history() {
         types.contains(&"turn_start") && types.contains(&"turn_end"),
         "{name}: 新回合没有落盘：{types:?}"
     );
-    let end = tail.last().expect("新回合的 turn_end");
-    assert_eq!(end["type"], "turn_end");
-    assert_eq!(end["turnId"], turn_id.as_str());
+    // 标题生成是后台异步落盘的，可能跟在 turn_end 之后；找本回合的 turn_end 而不是看最后一条。
+    let end = tail
+        .iter()
+        .rev()
+        .find(|entry| entry["type"] == "turn_end" && entry["turnId"] == turn_id.as_str())
+        .expect("新回合的 turn_end");
     assert_eq!(end["status"], "completed");
 
     // 历史是在恢复之后组装的：模型请求里能看到补好的 tool 配对与半截回答

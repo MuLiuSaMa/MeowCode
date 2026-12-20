@@ -25,11 +25,8 @@
 //!
 //! # 与 Node 的已知偏差
 //!
-//! - **`session_busy` 无法检测**：Node 看 runtime 里是否有生成 / 排队 / 审批；旁路进程看不到，
-//!   所以两条 409 `session_busy` 分支不会出现（真正在跑的会话由 Node 自己的 runtime 持有，
-//!   正常情况下请求也不会落到旁路）。
-//! - **`files_rewound` 事件不广播**：Node 在 apply / undo 后 `runtime.emit`，Rust 没有 SSE 出站
-//!   通道；其它窗口不会收到这一帧。
+//! - **`session_busy`**：已覆盖队列 / 活跃子 Agent；Node 还会把压缩 / 待审批 / 后台任务算忙，
+//!   Rust 暂未按会话细分。
 //! - **磁盘 vs 内存**：Node 的写队列还没刷盘时，Rust 会少看到最后几条条目（所有读路由的已知
 //!   偏差）。回滚本身的文件内容比较不受影响（比较的是磁盘）。
 //!
@@ -338,6 +335,13 @@ pub async fn session_rewind(State(state): State<AppState>, body: Bytes) -> Respo
     let Some(file) = requested else {
         return invalid_request(NO_SESSION_TO_REWIND);
     };
+    if crate::routes_session_manage::session_has_pending_work(&file) {
+        return route_error(
+            StatusCode::CONFLICT,
+            "session_busy",
+            "该会话还在生成、排队或等待审批，停止后再回滚。",
+        );
+    }
 
     let plan_id = json
         .get("planId")
@@ -450,6 +454,7 @@ fn rewind_impl(
         meow_store::session_state::SessionStateStore::new(&derive_context.sessions_dir)
             .remember_active_session(&outcome.file_path)
             .map_err(|error| RewindError::derive_failed(error.to_string()))?;
+        crate::node_peer::emit_session_start(&outcome.id, &derive_context.cwd);
         let derived = DerivedSession {
             id: outcome.id.clone(),
             file_path: outcome.file_path.to_string_lossy().into_owned(),
@@ -482,6 +487,13 @@ fn rewind_impl(
     ) {
         return internal("rewind_failed", message);
     }
+    publish_files_rewound(
+        state,
+        &source.view.id,
+        &plan.checkpoint.id,
+        applied.applied,
+        applied.deleted,
+    );
 
     let mut object = Map::new();
     object.insert(
@@ -938,6 +950,27 @@ pub async fn session_rewind_undo(State(state): State<AppState>, body: Bytes) -> 
     }
 }
 
+/// 回滚 / 撤销成功后广播 `files_rewound`，让审阅与 git 面板刷新磁盘变更。
+fn publish_files_rewound(
+    state: &AppState,
+    session_id: &str,
+    checkpoint_id: &str,
+    restored: u64,
+    deleted: u64,
+) {
+    let event = meow_events::MeowEvent::new(meow_events::EventPayload::FilesRewound(
+        meow_events::FilesRewound {
+            session_id: session_id.to_owned(),
+            checkpoint_id: checkpoint_id.to_owned(),
+            restored: meow_events::JsNumber::from(restored as f64),
+            deleted: meow_events::JsNumber::from(deleted as f64),
+        },
+    ));
+    if let Ok(value) = serde_json::from_str::<Value>(&event.to_json_string()) {
+        state.inner.events.publish(&value);
+    }
+}
+
 fn undo_impl(
     state: &AppState,
     sessions_dir: &Path,
@@ -988,6 +1021,13 @@ fn undo_impl(
     if let Ok(path) = store.journal_file(&journal.rewind_id) {
         let _ = fs::remove_file(path);
     }
+    publish_files_rewound(
+        state,
+        &source.view.id,
+        &journal.checkpoint_id,
+        applied.restored,
+        applied.deleted,
+    );
 
     let mut switched = None;
     if journal.mode != "code" && switch_back {

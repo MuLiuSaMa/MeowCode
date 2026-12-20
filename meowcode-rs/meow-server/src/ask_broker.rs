@@ -15,9 +15,16 @@ use std::time::Duration;
 /// 回合线程轮询中止旗标的间隔（与审批表一致）。
 const POLL: Duration = Duration::from_millis(10);
 
+#[derive(Debug)]
+struct PendingAsk {
+    sender: Sender<Vec<String>>,
+    session_id: Option<String>,
+    questions: Vec<meow_events::AskUserQuestion>,
+}
+
 #[derive(Debug, Default)]
 pub struct AskBroker {
-    pending: Mutex<HashMap<String, Sender<Vec<String>>>>,
+    pending: Mutex<HashMap<String, PendingAsk>>,
 }
 
 impl AskBroker {
@@ -27,28 +34,78 @@ impl AskBroker {
 
     /// 登记一次提问，返回接收答案的句柄。
     pub fn register(&self, call_id: &str) -> Receiver<Vec<String>> {
+        self.register_for(None, call_id)
+    }
+
+    /// 登记一次带会话归属的提问：`/session/checkpoints/restore` 等路由据此判断会话是否仍在等回答。
+    pub fn register_for(&self, session_id: Option<&str>, call_id: &str) -> Receiver<Vec<String>> {
+        self.register_ask(session_id, call_id, Vec::new())
+    }
+
+    /// 带题目详情登记：`/session` 快照的 `pendingAsk` 需要题目卡片数据。
+    pub fn register_ask(
+        &self,
+        session_id: Option<&str>,
+        call_id: &str,
+        questions: Vec<meow_events::AskUserQuestion>,
+    ) -> Receiver<Vec<String>> {
         let (sender, receiver) = channel();
         let mut pending = self
             .pending
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
-        pending.insert(call_id.to_owned(), sender);
+        pending.insert(
+            call_id.to_owned(),
+            PendingAsk {
+                sender,
+                session_id: session_id.map(str::to_owned),
+                questions,
+            },
+        );
         receiver
+    }
+
+    /// 该会话当前挂起的提问（`callId` + 题目）；没有返回 `None`。
+    pub fn pending_ask_for_session(
+        &self,
+        session_id: &str,
+    ) -> Option<(String, Vec<meow_events::AskUserQuestion>)> {
+        let pending = self
+            .pending
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let mut matches: Vec<(&String, &PendingAsk)> = pending
+            .iter()
+            .filter(|(_, entry)| entry.session_id.as_deref() == Some(session_id))
+            .collect();
+        matches.sort_by(|left, right| left.0.cmp(right.0));
+        matches
+            .first()
+            .map(|(call_id, entry)| ((*call_id).clone(), entry.questions.clone()))
     }
 
     /// `respondToAsk(callId, answers)`：找到登记就送达并返回 `true`。
     pub fn resolve(&self, call_id: &str, answers: Vec<String>) -> bool {
-        let sender = {
+        let pending = {
             let mut pending = self
                 .pending
                 .lock()
                 .unwrap_or_else(|poisoned| poisoned.into_inner());
             pending.remove(call_id)
         };
-        match sender {
-            Some(sender) => sender.send(answers).is_ok(),
+        match pending {
+            Some(pending) => pending.sender.send(answers).is_ok(),
             None => false,
         }
+    }
+
+    /// 该会话是否有挂起的 `ask_user` 提问。
+    pub fn pending_for_session(&self, session_id: &str) -> bool {
+        self.pending
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .values()
+            .any(|entry| entry.session_id.as_deref() == Some(session_id))
     }
 
     /// 回合中止时摘掉登记（答案不会有人收）。

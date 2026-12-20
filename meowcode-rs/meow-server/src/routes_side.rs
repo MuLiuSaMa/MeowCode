@@ -36,8 +36,8 @@
 //!   本批 fixtures 的会话都是干净文件（没有未闭合回合 / 压缩）。
 //! - `providerId`：Node 是侧 runtime 的 `activeProviderId`（`MEOWCODE_PROVIDERS` +
 //!   `MEOWCODE_PROVIDER_ID`，外加 magpie 覆盖层）；Rust 每次都从环境变量重算。运行中
-//!   `PUT /side/session/model` 只改 Node 的内存副本，Rust 回落成配置里的选择（该路由未接管）。
-//! - `compacting`：Rust 恒为 `false`；侧边正在压缩时 Node 会报 `true`（压缩路由未接管）。
+//!   `PUT /side/session/model` 改侧 runtime 的选择并在重启后从会话设置恢复。
+//! - `compacting`：读侧会话状态里的即时压缩闸门（与 `POST /side/session/compact` 同一份）。
 //! - `POST /side/session/recovered/discard`：两边的判定都来自会话文件；Rust 用独立的
 //!   `SessionStore` 追加，Node 那份内存 store 不会同步看到这条 removal（与 `/session/title`
 //!   等旁路写路由相同的已知边界）。写盘字节与 Node 一致：`parentId` 取最后一条条目的 id。
@@ -452,12 +452,35 @@ pub async fn side_session(State(state): State<AppState>) -> Response {
         "mode",
         JsValue::from(recovered_session_mode(&current.entries)),
     );
-    object.set("compacting", JsValue::Bool(false));
-    object.set("lastTurn", last_turn(&current.entries));
     object.set(
-        "recoveredPrompts",
-        JsValue::Array(recovered_queue(&current.entries)),
+        "compacting",
+        JsValue::Bool(crate::routes_side_write::side_compacting(
+            &current.file_path,
+        )),
     );
+    object.set("lastTurn", last_turn(&current.entries));
+    // 活跃队列持有的项不算「上次退出时还没发送」：磁盘上的 queued_prompt 只代表已登记，
+    // 仍在内存队列里 / 正由队列执行的已由前端排队区展示；已移除但代写槽还没落盘的也不再展示。
+    let live_ids: std::collections::HashSet<String> = {
+        let queue = crate::routes_side_write::side_queue(&current.file_path);
+        let mut ids: std::collections::HashSet<String> =
+            queue.snapshots().into_iter().map(|item| item.id).collect();
+        if let Some(id) = queue.running_queue_id() {
+            ids.insert(id);
+        }
+        ids.extend(queue.pending_removed_ids());
+        ids
+    };
+    let recovered = recovered_queue(&current.entries)
+        .into_iter()
+        .filter(|item| {
+            item.get("id")
+                .and_then(JsValue::as_string)
+                .map(JsString::to_string_lossy)
+                .is_none_or(|id| !live_ids.contains(&id))
+        })
+        .collect();
+    object.set("recoveredPrompts", JsValue::Array(recovered));
     respond(JsValue::Object(object))
 }
 

@@ -49,21 +49,18 @@
 //!
 //! # 刻意没接 / 缺少的能力
 //!
-//! 1. **附件（图片 / PDF）的 `pages`**：校验、归一化（`mimeType` 小写、`name` trim + 200 码元、
-//!    缺省 `document.pdf`）与 Node 逐条一致，`TurnPlan` 也有承载位置了；唯一没做的是 Node 会
-//!    解析 PDF 页数写进 `pages`（只用于 token 估算），Rust 侧暂不解析——附件对象因此少一个键。
-//! 2. **交互审批**：`TurnHost::approve` 是同步的（见 `turn_host.rs` 模块文档缺口 1），
+//! 1. **交互审批**：`TurnHost::approve` 是同步的（见 `turn_host.rs` 模块文档缺口 1），
 //!    `ask` 模式下 [`ServerTurnHost`] 默认 [`DenyAll`](crate::turn_host::DenyAll)。本路由没有
 //!    「注入自动放行」的入口，所以 `ask` 的写类工具会全部被拒。
-//! 3. **`promptTooLarge`**：Node 在入口按 provider 的 `contextWindow` + token 估算拒绝放不进
+//! 2. **`promptTooLarge`**：Node 在入口按 provider 的 `contextWindow` + token 估算拒绝放不进
 //!    窗口的单条消息（`runtime.ts:10149`）。估算器在 `src/agent/context.ts`，Rust 侧还没迁，
 //!    这里只卡 `MAX_PROMPT_TEXT_CHARS`。
-//! 4. **斜杠命令展开**（`commandIndex.resolve`）、**插件 `prompt_submit` hook**、**system prompt /
+//! 3. **斜杠命令展开**（`commandIndex.resolve`）、**插件 `prompt_submit` hook**、**system prompt /
 //!    指令装配**：都依赖插件系统与 `meow-context` 的指令层，本批次没有装配入口。
-//! 5. **`task` / `run_command` / MCP 工具**：发给模型的工具目录只保留 `HostToolRunner` 真正能
+//! 4. **`task` / `run_command` / MCP 工具**：发给模型的工具目录只保留 `HostToolRunner` 真正能
 //!    执行的 11 个工具（见 [`EXECUTABLE_TOOLS`]），其余定义即便发出去也只会回
 //!    `Unknown tool`。
-//! 6. **provider / 审批模式的运行时热更新**：provider 从环境变量 `MEOWCODE_PROVIDERS` +
+//! 5. **provider / 审批模式的运行时热更新**：provider 从环境变量 `MEOWCODE_PROVIDERS` +
 //!    `MEOWCODE_PROVIDER_ID` 读（与 Node 启动时同一条来源，桌面端 `buildServerEnv` 注入）。
 //!    Node 的 `PUT /config/providers` 只改 Node 内存，Rust 进程看不到；审批模式则从会话文件里
 //!    最后一条 `session_settings` 读（Node 每次切换都落盘），所以切换模式在 Rust 侧也能生效。
@@ -91,6 +88,7 @@ use serde_json::{Map, Value};
 
 use crate::approvals::{ApprovalBroker, InteractiveApproval};
 use crate::events::EventHub;
+use crate::provider_registry::{accepts_images, accepts_pdf};
 use crate::runtime_settings::RuntimeSettings;
 use crate::turn_host::{AbortFlag, HostSession, ServerTurnHost};
 use crate::{AppState, json_response};
@@ -211,15 +209,33 @@ pub async fn session_prompt(State(state): State<AppState>, body: Bytes) -> Respo
             return invalid_request("queueId must be a non-empty string");
         }
     }
-    let provider = active_provider();
+    if crate::routes_session_compact::is_compacting() {
+        return json_response(
+            StatusCode::CONFLICT,
+            &ErrorBody::new("compaction_running", "正在压缩对话历史，完成后再发送。"),
+        );
+    }
+    // 本会话记住的模型优先（Node 的 target 是带 providerId 的 runtime），没有才回落激活项。
+    let provider = SessionStore::load(&session_path)
+        .ok()
+        .and_then(|store| turn_provider(&store))
+        .or_else(active_provider);
     if !attachments.images.is_empty() && !accepts_images(provider.as_ref()) {
-        return invalid_request(
-            "当前模型未开启识图。请在设置 → 模型里勾选「图片」输入模态后再发送图片。",
+        return json_response(
+            StatusCode::BAD_REQUEST,
+            &ErrorBody::new(
+                "vision_disabled",
+                "当前模型未开启识图。请在设置 → 模型里勾选「图片」输入模态后再发送图片。",
+            ),
         );
     }
     if !attachments.documents.is_empty() && !accepts_pdf(provider.as_ref()) {
-        return invalid_request(
-            "当前模型未开启 PDF 输入。请在设置 → 模型里勾选「PDF」输入模态（需要 Anthropic Messages 或 OpenAI Responses 协议）。",
+        return json_response(
+            StatusCode::BAD_REQUEST,
+            &ErrorBody::new(
+                "pdf_disabled",
+                "当前模型未开启 PDF 输入。请在设置 → 模型里勾选「PDF」输入模态（需要 Anthropic Messages 或 OpenAI Responses 协议）。",
+            ),
         );
     }
     let prompt_text = message.to_owned();
@@ -281,6 +297,11 @@ pub async fn session_prompt(State(state): State<AppState>, body: Bytes) -> Respo
             StatusCode::PAYLOAD_TOO_LARGE,
             &ErrorBody::new("prompt_too_large", error.message()),
         );
+    }
+    // 悬浮岛模型：从悬浮岛发送时先把目标会话切到配置的模型（Node `server.ts:3101`）。
+    // 配置项缺失 / 未知 / 已停用时保持会话当前模型。
+    if body.get("island").and_then(Value::as_bool) == Some(true) {
+        apply_island_provider(&session_path);
     }
     // body 自带的 `queueId`：重发一条恢复的排队项时带上，`turn_start` 落它而不是 `text`
     let queue_id = body
@@ -493,26 +514,60 @@ fn parse_attachments(body: &Value) -> Result<PromptAttachments, String> {
             document.insert("mimeType".to_owned(), Value::from(mime_type));
             document.insert("data".to_owned(), Value::from(data));
             document.insert("name".to_owned(), Value::from(document_name(item)));
+            if let Some(pages) = crate::pdf_engine::read_pdf_page_count_from_base64(data) {
+                document.insert("pages".to_owned(), Value::from(pages));
+            }
+            parsed.documents.push(Value::Object(document));
         }
     }
     Ok(parsed)
 }
 
 // ---------------------------------------------------------------------------
-// provider（`MEOWCODE_PROVIDERS` / `MEOWCODE_PROVIDER_ID`）
+// provider（运行态注册表，`PUT /config/providers` 热替换）
 // ---------------------------------------------------------------------------
-
-/// 服务商表：启动时由 `MEOWCODE_PROVIDERS` 播种，之后 `PUT /config/providers` 热替换。
-///
-/// 名字保留 `from_env` 是为了不动既有调用点，但**读的是运行态注册表**——否则设置页换了
-/// 服务商，只有一条路径生效。
-pub(crate) fn providers_from_env() -> Vec<Value> {
-    crate::provider_registry::providers()
-}
 
 /// Node 的 `activeProvider()`：见 `provider_registry::active_provider`。
 fn active_provider() -> Option<Value> {
     crate::provider_registry::active_provider()
+}
+
+/// 从悬浮岛发消息时把目标会话切到配置的悬浮岛模型（对应 Node 的
+/// `target.setActiveProvider(islandProviderId)`，`server.ts:3101`）。
+///
+/// 只在 provider 存在且未停用时生效；成功时按 `persistSessionSettings` 写进会话
+/// `session_settings` 并触发 `model_switch` hook（source=user）。
+fn apply_island_provider(session_path: &Path) {
+    let Some(island_id) = RuntimeSettings::shared().island_provider() else {
+        return;
+    };
+    let Some(provider) = crate::provider_registry::providers()
+        .into_iter()
+        .find(|provider| {
+            provider.get("id").and_then(Value::as_str) == Some(island_id.as_str())
+                && provider.get("enabled").and_then(Value::as_bool) != Some(false)
+        })
+    else {
+        return;
+    };
+    let Ok(mut store) = SessionStore::load(session_path) else {
+        return;
+    };
+    let before = turn_provider(&store);
+    let session_id = store.id().unwrap_or_default();
+    let approval = approval_mode(&store);
+    let settings = crate::routes_session_settings::persist_settings(&approval, &provider);
+    if store.append_session_settings(&settings).is_err() {
+        return;
+    }
+    let _ = store.flush();
+    let _ = store.close();
+    crate::routes_session_settings::emit_model_switch(
+        &session_id,
+        before.as_ref(),
+        Some(&provider),
+        "user",
+    );
 }
 
 /// `name.trim().slice(0, 200)`，空则 `document.pdf`（`server.ts:675`）。
@@ -573,29 +628,6 @@ fn prompt_too_large(
     None
 }
 
-fn accepts_images(provider: Option<&Value>) -> bool {
-    provider
-        .and_then(|provider| provider.get("inputModalities"))
-        .and_then(Value::as_array)
-        .is_some_and(|list| list.iter().any(|item| item == "image"))
-}
-
-/// 既要声明 `pdf` 模态，协议也要能承载文档块（chat completions 没有 file 块）。
-fn accepts_pdf(provider: Option<&Value>) -> bool {
-    let Some(provider) = provider else {
-        return false;
-    };
-    let has_pdf = provider
-        .get("inputModalities")
-        .and_then(Value::as_array)
-        .is_some_and(|list| list.iter().any(|item| item == "pdf"));
-    let protocol = provider
-        .get("protocol")
-        .and_then(Value::as_str)
-        .unwrap_or("openai-chat-completions");
-    has_pdf && protocol != "openai-chat-completions"
-}
-
 // ---------------------------------------------------------------------------
 // 会话 actor
 // ---------------------------------------------------------------------------
@@ -627,6 +659,22 @@ enum TurnJob {
     /// 后台子 Agent 完成：父会话线程统一落盘并广播。
     BackgroundDone {
         completion: Box<meow_core::turn::BackgroundCompletion>,
+    },
+    /// 后台标题生成完成：会话线程统一追加标题 / 用量并广播 `session_title`。
+    GeneratedTitle {
+        session_id: String,
+        title: String,
+        usages: Vec<meow_protocol::TokenUsage>,
+        provider_id: String,
+        model: String,
+    },
+    /// 后台记忆蒸馏完成：会话线程统一追加用量，并把 `[memory]` 通知挂到下一回合前注入。
+    MemoryExtracted {
+        session_id: String,
+        usages: Vec<meow_protocol::TokenUsage>,
+        provider_id: String,
+        model: String,
+        notice: Option<String>,
     },
 }
 
@@ -693,7 +741,7 @@ impl SessionQueue {
             // 用户点「停止」则按 Node 清空剩余排队项。清空仍在回合锁内，
             // 避免刚入队/插队的消息在 running 已置假后被一起清掉。
             ("aborted", false) => {
-                self.clear("discarded");
+                self.clear("aborted");
                 self.set_paused(false);
             }
             // 旧回合自然失败但用户已经要求插队：让新消息继续，不因旧失败卡住队列。
@@ -702,11 +750,32 @@ impl SessionQueue {
         }
     }
 
-    fn running(&self) -> bool {
+    pub(crate) fn running(&self) -> bool {
         self.turn
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
             .running
+    }
+
+    /// 正在执行的排队项 id（由排队项启动的回合；普通直接消息为 `None`）。
+    pub(crate) fn running_queue_id(&self) -> Option<String> {
+        self.turn
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .running_id
+            .clone()
+    }
+
+    /// 还在代写槽里、尚未落盘的 `queued_prompt_removed`（队列已删、会话文件还没写）。
+    pub(crate) fn pending_removed_ids(&self) -> std::collections::HashSet<String> {
+        self.spool
+            .pending()
+            .into_iter()
+            .filter_map(|write| match write {
+                SpooledWrite::QueuedPromptRemoved { queue_id, .. } => Some(queue_id),
+                _ => None,
+            })
+            .collect()
     }
 
     /// `POST /session/steer`：把指定排队项移到队首，并在仍持有回合锁时中止当前回合。
@@ -1030,7 +1099,8 @@ pub(crate) fn running_session_ids() -> Vec<String> {
         .unwrap_or_else(|poisoned| poisoned.into_inner());
     let mut ids: Vec<String> = table
         .values()
-        .filter(|handle| handle.queue.running())
+        // Node `collectRunningSessionIds`：正在跑或有排队项的会话都算（暂停队列也算）。
+        .filter(|handle| handle.queue.running() || !handle.queue.snapshots().is_empty())
         .filter_map(|handle| {
             handle
                 .session_id
@@ -1176,6 +1246,15 @@ fn submit(
                 if let Some(session_id) = session_id.as_deref() {
                     abort_session(session_id);
                     crate::turn_host::cancel_children_of(session_id);
+                    crate::node_peer::emit_hook(
+                        "interrupt",
+                        serde_json::json!({
+                            "hook": "interrupt",
+                            "sessionId": session_id,
+                            "reason": "steer",
+                            "source": "user",
+                        }),
+                    );
                 }
             });
         }
@@ -1211,6 +1290,427 @@ fn take_for_resend(queue: &SessionQueue, job: TurnJob) -> Option<Resend> {
         TurnJob::SubagentResume { .. } => None,
         // 后台结算不是投递，不会出现在重投路径里。
         TurnJob::BackgroundDone { .. } => None,
+        // 标题生成结算也不是投递。
+        TurnJob::GeneratedTitle { .. } => None,
+        // 记忆蒸馏结算也不是投递。
+        TurnJob::MemoryExtracted { .. } => None,
+    }
+}
+
+fn session_has_title(store: &SessionStore) -> bool {
+    store.entries().iter().any(|entry| {
+        entry
+            .get("type")
+            .and_then(JsValue::as_string)
+            .and_then(|kind| kind.to_utf8())
+            .as_deref()
+            == Some("title")
+    })
+}
+
+/// Node 的 `stripReferenceHeader(text) || referenceLabel(text) || text`。
+fn title_source_text(text: &str) -> String {
+    let stripped = meow_mentions::strip_reference_header(text);
+    if !stripped.is_empty() {
+        return stripped;
+    }
+    let label = meow_mentions::reference_label(text);
+    if !label.is_empty() {
+        return label;
+    }
+    text.to_owned()
+}
+
+/// `runtime.auxProvider() ?? runtime.activeProvider()`：辅助模型优先，回落到会话当前模型。
+fn title_provider(session_provider: &Value) -> Value {
+    let active_id = session_provider
+        .get("id")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    crate::settings_bridge::utility_provider(
+        &RuntimeSettings::shared(),
+        &crate::provider_registry::providers(),
+        active_id,
+    )
+    .unwrap_or_else(|| session_provider.clone())
+}
+
+/// 后台生成会话标题并广播（↔ `runtime.ts` 的 `spawnTitleGeneration`）。
+///
+/// 只在首条用户消息时调用（`session_has_title` 保证幂等）；失败静默放弃，不影响主对话。
+/// 生成结果经 [`TurnJob::GeneratedTitle`] 回到会话线程写盘：`SessionStore` 只能有一个写者。
+fn spawn_title_generation(
+    session_id: String,
+    user_text: String,
+    session_provider: &Value,
+    actor_tx: &mpsc::Sender<TurnJob>,
+) {
+    let provider = title_provider(session_provider);
+    let provider_id = provider
+        .get("id")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_owned();
+    let model = provider
+        .get("model")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_owned();
+    let tx = actor_tx.clone();
+    let spawned = std::thread::Builder::new()
+        .name("meow-title".to_owned())
+        .spawn(move || {
+            let Ok(runtime) = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+            else {
+                return;
+            };
+            let generated = runtime.block_on(async {
+                let target = meow_providers::model_request::completion_url(
+                    provider
+                        .get("baseUrl")
+                        .and_then(Value::as_str)
+                        .unwrap_or_default(),
+                    meow_providers::net::Protocol::parse(
+                        provider.get("protocol").and_then(Value::as_str),
+                    ),
+                );
+                let proxy = crate::settings_bridge::proxy_url(
+                    &RuntimeSettings::shared(),
+                    Some(&target),
+                    &|name| std::env::var(name).ok(),
+                );
+                let transport = meow_providers::net::ReqwestTransport::new(proxy.as_deref())
+                    .map_err(|error| error.to_string())?;
+                let client = meow_providers::net::Client::new(std::sync::Arc::new(transport));
+                let mut usages = Vec::new();
+                let title = crate::title_generator::generate_session_title(
+                    &client,
+                    &provider,
+                    &user_text,
+                    &mut |usage| usages.push(usage.clone()),
+                )
+                .await?;
+                Ok::<_, String>((title, usages))
+            });
+            match generated {
+                Ok((title, usages)) => {
+                    let _ = tx.send(TurnJob::GeneratedTitle {
+                        session_id,
+                        title,
+                        usages,
+                        provider_id,
+                        model,
+                    });
+                }
+                Err(error) => {
+                    eprintln!("[meow-server] title generation for {session_id} failed: {error}");
+                }
+            }
+        });
+    if let Err(error) = spawned {
+        eprintln!("[meow-server] failed to spawn the title generator: {error}");
+    }
+}
+
+/// 回合收尾：会话还没有标题就生成（有后台子 Agent 时先记下，等它们结束再补）。
+fn maybe_schedule_title(
+    session: &HostSession,
+    user_text: &str,
+    provider: &Value,
+    session_id: &str,
+    runtime_state: &crate::turn_host::SharedRuntime,
+    actor_tx: &mpsc::Sender<TurnJob>,
+) {
+    if session_has_title(session.store()) {
+        return;
+    }
+    let source = title_source_text(user_text);
+    if crate::turn_host::has_live_children(session_id) {
+        runtime_state
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .pending_title = Some(source);
+        return;
+    }
+    runtime_state
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .pending_title = None;
+    spawn_title_generation(session_id.to_owned(), source, provider, actor_tx);
+}
+
+/// 后台子 Agent 结束后补发暂缓的标题生成（↔ `flushPendingTitle`）。
+fn flush_pending_title(
+    session: &HostSession,
+    runtime_state: &crate::turn_host::SharedRuntime,
+    actor_tx: &mpsc::Sender<TurnJob>,
+) {
+    let Ok(session_id) = session.id() else {
+        return;
+    };
+    if session_has_title(session.store()) {
+        runtime_state
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .pending_title = None;
+        return;
+    }
+    if crate::turn_host::has_live_children(&session_id) {
+        return;
+    }
+    let pending = runtime_state
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .pending_title
+        .take();
+    let Some(source) = pending else {
+        return;
+    };
+    let Some(provider) = turn_provider(session.store()) else {
+        return;
+    };
+    spawn_title_generation(session_id, source, &provider, actor_tx);
+}
+
+/// `appendUsage({ ...usage, source: "title", providerId, model })` 的条目形状。
+fn title_usage_entry(
+    usage: &meow_protocol::TokenUsage,
+    provider_id: &str,
+    model: &str,
+) -> meow_session::json::JsValue {
+    let mut object = meow_session::json::JsObject::new();
+    if let Some(value) = usage.input_tokens {
+        object.set("inputTokens", JsValue::from(value as f64));
+    }
+    if let Some(value) = usage.uncached_input_tokens {
+        object.set("uncachedInputTokens", JsValue::from(value as f64));
+    }
+    if let Some(value) = usage.output_tokens {
+        object.set("outputTokens", JsValue::from(value as f64));
+    }
+    if let Some(value) = usage.cache_read_tokens {
+        object.set("cacheReadTokens", JsValue::from(value as f64));
+    }
+    if let Some(value) = usage.cache_write_tokens {
+        object.set("cacheWriteTokens", JsValue::from(value as f64));
+    }
+    object.set("source", JsValue::from("title"));
+    object.set("providerId", JsValue::from(provider_id));
+    object.set("model", JsValue::from(model));
+    JsValue::Object(object)
+}
+
+fn memory_usage_entry(
+    usage: &meow_protocol::TokenUsage,
+    provider_id: &str,
+    model: &str,
+) -> meow_session::json::JsValue {
+    let mut object = meow_session::json::JsObject::new();
+    if let Some(value) = usage.input_tokens {
+        object.set("inputTokens", JsValue::from(value as f64));
+    }
+    if let Some(value) = usage.uncached_input_tokens {
+        object.set("uncachedInputTokens", JsValue::from(value as f64));
+    }
+    if let Some(value) = usage.output_tokens {
+        object.set("outputTokens", JsValue::from(value as f64));
+    }
+    if let Some(value) = usage.cache_read_tokens {
+        object.set("cacheReadTokens", JsValue::from(value as f64));
+    }
+    if let Some(value) = usage.cache_write_tokens {
+        object.set("cacheWriteTokens", JsValue::from(value as f64));
+    }
+    object.set("source", JsValue::from("memory"));
+    object.set("providerId", JsValue::from(provider_id));
+    object.set("model", JsValue::from(model));
+    JsValue::Object(object)
+}
+
+/// `readMemoryDistillEnvDefault()`：`MEOWCODE_MEMORY_DISTILL` 缺省开，只有 `0`/`false` 关闭。
+fn memory_distill_enabled() -> bool {
+    match std::env::var("MEOWCODE_MEMORY_DISTILL") {
+        Ok(raw) if !raw.trim().is_empty() => {
+            let normalized = raw.trim().to_ascii_lowercase();
+            normalized != "0" && normalized != "false"
+        }
+        _ => true,
+    }
+}
+
+fn session_messages_for_memory(store: &SessionStore) -> Vec<Value> {
+    store
+        .entries()
+        .iter()
+        .filter(|entry| {
+            entry
+                .get("type")
+                .and_then(JsValue::as_string)
+                .and_then(|kind| kind.to_utf8())
+                .as_deref()
+                == Some("message")
+        })
+        .filter_map(|entry| entry.get("message"))
+        .filter_map(|value| {
+            let text = value.stringify()?;
+            serde_json::from_str(&text).ok()
+        })
+        .collect()
+}
+
+/// 回合结束后的记忆蒸馏调度（↔ Node `scheduleMemoryExtraction`）。
+///
+/// 门槛全在这里：总开关、回合正常完成、游标以来有新的真实用户消息、模型本回合没有直接
+/// 写过记忆；未达阈值只记回合计数，达到阈值后先推进游标再在后台线程发蒸馏请求。
+fn schedule_memory_extraction(
+    session: &HostSession,
+    workspace: &str,
+    session_provider: &Value,
+    runtime_state: &crate::turn_host::SharedRuntime,
+    actor_tx: &mpsc::Sender<TurnJob>,
+    status: &str,
+) {
+    if !RuntimeSettings::shared().memory_enabled() || !memory_distill_enabled() {
+        return;
+    }
+    if status != "completed" {
+        return;
+    }
+    let Ok(session_id) = session.id() else {
+        return;
+    };
+    let messages = session_messages_for_memory(session.store());
+    let transcript = {
+        let mut state = runtime_state
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        if state.memory_busy {
+            return;
+        }
+        let messages_len = messages.len() as i64;
+        let mut cursor = state.memory_cursor.unwrap_or(-1);
+        if cursor < 0 || cursor > messages_len {
+            cursor = crate::memory_extraction::last_real_user_message_index(&messages);
+            if cursor < 0 {
+                return;
+            }
+        }
+        if !crate::memory_extraction::has_new_user_message(&messages, cursor) {
+            return;
+        }
+        if crate::memory_extraction::wrote_memory_directly(&messages, cursor) {
+            state.memory_cursor = Some(messages_len);
+            state.memory_pending_turns = 0;
+            return;
+        }
+        let transcript = crate::memory_extraction::serialize_messages(&messages[cursor as usize..]);
+        if transcript.trim().is_empty() {
+            state.memory_cursor = Some(messages_len);
+            state.memory_pending_turns = 0;
+            return;
+        }
+        let pending_turns = state.memory_pending_turns + 1;
+        let transcript_tokens = meow_context::estimate::estimate_tokens(&transcript, None);
+        if !crate::memory_extraction::should_extract_memory(pending_turns, transcript_tokens) {
+            state.memory_pending_turns = pending_turns;
+            return;
+        }
+        state.memory_pending_turns = 0;
+        state.memory_cursor = Some(messages_len);
+        state.memory_busy = true;
+        transcript
+    };
+    let provider = title_provider(session_provider);
+    let provider_id = provider
+        .get("id")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_owned();
+    let model = provider
+        .get("model")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_owned();
+    let workspace = std::path::PathBuf::from(workspace);
+    let thread_state = runtime_state.clone();
+    let tx = actor_tx.clone();
+    let spawned = std::thread::Builder::new()
+        .name("meow-memory".to_owned())
+        .spawn(move || {
+            let clear_busy = |state: &crate::turn_host::SharedRuntime| {
+                state
+                    .lock()
+                    .unwrap_or_else(|poisoned| poisoned.into_inner())
+                    .memory_busy = false;
+            };
+            let Ok(runtime) = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+            else {
+                clear_busy(&thread_state);
+                return;
+            };
+            let result = runtime.block_on(async {
+                let target = meow_providers::model_request::completion_url(
+                    provider
+                        .get("baseUrl")
+                        .and_then(Value::as_str)
+                        .unwrap_or_default(),
+                    meow_providers::net::Protocol::parse(
+                        provider.get("protocol").and_then(Value::as_str),
+                    ),
+                );
+                let proxy = crate::settings_bridge::proxy_url(
+                    &RuntimeSettings::shared(),
+                    Some(&target),
+                    &|name| std::env::var(name).ok(),
+                );
+                let transport = meow_providers::net::ReqwestTransport::new(proxy.as_deref())
+                    .map_err(|error| error.to_string())?;
+                let client = meow_providers::net::Client::new(Arc::new(transport));
+                let home = crate::tool_misc::default_home_dir();
+                let manifest = crate::memory_extraction::collect_manifest(&workspace, &home);
+                let today = crate::memory_extraction::today_utc();
+                let mut usages = Vec::new();
+                let ops = crate::memory_extraction::generate_memory_ops(
+                    &client,
+                    &provider,
+                    &transcript,
+                    &manifest,
+                    &today,
+                    &mut |usage| usages.push(usage.clone()),
+                )
+                .await?;
+                let notice = if ops.is_empty() {
+                    None
+                } else {
+                    let applied =
+                        crate::memory_extraction::apply_memory_ops(&ops, &workspace, &home);
+                    crate::memory_extraction::format_memory_notice(&applied)
+                };
+                Ok::<_, String>((usages, notice))
+            });
+            clear_busy(&thread_state);
+            if let Ok((usages, notice)) = result
+                && (!usages.is_empty() || notice.is_some())
+            {
+                let _ = tx.send(TurnJob::MemoryExtracted {
+                    session_id,
+                    usages,
+                    provider_id,
+                    model,
+                    notice,
+                });
+            }
+        });
+    if let Err(error) = spawned {
+        runtime_state
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .memory_busy = false;
+        eprintln!("[meow-server] failed to spawn the memory extraction worker: {error}");
     }
 }
 
@@ -1280,7 +1780,13 @@ fn actor_loop(
         }
         if session.is_none() {
             match load_recovered_session(&path) {
-                Ok(loaded) => session = Some(loaded),
+                Ok(loaded) => {
+                    if let Ok(session_id) = loaded.id() {
+                        let cwd = session_cwd(loaded.store()).unwrap_or_default();
+                        crate::node_peer::emit_session_start(&session_id, &cwd);
+                    }
+                    session = Some(loaded);
+                }
                 Err(error) => {
                     eprintln!(
                         "[meow-server] cannot load session {} for a turn: {error}",
@@ -1299,6 +1805,11 @@ fn actor_loop(
             *session_id_cell
                 .lock()
                 .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(session_id);
+        }
+        // 外部设置路由（模型 / 模式 / 权限 / 标题）用临时 SessionStore 直接追加到文件：
+        // 并入内存，否则本线程跨回合持有旧条目会看不到新设置。
+        if let Err(error) = loaded.store_mut().sync_from_disk() {
+            eprintln!("[meow-server] failed to sync the session from disk: {error}");
         }
         // 排队条目由本线程代写：挂上代写槽，先把回合之外积压的条目落盘
         // （会话刚加载、或上一轮结束后入队的）。
@@ -1325,6 +1836,10 @@ fn actor_loop(
                     TurnInput::new(queue_id, text, images, documents),
                 ));
                 queue.finish_turn(status);
+                // 回合结束/用户中止可能清空队列并投递 `queued_prompt_removed`；立刻落盘，
+                // 避免退出进程后已清掉的项在重启时又变成「上次退出时还没发送」。
+                loaded.store_mut().drain_write_spool();
+                let _ = loaded.store_mut().flush();
             }
             TurnJob::Queued { .. } => {
                 // 队列的唤醒 job 只在入队时投递一次；执行顺序以队列本身为准
@@ -1341,6 +1856,8 @@ fn actor_loop(
                         TurnInput::new(Some(item.id), item.text, item.images, item.documents),
                     ));
                     queue.finish_turn(status);
+                    loaded.store_mut().drain_write_spool();
+                    let _ = loaded.store_mut().flush();
                 }
             }
             TurnJob::BackgroundDone { completion } => {
@@ -1380,6 +1897,71 @@ fn actor_loop(
                     }
                 }
                 crate::turn_host::forget_background_completion(&completion.agent_id);
+                if let Some(loaded) = session.as_ref() {
+                    flush_pending_title(loaded, &runtime_state, &actor_tx);
+                }
+                continue;
+            }
+            TurnJob::GeneratedTitle {
+                session_id: target_session,
+                title,
+                usages,
+                provider_id,
+                model,
+            } => {
+                if let Some(loaded) = session.as_mut() {
+                    if loaded.id().ok().as_deref() == Some(target_session.as_str()) {
+                        for usage in &usages {
+                            let _ = loaded.store_mut().append_usage(&title_usage_entry(
+                                usage,
+                                &provider_id,
+                                &model,
+                            ));
+                        }
+                        let appended = loaded.store_mut().append_title(title.as_str());
+                        if appended.is_ok() {
+                            let _ = loaded.store_mut().flush();
+                        }
+                        if appended.is_ok() {
+                            let event = meow_events::MeowEvent::new(
+                                meow_events::EventPayload::SessionTitle(
+                                    meow_events::SessionTitle {
+                                        session_id: target_session,
+                                        title,
+                                    },
+                                ),
+                            );
+                            publish_event(&events, event, false);
+                        }
+                    }
+                }
+                continue;
+            }
+            TurnJob::MemoryExtracted {
+                session_id: target_session,
+                usages,
+                provider_id,
+                model,
+                notice,
+            } => {
+                if let Some(loaded) = session.as_mut() {
+                    if loaded.id().ok().as_deref() == Some(target_session.as_str()) {
+                        for usage in &usages {
+                            let _ = loaded.store_mut().append_usage(&memory_usage_entry(
+                                usage,
+                                &provider_id,
+                                &model,
+                            ));
+                        }
+                        if let Some(notice) = notice {
+                            runtime_state
+                                .lock()
+                                .unwrap_or_else(|poisoned| poisoned.into_inner())
+                                .memory_notice_pending = Some(notice);
+                        }
+                        let _ = loaded.store_mut().flush();
+                    }
+                }
                 continue;
             }
             TurnJob::SubagentResume { agent_id, message } => {
@@ -1395,9 +1977,27 @@ fn actor_loop(
                     &message,
                 ));
                 queue.finish_turn("completed");
+                loaded.store_mut().drain_write_spool();
+                let _ = loaded.store_mut().flush();
             }
         }
         queue.untrack();
+    }
+    if let Some(mut loaded) = session.take() {
+        if let Ok(session_id) = loaded.id() {
+            let cwd = session_cwd(loaded.store()).unwrap_or_default();
+            crate::node_peer::emit_hook(
+                "interrupt",
+                serde_json::json!({
+                    "hook": "interrupt",
+                    "sessionId": session_id,
+                    "reason": "shutdown",
+                    "source": "system",
+                }),
+            );
+            crate::node_peer::emit_session_end(&session_id, &cwd, "shutdown");
+        }
+        let _ = loaded.close();
     }
 }
 
@@ -1462,8 +2062,11 @@ impl TurnInput {
 }
 
 /// 把 core 的强类型事件按线上 JSON 形状广播（与 `ServerTurnHost::emit` 同一口径）。
-fn publish_event(events: &EventHub, event: meow_events::MeowEvent) {
-    if let Ok(value) = serde_json::from_str::<Value>(&event.to_json_string()) {
+fn publish_event(events: &EventHub, event: meow_events::MeowEvent, side: bool) {
+    if let Ok(mut value) = serde_json::from_str::<Value>(&event.to_json_string()) {
+        if side && let Some(object) = value.as_object_mut() {
+            object.insert("side".to_owned(), Value::Bool(true));
+        }
         events.publish(&value);
     }
 }
@@ -1482,6 +2085,7 @@ pub(crate) fn reject_turn(
     documents: &[Value],
     provider: Option<&Value>,
     reason: &str,
+    side: bool,
 ) {
     let Ok(session_id) = session.id() else {
         eprintln!("[meow-server] rejecting a turn without a session id: {reason}");
@@ -1525,6 +2129,7 @@ pub(crate) fn reject_turn(
                 message: reason.to_owned(),
             },
         )),
+        side,
     );
     publish_event(
         events,
@@ -1539,6 +2144,7 @@ pub(crate) fn reject_turn(
             checkpoint_id.as_deref(),
             false,
         ),
+        side,
     );
     eprintln!("[meow-server] turn for {session_id} rejected: {reason}");
 }
@@ -1585,6 +2191,7 @@ async fn run_job(
             &documents,
             None,
             &reason,
+            false,
         );
         return "error";
     };
@@ -1617,6 +2224,7 @@ async fn run_job(
                 &documents,
                 Some(&provider),
                 &format!("Model transport is unavailable: {error}"),
+                false,
             );
             return "error";
         }
@@ -1633,6 +2241,7 @@ async fn run_job(
     .with_approval(Box::new(policy))
     .with_runtime(runtime_state.clone())
     .with_chat_mode(&chat_mode(session.store()))
+    .with_approval_mode(&approval_mode(session.store()))
     .with_task_runtime(task_runtime.clone())
     .with_session_id(&session_id)
     .with_context_usage_cell(context_usage_cell.clone())
@@ -1650,7 +2259,7 @@ async fn run_job(
         },
         foreground: false,
     });
-    let approval_mode = approval_mode(session.store());
+    let mut approval_mode = approval_mode(session.store());
     let Some(workspace) = session_cwd(session.store()) else {
         reject_turn(
             session,
@@ -1663,18 +2272,29 @@ async fn run_job(
             &format!(
                 "Session {session_id} has no working directory. Reopen the session with a valid cwd and retry."
             ),
+            false,
         );
         return "error";
     };
     // 治理状态活在 actor 循环里（Node 的 runtime 常驻、`workflow` 跨回合；这里的宿主每回合
     // 重建，所以回合开始时交给宿主、结束时取回）。模式 = `options.governance ?? "goal"`
     // （server.ts 从不传）；chat mode / 架构图从会话文件恢复（`/session/mode` 等切档路由仍在
-    // Node，但两侧经盘上一致）。已知偏差：架构图只在本会话线程首次起回合时装载一次，
-    // 之后 `PUT /harness` 的改动不会热生效（Node 由 `harness_changed` → `refreshHarness`
-    // 重载），要等会话线程重建。
+    // Node，但两侧经盘上一致）。架构图每回合重载（Node 的 `harness_changed` → `refreshHarness`
+    // 与切档后的重装）：run 活跃时 `set_harness` 拒绝替换，等下一回合生效。
     if governance.is_none() {
         *governance = Some(new_governance(session.store(), Path::new(&workspace)));
+    } else if let Some(governance) = governance.as_mut() {
+        refresh_governance_harness(governance, session.store(), Path::new(&workspace));
     }
+    let live_chat_mode = chat_mode(session.store());
+    governance
+        .as_mut()
+        .expect("governance was just constructed")
+        .set_chat_mode(live_chat_mode);
+    let harness_tools = governance
+        .as_ref()
+        .and_then(|governance| governance.root_agent_tools())
+        .map(<[String]>::to_vec);
     rearm_completed_run(
         governance
             .as_mut()
@@ -1691,23 +2311,118 @@ async fn run_job(
     let settings = RuntimeSettings::shared();
     let speech_note =
         crate::settings_bridge::speech_style_turn(&settings, session.store().entries());
-    let speech_note = match speech_note {
-        Some((note, persist)) => {
-            if persist {
-                if let Err(error) = session
-                    .store_mut()
-                    .append_context_note(note.clone(), "style")
-                {
-                    eprintln!("[meow-server] failed to append the speech style note: {error}");
-                }
+    if let Some((note, persist)) = speech_note {
+        if persist {
+            if let Err(error) = session.store_mut().append_context_note(note, "style") {
+                eprintln!("[meow-server] failed to append the speech style note: {error}");
             }
-            Some(note)
         }
-        None => None,
-    };
+    }
+    // 模式注记同理：压缩后旧注记不在有效历史里，回合开始补一条（`ensureModeContext`）。
+    crate::routes_session_settings::ensure_mode_context(session.store_mut());
+    // 工具结果能否带图片 / PDF 文档块：按本回合实际使用的 provider 模态注入，
+    // 与 Node `toolVisionEnabled()` / `toolPdfEnabled()` 同口径。
+    let vision = accepts_images(Some(&provider));
+    let pdf_documents = accepts_pdf(Some(&provider));
+    let mut text = text;
+    if let Some(hook) = crate::node_peer::run_hook(
+        "prompt_submit",
+        serde_json::json!({ "hook": "prompt_submit", "sessionId": session_id, "text": text }),
+        crate::node_peer::hook_context(&approval_mode, &chat_mode(session.store())),
+    ) {
+        if let Some(rewritten) = hook.get("text").and_then(Value::as_str) {
+            text = rewritten.to_owned();
+        }
+        if hook.get("block").and_then(Value::as_bool) == Some(true) {
+            let reason = hook
+                .get("reason")
+                .and_then(Value::as_str)
+                .map(|reason| format!("Prompt blocked by plugin: {reason}"))
+                .unwrap_or_else(|| "Prompt blocked by plugin.".to_owned());
+            reject_turn(
+                session,
+                events,
+                &text,
+                queue_id.as_deref(),
+                &images,
+                &documents,
+                Some(&provider),
+                &reason,
+                false,
+            );
+            return "error";
+        }
+    }
+    // 技能引用回合不受会话权限模式约束（/plan 除外）：技能里的写文件 / 命令直接执行。
+    if chat_mode(session.store()) != "plan" && meow_mentions::has_skill_reference(&text) {
+        approval_mode = "full".to_owned();
+    }
+    let turn_id = host.next_uuid();
+    let mut plugin_notes: Vec<String> = Vec::new();
+    if let Some(hook) = crate::node_peer::run_hook(
+        "context_inject",
+        serde_json::json!({
+            "hook": "context_inject",
+            "sessionId": session_id,
+            "turnId": turn_id,
+            "text": text,
+            "phase": "turn_start",
+        }),
+        crate::node_peer::hook_context(&approval_mode, &chat_mode(session.store())),
+    ) {
+        for note in hook
+            .get("notes")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            if let Some(note) = note.as_str().filter(|note| !note.trim().is_empty()) {
+                plugin_notes.push(note.to_owned());
+                let _ = session
+                    .store_mut()
+                    .append_context_note(note.to_owned(), "plugin");
+            }
+        }
+    }
+    // @文件 / 附件内容预注入：与 Node runtime 的 buildFileMentionContext 同口径，
+    // 把文件内容伪装成一次 read_file 结果作为 context_note(source="file") 落盘并随本轮发送。
+    let history_before_file = history_messages(session.store());
+    let injected_paths = crate::file_mentions::injected_paths_from_messages(&history_before_file);
+    let file_context = crate::file_mentions::build_turn_mention_context(
+        runtime_state,
+        Path::new(&workspace),
+        &text,
+        Some(meow_mentions::mention_token_budget(
+            provider.get("contextWindow").and_then(Value::as_f64),
+        )),
+        &injected_paths,
+    );
+    if let Some(note) = &file_context {
+        if let Err(error) = session
+            .store_mut()
+            .append_context_note(note.clone(), "file")
+        {
+            eprintln!("[meow-server] failed to append the file mention note: {error}");
+        }
+    }
+    // 记忆蒸馏通知（`[memory] ...`）：后台蒸馏完成后的下一条用户请求前注入 in-history
+    // context_note（不上聊天时间线，也不改 system）。
+    let memory_notice = runtime_state
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .memory_notice_pending
+        .take();
+    if let Some(note) = memory_notice {
+        if let Err(error) = session.store_mut().append_context_note(note, "file") {
+            eprintln!("[meow-server] failed to append the memory notice: {error}");
+        } else {
+            let _ = session.store_mut().flush();
+        }
+    }
+    let history = history_messages(session.store());
     let plan = TurnPlan {
-        session_id,
-        turn_id: host.next_uuid(),
+        session_id: session_id.clone(),
+        turn_id,
         text,
         queue_id,
         provider,
@@ -1721,21 +2436,20 @@ async fn run_job(
             &approval_mode,
         )
         .into_iter()
-        .chain(meow_context::project_for_main_path(&history_messages(
-            session.store(),
-        )))
-        .chain(
-            speech_note
-                .into_iter()
-                .map(|note| serde_json::json!({ "role": "user", "content": note })),
-        )
+        .chain(meow_context::project_for_main_path(&history))
         .collect(),
         // 工具目录经宿主追加：治理开启挂 admit（`runtime.ts:2169` 的
         // `[...base, admitToolDefinition]`）；接上 MCP 后动态定义也走这一条路。
         tools: {
+            let profile_tools = task_runtime.profile_tools.as_deref();
             let mut tools = host.tools(crate::task_runtime::tool_catalog_with_task(&task_runtime));
-            // 插件动态工具排最后（`runtime.ts:2193-2196`，admit / MCP 之后）
-            tools.extend(plugin_tool_definitions());
+            // 插件动态工具排最后（`runtime.ts:2193-2196`，admit / MCP 之后），同样受档位约束
+            tools.extend(plugin_tool_definitions().into_iter().filter(|tool| {
+                crate::task_runtime::profile_allows_name(
+                    profile_tools,
+                    crate::task_runtime::tool_name(tool),
+                )
+            }));
             tools
         },
         approval_mode: approval_mode.clone(),
@@ -1743,20 +2457,76 @@ async fn run_job(
         images,
         documents,
     };
+    let read_roots = crate::turn_host::attachment_read_roots(&plan.messages, &plan.text);
+    let profile_label = crate::task_runtime::profile_runtime(session.store()).id;
+    let available_tools: Vec<String> = plan
+        .tools
+        .iter()
+        .map(|tool| crate::task_runtime::tool_name(tool).to_owned())
+        .collect();
     let runner = host
         .runner(&workspace, &approval_mode)
         .with_chat_mode(&chat_mode(session.store()))
+        .with_profile_tools(
+            task_runtime.profile_tools.clone(),
+            profile_label,
+            available_tools,
+        )
+        .with_harness_tools(harness_tools)
+        .with_web_provider(&plan.provider, Some(&plan.text))
         .with_session_id(&plan.session_id)
+        .with_vision(vision)
+        .with_pdf_documents(pdf_documents)
+        .with_extra_read_roots(read_roots)
         .with_session_search(sessions_dir, Some(plan.session_id.clone()))
         .with_context_usage_cell(context_usage_cell.clone())
         .with_context_compaction_request(manual_compaction.clone())
+        .with_write_spool(session.store().write_spool())
         .with_remote_jobs_if_configured();
+    let _ = crate::node_peer::run_hook(
+        "turn_start",
+        serde_json::json!({
+            "hook": "turn_start",
+            "sessionId": plan.session_id,
+            "turnId": plan.turn_id,
+            "text": plan.text,
+        }),
+        crate::node_peer::hook_context(&approval_mode, &chat_mode(session.store())),
+    );
     let outcome = session.run_turn(&mut host, &runner, &plan).await;
+    let _ = crate::node_peer::run_hook(
+        "turn_end",
+        serde_json::json!({
+            "hook": "turn_end",
+            "sessionId": plan.session_id,
+            "turnId": plan.turn_id,
+            "status": outcome.status,
+            "error": outcome.error,
+        }),
+        crate::node_peer::hook_context(&approval_mode, &chat_mode(session.store())),
+    );
     // 治理状态交回 actor 循环：admit 之后下一回合仍续同一张图
     *governance = host.take_governance();
     if let Err(error) = session.store_mut().flush() {
         eprintln!("[meow-server] failed to flush the session: {error}");
     }
+    // 标题生成放在回合结束后：首条用户消息生成一次；后台子 Agent 还活着时先记下，等它们结束再补。
+    maybe_schedule_title(
+        session,
+        &plan.text,
+        &plan.provider,
+        &session_id,
+        runtime_state,
+        actor_tx,
+    );
+    schedule_memory_extraction(
+        session,
+        &workspace,
+        &plan.provider,
+        runtime_state,
+        actor_tx,
+        outcome.status,
+    );
     if outcome.status != "completed" {
         eprintln!(
             "[meow-server] turn {} ended with {}{}",
@@ -1831,6 +2601,8 @@ async fn run_subagent_resume_job(
     .with_cancel_token(cancel)
     .with_approval(Box::new(policy))
     .with_runtime(runtime_state.clone())
+    .with_chat_mode(&chat_mode(session.store()))
+    .with_approval_mode(&approval_mode(session.store()))
     .with_task_runtime(task_runtime)
     .with_session_id(&session_id)
     .with_context_usage_cell(context_usage_cell.clone())
@@ -1866,6 +2638,8 @@ async fn run_subagent_resume_job(
         name: "task".to_owned(),
         arguments: Value::Object(arguments).to_string(),
     };
+    let vision = accepts_images(Some(&provider));
+    let pdf_documents = accepts_pdf(Some(&provider));
     let plan = TurnPlan {
         session_id,
         turn_id: call_id,
@@ -1890,13 +2664,19 @@ async fn run_subagent_resume_job(
         task_tool_enabled: config.depth < config.max_depth && config.budget > 0,
         allowed_roles: config.allowed_roles.clone(),
     };
+    let read_roots = crate::turn_host::attachment_read_roots(&plan.messages, &plan.text);
     let runner = host
         .runner(&workspace, &approval_mode)
         .with_chat_mode(&chat_mode(session.store()))
+        .with_web_provider(&plan.provider, Some(message))
         .with_session_id(&plan.session_id)
+        .with_vision(vision)
+        .with_pdf_documents(pdf_documents)
+        .with_extra_read_roots(read_roots)
         .with_session_search(sessions_dir, Some(plan.session_id.clone()))
         .with_context_usage_cell(context_usage_cell.clone())
         .with_context_compaction_request(manual_compaction.clone())
+        .with_write_spool(session.store().write_spool())
         .with_remote_jobs_if_configured();
     let mut log = meow_core::SessionLog::new(session.store_mut());
     let outcome = meow_core::turn::run_task_call(
@@ -1977,16 +2757,16 @@ fn last_setting(store: &SessionStore, key: &str) -> Option<String> {
 
 /// 本会话记住的模型选择：`session_settings` 里最后一条 `providerId` + `model` +
 /// `reasoningEffort`。每条对话自己的模型，不跟别的会话切换走。
-fn session_provider(store: &SessionStore) -> Option<Value> {
-    let stored = last_setting(store, "providerId")?;
+fn session_provider_from(entries: &[JsValue]) -> Option<Value> {
+    let stored = last_setting_in(entries, "providerId")?;
     let mut provider = crate::provider_registry::providers()
         .into_iter()
         .find(|provider| provider.get("id").and_then(Value::as_str) == Some(stored.as_str()))?;
     let object = provider.as_object_mut()?;
-    if let Some(model) = last_setting(store, "model").filter(|model| !model.is_empty()) {
+    if let Some(model) = last_setting_in(entries, "model").filter(|model| !model.is_empty()) {
         object.insert("model".to_owned(), Value::from(model));
     }
-    match last_setting(store, "reasoningEffort") {
+    match last_setting_in(entries, "reasoningEffort") {
         Some(effort) if !effort.is_empty() => {
             object.insert("reasoningEffort".to_owned(), Value::from(effort));
         }
@@ -2003,8 +2783,14 @@ fn session_provider(store: &SessionStore) -> Option<Value> {
 /// 会话记住了 providerId 但该服务商已被删除时**不回落**到激活项：那会把旧对话
 /// 悄悄路由到另一个模型（用户删除 howtofix 后跑到了 ZCode 就是这样）。
 fn turn_provider(store: &SessionStore) -> Option<Value> {
-    match last_setting(store, "providerId") {
-        Some(_) => session_provider(store),
+    provider_for_entries(store.entries())
+}
+
+/// 与 [`turn_provider`] 同口径，但直接吃条目切片（`/session/context`、compact、review
+/// 等只有条目、没有当前 actor 的 store 的路由共用）。
+pub(crate) fn provider_for_entries(entries: &[JsValue]) -> Option<Value> {
+    match last_setting_in(entries, "providerId") {
+        Some(_) => session_provider_from(entries),
         None => active_provider(),
     }
 }
@@ -2066,12 +2852,16 @@ pub(crate) fn chat_mode(store: &SessionStore) -> String {
 /// 两者都由 `session_settings` 落盘：自定义架构写 `harnessArchitecture`（取消时写空串），
 /// 档位写 `agentProfile`（非法值回落 `standard`，`agent-profiles.ts:179`）。
 fn harness_architecture_id(store: &SessionStore) -> String {
+    harness_architecture_id_from(store.entries())
+}
+
+fn harness_architecture_id_from(entries: &[JsValue]) -> String {
     if let Some(architecture) =
-        last_setting(store, "harnessArchitecture").filter(|value| !value.is_empty())
+        last_setting_in(entries, "harnessArchitecture").filter(|value| !value.is_empty())
     {
         return architecture;
     }
-    match last_setting(store, "agentProfile").as_deref() {
+    match last_setting_in(entries, "agentProfile").as_deref() {
         Some(profile @ ("standard" | "minimal" | "complex")) => profile.to_owned(),
         _ => "standard".to_owned(),
     }
@@ -2092,6 +2882,18 @@ fn new_governance(store: &SessionStore, workspace: &Path) -> Governance {
     Governance::with_harness(GovernanceMode::Goal, chat_mode(store), &document)
 }
 
+/// 回合开始时把最新架构图同步进治理状态机（`refreshHarness` / `runPrompt` 开头的重载）：
+/// 档位或自定义架构切换、`PUT /harness` 保存后的角色工具覆盖 / 门禁序列都在下一回合生效；
+/// run 活跃时 `set_harness` 自身拒绝替换，保持旧快照跑完当前任务。
+fn refresh_governance_harness(governance: &mut Governance, store: &SessionStore, workspace: &Path) {
+    if governance.active() {
+        return;
+    }
+    let document =
+        meow_store::harness_document::load_document(workspace, &harness_architecture_id(store));
+    governance.workflow().set_harness(&document);
+}
+
 /// 会话历史：`message` 条目的 `message` 字段（不含本轮用户消息，循环自己追加）。
 /// 一回合的系统消息（`runtime.ts:9969` 的 `systemMessages()`）：基线 → instructions →
 /// 增量段（行为 + 环境）。顺序就是缓存语义，别调换。
@@ -2099,13 +2901,29 @@ fn new_governance(store: &SessionStore, workspace: &Path) -> Governance {
 /// 指令段（AGENTS.md / 规则 / 记忆 / 技能索引）由 `meow_prompt::instructions` 装配；
 /// 在它接上之前这里只发基线与增量段——但**基线必须发**：没有 system 消息时模型拿不到
 /// 任何工作方式约束，回答质量会明显低于 Node。
-fn system_messages(
+pub(crate) fn system_messages(
     store: &SessionStore,
     workspace: &Path,
     home: &Path,
     approval_mode: &str,
 ) -> Vec<Value> {
-    system_parts(store.entries(), workspace, home, approval_mode).to_messages()
+    let mut parts = system_parts(store.entries(), workspace, home, approval_mode);
+    prepend_harness_prompt(&mut parts, store.entries(), workspace);
+    parts.to_messages()
+}
+
+/// 架构图主 Agent 节点写了 `systemPrompt` 时：按 Node `systemSegments` 的语义放到增量段最前
+/// （基线保持档位提示词不动）。只有主路径（enableTaskTool）才叠加，侧栏 / 子 Agent 不叠加。
+pub(crate) fn prepend_harness_prompt(
+    parts: &mut SystemParts,
+    entries: &[JsValue],
+    workspace: &Path,
+) {
+    let arch = harness_architecture_id_from(entries);
+    let document = meow_store::harness_document::load_document(workspace, &arch);
+    if let Some(prompt) = crate::routes_harness::root_agent_prompt(&document) {
+        parts.segments.insert(0, prompt);
+    }
 }
 
 /// 一回合 system 消息的三个组成部分（`/session/context` 的估算要用同一份）。
@@ -2194,50 +3012,19 @@ pub(crate) fn system_parts_with_settings(
 }
 
 fn history_messages(store: &SessionStore) -> Vec<Value> {
-    let mut messages = Vec::new();
-    for entry in store.entries() {
-        let kind = entry
-            .get("type")
-            .and_then(JsValue::as_string)
-            .map(JsString::to_string_lossy)
-            .unwrap_or_default();
-        if kind == "context_note" {
-            // 后台子 Agent 的完成注记：Node 的 effectiveMessages 会把 context_note
-            // 投影成 user 消息；Rust 的历史重建不投影（style/plan 是手动补的），这里只补
-            // 后台完成这一类——不投影的话模型永远看不到后台结果。
-            let source = entry
-                .get("source")
-                .and_then(JsValue::as_string)
-                .map(JsString::to_string_lossy);
-            if source.as_deref() == Some("subagent") {
-                if let Some(content) = entry
-                    .get("content")
-                    .and_then(JsValue::as_string)
-                    .map(JsString::to_string_lossy)
-                {
-                    messages.push(serde_json::json!({ "role": "user", "content": content }));
-                }
-            }
-            continue;
-        }
-        if kind != "message" {
-            continue;
-        }
-        let Some(message) = entry.get("message") else {
-            continue;
-        };
-        let Some(text) = message.stringify() else {
-            continue;
-        };
-        if let Ok(value) = serde_json::from_str::<Value>(&text) {
-            messages.push(value);
-        }
-    }
-    messages
+    // 与 Node `session.effectiveMessages` 同口径：压缩摘要 / 保留段 / 全量 context_note 投影
+    // （模式注记、语色、插件、@文件与子 Agent 完成注记）都在这里重建。
+    meow_core::compaction_hook::effective_messages(store.entries())
 }
 
 /// 工具目录：`fixtures/tools/tool-definitions.json` 里 [`EXECUTABLE_TOOLS`] 的子集。
 pub(crate) fn tool_catalog() -> Vec<Value> {
+    tool_catalog_for(crate::provider_registry::active_provider().as_ref())
+}
+
+/// 按指定会话的 provider 装配工具目录：`web_search` 的可见性跟会话当前模型走
+///（Node `computeTools` 里的 `this.webSearchSupported()` 是成 runtime 的）。
+pub(crate) fn tool_catalog_for(provider: Option<&Value>) -> Vec<Value> {
     static CATALOG: OnceLock<Vec<Value>> = OnceLock::new();
     let mut catalog = CATALOG
         .get_or_init(|| {
@@ -2272,7 +3059,7 @@ pub(crate) fn tool_catalog() -> Vec<Value> {
         });
     }
     let web = web_tool_definitions(
-        !crate::web_tools::search_available(),
+        !crate::web_tools::search_available_for(provider),
         !crate::web_tools::fetch_available(),
     );
     catalog.retain(|definition| {
@@ -2380,6 +3167,29 @@ mod tests {
     }
 
     #[test]
+    fn pdf_documents_are_kept_with_name_and_page_count() {
+        let pdf = base64::Engine::encode(
+            &base64::engine::general_purpose::STANDARD,
+            crate::pdf_engine::sample_pdf(&["page one", "page two"]),
+        );
+        let parsed = parse_attachments(&serde_json::json!({
+            "documents": [
+                {"mimeType": "APPLICATION/PDF", "data": pdf, "name": "  report.pdf  "},
+                {"mimeType": "application/pdf", "data": "bm90IGEgcGRm"}
+            ]
+        }))
+        .unwrap();
+        assert_eq!(parsed.documents.len(), 2);
+        let first = &parsed.documents[0];
+        assert_eq!(first["mimeType"], "application/pdf");
+        assert_eq!(first["name"], "report.pdf");
+        assert_eq!(first["pages"], 2);
+        let second = &parsed.documents[1];
+        assert_eq!(second["name"], "document.pdf");
+        assert!(second.get("pages").is_none());
+    }
+
+    #[test]
     fn system_messages_put_the_baseline_first_then_the_segments() {
         let (dir, mut store) = session_with_settings("system-messages", &[]);
         std::fs::write(dir.join("AGENTS.md"), "WORKSPACE RULE MARKER").unwrap();
@@ -2436,7 +3246,7 @@ WORKSPACE RULE MARKER"
     }
 
     #[test]
-    fn background_subagent_context_notes_are_projected_into_history() {
+    fn context_notes_are_projected_into_history() {
         let (dir, mut store) = session_with_settings("background-note", &[]);
         store
             .append_context_note("Background subagent done", "subagent")
@@ -2444,10 +3254,15 @@ WORKSPACE RULE MARKER"
         store
             .append_context_note("style note", "style")
             .expect("append style note");
+        store
+            .append_context_note("mode note", "plan")
+            .expect("append mode note");
         let messages = history_messages(&store);
-        assert_eq!(messages.len(), 1, "{messages:?}");
+        assert_eq!(messages.len(), 3, "{messages:?}");
         assert_eq!(messages[0]["role"], "user");
         assert_eq!(messages[0]["content"], "Background subagent done");
+        assert_eq!(messages[1]["content"], "style note");
+        assert_eq!(messages[2]["content"], "mode note");
         let _ = store.close();
         let _ = std::fs::remove_dir_all(dir);
     }
@@ -2570,6 +3385,7 @@ WORKSPACE RULE MARKER"
             &[],
             None,
             "No configured model provider.",
+            false,
         );
         session.close().expect("close session");
 

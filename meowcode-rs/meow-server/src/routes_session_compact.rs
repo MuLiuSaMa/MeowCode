@@ -17,9 +17,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use axum::extract::State;
 use axum::http::StatusCode;
 use axum::response::Response;
-use meow_session::SessionStore;
 use meow_session::json::{JsObject, JsString, JsValue};
-use serde_json::Value;
 
 use crate::AppState;
 use crate::routes_session_extra::{
@@ -29,9 +27,39 @@ use crate::routes_session_extra::{
 /// `runtime.isCompacting`：进程级压缩闸门。
 static COMPACTING: AtomicBool = AtomicBool::new(false);
 
+/// 当前正在手动压缩的会话 id（会话忙态判定用；进程级单飞所以只会有一条）。
+fn compacting_session() -> &'static std::sync::Mutex<Option<String>> {
+    static TARGET: std::sync::OnceLock<std::sync::Mutex<Option<String>>> =
+        std::sync::OnceLock::new();
+    TARGET.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 /// `/session` 快照要报的「正在压缩」状态（手动压缩是进程级单飞）。
 pub(crate) fn is_compacting() -> bool {
     COMPACTING.load(Ordering::SeqCst)
+}
+
+/// 这条会话是否正在手动压缩。
+pub(crate) fn is_compacting_session(session_id: &str) -> bool {
+    is_compacting()
+        && compacting_session()
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .as_deref()
+            == Some(session_id)
+}
+
+/// 正在压缩上下文的所有会话 id（`/session` 快照的 `compactingSessionIds`）。
+pub(crate) fn compacting_session_ids() -> Vec<String> {
+    if !is_compacting() {
+        return Vec::new();
+    }
+    compacting_session()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone()
+        .into_iter()
+        .collect()
 }
 
 // ---------------------------------------------------------------------------
@@ -75,6 +103,9 @@ pub async fn compact_session(State(state): State<AppState>) -> Response {
         )
     });
     COMPACTING.store(false, Ordering::SeqCst);
+    *compacting_session()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
     outcome
 }
 
@@ -102,7 +133,7 @@ async fn compact_inner(state: AppState) -> Response {
             "Nothing to compact yet.",
         );
     }
-    let Some(provider) = crate::provider_registry::active_provider() else {
+    let Some(provider) = crate::routes_prompt::provider_for_entries(store.entries()) else {
         return error(
             StatusCode::BAD_REQUEST,
             "invalid_request",
@@ -120,7 +151,7 @@ async fn compact_inner(state: AppState) -> Response {
         last_setting(store.entries(), "approvalMode")
             .and_then(|value| value.as_string().map(JsString::to_string_lossy)),
     );
-    let system = system_messages(
+    let system = crate::routes_prompt::system_messages(
         &store,
         Path::new(&cwd),
         &crate::tool_misc::default_home_dir(),
@@ -131,7 +162,8 @@ async fn compact_inner(state: AppState) -> Response {
         store.entries(),
     ));
     // Node 发的是 `this.activeTools`：与回合同一个目录（含 web 能力 / 记忆开关过滤与
-    // 插件创作三件套），否则请求体会与 Node 录制对不上。
+    // 档位白名单）。插件动态工具不在录制口径里：宿主未注册时 `listDynamicToolDefinitions()`
+    // 为空，离线回落的内置创作三件套不能塞进摘要请求，否则与 Node 录制对不上。
     let task_runtime = crate::task_runtime::production(
         &store,
         state.inner.catalog.sessions_dir(),
@@ -141,6 +173,11 @@ async fn compact_inner(state: AppState) -> Response {
     // Node 的 compact 请求带 `admit`（`computeTools()` 的目录），与会话模式无关。
     tools.push(meow_core::governance::admit_tool_definition());
     let session_id = store.id().unwrap_or_default();
+    if !session_id.is_empty() {
+        *compacting_session()
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(session_id.clone());
+    }
     let mut host = match state.turn_host() {
         Ok(host) => host.with_workspace(&cwd),
         Err(_) => {
@@ -189,51 +226,4 @@ fn has_uncompacted_messages(entries: &[JsValue]) -> bool {
     entries[cut..]
         .iter()
         .any(|entry| type_of(entry).as_deref() == Some("message"))
-}
-
-/// 与 `routes_prompt::system_messages` 同一装配（Node `runtime.ts:9969`）：
-/// 基线 → instructions → 增量段。两边都从同一份 `meow_prompt` 取，输出一致。
-fn system_messages(
-    store: &SessionStore,
-    workspace: &Path,
-    home: &Path,
-    approval_mode: &str,
-) -> Vec<Value> {
-    let profile_id = last_setting(store.entries(), "agentProfile")
-        .and_then(|value| value.as_string().map(JsString::to_string_lossy))
-        .unwrap_or_else(|| "standard".to_owned());
-    let prompt = meow_agents::agent_profile_for(&profile_id)
-        .profile()
-        .map(|profile| profile.prompt.to_string())
-        .unwrap_or_else(meow_agents::base_system_prompt);
-    let mut messages = vec![serde_json::json!({ "role": "system", "content": prompt })];
-    let builtin = meow_store::skills::builtin_skills_dir();
-    // 三个开关跟 `PUT /config/instructions` 走（`runtime.instructionSettings`）
-    let instructions = crate::settings_bridge::load_instructions(
-        &crate::runtime_settings::RuntimeSettings::shared(),
-        workspace,
-        home,
-        builtin.as_deref(),
-    );
-    if let Some(text) = instructions.text.as_deref().filter(|text| !text.is_empty()) {
-        messages.push(serde_json::json!({ "role": "system", "content": text }));
-    }
-    let platform = if cfg!(windows) { "win32" } else { "linux" };
-    let facts = meow_prompt::EnvironmentFacts {
-        workspace: workspace.to_string_lossy().to_string(),
-        platform: Some(platform.to_owned()),
-        approval_mode: Some(approval_mode.to_owned()),
-        today: None,
-        shell: None,
-    };
-    let env = meow_prompt::ShellEnv {
-        meowcode_shell: std::env::var("MEOWCODE_SHELL").ok(),
-        shell: std::env::var("SHELL").ok(),
-    };
-    for segment in meow_prompt::build_agent_segments(&facts, platform, &env, &|path: &str| {
-        Path::new(path).is_file()
-    }) {
-        messages.push(serde_json::json!({ "role": "system", "content": segment }));
-    }
-    messages
 }

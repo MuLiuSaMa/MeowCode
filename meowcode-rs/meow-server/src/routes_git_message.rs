@@ -11,8 +11,8 @@
 //! [`crate::commit_message`]（纯函数，对着 Node 录制逐字节验过）。请求本身：
 //! 不给工具、不回流 delta、只取最终文本；空正文时按 Node 的做法换更大预算重试一次。
 //!
-//! 与 Node 的差异：Node 用 `runtime.auxProvider() ?? runtime.activeProvider()`，Rust 只认
-//! 环境变量里的当前 provider（与 `/session/prompt` 同一条来源）。
+//! 模型选择与 Node 同口径：`runtime.auxProvider() ?? runtime.activeProvider()`，
+//! provider 表读进程内注册表（支持 `PUT /config/providers` 与 `PUT /config/aux-model` 热更新）。
 
 use std::sync::Arc;
 
@@ -49,22 +49,34 @@ fn failed(message: impl Into<String>) -> Response {
     )
 }
 
-/// 当前 provider（与 `/session/prompt` 同一条来源：env 里的 `MEOWCODE_PROVIDERS`）。
-fn active_provider() -> Option<serde_json::Value> {
-    let providers = crate::routes_prompt::providers_from_env();
-    let provider_id = std::env::var("MEOWCODE_PROVIDER_ID").unwrap_or_default();
-    let enabled = |provider: &serde_json::Value| {
-        provider.get("enabled").and_then(|v| v.as_bool()) != Some(false)
-    };
-    providers
-        .iter()
-        .find(|provider| {
-            provider.get("id").and_then(|id| id.as_str()) == Some(provider_id.as_str())
+/// `runtime.auxProvider() ?? runtime.activeProvider()`（与辅助任务同口径）。
+///
+/// 目标 runtime 是当前会话：会话里记住的模型优先（`/session/model` 切过模型后，
+/// commit message 要跟会话走），没有才回落进程级激活项。
+fn utility_provider(active: Option<serde_json::Value>) -> Option<serde_json::Value> {
+    let providers = crate::provider_registry::providers();
+    let active_id = active
+        .as_ref()
+        .and_then(|provider| {
+            provider
+                .get("id")
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_owned)
         })
-        .filter(|provider| enabled(provider))
-        .or_else(|| providers.iter().find(|provider| enabled(provider)))
-        .or_else(|| providers.first())
-        .cloned()
+        .or_else(|| {
+            crate::provider_registry::active_provider().and_then(|provider| {
+                provider
+                    .get("id")
+                    .and_then(serde_json::Value::as_str)
+                    .map(str::to_owned)
+            })
+        })
+        .unwrap_or_default();
+    crate::settings_bridge::utility_provider(
+        &crate::runtime_settings::RuntimeSettings::shared(),
+        &providers,
+        &active_id,
+    )
 }
 
 /// `POST /git/commit-message`。
@@ -101,7 +113,11 @@ pub async fn git_commit_message(State(state): State<AppState>, body: Bytes) -> R
             Err(error) => return failed(format!("git worker failed: {error}")),
         };
 
-    let Some(provider) = active_provider() else {
+    let session_provider =
+        meow_store::history::current_session_file(state.inner.catalog.sessions_dir())
+            .and_then(|path| meow_session::SessionStore::load(&path).ok())
+            .and_then(|store| crate::routes_prompt::provider_for_entries(store.entries()));
+    let Some(provider) = utility_provider(session_provider) else {
         return failed("No configured model provider.");
     };
     let model = provider
@@ -132,7 +148,19 @@ async fn generate(
     context: &meow_git::CommitContext,
     model: &str,
 ) -> Result<String, String> {
-    let client = ReqwestTransport::new(None)
+    let target = meow_providers::model_request::completion_url(
+        provider
+            .get("baseUrl")
+            .and_then(|value| value.as_str())
+            .unwrap_or_default(),
+        Protocol::parse(provider.get("protocol").and_then(|value| value.as_str())),
+    );
+    let proxy = crate::settings_bridge::proxy_url(
+        &crate::runtime_settings::RuntimeSettings::shared(),
+        Some(&target),
+        &|name| std::env::var(name).ok(),
+    );
+    let client = ReqwestTransport::new(proxy.as_deref())
         .map(|transport| Client::new(Arc::new(transport)))
         .map_err(|error| error.to_string())?;
 
@@ -206,5 +234,5 @@ fn thinking_delta(frame: &str) -> Option<usize> {
         .get("reasoning_content")
         .or_else(|| delta.get("reasoning"))
         .or_else(|| delta.get("thinking"))?;
-    text.as_str().map(|text| text.chars().count())
+    text.as_str().map(|text| text.encode_utf16().count())
 }

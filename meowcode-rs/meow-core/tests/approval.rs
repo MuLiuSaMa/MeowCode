@@ -13,8 +13,8 @@ use std::path::{Path, PathBuf};
 use serde_json::{Value, json};
 
 use meow_core::approval::{
-    ApprovalDecision, ApprovalRequest, approval_required_event, approval_resolved_event,
-    preview_diff, refusal_text,
+    ApprovalDecision, ApprovalRequest, DENIAL_GUIDANCE, approval_required_event,
+    approval_resolved_event, denial_output, preview_diff,
 };
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../fixtures/approval/preview");
@@ -220,6 +220,10 @@ fn approval_events_carry_the_recorded_preview() {
             tool: tool.to_owned(),
             input: case.input.clone(),
             diff: Some(diff.clone()),
+            risk: None,
+            stale: false,
+            hook_reason: None,
+            sandbox_escape: None,
         };
         let event = approval_required_event(&request, Some(&diff));
         let value = serde_json::to_value(&event).expect("事件必须能序列化");
@@ -241,12 +245,14 @@ fn approval_events_carry_the_recorded_preview() {
     }
 
     assert_eq!(
-        refusal_text(Some("nope")),
-        "Tool call not executed: the user rejected it. Reason: nope"
+        denial_output(&ApprovalDecision::Denied {
+            feedback: Some("nope".to_owned()),
+        }),
+        format!("User denied this tool call. Reason: nope{DENIAL_GUIDANCE}")
     );
     assert_eq!(
-        refusal_text(None),
-        "Tool call not executed: the user rejected it."
+        denial_output(&ApprovalDecision::Denied { feedback: None }),
+        format!("User denied this tool call.{DENIAL_GUIDANCE}")
     );
 }
 

@@ -330,10 +330,10 @@ async fn responses_match_the_node_server_field_by_field() {
     );
 }
 
-/// 带 sessionId 的查询要在 Node 的活跃 runtime 里找：旁路明确拒绝，而不是给出另一段历史。
+/// 带 sessionId 但找不到活跃会话：Node `resolveRuntime` 返回 null → 200 空响应。
 #[tokio::test]
-async fn session_lookup_by_id_is_refused_instead_of_guessing() {
-    let sessions_dir = fresh_sessions("refuse");
+async fn session_lookup_by_id_returns_empty_when_not_active() {
+    let sessions_dir = fresh_sessions("lookup-empty");
     let app = meow_server::build(&Config {
         token: TOKEN.to_owned(),
         port: 0,
@@ -356,11 +356,11 @@ async fn session_lookup_by_id_is_refused_instead_of_guessing() {
     let status = response.status();
     let bytes = response.into_body().collect().await.unwrap().to_bytes();
     let _ = std::fs::remove_dir_all(sessions_dir.parent().unwrap());
-    assert_eq!(status, 400);
-    assert_eq!(
-        serde_json::from_slice::<Value>(&bytes).unwrap()["error"]["code"],
-        "invalid_request"
-    );
+    assert_eq!(status, 200);
+    let body: Value = serde_json::from_slice(&bytes).unwrap();
+    assert_eq!(body["messages"], serde_json::json!([]));
+    assert_eq!(body["compaction"], Value::Null);
+    assert_eq!(body["compactions"], serde_json::json!([]));
 }
 
 #[test]

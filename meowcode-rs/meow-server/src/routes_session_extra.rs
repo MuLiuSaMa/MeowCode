@@ -222,7 +222,9 @@ async fn get_session(State(state): State<AppState>) -> Response {
     out.set("compactionSummary", compaction_summary(entries));
     // ---- 进程内 runtime 的投影 ----
     let running_session_ids = crate::routes_prompt::running_session_ids();
-    let running = running_session_ids.iter().any(|id| id == &session_id);
+    let current_queue = crate::routes_prompt::session_queue(&session_path);
+    // `running` 是当前 runtime 正在跑回合；`runningSessionIds` 还含只有排队项的会话。
+    let running = current_queue.as_ref().is_some_and(|queue| queue.running());
     out.set("running", JsValue::Bool(running));
     out.set(
         "runningSessionId",
@@ -242,10 +244,39 @@ async fn get_session(State(state): State<AppState>) -> Response {
                 .collect(),
         ),
     );
-    out.set("pendingApproval", JsValue::Null);
-    out.set("pendingApprovals", JsValue::array(Vec::new()));
-    out.set("pendingAsk", JsValue::Null);
-    let queued_prompts = crate::routes_prompt::session_queue(&session_path)
+    let pending_requests = crate::approvals::shared().pending_requests();
+    let current_pending = pending_requests
+        .iter()
+        .find(|request| request.session_id == session_id)
+        .map(pending_approval_value)
+        .unwrap_or(JsValue::Null);
+    out.set("pendingApproval", current_pending);
+    out.set(
+        "pendingApprovals",
+        JsValue::array(
+            pending_requests
+                .iter()
+                .map(pending_approval_value)
+                .collect(),
+        ),
+    );
+    let pending_ask = crate::ask_broker::shared()
+        .pending_ask_for_session(&session_id)
+        .map(|(call_id, questions)| {
+            let mut object = JsObject::new();
+            object.set("callId", JsValue::from(call_id.as_str()));
+            object.set("sessionId", JsValue::from(session_id.as_str()));
+            let questions = serde_json::to_value(&questions)
+                .ok()
+                .and_then(|value| JsValue::parse(&value.to_string()).ok())
+                .unwrap_or_else(|| JsValue::array(Vec::new()));
+            object.set("questions", questions);
+            JsValue::Object(object)
+        })
+        .unwrap_or(JsValue::Null);
+    out.set("pendingAsk", pending_ask);
+    let queued_prompts = current_queue
+        .as_ref()
         .map(|queue| queue.snapshots())
         .unwrap_or_default()
         .into_iter()
@@ -257,10 +288,33 @@ async fn get_session(State(state): State<AppState>) -> Response {
         })
         .collect();
     out.set("queuedPrompts", JsValue::array(queued_prompts));
-    out.set(
-        "recoveredPrompts",
-        JsValue::array(crate::routes_session_write::recovered_queue(entries)),
-    );
+    // `recoveredPrompts` 只展示「进程重启后遗留、当前没有活跃队列持有」的项：
+    // 活跃排队项已经以 `queued_prompt` 落盘，但仍在内存队列里（或正由本队列执行），
+    // 不能同时显示成「上次退出时还没发送」。
+    let live_queue_ids: std::collections::HashSet<String> = current_queue
+        .as_ref()
+        .map(|queue| {
+            let mut ids: std::collections::HashSet<String> =
+                queue.snapshots().into_iter().map(|item| item.id).collect();
+            if let Some(id) = queue.running_queue_id() {
+                ids.insert(id);
+            }
+            // 已从内存队列移除、但宿主的代写槽还挂着 `queued_prompt_removed` 的项
+            // 也不能当作「上次退出遗留」显示。
+            ids.extend(queue.pending_removed_ids());
+            ids
+        })
+        .unwrap_or_default();
+    let recovered = crate::routes_session_write::recovered_queue(entries)
+        .into_iter()
+        .filter(|item| {
+            item.get("id")
+                .and_then(JsValue::as_string)
+                .map(JsString::to_string_lossy)
+                .is_none_or(|id| !live_queue_ids.contains(&id))
+        })
+        .collect();
+    out.set("recoveredPrompts", JsValue::array(recovered));
     out.set("approvalMode", JsValue::from(approval_mode));
     out.set("mode", JsValue::from(mode));
     out.set("agentProfile", JsValue::from(agent_profile.clone()));
@@ -271,11 +325,12 @@ async fn get_session(State(state): State<AppState>) -> Response {
     out.set("lastTurn", last_turn(entries));
     out.set(
         "compactingSessionIds",
-        if crate::routes_session_compact::is_compacting() {
-            JsValue::array(vec![JsValue::from(session_id.clone())])
-        } else {
-            JsValue::array(Vec::new())
-        },
+        JsValue::array(
+            crate::routes_session_compact::compacting_session_ids()
+                .into_iter()
+                .map(JsValue::from)
+                .collect(),
+        ),
     );
     // `runtime.lastError` 在切会话时来自 `session-recovery.ts:232`（最后一个 turn_end 的错误）
     out.set("lastError", last_error(entries));
@@ -283,6 +338,48 @@ async fn get_session(State(state): State<AppState>) -> Response {
     out.set("metrics", last_turn_metrics(entries));
     out.set("subagents", JsValue::array(subagents(entries, &session_id)));
     respond(JsValue::Object(out))
+}
+
+/// `PendingApproval` 的线上形状（`/session` 快照里的待审批项）。
+fn pending_approval_value(request: &meow_core::approval::ApprovalRequest) -> JsValue {
+    let mut object = JsObject::new();
+    object.set("callId", JsValue::from(request.call_id.as_str()));
+    object.set("sessionId", JsValue::from(request.session_id.as_str()));
+    object.set(
+        "workspace",
+        request
+            .workspace
+            .as_deref()
+            .map(JsValue::from)
+            .unwrap_or(JsValue::Null),
+    );
+    object.set("tool", JsValue::from(request.tool.as_str()));
+    object.set(
+        "input",
+        JsValue::parse(&request.input.to_string()).unwrap_or(JsValue::Null),
+    );
+    if let Some(diff) = request.diff.as_deref() {
+        object.set("diff", JsValue::from(diff));
+    }
+    if let Some(risk) = request.risk.as_ref()
+        && let Ok(value) = serde_json::to_value(risk)
+        && let Ok(value) = JsValue::parse(&value.to_string())
+    {
+        object.set("risk", value);
+    }
+    if request.stale {
+        object.set("stale", JsValue::from(true));
+    }
+    if let Some(hook_reason) = request.hook_reason.as_deref() {
+        object.set("hookReason", JsValue::from(hook_reason));
+    }
+    if let Some(escape) = request.sandbox_escape.as_ref()
+        && let Ok(value) = serde_json::to_value(escape)
+        && let Ok(value) = JsValue::parse(&value.to_string())
+    {
+        object.set("sandboxEscape", value);
+    }
+    JsValue::Object(object)
 }
 
 pub(crate) fn last_title(entries: &[JsValue]) -> Option<JsValue> {

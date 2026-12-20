@@ -23,11 +23,10 @@
 //!   那是回合之间（`recordUsage` 之后）的路径，不属于回合循环；
 //! - **熔断**（`localCompactionFailures` / `compactionCooldownUntil`）：计数器挂在 runtime
 //!   上跨回合累计，本批次只做单次失败 → 零模型兜底（`emergency`）；
-//! - **计划快照 / 已碰文件清单 / 命令账本**（`commitCompaction` 的三条 context note）：
-//!   需要会话计划与路径展示（`displayPath`）来自其它 crate，本批次不写这三条；
 //! - 语色中性化（`neutralizePersona`）：宿主没有这个开关，恒为 `false`。
 
 use std::collections::BTreeMap;
+use std::path::Path;
 use std::sync::OnceLock;
 
 use meow_context::budget::clamp_output_tokens;
@@ -545,9 +544,9 @@ async fn create_summary(
     host: &mut dyn TurnHost,
     log: &mut SessionLog<'_>,
     request: &CompactionRequest<'_>,
+    provider: &Value,
     messages_to_summarize: &[Value],
 ) -> Result<String, String> {
-    let provider = request.provider;
     let window = context_window_or(provider, SUMMARY_DEFAULT_WINDOW);
     // 请求体的 max_tokens 必须和裁剪预留一致，否则输入 + 输出会超窗
     let summary_max =
@@ -665,43 +664,121 @@ fn fail_compaction(
         .append_compaction_end(&JsValue::object(input));
     let _ = log.flush();
     host.emit(failed_event(session_id, message));
+    if host.hooks_enabled() {
+        let _ = host.run_hook(
+            "compaction_end",
+            serde_json::json!({
+                "hook": "compaction_end",
+                "sessionId": session_id,
+                "compactionId": compaction_id,
+                "status": "failed",
+            }),
+        );
+    }
 }
 
-/// `recentlyTouchedPaths(messages).length > 0`：压缩前是否碰过文件。
-///
-/// 只判「有没有」，不生成路径清单（清单要 `displayPath` 与净改动，宿主还没提供）：
-/// 这个布尔量决定 `commitCompaction` 是否落 `this.lastCompactionAt`，
-/// 也就是 rapid-refill 熔断认不认「刚压完」。
-fn has_touched_paths(messages: &[Value]) -> bool {
-    fn non_empty(value: Option<&Value>) -> Option<&str> {
-        value
-            .and_then(Value::as_str)
-            .map(str::trim)
-            .filter(|text| !text.is_empty())
-    }
-    fn touched(name: &str, args: &Value) -> bool {
-        match name {
-            "read_file" | "write_file" | "edit_file" => non_empty(args.get("path")).is_some(),
-            "read_many" => args
-                .get("paths")
-                .and_then(Value::as_array)
-                .is_some_and(|paths| paths.iter().any(|item| non_empty(Some(item)).is_some())),
-            "multi_edit" => {
-                // 两种形态：顶层 `path` + `edits`，或每条 edit 自带 `path`。
-                let fallback = non_empty(args.get("path"));
-                args.get("edits")
-                    .and_then(Value::as_array)
-                    .is_some_and(|edits| {
-                        edits.iter().any(|edit| {
-                            non_empty(edit.get("path")).or(fallback).is_some()
-                                && non_empty(edit.get("oldString")).is_some()
-                        })
-                    })
-            }
-            _ => false,
+/// `displayPath(workspace, target)`（`paths.ts:158`）：工作区内相对路径，越界绝对路径。
+fn display_path(workspace: &Path, target: &str) -> String {
+    meow_tool_read::paths::display_path(workspace, Path::new(target))
+}
+
+/// `COMPACTION_QUALITY_WINDOW_TURNS`（`runtime.ts:679`）：压缩后观测多少个回合。
+pub const COMPACTION_QUALITY_WINDOW_TURNS: u8 = 5;
+
+/// 压缩质量观测窗口（Node `this.compactionQuality`）：压缩前碰过的路径集合 + 之后重读命中。
+#[derive(Debug, Clone, Default)]
+pub struct CompactionQualityState {
+    pub compaction_id: String,
+    pub paths: std::collections::HashSet<String>,
+    pub hits: Vec<String>,
+    pub turns_left: u8,
+}
+
+/// 窗口归零时落盘的观测结果（`appendCompactionQuality`）。
+#[derive(Debug, Clone, PartialEq)]
+pub struct CompactionQualityReport {
+    pub compaction_id: String,
+    pub baseline_count: usize,
+    pub reread_paths: Vec<String>,
+    pub window_turns: u8,
+}
+
+impl CompactionQualityState {
+    pub fn new(
+        compaction_id: impl Into<String>,
+        paths: impl IntoIterator<Item = String>,
+        window_turns: u8,
+    ) -> Self {
+        Self {
+            compaction_id: compaction_id.into(),
+            paths: paths.into_iter().collect(),
+            hits: Vec::new(),
+            turns_left: window_turns,
         }
     }
 
+    /// `noteReread(cwd, target)`：压缩后又读了压缩前碰过的文件，记一次命中。
+    pub fn note_reread(&mut self, cwd: &str, target: &str) {
+        if target.is_empty() {
+            return;
+        }
+        let key = quality_path_key(Path::new(cwd), target);
+        if !self.paths.contains(&key) || self.hits.iter().any(|hit| hit == &key) {
+            return;
+        }
+        self.hits.push(key);
+    }
+
+    /// `tickCompactionQuality`：回合末推进窗口，归零时返回待落盘报告。
+    pub fn tick(&mut self) -> Option<CompactionQualityReport> {
+        if self.turns_left == 0 {
+            return None;
+        }
+        self.turns_left -= 1;
+        if self.turns_left > 0 {
+            return None;
+        }
+        Some(CompactionQualityReport {
+            compaction_id: self.compaction_id.clone(),
+            baseline_count: self.paths.len(),
+            reread_paths: self.hits.clone(),
+            window_turns: COMPACTION_QUALITY_WINDOW_TURNS,
+        })
+    }
+}
+
+/// `qualityPathKey(cwd, target)`：相对路径（分隔符统一 `/`，Windows 忽略大小写）。
+pub fn quality_path_key(cwd: &Path, target: &str) -> String {
+    let resolved = meow_tool_read::paths::resolve_absolute(
+        &meow_tool_read::paths::resolve_absolute(cwd).join(target),
+    );
+    let relative = meow_tool_read::paths::path_relative(cwd, &resolved);
+    let relative = if relative.is_empty() {
+        resolved.to_string_lossy().into_owned()
+    } else {
+        relative
+    };
+    let normalized = relative.replace('\\', "/");
+    if cfg!(windows) {
+        normalized.to_lowercase()
+    } else {
+        normalized
+    }
+}
+
+fn truncated_line_list(text: &str, limit: usize) -> String {
+    if text.encode_utf16().count() > limit {
+        format!(
+            "{}\n...",
+            meow_workflow::text_js::truncate_utf16(text, limit)
+        )
+    } else {
+        text.to_owned()
+    }
+}
+
+/// `recentlyTouchedPaths(workspace, messages, max=20)`：压缩前读过 / 改过的文件展示路径。
+fn recently_touched_paths(workspace: &Path, messages: &[Value], max: usize) -> Vec<String> {
     let mut calls: BTreeMap<&str, (&str, Value)> = BTreeMap::new();
     for message in messages {
         if role(message) != Some("assistant") {
@@ -717,23 +794,162 @@ fn has_touched_paths(messages: &[Value]) -> bool {
                 continue;
             };
             let name = string_field(function, "name").unwrap_or_default();
-            let args = string_field(function, "arguments")
+            let Some(arguments) = string_field(function, "arguments")
                 .and_then(|text| serde_json::from_str::<Value>(text).ok())
-                .unwrap_or(Value::Null);
-            calls.insert(id, (name, args));
+            else {
+                continue;
+            };
+            // Node 只收 `parsed && typeof parsed === "object" && !Array.isArray(parsed)`
+            if !arguments.is_object() {
+                continue;
+            }
+            calls.insert(id, (name, arguments));
         }
     }
-    messages.iter().any(|message| {
+
+    let mut paths: Vec<String> = Vec::new();
+    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+    fn add(
+        workspace: &Path,
+        paths: &mut Vec<String>,
+        seen: &mut std::collections::HashSet<String>,
+        value: &Value,
+    ) {
+        let Some(target) = value.as_str().filter(|target| !target.trim().is_empty()) else {
+            return;
+        };
+        let display = display_path(workspace, target);
+        let key = if cfg!(windows) {
+            display.to_lowercase()
+        } else {
+            display.clone()
+        };
+        if seen.insert(key) {
+            paths.push(display);
+        }
+    }
+    for message in messages {
         if role(message) != Some("tool") {
-            return false;
+            continue;
         }
         let Some(id) = string_field(message, "tool_call_id") else {
-            return false;
+            continue;
         };
-        calls
-            .get(id)
-            .is_some_and(|(name, args)| touched(name, args))
-    })
+        let Some((name, args)) = calls.get(id) else {
+            continue;
+        };
+        if matches!(*name, "read_file" | "write_file" | "edit_file") {
+            if let Some(path) = args.get("path") {
+                add(workspace, &mut paths, &mut seen, path);
+            }
+        } else if *name == "read_many" {
+            if let Some(items) = args.get("paths").and_then(Value::as_array) {
+                for item in items {
+                    add(workspace, &mut paths, &mut seen, item);
+                }
+            }
+        } else if *name == "multi_edit" {
+            for item in meow_patch::multi_edit_paths(Some(args)) {
+                add(workspace, &mut paths, &mut seen, &Value::String(item));
+            }
+        }
+        if paths.len() >= max {
+            break;
+        }
+    }
+    paths.truncate(max);
+    paths
+}
+
+/// 已读/已改文件注记里的清单：能查到净改动的补 `(+added/-removed)`。
+fn touched_paths_list(workspace: &Path, entries: &[JsValue], touched: &[String]) -> String {
+    let mut diffs: BTreeMap<String, (f64, f64)> = BTreeMap::new();
+    let values = js_entries(entries);
+    let groups = meow_store::history::turn_file_change_groups(&values);
+    let start = groups.len().saturating_sub(3);
+    for group in &groups[start..] {
+        let Some(files) = group.get("files").and_then(Value::as_array) else {
+            continue;
+        };
+        for file in files {
+            let path = string_field(file, "path").unwrap_or_default();
+            let key = quality_path_key(workspace, path);
+            let entry = diffs.entry(key).or_insert((0.0, 0.0));
+            entry.0 += file.get("added").map(js::to_number).unwrap_or(0.0);
+            entry.1 += file.get("removed").map(js::to_number).unwrap_or(0.0);
+        }
+    }
+    let list = touched
+        .iter()
+        .map(|item| {
+            let key = quality_path_key(workspace, item);
+            match diffs.get(&key) {
+                Some((added, removed)) => {
+                    format!(
+                        "{item} (+{}/-{})",
+                        js_number_text(*added),
+                        js_number_text(*removed)
+                    )
+                }
+                None => item.clone(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    truncated_line_list(&list, 1_200)
+}
+
+fn js_number_text(value: f64) -> String {
+    if value.is_finite() && value.fract() == 0.0 && value.abs() <= 9_007_199_254_740_992.0 {
+        format!("{}", value as i64)
+    } else {
+        format!("{value}")
+    }
+}
+
+/// `recentCommands(messages, max=12)`：最近跑过的 `run_command` 去重清单（时间顺序）。
+fn recent_commands(messages: &[Value], max: usize) -> Option<String> {
+    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut commands: Vec<String> = Vec::new();
+    for message in messages.iter().rev() {
+        if commands.len() >= max {
+            break;
+        }
+        if role(message) != Some("assistant") {
+            continue;
+        }
+        let Some(tool_calls) = message.get("tool_calls").and_then(Value::as_array) else {
+            continue;
+        };
+        for call in tool_calls {
+            let Some(function) = call.get("function") else {
+                continue;
+            };
+            if string_field(function, "name") != Some("run_command") {
+                continue;
+            }
+            let Some(arguments) = string_field(function, "arguments")
+                .and_then(|text| serde_json::from_str::<Value>(text).ok())
+            else {
+                continue;
+            };
+            let Some(command) = arguments
+                .get("command")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .filter(|command| !command.is_empty())
+            else {
+                continue;
+            };
+            if seen.insert(command.to_owned()) {
+                commands.insert(0, command.to_owned());
+            }
+        }
+    }
+    if commands.is_empty() {
+        return None;
+    }
+    Some(truncated_line_list(&commands.join("\n"), 1_200))
 }
 
 /// 落一个压缩点并返回重建后的消息（↔ `commitCompaction`）。
@@ -745,13 +961,64 @@ pub(crate) fn commit(
     summary: &str,
     keep_recent_messages: usize,
 ) -> Result<Vec<Value>, String> {
+    // 压缩前的会话快照：计划快照 / 最近 3 个回合净改动都要在写摘要之前读。
+    let entries_before = log.store().entries().to_vec();
+    let workspace = entries_before
+        .first()
+        .and_then(|header| header.get("cwd"))
+        .and_then(JsValue::as_string)
+        .map(|cwd| std::path::PathBuf::from(cwd.to_string_lossy()));
+    let touched = workspace
+        .as_deref()
+        .map(|workspace| recently_touched_paths(workspace, request.messages, 20))
+        .unwrap_or_default();
+    let touched_list = if touched.is_empty() {
+        None
+    } else {
+        Some(touched_paths_list(
+            workspace.as_deref().expect("touched 蕴含 workspace 存在"),
+            &entries_before,
+            &touched,
+        ))
+    };
+    let commands = recent_commands(request.messages, 12);
+
     log.store_mut()
         .append_compaction_summary(summary, keep_recent_messages as f64)
         .map_err(|error| error.to_string())?;
     log.store_mut()
         .append_context_note(CONTINUE_NOTE, "plan")
         .map_err(|error| error.to_string())?;
-    // 计划快照 / 已碰文件 / 命令账本：见模块头「未接的部分」。
+    // 摘要之后补一份计划快照：压缩把计划相关的工具历史截掉了，避免模型丢失当前计划。
+    if let Some(steps) = crate::plan_freshness::latest_plan_steps(&entries_before)
+        && !steps.is_empty()
+    {
+        log.store_mut()
+            .append_context_note(crate::plan_freshness::plan_context_note(&steps), "plan")
+            .map_err(|error| error.to_string())?;
+    }
+    // 只注路径 + 净改动，不注内容：让模型记得这些文件已经碰过，需要细节再 read_file。
+    if let Some(list) = touched_list {
+        log.store_mut()
+            .append_context_note(
+                format!(
+                    "Runtime context: files already read or changed before compaction (paths and net changes; re-read if you need contents):\n{list}"
+                ),
+                "plan",
+            )
+            .map_err(|error| error.to_string())?;
+    }
+    // 命令账本：路径之外再补一份「跑过什么」，压缩后模型容易把 tsc / test 再跑一遍。
+    if let Some(commands) = commands {
+        log.store_mut()
+            .append_context_note(
+                format!(
+                    "Runtime context: commands already run before compaction (re-run only if you need fresh output):\n{commands}"
+                ),
+                "plan",
+            )
+            .map_err(|error| error.to_string())?;
+    }
     let mut end = JsObject::new();
     end.set("compactionId", JsValue::from(compaction_id));
     end.set("status", JsValue::from("completed"));
@@ -761,10 +1028,33 @@ pub(crate) fn commit(
     log.flush().map_err(|error| error.to_string())?;
     // rapid-refill 判据的时间戳（`commitCompaction` 的 `this.lastCompactionAt = Date.now()`）：
     // 只在压缩前真的碰过文件时落，与 Node 的 `touched.length` 分支一致。
-    if has_touched_paths(request.messages) {
+    if !touched.is_empty() {
         host.note_compaction(host.now_ms());
+        if let Some(workspace) = workspace.as_deref() {
+            // 基线：这些文件压缩前已「交代过」；之后模型再读一遍说明摘要没兜住。
+            host.set_compaction_quality(
+                compaction_id,
+                touched
+                    .iter()
+                    .map(|item| quality_path_key(workspace, item))
+                    .collect(),
+                COMPACTION_QUALITY_WINDOW_TURNS,
+            );
+        }
     }
     host.emit(completed_event(request.session_id, summary));
+    if host.hooks_enabled() {
+        let _ = host.run_hook(
+            "compaction_end",
+            serde_json::json!({
+                "hook": "compaction_end",
+                "sessionId": request.session_id,
+                "compactionId": compaction_id,
+                "status": "completed",
+                "summary": summary,
+            }),
+        );
+    }
 
     let entries = log.store().entries().to_vec();
     let mut rebuilt = request.system_messages.to_vec();
@@ -847,6 +1137,18 @@ pub async fn perform(
     // `await session.flush().catch(() => undefined)`：flush 失败不改写压缩结果
     let _ = log.flush();
     host.emit(started_event(request.session_id));
+    if host.hooks_enabled() {
+        let _ = host.run_hook(
+            "compaction_start",
+            serde_json::json!({
+                "hook": "compaction_start",
+                "sessionId": request.session_id,
+                "compactionId": compaction_id,
+                "reason": request.reason,
+                "messageCount": request.messages.len(),
+            }),
+        );
+    }
 
     // 熔断：摘要连续失败到上限、或还在冷却期内就不再花请求，直接零模型兜底
     // （`runtime.ts:7696-7705`）。
@@ -878,7 +1180,20 @@ pub async fn perform(
     let summarize_len = request.messages.len().saturating_sub(keep);
     let messages_to_summarize = &request.messages[..summarize_len];
 
-    let outcome = match create_summary(host, log, &request, messages_to_summarize).await {
+    // 摘要请求优先走辅助模型（`summaryProvider = auxProvider() ?? provider`），
+    // 近期保留预算仍按主 provider 的窗口算（Node `runtime.ts:7460-7473`）。
+    let summary_provider = host
+        .aux_provider()
+        .unwrap_or_else(|| request.provider.clone());
+    let outcome = match create_summary(
+        host,
+        log,
+        &request,
+        &summary_provider,
+        messages_to_summarize,
+    )
+    .await
+    {
         Ok(summary) if summary.is_empty() => Err(EMPTY_SUMMARY_ERROR.to_owned()),
         Ok(summary) => commit(host, log, &request, &compaction_id, &summary, keep),
         Err(message) => Err(message),
@@ -1025,6 +1340,196 @@ mod tests {
         assert!(
             recent_kept_messages(&entries, COMPACTION_KEEP_RECENT_TOKENS, Some(8_192.0)).is_empty()
         );
+    }
+
+    #[test]
+    fn compaction_note_helpers_collect_paths_diffs_and_commands() {
+        let workspace = std::env::temp_dir().join(format!(
+            "meow-compaction-notes-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|elapsed| elapsed.as_nanos())
+                .unwrap_or(0)
+        ));
+        std::fs::create_dir_all(&workspace).unwrap();
+        let messages: Vec<Value> = serde_json::from_str(
+            r#"[
+              {"role":"assistant","tool_calls":[
+                {"id":"c1","function":{"name":"read_file","arguments":"{\"path\":\"a.ts\"}"}},
+                {"id":"c2","function":{"name":"run_command","arguments":"{\"command\":\"  cargo test  \"}"}}
+              ]},
+              {"role":"tool","tool_call_id":"c1","content":"ok"},
+              {"role":"assistant","tool_calls":[
+                {"id":"c3","function":{"name":"run_command","arguments":"{\"command\":\"cargo test\"}"}},
+                {"id":"c4","function":{"name":"run_command","arguments":"{\"command\":\"cargo check\"}"}}
+              ]},
+              {"role":"tool","tool_call_id":"c3","content":"ok"}
+            ]"#,
+        )
+        .unwrap();
+        // 只读/写列表按工具消息顺序去重；命令按时间顺序（最后一个回合的调用在前）
+        assert_eq!(
+            recently_touched_paths(&workspace, &messages, 20),
+            vec!["a.ts"]
+        );
+        assert_eq!(
+            recent_commands(&messages, 12).as_deref(),
+            Some("cargo check\ncargo test")
+        );
+
+        // 净改动只统计最近 3 个已完成回合；同一文件累加
+        let entries = vec![
+            entry(r#"{"type":"turn_start","turnId":"t1"}"#),
+            entry(r#"{"type":"file_change","path":"old.ts","diff":"+ a"}"#),
+            entry(r#"{"type":"turn_end","turnId":"t1","status":"completed"}"#),
+            entry(r#"{"type":"turn_start","turnId":"t2"}"#),
+            entry(r#"{"type":"file_change","path":"a.ts","diff":"+ a\n+ b\n- x"}"#),
+            entry(r#"{"type":"turn_end","turnId":"t2","status":"completed"}"#),
+            entry(r#"{"type":"turn_start","turnId":"t3"}"#),
+            entry(r#"{"type":"file_change","path":"a.ts","diff":"+ c"}"#),
+            entry(r#"{"type":"turn_end","turnId":"t3","status":"completed"}"#),
+            entry(r#"{"type":"turn_start","turnId":"t4"}"#),
+            entry(r#"{"type":"file_change","path":"a.ts","diff":"- y"}"#),
+            entry(r#"{"type":"turn_end","turnId":"t4","status":"completed"}"#),
+        ];
+        assert_eq!(
+            touched_paths_list(
+                &workspace,
+                &entries,
+                &["a.ts".to_owned(), "old.ts".to_owned()]
+            ),
+            "a.ts (+3/-2)\nold.ts"
+        );
+        std::fs::remove_dir_all(&workspace).ok();
+    }
+
+    struct NoteHost {
+        noted: Vec<f64>,
+    }
+
+    impl TurnHost for NoteHost {
+        fn emit(&mut self, _event: MeowEvent) {}
+        fn now_ms(&self) -> f64 {
+            42.0
+        }
+        fn now_iso(&mut self) -> String {
+            "2026-01-01T00:00:00.000Z".to_owned()
+        }
+        fn next_uuid(&mut self) -> String {
+            "00000000-0000-4000-8000-000000000000".to_owned()
+        }
+        fn client(&self) -> meow_providers::net::Client {
+            unreachable!("commit 不发起请求")
+        }
+        fn note_compaction(&mut self, now_ms: f64) {
+            self.noted.push(now_ms);
+        }
+    }
+
+    #[test]
+    fn commit_writes_plan_touched_and_command_notes_before_compaction_end() {
+        let root = std::env::temp_dir().join(format!(
+            "meow-compaction-commit-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|elapsed| elapsed.as_nanos())
+                .unwrap_or(0)
+        ));
+        std::fs::create_dir_all(&root).unwrap();
+        let workspace = root.join("workspace");
+        std::fs::create_dir_all(&workspace).unwrap();
+        let mut store = meow_session::SessionStore::create(
+            root.join("s.jsonl"),
+            &workspace.to_string_lossy(),
+            &meow_session::CreateOptions::default(),
+        )
+        .unwrap();
+        store
+            .append_plan(
+                &JsValue::parse(r#"[{"title":"Step one","status":"in_progress"}]"#).unwrap(),
+                None,
+            )
+            .unwrap();
+        store
+            .append_turn_start(&JsValue::parse(r#"{"turnId":"t1"}"#).unwrap())
+            .unwrap();
+        store
+            .append_file_change("a.ts", "edit_file", "+ x\n- y")
+            .unwrap();
+        store
+            .append_turn_end(&JsValue::parse(r#"{"turnId":"t1","status":"completed"}"#).unwrap())
+            .unwrap();
+        let messages: Vec<Value> = serde_json::from_str(
+            r#"[
+              {"role":"assistant","tool_calls":[
+                {"id":"c1","function":{"name":"write_file","arguments":"{\"path\":\"a.ts\"}"}},
+                {"id":"c2","function":{"name":"run_command","arguments":"{\"command\":\"cargo test\"}"}}
+              ]},
+              {"role":"tool","tool_call_id":"c1","content":"ok"},
+              {"role":"tool","tool_call_id":"c2","content":"ok"}
+            ]"#,
+        )
+        .unwrap();
+        let system_messages: Vec<Value> = Vec::new();
+        let tools: Vec<Value> = Vec::new();
+        let provider = serde_json::json!({ "contextWindow": 32_000 });
+        let request = CompactionRequest {
+            session_id: "s1",
+            turn_id: None,
+            provider: &provider,
+            tools: &tools,
+            system_messages: &system_messages,
+            messages: &messages,
+            reason: "manual",
+            allow_emergency: false,
+        };
+        let mut host = NoteHost { noted: Vec::new() };
+        let mut log = SessionLog::new(&mut store);
+        commit(&mut host, &mut log, &request, "c1", "SUMMARY", 0).unwrap();
+        let notes: Vec<(String, String)> = log
+            .store()
+            .entries()
+            .iter()
+            .filter(|entry| {
+                entry
+                    .get("type")
+                    .and_then(JsValue::as_string)
+                    .is_some_and(|kind| kind.to_string_lossy() == "context_note")
+            })
+            .map(|entry| {
+                (
+                    entry
+                        .get("source")
+                        .and_then(JsValue::as_string)
+                        .map(|value| value.to_string_lossy())
+                        .unwrap_or_default(),
+                    entry
+                        .get("content")
+                        .and_then(JsValue::as_string)
+                        .map(|value| value.to_string_lossy())
+                        .unwrap_or_default(),
+                )
+            })
+            .collect();
+        assert_eq!(notes.len(), 4, "{notes:?}");
+        assert_eq!(notes[0].1, CONTINUE_NOTE);
+        assert!(
+            notes[1]
+                .1
+                .starts_with("Runtime context: current task plan (latest snapshot; supersedes earlier plans):\n1. [in_progress] Step one"),
+            "{:?}",
+            notes[1]
+        );
+        assert!(notes[2].1.ends_with("a.ts (+1/-1)"), "{:?}", notes[2]);
+        assert!(notes[3].1.ends_with("cargo test"), "{:?}", notes[3]);
+        assert!(
+            notes.iter().all(|(source, _)| source == "plan"),
+            "{notes:?}"
+        );
+        assert_eq!(host.noted, vec![42.0]);
+        std::fs::remove_dir_all(&root).ok();
     }
 }
 
@@ -1478,7 +1983,7 @@ pub async fn maybe_start_warmup(
         reason: "warmup",
         allow_emergency: false,
     };
-    let outcome = create_summary(host, log, &request, &summary_messages).await;
+    let outcome = create_summary(host, log, &request, &summary_provider, &summary_messages).await;
     // `if (controller.signal.aborted || isAbortError(error)) return;`：中止不落事件、不计数。
     if host.aborted() {
         host.warmup_cancel();
@@ -1629,5 +2134,26 @@ mod warmup_tests {
             summary: String::new(),
         };
         assert!(adopt(Some(&empty), &provider, &[], &[], &entries).is_none());
+    }
+
+    #[test]
+    fn compaction_quality_tracks_rereads_and_emits_after_the_window() {
+        let workspace = if cfg!(windows) { "C:/work" } else { "/work" };
+        let mut quality = CompactionQualityState::new(
+            "compaction-1",
+            vec![quality_path_key(Path::new(workspace), "src/a.ts")],
+            2,
+        );
+        quality.note_reread(workspace, "src/a.ts");
+        quality.note_reread(workspace, "./src/a.ts");
+        quality.note_reread(workspace, "src/other.ts");
+        assert_eq!(quality.hits, vec!["src/a.ts".to_owned()]);
+        assert!(quality.tick().is_none());
+        let report = quality.tick().expect("窗口归零后应产出报告");
+        assert_eq!(report.compaction_id, "compaction-1");
+        assert_eq!(report.baseline_count, 1);
+        assert_eq!(report.reread_paths, vec!["src/a.ts".to_owned()]);
+        assert_eq!(report.window_turns, COMPACTION_QUALITY_WINDOW_TURNS);
+        assert!(quality.tick().is_none());
     }
 }

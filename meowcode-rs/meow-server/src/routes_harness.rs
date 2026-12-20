@@ -301,14 +301,15 @@ fn resolve_workspace(state: &AppState, raw: Option<&str>) -> Option<PathBuf> {
         .map(PathBuf::from)
 }
 
-/// `document.nodes.find(node => node.type === "agent")?.data?.systemPrompt`：
+/// `deriveAgentPrompt`：根 agent 节点（优先 `main`，否则第一个 `agent`）的 `data.systemPrompt`；
 /// 非空字符串才用（trim 之后），否则回档位提示词。
-fn root_agent_prompt(document: &Value) -> Option<String> {
-    let root = document
-        .get("nodes")?
-        .as_array()?
+pub(crate) fn root_agent_prompt(document: &Value) -> Option<String> {
+    let nodes = document.get("nodes")?.as_array()?;
+    let is_agent = |node: &&Value| node.get("type").and_then(Value::as_str) == Some("agent");
+    let root = nodes
         .iter()
-        .find(|node| node.get("type").and_then(Value::as_str) == Some("agent"))?;
+        .find(|node| is_agent(node) && node.get("id").and_then(Value::as_str) == Some("main"))
+        .or_else(|| nodes.iter().find(is_agent))?;
     let prompt = root.get("data")?.get("systemPrompt")?.as_str()?;
     let trimmed = js::trim_js(prompt);
     (!trimmed.is_empty()).then(|| trimmed.to_owned())
@@ -383,6 +384,13 @@ mod tests {
             "nodes": [{ "id": "main", "type": "agent", "data": { "name": "主", "systemPrompt": 5 } }]
         });
         assert_eq!(root_agent_prompt(&not_a_string), None);
+        let reordered = json!({
+            "nodes": [
+                { "id": "lane", "type": "agent", "data": { "systemPrompt": "lane" } },
+                { "id": "main", "type": "agent", "data": { "systemPrompt": "main" } }
+            ]
+        });
+        assert_eq!(root_agent_prompt(&reordered).as_deref(), Some("main"));
     }
 
     #[test]

@@ -742,11 +742,25 @@ fn create_fresh_session(sessions_dir: &Path, cwd: &str) -> Result<(String, PathB
     Err("Failed to create the session file.".to_owned())
 }
 
-/// Node 的 `hasPendingWork` 里 Rust 能看到的那一部分：本进程投递过 prompt，
-/// 且还有回合在跑或队列里还有条目（含 error 后暂停等待用户确认的队列）。
-fn session_has_pending_work(file_path: &Path) -> bool {
-    crate::routes_prompt::session_queue(file_path)
+/// Node 的 `hasPendingWork` 里 Rust 能看到的那部分：本进程投递过 prompt 且还有回合
+/// 在跑 / 队列里有条目（含 error 后暂停的队列），或该会话还有正在运行的子 Agent。
+pub(crate) fn session_has_pending_work(file_path: &Path) -> bool {
+    if crate::routes_prompt::session_queue(file_path)
         .is_some_and(|queue| queue.in_flight() > 0 || !queue.snapshots().is_empty())
+    {
+        return true;
+    }
+    let session_id = SessionStore::load(file_path)
+        .ok()
+        .and_then(|store| store.id().ok())
+        .filter(|id| !id.is_empty());
+    session_id.is_some_and(|id| {
+        crate::turn_host::has_live_children(&id)
+            || crate::turn_host::has_background_jobs(&id)
+            || crate::approvals::shared().pending_for_session(&id)
+            || crate::ask_broker::shared().pending_for_session(&id)
+            || crate::routes_session_compact::is_compacting_session(&id)
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -818,6 +832,7 @@ pub async fn sessions_delete(State(state): State<AppState>, body: Bytes) -> Resp
                 // Node 的 rememberActiveSession 吞掉写失败（stateWriteChain.catch）
                 let _ = meow_store::session_state::SessionStateStore::new(&sessions_dir)
                     .remember_active_session(&new_path);
+                crate::node_peer::emit_session_start(&session_id, &cwd);
                 object.set("activeSessionId", JsValue::from(session_id));
             }
             Err(message) => return invalid_request(message),
@@ -903,6 +918,7 @@ fn branch_session(sessions_dir: &Path, file_path: &Path) -> Result<String, Strin
     // Node 的 rememberActiveSession 吞掉写失败
     let _ = meow_store::session_state::SessionStateStore::new(sessions_dir)
         .remember_active_session(&branch_path);
+    crate::node_peer::emit_session_start(&branch_id, &source_cwd);
     response
 }
 

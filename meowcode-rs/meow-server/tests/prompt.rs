@@ -499,3 +499,57 @@ async fn a_prompted_turn_runs_read_tools_over_http() {
     assert_eq!(assistant["function"]["name"], "read_file");
     let _ = std::fs::remove_dir_all(&root);
 }
+
+// ---------------------------------------------------------------------------
+// 自动标题：首条用户消息结束后后台生成，落盘并广播 session_title
+// ---------------------------------------------------------------------------
+
+#[tokio::test]
+async fn first_prompt_generates_and_broadcasts_a_session_title() {
+    stub_provider();
+    let root = temp_root("auto-title");
+    let session_path = prepare_session(&root, None);
+    let app = app(&root);
+    let session_id = session_id_of(&session_path);
+
+    let (status, _, _) = post(
+        &app,
+        "/session/prompt",
+        &json!({"message": "fix the login bug"}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    wait_for_turn_complete(&app.state.inner.events, &session_id).await;
+
+    let mut landed = None;
+    for _ in 0..600 {
+        let title_entry = entries(&session_path)
+            .into_iter()
+            .find(|entry| entry["type"] == "title");
+        let saw_event = app
+            .state
+            .inner
+            .events
+            .subscribe()
+            .replay
+            .iter()
+            .any(|frame| {
+                let text = frame.frame.as_ref();
+                text.contains("\"type\":\"session_title\"") && text.contains(&session_id)
+            });
+        if let (Some(entry), true) = (title_entry, saw_event) {
+            landed = Some(entry);
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(25)).await;
+    }
+    let title_entry = landed.expect("auto title entry and session_title event");
+    assert_eq!(title_entry["title"], "Hi", "stub provider answers 'Hi'");
+    let title_usage = entries(&session_path)
+        .into_iter()
+        .find(|entry| entry["type"] == "usage" && entry["source"] == "title")
+        .expect("title usage is recorded");
+    assert_eq!(title_usage["providerId"], "p");
+    assert_eq!(title_usage["model"], "m");
+    let _ = std::fs::remove_dir_all(&root);
+}

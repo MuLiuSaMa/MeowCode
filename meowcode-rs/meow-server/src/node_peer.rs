@@ -8,6 +8,7 @@
 //! 用 blocking 客户端是因为工具执行面是同步 trait（actor 线程里没有可用的 async 上下文
 //! 去 `block_on`）。
 
+use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
@@ -30,6 +31,10 @@ pub fn set_url(url: Option<String>) {
     *tools_cache()
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
+    hooks_cache()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clear();
 }
 
 pub fn url() -> Option<String> {
@@ -200,6 +205,127 @@ pub fn dynamic_tool_approval(name: &str) -> Option<bool> {
     approvals
         .get(name)
         .map(|value| value.as_bool().unwrap_or(true))
+}
+
+/// `hasHooks` 的短缓存：每个工具 / 每帧流都要问一次，不能每次都走本机 HTTP（1s 内生效）。
+fn hooks_cache() -> &'static Mutex<HashMap<String, (Instant, bool)>> {
+    static CACHE: OnceLock<Mutex<HashMap<String, (Instant, bool)>>> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// 某个 hook 事件当前是否有插件订阅（Node 的 `plugins.hasHooks(name)`）。
+pub fn has_hook(name: &str) -> bool {
+    if url().is_none() {
+        return false;
+    }
+    {
+        let cache = hooks_cache()
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        if let Some((at, value)) = cache.get(name)
+            && at.elapsed() < Duration::from_secs(1)
+        {
+            return *value;
+        }
+    }
+    let value = request(
+        reqwest::Method::POST,
+        "/internal/hooks/has",
+        Some(json!({ "name": name })),
+        None,
+        Duration::from_secs(5),
+    )
+    .filter(|reply| reply.status == 200)
+    .and_then(|reply| serde_json::from_str::<Value>(&reply.body).ok())
+    .and_then(|value| value.get("has").and_then(Value::as_bool))
+    .unwrap_or(false);
+    hooks_cache()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .insert(name.to_owned(), (Instant::now(), value));
+    value
+}
+
+/// 插件 hook context（Node `hookContext` 里能跨进程传的两个模式字段）。
+pub fn hook_context(permission_mode: &str, chat_mode: &str) -> Option<Value> {
+    Some(json!({
+        "permissionMode": permission_mode,
+        "chatMode": chat_mode,
+    }))
+}
+
+/// 调用插件宿主里的 hook（`tool_call` / `tool_result` / `context_inject` 等）。
+///
+/// `None` = 没有宿主 / 请求失败 / 没有结果；`Some(value)` = hook 合并后的返回值。
+pub fn run_hook(name: &str, event: Value, context: Option<Value>) -> Option<Value> {
+    let reply = request(
+        reqwest::Method::POST,
+        "/internal/hooks/run",
+        Some(json!({ "name": name, "event": event, "context": context })),
+        None,
+        Duration::from_secs(30),
+    )?;
+    if reply.status != 200 {
+        return None;
+    }
+    let value: Value = serde_json::from_str(&reply.body).ok()?;
+    match value.get("result")? {
+        Value::Null => None,
+        result => Some(result.clone()),
+    }
+}
+
+/// 发一条观察类 hook（调用方不关心返回值，失败静默）。
+pub fn emit_hook(name: &str, event: Value) {
+    let _ = run_hook(name, event, None);
+}
+
+/// 当前进程里已经发过 `session_start` 的会话 id（避免同一会话重复触发）。
+fn active_sessions() -> &'static Mutex<std::collections::HashSet<String>> {
+    static ACTIVE: OnceLock<Mutex<std::collections::HashSet<String>>> = OnceLock::new();
+    ACTIVE.get_or_init(|| Mutex::new(std::collections::HashSet::new()))
+}
+
+/// `session_start`：同一会话已激活时不重复触发；切换回已关闭会话会重新触发。
+pub fn emit_session_start(session_id: &str, cwd: &str) {
+    if url().is_none() {
+        return;
+    }
+    let newly_active = active_sessions()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .insert(session_id.to_owned());
+    if !newly_active {
+        return;
+    }
+    emit_hook(
+        "session_start",
+        json!({
+            "hook": "session_start",
+            "sessionId": session_id,
+            "cwd": cwd,
+        }),
+    );
+}
+
+/// `session_end`：移出激活表并通知插件。
+pub fn emit_session_end(session_id: &str, cwd: &str, reason: &str) {
+    if url().is_none() {
+        return;
+    }
+    active_sessions()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .remove(session_id);
+    emit_hook(
+        "session_end",
+        json!({
+            "hook": "session_end",
+            "sessionId": session_id,
+            "cwd": cwd,
+            "reason": reason,
+        }),
+    );
 }
 
 /// 把一次动态工具调用转给宿主执行；`Some(Err)` = 宿主执行失败（工具结果文案）。

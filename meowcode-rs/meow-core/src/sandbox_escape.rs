@@ -97,6 +97,10 @@ pub struct Settlement {
 pub fn plan(context: &EscapeContext<'_>, first: &ToolOutcome) -> Option<EscapePlan> {
     let denial = escape_denial(first)?;
     let call_id = escape_call_id(context.call_id);
+    let escape = SandboxEscape {
+        command: command_text(context.input),
+        detail: denial.evidence.clone(),
+    };
     Some(EscapePlan {
         request: ApprovalRequest {
             call_id: call_id.clone(),
@@ -105,12 +109,13 @@ pub fn plan(context: &EscapeContext<'_>, first: &ToolOutcome) -> Option<EscapePl
             tool: context.tool.to_owned(),
             input: context.input.clone(),
             diff: None,
+            risk: None,
+            stale: false,
+            hook_reason: None,
+            sandbox_escape: Some(escape.clone()),
         },
         call_id,
-        escape: SandboxEscape {
-            command: command_text(context.input),
-            detail: denial.evidence.clone(),
-        },
+        escape,
     })
 }
 

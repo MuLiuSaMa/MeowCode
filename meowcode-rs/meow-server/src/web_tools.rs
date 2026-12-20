@@ -106,6 +106,19 @@ pub fn search_fn() -> Option<SearchFn> {
 /// 不是「调用方决定」。
 pub fn search_fn_with_question(original_question: Option<&str>) -> Option<SearchFn> {
     let provider = current_provider()?;
+    search_fn_for_credential(provider, original_question)
+}
+
+/// 给某个会话 / 回合的服务商建搜索闭包（Node 的 `this.activeProvider()` 是每会话的，
+/// 不能一律取进程级激活项）。
+pub fn search_fn_for(provider: &Value, original_question: Option<&str>) -> Option<SearchFn> {
+    search_fn_for_credential(provider_credential(provider), original_question)
+}
+
+fn search_fn_for_credential(
+    provider: ProviderCredential,
+    original_question: Option<&str>,
+) -> Option<SearchFn> {
     let config = crate::settings_bridge::web_options(&RuntimeSettings::shared());
     // 注入与否跟 `webToolsForTurn` 一致：带 deepseekApiKey 判定（与工具表用的
     // `webSearchSupported()` 不同，后者不传 key，见 `search_available`）。
@@ -122,12 +135,12 @@ pub fn search_fn_with_question(original_question: Option<&str>) -> Option<Search
     }))
 }
 
-/// 生产路径的抓取实现；`None` = 没有配置 provider。
-///
-/// Node 的 `webToolsForTurn` 在没有 provider 时返回 `{}`（`fetch` 也不注入），
-/// 工具层于是回 `Web fetch is not available.`——这里照抄。
-pub fn fetch_fn() -> Option<FetchFn> {
-    let provider = current_provider()?;
+/// 给某个会话 / 回合的服务商建抓取闭包。
+pub fn fetch_fn_for(provider: &Value) -> Option<FetchFn> {
+    fetch_fn_for_credential(provider_credential(provider))
+}
+
+fn fetch_fn_for_credential(provider: ProviderCredential) -> Option<FetchFn> {
     let config = crate::settings_bridge::web_options(&RuntimeSettings::shared());
     let host = global_host()?;
     let tests = TestOptions::default();
@@ -136,13 +149,27 @@ pub fn fetch_fn() -> Option<FetchFn> {
     }))
 }
 
+/// 生产路径的抓取实现；`None` = 没有配置 provider。
+///
+/// Node 的 `webToolsForTurn` 在没有 provider 时返回 `{}`（`fetch` 也不注入），
+/// 工具层于是回 `Web fetch is not available.`——这里照抄。
+pub fn fetch_fn() -> Option<FetchFn> {
+    let provider = current_provider()?;
+    fetch_fn_for_credential(provider)
+}
+
 /// `AgentRuntime::webSearchSupported()`：工具表要不要出现 `web_search`。
 ///
 /// 注意 Node 这里**不**传 `deepseekApiKey`（`runtime.ts:10202-10207`），所以「当前模型
 /// 不是 DeepSeek、但在设置里显式选了 DeepSeek 搜索 + 独立 key」的模型看不到 web_search
 /// ——本函数照抄这个行为，注入那边才走 key。
 pub fn search_available() -> bool {
-    let Some(provider) = current_provider() else {
+    search_available_for(crate::provider_registry::active_provider().as_ref())
+}
+
+/// 按指定 provider 判断 `web_search` 是否要出现在工具表里（会话自己记住的模型优先）。
+pub fn search_available_for(provider: Option<&Value>) -> bool {
+    let Some(provider) = provider.map(provider_credential) else {
         return false;
     };
     let config = crate::settings_bridge::web_options(&RuntimeSettings::shared());
@@ -159,19 +186,12 @@ pub fn fetch_available() -> bool {
 }
 
 /// `runtime.activeProvider()`：配置里的激活项被停用时落到第一个启用的，再否则回配置项本身。
+///
+/// 走进程内 [`crate::provider_registry::active_provider`]：`PUT /config/providers` 热替换后
+/// 立刻生效，不再读启动时的 `MEOWCODE_PROVIDER_ID`。
 fn current_provider() -> Option<ProviderCredential> {
-    let providers = crate::routes_prompt::providers_from_env();
-    let provider_id = std::env::var("MEOWCODE_PROVIDER_ID").unwrap_or_default();
-    let enabled =
-        |provider: &Value| provider.get("enabled").and_then(Value::as_bool) != Some(false);
-    let configured = providers
-        .iter()
-        .find(|provider| provider.get("id").and_then(Value::as_str) == Some(provider_id.as_str()));
-    configured
-        .filter(|provider| enabled(provider))
-        .or_else(|| providers.iter().find(|provider| enabled(provider)))
-        .or(configured)
-        .or_else(|| providers.first())
+    crate::provider_registry::active_provider()
+        .as_ref()
         .map(provider_credential)
 }
 

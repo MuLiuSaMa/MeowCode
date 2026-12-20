@@ -988,7 +988,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "meow-agents"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-tools",
  "serde",
@@ -997,7 +997,7 @@ dependencies = [
 
 [[package]]
 name = "meow-approval"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-store",
  "regex",
@@ -1007,7 +1007,7 @@ dependencies = [
 
 [[package]]
 name = "meow-audio-pulse"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "rustfft",
  "serde_json",
@@ -1016,7 +1016,7 @@ dependencies = [
 
 [[package]]
 name = "meow-cache"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-context",
  "meow-store",
@@ -1026,7 +1026,7 @@ dependencies = [
 
 [[package]]
 name = "meow-context"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-store",
  "serde",
@@ -1035,10 +1035,11 @@ dependencies = [
 
 [[package]]
 name = "meow-core"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "futures-util",
+ "meow-approval",
  "meow-context",
  "meow-edit",
  "meow-events",
@@ -1048,6 +1049,7 @@ dependencies = [
  "meow-sandbox",
  "meow-session",
  "meow-store",
+ "meow-tool-misc",
  "meow-tool-read",
  "meow-tool-write",
  "meow-tools",
@@ -1060,7 +1062,7 @@ dependencies = [
 
 [[package]]
 name = "meow-edit"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-context",
  "meow-store",
@@ -1070,7 +1072,7 @@ dependencies = [
 
 [[package]]
 name = "meow-events"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -1078,7 +1080,7 @@ dependencies = [
 
 [[package]]
 name = "meow-fs"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -1086,7 +1088,7 @@ dependencies = [
 
 [[package]]
 name = "meow-git"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "icu_collator",
  "icu_locale_core",
@@ -1098,7 +1100,7 @@ dependencies = [
 
 [[package]]
 name = "meow-hooks"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-store",
  "serde",
@@ -1107,7 +1109,7 @@ dependencies = [
 
 [[package]]
 name = "meow-import"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "meow-protocol",
@@ -1121,7 +1123,7 @@ dependencies = [
 
 [[package]]
 name = "meow-learning"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "icu_collator",
  "icu_locale_core",
@@ -1133,7 +1135,7 @@ dependencies = [
 
 [[package]]
 name = "meow-loop"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-context",
  "meow-store",
@@ -1143,7 +1145,7 @@ dependencies = [
 
 [[package]]
 name = "meow-lsp"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "icu_collator",
  "icu_locale_core",
@@ -1154,7 +1156,7 @@ dependencies = [
 
 [[package]]
 name = "meow-marketplace"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "futures-util",
@@ -1170,7 +1172,7 @@ dependencies = [
 
 [[package]]
 name = "meow-mcp"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "futures-util",
  "meow-providers",
@@ -1183,7 +1185,7 @@ dependencies = [
 
 [[package]]
 name = "meow-mentions"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "regex",
  "serde",
@@ -1192,7 +1194,7 @@ dependencies = [
 
 [[package]]
 name = "meow-patch"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "encoding_rs",
  "meow-edit",
@@ -1204,7 +1206,7 @@ dependencies = [
 
 [[package]]
 name = "meow-plugin"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "icu_collator",
  "icu_locale_core",
@@ -1217,7 +1219,7 @@ dependencies = [
 
 [[package]]
 name = "meow-prompt"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-context",
  "meow-learning",
@@ -1229,7 +1231,7 @@ dependencies = [
 
 [[package]]
 name = "meow-protocol"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "schemars",
  "serde",
@@ -1239,7 +1241,7 @@ dependencies = [
 
 [[package]]
 name = "meow-providers"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "futures-util",
@@ -1254,7 +1256,7 @@ dependencies = [
 
 [[package]]
 name = "meow-sandbox"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -1263,9 +1265,10 @@ dependencies = [
 
 [[package]]
 name = "meow-server"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "axum",
+ "base64 0.22.1",
  "futures-util",
  "http-body-util",
  "icu_collator",
@@ -1274,6 +1277,7 @@ dependencies = [
  "meow-approval",
  "meow-context",
  "meow-core",
+ "meow-edit",
  "meow-events",
  "meow-git",
  "meow-hooks",
@@ -1282,6 +1286,7 @@ dependencies = [
  "meow-lsp",
  "meow-marketplace",
  "meow-mcp",
+ "meow-mentions",
  "meow-patch",
  "meow-plugin",
  "meow-prompt",
@@ -1294,9 +1299,11 @@ dependencies = [
  "meow-tool-exec",
  "meow-tool-media",
  "meow-tool-misc",
+ "meow-tool-read",
  "meow-tool-shared",
  "meow-tools",
  "pdf-extract",
+ "regex",
  "reqwest",
  "serde",
  "serde_json",
@@ -1309,7 +1316,7 @@ dependencies = [
 
 [[package]]
 name = "meow-session"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-store",
  "serde",
@@ -1318,7 +1325,7 @@ dependencies = [
 
 [[package]]
 name = "meow-snapshot"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "meow-edit",
@@ -1329,7 +1336,7 @@ dependencies = [
 
 [[package]]
 name = "meow-store"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "icu_collator",
@@ -1342,7 +1349,7 @@ dependencies = [
 
 [[package]]
 name = "meow-tool-core"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-patch",
  "serde",
@@ -1351,7 +1358,7 @@ dependencies = [
 
 [[package]]
 name = "meow-tool-exec"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "encoding_rs",
  "libc",
@@ -1370,7 +1377,7 @@ dependencies = [
 
 [[package]]
 name = "meow-tool-media"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "image",
@@ -1386,7 +1393,7 @@ dependencies = [
 
 [[package]]
 name = "meow-tool-misc"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-context",
  "meow-edit",
@@ -1405,7 +1412,7 @@ dependencies = [
 
 [[package]]
 name = "meow-tool-read"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "icu_collator",
@@ -1422,7 +1429,7 @@ dependencies = [
 
 [[package]]
 name = "meow-tool-shared"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "icu_collator",
  "icu_locale_core",
@@ -1439,7 +1446,7 @@ dependencies = [
 
 [[package]]
 name = "meow-tool-write"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "base64 0.22.1",
  "meow-context",
@@ -1453,7 +1460,7 @@ dependencies = [
 
 [[package]]
 name = "meow-tools"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "meow-store",
  "serde",
@@ -1462,7 +1469,7 @@ dependencies = [
 
 [[package]]
 name = "meow-workflow"
-version = "1.7.0"
+version = "1.7.5"
 dependencies = [
  "icu_collator",
  "icu_locale_core",

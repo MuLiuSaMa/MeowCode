@@ -156,7 +156,7 @@ exports.afterPack = async function afterPack(context) {
   applyVersionInfo(exePath, {
     author,
     copyright,
-    version: appInfo?.version || "1.7.0",
+    version: appInfo?.version || "1.7.5",
   });
   execFileSync(process.execPath, [path.join(__dirname, "../scripts/release-smoke.mjs"), context.appOutDir], {
     stdio: "inherit",

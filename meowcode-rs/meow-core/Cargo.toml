@@ -28,6 +28,8 @@ meow-edit = { path = "../meow-edit" }
 meow-workflow = { path = "../meow-workflow" }
 meow-tools = { path = "../meow-tools" }
 meow-store = { path = "../meow-store" }
+meow-approval = { path = "../meow-approval" }
+meow-tool-misc = { path = "../meow-tool-misc" }
 regex = "1"
 
 [dev-dependencies]

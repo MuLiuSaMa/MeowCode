@@ -41,11 +41,10 @@
 //!   正在跑回合时走 Node `promptQueue` 的入队分支（`runtime.ts:3548-3570`），`interrupt: true`
 //!   在入队后立即 `steerQueuedPrompt`。回合线程的装配与主会话一致（system 提示词 / 指令段 /
 //!   投影 / 工具目录 / 治理 / 交互审批），差异：
-//!   1. 没有 `side: true` 事件标记（`server.ts:1213-1215` 的 `broadcast({ ...event, side: true })`
-//!      在宿主事件出口没有注入点）；
+//!   1. 事件追加 `side: true`（由 `ServerTurnHost::with_side(true)` 注入，与 Node 的
+//!      `broadcast({ ...event, side: true })` 同口径）；
 //!   2. 侧栏 `enableTaskTool: false`，这里没有 `task` 运行时，工具目录也只含 `meow-tools`
-//!      的静态定义；
-//!   3. 附件里的 PDF `pages` 不解析（与主会话同一缺口）。
+//!      的静态定义。
 //! - **队列落盘**：与主会话一样走 `SessionWriteSpool`，由侧回合线程在自己的写入点落盘；
 //!   完全空闲的侧会话在 `queue/remove|edit` 时没有线程持有 `SessionStore`，这里直接追加
 //!   （队列只有内存态，不会有两个写者同时在跑）。
@@ -57,7 +56,7 @@
 //!   的主会话版本，只把目标会话换成侧会话；`setModel` 不校验 `enabled`、`setActiveProvider`
 //!   校验、`setReasoningEffort` 再落一条（`runtime.ts:2660-2743`）。
 //! - **context**：公式直接调 `routes_session_runtime::context_usage`；instructions / 技能索引 /
-//!   system 段尚未装配，传 `None`（与 `/session/context` 的「未做 1」同一已知偏差）。
+//!   system 段与工具目录都按侧边回合的实际装配计算（`routes_prompt::system_parts`）。
 //! - **JSON 解析失败**：与仓库其它路由一致回 `400 invalid_request "Invalid JSON body."`；
 //!   Node 的 `JSON.parse` 错误文案是 V8 实现细节，不逐字复刻。
 //!
@@ -614,6 +613,13 @@ fn runtime_for_state(state: &AppState) -> Arc<SideRuntime> {
 
 /// `GET /side/session` 的 `providerId`：以侧边会话自己的选择为准。
 /// 选择已被删/停用时仍返回这个 id，前端据此显示“未配置”，而不是让调用方拿空串去猜。
+/// 侧边 runtime 当前激活的 provider（供 `/prompt/polish` 的 `side: true` 目标复用）。
+pub(crate) fn side_active_provider(state: &AppState) -> Option<Value> {
+    let runtime = runtime_for_state(state);
+    runtime.ensure_restored(state);
+    runtime.active_provider()
+}
+
 pub(crate) fn active_provider_id_for(state: &AppState) -> String {
     let runtime = runtime_for_state(state);
     runtime.ensure_restored(state);
@@ -674,6 +680,8 @@ pub struct QueuedPrompt {
 pub struct SideQueue {
     items: Mutex<VecDeque<QueuedPrompt>>,
     spool: SessionWriteSpool,
+    /// 当前正在执行的排队项 id（已出队、回合尚未结束）。
+    running: Mutex<Option<String>>,
 }
 
 impl SideQueue {
@@ -681,7 +689,36 @@ impl SideQueue {
         Self {
             items: Mutex::new(VecDeque::new()),
             spool: SessionWriteSpool::default(),
+            running: Mutex::new(None),
         }
+    }
+
+    /// 登记当前回合的排队项 id（直接消息没有 queueId 时清空）。
+    fn set_running(&self, id: Option<String>) {
+        *self
+            .running
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = id;
+    }
+
+    /// 正在执行的排队项 id。
+    pub(crate) fn running_queue_id(&self) -> Option<String> {
+        self.running
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone()
+    }
+
+    /// 还在代写槽里、尚未落盘的 `queued_prompt_removed`。
+    pub(crate) fn pending_removed_ids(&self) -> std::collections::HashSet<String> {
+        self.spool
+            .pending()
+            .into_iter()
+            .filter_map(|write| match write {
+                SpooledWrite::QueuedPromptRemoved { queue_id, .. } => Some(queue_id),
+                _ => None,
+            })
+            .collect()
     }
 
     /// `prompt()` 的入队分支：登记排队项并投递 `queued_prompt` 代写。返回队列 id。
@@ -785,10 +822,13 @@ impl SideQueue {
 
     /// 回合线程取队首；被 `queue/remove` 移除的条目不会出现在这里。
     fn take_front(&self) -> Option<QueuedPrompt> {
-        self.items
+        let item = self
+            .items
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
-            .pop_front()
+            .pop_front()?;
+        self.set_running(Some(item.id.clone()));
+        Some(item)
     }
 
     /// `clearQueuedPrompts` 的内存部分；落盘由调用方决定（有线程时走代写槽）。
@@ -848,6 +888,11 @@ fn side_session_state(path: &Path) -> Arc<SideSessionState> {
 /// 侧会话的排队状态（契约测试用它构造 Node 里只可能出现在竞态窗口的状态）。
 pub fn side_queue(path: &Path) -> Arc<SideQueue> {
     side_session_state(path).queue.clone()
+}
+
+/// 侧会话是否正在压缩（`GET /side/session` 的 `compacting`）。
+pub(crate) fn side_compacting(path: &Path) -> bool {
+    side_session_state(path).compacting.load(Ordering::SeqCst)
 }
 
 enum SideJob {
@@ -988,6 +1033,10 @@ fn ensure_loaded(session: &mut Option<HostSession>, path: &Path) -> bool {
     match HostSession::load(path) {
         Ok(mut loaded) => match crate::session_actor::recover_host_session(&mut loaded) {
             Ok(_) => {
+                if let Ok(session_id) = loaded.id() {
+                    let cwd = session_cwd(loaded.store()).unwrap_or_default();
+                    crate::node_peer::emit_session_start(&session_id, &cwd);
+                }
                 *session = Some(loaded);
                 true
             }
@@ -1061,8 +1110,12 @@ fn side_actor_loop(
                     let Some(loaded) = session.as_mut() else {
                         break;
                     };
+                    if let Err(error) = loaded.store_mut().sync_from_disk() {
+                        eprintln!("[meow-server] failed to sync the side session: {error}");
+                    }
                     loaded.store_mut().set_write_spool(queue.spool.clone());
                     loaded.store_mut().drain_write_spool();
+                    queue.set_running(input.queue_id.clone());
                     tokio_runtime.block_on(run_turn_job(
                         loaded,
                         &events,
@@ -1074,6 +1127,9 @@ fn side_actor_loop(
                         &home,
                         input,
                     ));
+                    // 回合期间入队 / 移除 / 编辑的排队项与中止清空队列的移除条目，回合结束立刻落盘。
+                    loaded.store_mut().drain_write_spool();
+                    let _ = loaded.store_mut().flush();
                     let Some(next) = queue.take_front() else {
                         break;
                     };
@@ -1084,6 +1140,7 @@ fn side_actor_loop(
                         documents: next.documents,
                     };
                 }
+                queue.set_running(None);
                 sessions_state.running.store(false, Ordering::SeqCst);
             }
             SideJob::Compact { reply } => {
@@ -1097,6 +1154,9 @@ fn side_actor_loop(
                         reply.send(Err("No active session. Create a session first.".to_owned()));
                     continue;
                 };
+                if let Err(error) = loaded.store_mut().sync_from_disk() {
+                    eprintln!("[meow-server] failed to sync the side session: {error}");
+                }
                 loaded.store_mut().set_write_spool(queue.spool.clone());
                 loaded.store_mut().drain_write_spool();
                 let result = tokio_runtime.block_on(run_compact(
@@ -1134,16 +1194,36 @@ fn side_actor_loop(
                 }
             }
             SideJob::Shutdown => {
-                if let Some(mut loaded) = session.take() {
-                    let _ = loaded.close();
-                }
+                finish_side_session(&mut session);
                 break 'jobs;
             }
         }
     }
+    finish_side_session(&mut session);
     sessions_state.running.store(false, Ordering::SeqCst);
     sessions_state.compacting.store(false, Ordering::SeqCst);
     sessions_state.actor_alive.store(false, Ordering::SeqCst);
+}
+
+/// 关闭侧边会话并补 `interrupt` / `session_end`（reason = shutdown）。
+fn finish_side_session(session: &mut Option<HostSession>) {
+    let Some(mut loaded) = session.take() else {
+        return;
+    };
+    if let Ok(session_id) = loaded.id() {
+        let cwd = session_cwd(loaded.store()).unwrap_or_default();
+        crate::node_peer::emit_hook(
+            "interrupt",
+            serde_json::json!({
+                "hook": "interrupt",
+                "sessionId": session_id,
+                "reason": "shutdown",
+                "source": "system",
+            }),
+        );
+        crate::node_peer::emit_session_end(&session_id, &cwd, "shutdown");
+    }
+    let _ = loaded.close();
 }
 
 fn session_cwd(store: &SessionStore) -> Option<String> {
@@ -1208,24 +1288,9 @@ fn new_governance(store: &SessionStore, workspace: &Path) -> Governance {
     Governance::with_harness(GovernanceMode::Goal, chat_mode(store), &document)
 }
 
-/// 会话历史：`message` 条目的 `message` 字段。
+/// 会话历史：与主会话 / Node `effectiveMessages` 同口径。
 fn history_messages(store: &SessionStore) -> Vec<Value> {
-    let mut messages = Vec::new();
-    for entry in store.entries() {
-        if entry_kind(entry).as_deref() != Some("message") {
-            continue;
-        }
-        let Some(message) = entry.get("message") else {
-            continue;
-        };
-        let Some(text) = message.stringify() else {
-            continue;
-        };
-        if let Ok(value) = serde_json::from_str::<Value>(&text) {
-            messages.push(value);
-        }
-    }
-    messages
+    meow_core::compaction_hook::effective_messages(store.entries())
 }
 
 /// 一回合的系统消息（`runtime.ts:9969` 的 `systemMessages()`），与主会话同一装配。
@@ -1272,11 +1337,6 @@ fn system_messages(
     messages
 }
 
-/// 工具目录：与主回合共用过滤后的静态目录（`task`、不可用的 web、关闭的记忆不会发出去）。
-fn tool_catalog() -> Vec<Value> {
-    crate::routes_prompt::tool_catalog()
-}
-
 #[allow(clippy::too_many_arguments)]
 async fn run_turn_job(
     session: &mut HostSession,
@@ -1289,6 +1349,7 @@ async fn run_turn_job(
     home: &Path,
     input: TurnInput,
 ) {
+    let mut input = input;
     let Ok(session_id) = session.id() else {
         eprintln!("[meow-server] side session header has no id; dropping the turn");
         return;
@@ -1304,10 +1365,65 @@ async fn run_turn_job(
             &input.documents,
             None,
             &reason,
+            true,
         );
         return;
     };
-    let approval = approval_mode(session.store());
+    // 与主回合同口径：插件 `prompt_submit` 可改写 / 拦截用户输入。
+    if let Some(hook) = crate::node_peer::run_hook(
+        "prompt_submit",
+        serde_json::json!({
+            "hook": "prompt_submit",
+            "sessionId": session_id,
+            "text": input.text,
+        }),
+        crate::node_peer::hook_context(
+            &approval_mode(session.store()),
+            &crate::routes_prompt::chat_mode(session.store()),
+        ),
+    ) {
+        if let Some(rewritten) = hook.get("text").and_then(Value::as_str) {
+            input.text = rewritten.to_owned();
+        }
+        if hook.get("block").and_then(Value::as_bool) == Some(true) {
+            let reason = hook
+                .get("reason")
+                .and_then(Value::as_str)
+                .map(|reason| format!("Prompt blocked by plugin: {reason}"))
+                .unwrap_or_else(|| "Prompt blocked by plugin.".to_owned());
+            crate::routes_prompt::reject_turn(
+                session,
+                events,
+                &input.text,
+                input.queue_id.as_deref(),
+                &input.images,
+                &input.documents,
+                Some(&provider),
+                &reason,
+                true,
+            );
+            return;
+        }
+    }
+    let mut approval = approval_mode(session.store());
+    if crate::routes_prompt::chat_mode(session.store()) != "plan"
+        && meow_mentions::has_skill_reference(&input.text)
+    {
+        approval = "full".to_owned();
+    }
+    // 语色 / 模式注记：Node 的 sideRuntime 走同一个 `runTurn`（`ensureModeContext` +
+    // `ensureSpeechStyleContext`），与主回合同口径；压缩后旧注记不在有效历史里时补齐。
+    let settings = crate::runtime_settings::RuntimeSettings::shared();
+    if let Some((note, persist)) =
+        crate::settings_bridge::speech_style_turn(&settings, session.store().entries())
+    {
+        if persist {
+            if let Err(error) = session.store_mut().append_context_note(note, "style") {
+                eprintln!("[meow-server] failed to append the side speech style note: {error}");
+            }
+        }
+    }
+    crate::routes_session_settings::ensure_mode_context(session.store_mut());
     let Some(workspace) = session_cwd(session.store()) else {
         eprintln!("[meow-server] side session {session_id} has no cwd; dropping the turn");
         return;
@@ -1332,7 +1448,9 @@ async fn run_turn_job(
             )))
             .with_runtime(runtime_state.clone())
             .with_chat_mode(&crate::routes_prompt::chat_mode(session.store()))
+            .with_approval_mode(&approval)
             .with_workspace(Path::new(&workspace))
+            .with_side(true)
             .with_context_usage_cell(context_usage_cell.clone())
             .with_manual_compaction_cell(manual_compaction.clone()),
         Err(error) => {
@@ -1343,6 +1461,11 @@ async fn run_turn_job(
     if governance.is_none() {
         *governance = Some(new_governance(session.store(), Path::new(&workspace)));
     }
+    let live_chat_mode = crate::routes_prompt::chat_mode(session.store());
+    governance
+        .as_mut()
+        .expect("governance was just constructed")
+        .set_chat_mode(live_chat_mode);
     rearm_completed_run(
         governance
             .as_mut()
@@ -1350,16 +1473,67 @@ async fn run_turn_job(
     );
     let mut host =
         host.with_governance(governance.take().expect("governance was just constructed"));
-    let mut tools = host.tools(tool_catalog());
+    let turn_id = host.next_uuid();
+    if let Some(hook) = crate::node_peer::run_hook(
+        "context_inject",
+        serde_json::json!({
+            "hook": "context_inject",
+            "sessionId": session_id,
+            "turnId": turn_id,
+            "text": input.text,
+            "phase": "turn_start",
+        }),
+        crate::node_peer::hook_context(
+            &approval,
+            &crate::routes_prompt::chat_mode(session.store()),
+        ),
+    ) {
+        for note in hook
+            .get("notes")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            if let Some(note) = note.as_str().filter(|note| !note.trim().is_empty()) {
+                let _ = session
+                    .store_mut()
+                    .append_context_note(note.to_owned(), "plugin");
+            }
+        }
+    }
+    let mut tools = host.tools(crate::routes_prompt::tool_catalog_for(Some(&provider)));
+    // 侧栏 `enableTaskTool: false`：Node 的 `computeTools` 不挂 admit，这里同样摘掉。
+    tools.retain(|tool| crate::task_runtime::tool_name(tool) != "admit");
     // 插件动态工具排最后（与主回合同一顺序）
     tools.extend(crate::routes_prompt::plugin_tool_definitions());
     let mut messages = system_messages(session.store(), Path::new(&workspace), home, &approval);
     messages.extend(meow_context::project_for_main_path(&history_messages(
         session.store(),
     )));
+    let vision = crate::provider_registry::accepts_images(Some(&provider));
+    let pdf_documents = crate::provider_registry::accepts_pdf(Some(&provider));
+    let injected_paths = crate::file_mentions::injected_paths_from_messages(&messages);
+    let file_context = crate::file_mentions::build_turn_mention_context(
+        runtime_state,
+        Path::new(&workspace),
+        &input.text,
+        Some(meow_mentions::mention_token_budget(
+            provider.get("contextWindow").and_then(Value::as_f64),
+        )),
+        &injected_paths,
+    );
+    if let Some(note) = &file_context {
+        if let Err(error) = session
+            .store_mut()
+            .append_context_note(note.clone(), "file")
+        {
+            eprintln!("[meow-server] failed to append the side file mention note: {error}");
+        }
+        messages.push(serde_json::json!({ "role": "user", "content": note }));
+    }
     let plan = TurnPlan {
         session_id,
-        turn_id: host.next_uuid(),
+        turn_id,
         text: input.text,
         queue_id: input.queue_id,
         provider,
@@ -1370,19 +1544,52 @@ async fn run_turn_job(
         images: input.images,
         documents: input.documents,
     };
+    let read_roots = crate::turn_host::attachment_read_roots(&plan.messages, &plan.text);
     let mut runner = host
         .runner(&workspace, &approval)
         .with_chat_mode(&crate::routes_prompt::chat_mode(session.store()))
+        .with_web_provider(&plan.provider, Some(&plan.text))
         .with_session_id(&plan.session_id)
+        .with_vision(vision)
+        .with_pdf_documents(pdf_documents)
+        .with_extra_read_roots(read_roots)
         .with_context_usage_cell(context_usage_cell.clone())
-        .with_context_compaction_request(manual_compaction.clone());
+        .with_context_compaction_request(manual_compaction.clone())
+        .with_write_spool(session.store().write_spool());
     if let Ok(sessions_dir) = std::env::var("MEOWCODE_SESSIONS_DIR") {
         if !sessions_dir.trim().is_empty() {
             runner = runner.with_session_search(sessions_dir, Some(plan.session_id.clone()));
         }
     }
     runner = runner.with_remote_jobs_if_configured();
+    let _ = crate::node_peer::run_hook(
+        "turn_start",
+        serde_json::json!({
+            "hook": "turn_start",
+            "sessionId": plan.session_id,
+            "turnId": plan.turn_id,
+            "text": plan.text,
+        }),
+        crate::node_peer::hook_context(
+            &approval,
+            &crate::routes_prompt::chat_mode(session.store()),
+        ),
+    );
     let outcome = session.run_turn(&mut host, &runner, &plan).await;
+    let _ = crate::node_peer::run_hook(
+        "turn_end",
+        serde_json::json!({
+            "hook": "turn_end",
+            "sessionId": plan.session_id,
+            "turnId": plan.turn_id,
+            "status": outcome.status,
+            "error": outcome.error,
+        }),
+        crate::node_peer::hook_context(
+            &approval,
+            &crate::routes_prompt::chat_mode(session.store()),
+        ),
+    );
     *governance = host.take_governance();
     if let Err(error) = session.store_mut().flush() {
         eprintln!("[meow-server] failed to flush the side session: {error}");
@@ -1421,10 +1628,11 @@ async fn run_compact(
         .map_err(|error| error.to_string())?
         .with_abort(abort.clone())
         .with_runtime(runtime_state.clone())
-        .with_workspace(Path::new(&workspace));
+        .with_workspace(Path::new(&workspace))
+        .with_side(true);
     // 与 Node 的 `activeTools` 口径一致：基础目录（含 web 能力过滤），不带 task / admit /
     // 插件三件套——侧栏 compact 的录制请求体就是这么一张表。
-    let tools = crate::routes_prompt::tool_catalog();
+    let tools = crate::routes_prompt::tool_catalog_for(Some(&provider));
     let system = system_messages(session.store(), Path::new(&workspace), home, &approval);
     let mut messages = system.clone();
     messages.extend(meow_core::compaction_hook::effective_messages(
@@ -1660,6 +1868,7 @@ pub async fn side_session_new(State(state): State<AppState>, body: Bytes) -> Res
         let settings = persist_settings(&runtime.approval_mode(), &active);
         append_settings(&file_path, &settings);
     }
+    crate::node_peer::emit_session_start(&id, &header_cwd);
 
     let mut object = JsObject::new();
     object.set("id", JsValue::from(id));
@@ -1688,7 +1897,6 @@ fn header_cwd(entries: &[JsValue]) -> Option<String> {
 // ---------------------------------------------------------------------------
 
 /// `parsePromptAttachments`：图片与 PDF 的校验 / 归一化（`server.ts:640-694`）。
-/// PDF 的 `pages` 需要解析字节，暂不产出（与主会话同一缺口）。
 fn parse_prompt_attachments(body: &Value) -> Result<(Vec<Value>, Vec<Value>), String> {
     let mut images = Vec::new();
     if let Some(raw) = body.get("images").filter(|value| !value.is_null()) {
@@ -1777,6 +1985,9 @@ fn parse_prompt_attachments(body: &Value) -> Result<(Vec<Value>, Vec<Value>), St
                     &name
                 }),
             );
+            if let Some(pages) = crate::pdf_engine::read_pdf_page_count_from_base64(data) {
+                document.insert("pages".to_owned(), Value::from(pages));
+            }
             documents.push(Value::Object(document));
         }
     }
@@ -1848,6 +2059,10 @@ pub async fn side_session_prompt(State(state): State<AppState>, body: Bytes) -> 
         .map(str::to_owned);
     let interrupt = value.get("interrupt").and_then(Value::as_bool) == Some(true);
     let text = message.to_owned();
+    let session_id = SessionStore::load(&current_path)
+        .ok()
+        .and_then(|store| store.id().ok());
+    let mut steered = false;
 
     {
         let _submit = sessions_state
@@ -1858,7 +2073,7 @@ pub async fn side_session_prompt(State(state): State<AppState>, body: Bytes) -> 
             let id = sessions_state.queue.push(queue_id, text, images, documents);
             if interrupt {
                 // `prompt(..., interrupt: true)`：入队后立即 `steerQueuedPrompt`，失败不丢消息。
-                let _ = steer_locked(&sessions_state, &id);
+                steered = steer_locked(&sessions_state, &id, session_id.as_deref()).is_ok();
             }
         } else {
             sessions_state.running.store(true, Ordering::SeqCst);
@@ -1886,6 +2101,17 @@ pub async fn side_session_prompt(State(state): State<AppState>, body: Bytes) -> 
             }
         }
     }
+    if steered && let Some(session_id) = session_id {
+        crate::node_peer::emit_hook(
+            "interrupt",
+            serde_json::json!({
+                "hook": "interrupt",
+                "sessionId": session_id,
+                "reason": "steer",
+                "source": "user",
+            }),
+        );
+    }
     json_response(
         StatusCode::ACCEPTED,
         &serde_json::json!({ "accepted": true }),
@@ -1893,7 +2119,11 @@ pub async fn side_session_prompt(State(state): State<AppState>, body: Bytes) -> 
 }
 
 /// `steerQueuedPrompt` 的队列部分（调用方持有 `submit` 锁）。
-fn steer_locked(sessions_state: &SideSessionState, id: &str) -> Result<(), String> {
+fn steer_locked(
+    sessions_state: &SideSessionState,
+    id: &str,
+    session_id: Option<&str>,
+) -> Result<(), String> {
     let moved = {
         let mut items = sessions_state
             .queue
@@ -1912,6 +2142,9 @@ fn steer_locked(sessions_state: &SideSessionState, id: &str) -> Result<(), Strin
     };
     if moved {
         sessions_state.abort.abort();
+        if let Some(session_id) = session_id {
+            crate::routes_prompt::cancel_session(session_id);
+        }
     }
     Ok(())
 }
@@ -2051,12 +2284,28 @@ pub async fn side_session_steer(State(state): State<AppState>, body: Bytes) -> R
         );
     };
     let sessions_state = side_session_state(&path);
+    let session_id = SessionStore::load(&path)
+        .ok()
+        .and_then(|store| store.id().ok());
     let _submit = sessions_state
         .submit
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    match steer_locked(&sessions_state, &id) {
-        Ok(()) => json_response(StatusCode::OK, &serde_json::json!({ "ok": true })),
+    match steer_locked(&sessions_state, &id, session_id.as_deref()) {
+        Ok(()) => {
+            if let Some(session_id) = session_id {
+                crate::node_peer::emit_hook(
+                    "interrupt",
+                    serde_json::json!({
+                        "hook": "interrupt",
+                        "sessionId": session_id,
+                        "reason": "steer",
+                        "source": "user",
+                    }),
+                );
+            }
+            json_response(StatusCode::OK, &serde_json::json!({ "ok": true }))
+        }
         Err(message) => error(StatusCode::CONFLICT, "not_steerable", message),
     }
 }
@@ -2086,10 +2335,23 @@ pub async fn side_session_abort(State(state): State<AppState>) -> Response {
     }
     sessions_state.abort.abort();
     // 打断正在进行的流（Node：turnAbort.abort()）；读 id 失败时至少旗标已置位
+    let mut session_id = None;
     if let Ok(store) = SessionStore::load(&path) {
-        if let Ok(session_id) = store.id() {
-            crate::routes_prompt::cancel_session(&session_id);
+        if let Ok(id) = store.id() {
+            crate::routes_prompt::cancel_session(&id);
+            session_id = Some(id);
         }
+    }
+    if let Some(session_id) = session_id {
+        crate::node_peer::emit_hook(
+            "interrupt",
+            serde_json::json!({
+                "hook": "interrupt",
+                "sessionId": session_id,
+                "reason": "user_abort",
+                "source": "user",
+            }),
+        );
     }
     success()
 }
@@ -2102,8 +2364,17 @@ pub async fn side_approval_response(State(state): State<AppState>, body: Bytes) 
     };
     let call_id = js_string_or_empty(value.get("callId"));
     let approved = value.get("approved").is_some_and(js_truthy);
+    let remember = value
+        .get("remember")
+        .and_then(Value::as_str)
+        .and_then(meow_core::approval::ApprovalRemember::parse);
     let decision = if approved {
-        meow_core::approval::ApprovalDecision::Approved
+        match remember {
+            Some(remember) => {
+                meow_core::approval::ApprovalDecision::ApprovedWithRemember { remember }
+            }
+            None => meow_core::approval::ApprovalDecision::Approved,
+        }
     } else {
         meow_core::approval::ApprovalDecision::Denied { feedback: None }
     };
@@ -2213,7 +2484,10 @@ fn publish_mode(state: &AppState, session_id: &str, mode: &str) {
         session_id: session_id.to_owned(),
         mode: event_mode,
     }));
-    if let Ok(value) = serde_json::from_str::<Value>(&event.to_json_string()) {
+    if let Ok(mut value) = serde_json::from_str::<Value>(&event.to_json_string()) {
+        if let Some(object) = value.as_object_mut() {
+            object.insert("side".to_owned(), Value::Bool(true));
+        }
         state.inner.events.publish(&value);
     }
 }
@@ -2226,6 +2500,7 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
     };
     let runtime = runtime_for_state(&state);
     runtime.ensure_restored(&state);
+    let before_provider = runtime.active_provider();
     let provider_value = value.get("provider");
     let model_id = value.get("modelId");
     let has_model = model_id.is_some_and(js_truthy);
@@ -2273,8 +2548,8 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
         provider_changed = !same_provider;
         runtime.set_provider_selection(Some(next_provider));
         // 只在「换到另一家 provider」时清掉会话自己的 model/effort 覆盖；
-        // 原 Node 对同一个 provider 对象只调 setReasoningEffort，不会把刚设的 model 还原。
-        if !(same_provider && value.get("reasoningEffort").is_some()) {
+        // 同一家 provider 重复选择时保留已有的模型 / 思考强度选择（Node 不改 provider.model）。
+        if provider_changed {
             runtime.clear_model_overrides();
         }
     }
@@ -2324,14 +2599,25 @@ pub async fn side_session_model_put(State(state): State<AppState>, body: Bytes) 
         }
     }
 
+    let mut session_id = String::new();
     if let Some(path) = current_side_file(&state) {
         if let Ok(mut store) = SessionStore::load(&path) {
+            session_id = store.id().unwrap_or_default();
             for settings in &lines {
                 let _ = store.append_session_settings(settings);
             }
             let _ = store.flush();
             let _ = store.close();
         }
+    }
+    let after_provider = runtime.active_provider();
+    if !session_id.is_empty() {
+        crate::routes_session_settings::emit_model_switch(
+            &session_id,
+            before_provider.as_ref(),
+            after_provider.as_ref(),
+            "user",
+        );
     }
     success()
 }
@@ -2424,7 +2710,25 @@ pub async fn side_session_context(State(state): State<AppState>) -> Response {
             message_count: anchor.message_count as f64,
         }
     });
-    let tools = meow_tools::tool_definitions();
+    // 工具目录与 system 装配跟侧边回合 `run_turn_job` 同口径：
+    // tool_catalog + admit（治理默认 goal 开启）+ 插件动态工具；指令 / 增量段走
+    // `routes_prompt::system_parts`。
+    let mut tool_list = crate::routes_prompt::tool_catalog_for(provider.as_ref());
+    tool_list.extend(crate::routes_prompt::plugin_tool_definitions_async().await);
+    let tools = Value::Array(tool_list);
+    let cwd = current
+        .entries
+        .first()
+        .and_then(|header| header.get("cwd"))
+        .and_then(JsValue::as_string)
+        .map(JsString::to_string_lossy)
+        .unwrap_or_default();
+    let home = crate::tool_misc::default_home_dir();
+    let parts = (!cwd.is_empty()).then(|| {
+        let workspace = std::path::PathBuf::from(&cwd);
+        let approval = crate::routes_prompt::approval_mode_from(&current.entries);
+        crate::routes_prompt::system_parts(&current.entries, &workspace, &home, &approval)
+    });
     respond_value(crate::routes_session_runtime::context_usage(
         &crate::routes_session_runtime::ContextUsageInputs {
             context_window,
@@ -2432,12 +2736,26 @@ pub async fn side_session_context(State(state): State<AppState>) -> Response {
             session: Some(crate::routes_session_runtime::ContextSessionInputs {
                 effective_messages: &effective,
                 tools: &tools,
-                // 指令装配没迁：见 routes_session_runtime 模块文档「未做 1」。
-                instructions: None,
-                skill_tokens: 0.0,
-                skill_count: 0.0,
-                system_prompt: "",
-                system_segments: &[],
+                instructions: parts
+                    .as_ref()
+                    .and_then(|parts| parts.instructions.as_deref()),
+                skill_tokens: parts
+                    .as_ref()
+                    .and_then(|parts| parts.skill_index.as_deref())
+                    .map(|index| meow_context::estimate::estimate_tokens(index, None))
+                    .unwrap_or(0.0),
+                skill_count: parts
+                    .as_ref()
+                    .map(|parts| parts.skill_count as f64)
+                    .unwrap_or(0.0),
+                system_prompt: parts
+                    .as_ref()
+                    .map(|parts| parts.baseline.as_str())
+                    .unwrap_or(""),
+                system_segments: parts
+                    .as_ref()
+                    .map(|parts| parts.segments.as_slice())
+                    .unwrap_or(&[]),
                 anchor,
             }),
         },

@@ -613,7 +613,10 @@ pub async fn subagent_steer(
     UrlPath(agent_id): UrlPath<String>,
     body: Bytes,
 ) -> Response {
-    if current_session_id(&state).is_none() || !is_subagent_id(&agent_id) {
+    let Some(parent_session) = current_session_id(&state) else {
+        return invalid_request("agentId must be a subagent session id.");
+    };
+    if !is_subagent_id(&agent_id) {
         return invalid_request("agentId must be a subagent session id.");
     }
     let value = match parse_body(&body) {
@@ -628,16 +631,34 @@ pub async fn subagent_steer(
     if message.is_empty() {
         return invalid_request("message must not be empty.");
     }
-    let Some((steer_id, parent_session)) = crate::turn_host::steer_child(&agent_id, message) else {
-        return error(
-            StatusCode::NOT_FOUND,
-            "subagent_steer_failed",
-            "Subagent not found.",
-        );
-    };
+    let (steer_id, parent_session) =
+        match crate::turn_host::steer_child(&agent_id, &parent_session, message) {
+            Ok(result) => result,
+            Err(crate::turn_host::SteerChildError::NotFound) => {
+                return error(
+                    StatusCode::NOT_FOUND,
+                    "subagent_steer_failed",
+                    "Subagent not found.",
+                );
+            }
+            Err(crate::turn_host::SteerChildError::TooLong) => {
+                return error(
+                    StatusCode::CONFLICT,
+                    "subagent_steer_failed",
+                    "Steer message is too long (max 4000 characters).",
+                );
+            }
+            Err(crate::turn_host::SteerChildError::TooMany) => {
+                return error(
+                    StatusCode::CONFLICT,
+                    "subagent_steer_failed",
+                    "At most 8 pending steers per turn.",
+                );
+            }
+        };
     let event = meow_events::MeowEvent::with_meta(
         meow_events::EventPayload::SubagentSteerQueued(meow_events::SubagentSteerQueued {
-            session_id: parent_session.clone(),
+            session_id: agent_id.clone(),
             steer_id,
             text: message.to_owned(),
         }),
@@ -650,7 +671,7 @@ pub async fn subagent_steer(
     if let Ok(value) = serde_json::from_str::<serde_json::Value>(&event.to_json_string()) {
         state.inner.events.publish(&value);
     }
-    json_response(StatusCode::OK, &serde_json::json!({ "ok": true }))
+    json_response(StatusCode::OK, &serde_json::json!({ "mode": "queued" }))
 }
 
 // ---------------------------------------------------------------------------
@@ -711,6 +732,13 @@ pub async fn subagent_prompt(
         .unwrap_or_default();
     if message.is_empty() {
         return invalid_request("message must not be empty.");
+    }
+    if crate::turn_host::child_is_running(&agent_id) {
+        return error(
+            StatusCode::CONFLICT,
+            "subagent_prompt_failed",
+            "Subagent is still running.",
+        );
     }
     if subagent_stopped_at(&parent.entries, &agent_id) {
         return error(

@@ -25,6 +25,7 @@ import { truncateWithSpill } from "./support/tool-output.js";
 import {
   createPluginSystem,
   loadCommandIndex,
+  runHook,
   type CommandIndex,
   type PluginSystem,
 } from "../plugins/index.js";
@@ -35,7 +36,7 @@ import {
   createMarketplaceStore,
 } from "../server/marketplace.js";
 
-const APP_VERSION = "1.7.0";
+const APP_VERSION = "1.7.5";
 const TOKEN = process.env.MEOWCODE_SERVER_TOKEN?.trim() ?? "";
 if (!TOKEN) {
   console.error("[plugin-host] MEOWCODE_SERVER_TOKEN is required.");
@@ -302,6 +303,41 @@ async function main(): Promise<void> {
           requiresApproval[name] = isDynamicToolRequiringApproval(name);
         }
         sendJson(response, 200, { definitions, requiresApproval });
+        return;
+      }
+
+      if (pathname === "/internal/hooks/has" && request.method === "POST") {
+        const body = await readJsonBody<{ name?: string }>(request).catch(
+          () => ({}) as { name?: string },
+        );
+        const name = typeof body.name === "string" ? body.name : "";
+        const has = name ? pluginSystem.registry.hasHooks(name as never) : false;
+        sendJson(response, 200, { has });
+        return;
+      }
+
+      if (pathname === "/internal/hooks/run" && request.method === "POST") {
+        const body = await readJsonBody<{
+          name?: string;
+          event?: unknown;
+          context?: unknown;
+        }>(request).catch(() => ({}) as { name?: string; event?: unknown; context?: unknown });
+        const name = typeof body.name === "string" ? body.name : "";
+        if (!name) {
+          sendError(response, 400, "invalid_request", "name is required.");
+          return;
+        }
+        try {
+          const result = await runHook(
+            pluginSystem.registry,
+            name as never,
+            (body.event ?? {}) as never,
+            body.context as never,
+          );
+          sendJson(response, 200, { result: result ?? null });
+        } catch {
+          sendJson(response, 200, { result: null });
+        }
         return;
       }
 

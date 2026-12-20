@@ -44,6 +44,9 @@ meow-core = { path = "../meow-core" }
 meow-events = { path = "../meow-events" }
 # `/git/commit-message` 的素材裁剪复用上下文估算与按 token 截断
 meow-context = { path = "../meow-context" }
+# @文件 / 附件预注入：行切片与工作区路径解析、忽略目录表复用只读工具的实现
+meow-edit = { path = "../meow-edit" }
+meow-tool-read = { path = "../meow-tool-read" }
 # `/session/tools` 的工具目录与 `/session/context` 的 tools 桶：静态注册表（29 条）
 meow-tools = { path = "../meow-tools" }
 # `/diagnostics/summary` 的 logFile 要复刻 logging.ts 的 `agent-<本地日期>.jsonl`
@@ -59,6 +62,8 @@ meow-tool-media = { path = "../meow-tool-media" }
 meow-sandbox = { path = "../meow-sandbox" }
 # 插件面板：`/plugin-ui/*` 要重建 Node 的 descriptors()（发现 + manifest 校验 + 启用状态）
 meow-plugin = { path = "../meow-plugin" }
+# 附件引用行（【附件】… · 路径）→ 只读工具的可读根（`extraReadRoots`）
+meow-mentions = { path = "../meow-mentions" }
 # MCP 工具装配：连接 / 注册 / 可见清单 / 按名路由（宿主只做装配，客户端在 meow-mcp）
 meow-mcp = { path = "../meow-mcp" }
 # 动态工具注册表（deferred / tool_search / retired / 契约）与宿主级超时
@@ -70,6 +75,9 @@ icu_collator = "2.4"
 # `locale!("en")`：`icu_collator` 自己不导出 locale 宏
 icu_locale_core = "2.4"
 pdf-extract = "0.12"
+regex = "1"
+# PDF 附件 base64 解码（算页数给 token 估算）
+base64 = { workspace = true }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [

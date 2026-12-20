@@ -258,7 +258,10 @@ struct TurnAccumulator<'a> {
 
 /// 按回合聚合的文件改动：turn_start 开新组、file_change 累加、turn_end 定稿。
 /// 没有 turn_end 的回合（进程崩溃）不出组。
-fn turn_file_change_groups(entries: &[Value]) -> Vec<Value> {
+///
+/// 公开给 `meow-core` 的压缩提交复用（`commitCompaction` 的「已读/已改文件」注记要按
+/// 最近 3 个回合累加净改动）。
+pub fn turn_file_change_groups(entries: &[Value]) -> Vec<Value> {
     let mut checkpoint_by_turn: HashMap<&str, (&Value, bool)> = HashMap::new();
     for entry in entries.iter().filter(|entry| kind(entry) == "checkpoint") {
         if let Some(turn_id) = text_of(field(entry, "turnId")).filter(|id| !id.is_empty()) {

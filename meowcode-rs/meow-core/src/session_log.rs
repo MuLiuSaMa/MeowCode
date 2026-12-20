@@ -208,7 +208,7 @@ impl<'a> SessionLog<'a> {
         Ok(())
     }
 
-    /// `appendApprovalRequested`：`{ turnId, callId, tool, input, diff? }`。
+    /// `appendApprovalRequested`：`{ turnId, callId, tool, input, diff?, risk? }`。
     pub fn approval_requested(
         &mut self,
         turn_id: &str,
@@ -216,6 +216,7 @@ impl<'a> SessionLog<'a> {
         tool: &str,
         input: &JsValue,
         diff: Option<&str>,
+        risk: Option<&meow_approval::CommandRisk>,
     ) -> Result<(), SessionError> {
         let mut object = JsObject::new();
         object.set("turnId", JsValue::from(turn_id));
@@ -224,6 +225,14 @@ impl<'a> SessionLog<'a> {
         object.set("input", input.clone());
         if let Some(diff) = diff {
             object.set("diff", JsValue::from(diff));
+        }
+        if let Some(risk) = risk {
+            let value = serde_json::to_value(crate::approval::event_risk(risk))
+                .ok()
+                .and_then(|value| JsValue::parse(&value.to_string()).ok());
+            if let Some(value) = value {
+                object.set("risk", value);
+            }
         }
         self.store
             .append_approval_requested(&JsValue::object(object))?;

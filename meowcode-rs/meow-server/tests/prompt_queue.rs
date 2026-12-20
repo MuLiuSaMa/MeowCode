@@ -181,6 +181,28 @@ fn prepare_session(root: &Path) -> PathBuf {
     path
 }
 
+async fn get(app: &meow_server::App, path: &str) -> (StatusCode, Value) {
+    let request = Request::builder()
+        .method("GET")
+        .uri(path)
+        .header(header::AUTHORIZATION, format!("Bearer {TOKEN}"))
+        .body(Body::empty())
+        .expect("build request");
+    let response = app.router.clone().oneshot(request).await.expect("router");
+    let status = response.status();
+    let bytes = response
+        .into_body()
+        .collect()
+        .await
+        .expect("collect body")
+        .to_bytes();
+    let text = String::from_utf8_lossy(&bytes);
+    (
+        status,
+        serde_json::from_str(&text).unwrap_or_else(|_| json!(text.as_ref())),
+    )
+}
+
 async fn post(app: &meow_server::App, path: &str, body: &Value) -> (StatusCode, Value) {
     let request = Request::builder()
         .method("POST")
@@ -352,8 +374,35 @@ async fn prompts_queued_behind_a_running_turn_are_persisted_and_delivered() {
         })
     );
 
+    // 仍在内存队列里的项不能再出现在 `recoveredPrompts`（「上次退出时还没发送」）：
+    // 落盘的 queued_prompt 只是登记，不代表上次进程退出。
+    let (status, snapshot) = get(&app, "/session").await;
+    assert_eq!(u16::from(status), 200, "snapshot: {snapshot}");
+    assert_eq!(
+        snapshot["queuedPrompts"],
+        json!([{ "id": "q-follow", "text": "follow-up (edited)" }])
+    );
+    assert_eq!(snapshot["recoveredPrompts"], json!([]));
+
     // ── A 结束：被移除的 C 不再执行，B 起回合 ──
     wait_for_turn_completes(hub, &session_id, 2).await;
+    // 排队项真正开跑时的 message_start 必须带 queuedId（+ 改写后的正文）：
+    // 前端靠它把排队 chip 移出队列并把用户气泡补进时间线。
+    let queue_start = hub
+        .subscribe()
+        .replay
+        .iter()
+        .filter_map(|frame| {
+            frame
+                .frame
+                .as_ref()
+                .lines()
+                .find_map(|line| line.strip_prefix("data: "))
+        })
+        .filter_map(|payload| serde_json::from_str::<Value>(payload).ok())
+        .find(|event| event["type"] == "message_start" && event["queuedId"] == "q-follow")
+        .expect("queued turn's message_start carries queuedId");
+    assert_eq!(queue_start["text"], "follow-up (edited)");
     let all = wait_for_entries(&session_path, "turn_end", 2).await;
 
     let starts: Vec<&Value> = all

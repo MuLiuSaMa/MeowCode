@@ -30,9 +30,16 @@ const POLL: Duration = Duration::from_millis(50);
 /// 挂起中的审批登记表：`callId` → 等待方。
 ///
 /// 进程级单例（放进 [`AppState`](crate::AppState)），回合线程与 HTTP 线程通过它对接。
+struct PendingApproval {
+    sender: Sender<ApprovalDecision>,
+    session_id: Option<String>,
+    /// 审批详情（`/session` 快照的 `pendingApproval` / `pendingApprovals` 需要它）。
+    request: Option<ApprovalRequest>,
+}
+
 #[derive(Default)]
 pub struct ApprovalBroker {
-    pending: Mutex<HashMap<String, Sender<ApprovalDecision>>>,
+    pending: Mutex<HashMap<String, PendingApproval>>,
 }
 
 impl ApprovalBroker {
@@ -42,25 +49,75 @@ impl ApprovalBroker {
 
     /// 登记一条审批并返回接收端。同一 `callId` 重复登记会覆盖上一条（Node 的 `Map.set` 同）。
     pub fn register(&self, call_id: &str) -> Receiver<ApprovalDecision> {
+        self.register_for(None, call_id)
+    }
+
+    /// 登记一条带会话归属的审批：会话忙态判定据此区分哪条会话在等审批。
+    pub fn register_for(
+        &self,
+        session_id: Option<&str>,
+        call_id: &str,
+    ) -> Receiver<ApprovalDecision> {
         let (sender, receiver) = std::sync::mpsc::channel();
-        self.pending
-            .lock()
-            .expect("approval mutex")
-            .insert(call_id.to_owned(), sender);
+        self.pending.lock().expect("approval mutex").insert(
+            call_id.to_owned(),
+            PendingApproval {
+                sender,
+                session_id: session_id.map(str::to_owned),
+                request: None,
+            },
+        );
         receiver
+    }
+
+    /// 登记一条完整审批（交互审批走这里，快照能据此重建待审批弹窗）。
+    pub fn register_request(&self, request: &ApprovalRequest) -> Receiver<ApprovalDecision> {
+        let (sender, receiver) = std::sync::mpsc::channel();
+        let session_id = (!request.session_id.is_empty()).then(|| request.session_id.clone());
+        self.pending.lock().expect("approval mutex").insert(
+            request.call_id.clone(),
+            PendingApproval {
+                sender,
+                session_id,
+                request: Some(request.clone()),
+            },
+        );
+        receiver
+    }
+
+    /// 当前挂起的所有审批详情（按登记顺序：std 哈希表无序，这里按 callId 稳定排序）。
+    pub fn pending_requests(&self) -> Vec<ApprovalRequest> {
+        let mut requests: Vec<ApprovalRequest> = self
+            .pending
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .values()
+            .filter_map(|entry| entry.request.clone())
+            .collect();
+        requests.sort_by(|left, right| left.call_id.cmp(&right.call_id));
+        requests
     }
 
     /// 结算一条审批。返回 `false` 表示这个 `callId` 不在挂起表里（↔ Node 的 `handled`）。
     pub fn resolve(&self, call_id: &str, decision: ApprovalDecision) -> bool {
-        let sender = self.pending.lock().expect("approval mutex").remove(call_id);
-        match sender {
-            Some(sender) => {
+        let pending = self.pending.lock().expect("approval mutex").remove(call_id);
+        match pending {
+            Some(pending) => {
                 // 接收端已经走了（回合被中止）：`handled` 仍按 Node 的口径算「找到过」。
-                let _ = sender.send(decision);
+                let _ = pending.sender.send(decision);
                 true
             }
             None => false,
         }
+    }
+
+    /// 该会话是否有挂起的审批弹窗。
+    pub fn pending_for_session(&self, session_id: &str) -> bool {
+        self.pending
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .values()
+            .any(|entry| entry.session_id.as_deref() == Some(session_id))
     }
 
     /// 挂起条数（诊断用）。
@@ -96,7 +153,7 @@ impl InteractiveApproval {
 
 impl ApprovalPolicy for InteractiveApproval {
     fn decide(&mut self, request: &ApprovalRequest) -> ApprovalDecision {
-        let receiver = self.broker.register(&request.call_id);
+        let receiver = self.broker.register_request(request);
         loop {
             if self.abort.is_aborted() {
                 self.broker.forget(&request.call_id);
@@ -129,6 +186,10 @@ mod tests {
             tool: "write_file".to_owned(),
             input: json!({ "path": "a.txt" }),
             diff: None,
+            risk: None,
+            stale: false,
+            hook_reason: None,
+            sandbox_escape: None,
         }
     }
 

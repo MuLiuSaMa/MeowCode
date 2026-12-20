@@ -293,6 +293,7 @@ pub struct RuntimeSettings {
     learning_enabled: AtomicBool,
     provider_fallback_enabled: AtomicBool,
     aux_provider_id: RwLock<Option<String>>,
+    island_provider_id: RwLock<Option<String>>,
     subagent_limits: RwLock<SubagentLimits>,
     web_config: RwLock<WebConfig>,
     bot_contributor_enabled: AtomicBool,
@@ -349,6 +350,9 @@ impl RuntimeSettings {
         let aux_provider_id = lookup("MEOWCODE_AUX_PROVIDER_ID")
             .map(|raw| js_trim(&raw).to_owned())
             .filter(|raw| !raw.is_empty());
+        let island_provider_id = lookup("MEOWCODE_ISLAND_PROVIDER_ID")
+            .map(|raw| js_trim(&raw).to_owned())
+            .filter(|raw| !raw.is_empty());
 
         let subagent_limits = lookup("MEOWCODE_AGENT_LIMITS")
             .map(|raw| match serde_json::from_str::<Value>(&raw) {
@@ -381,6 +385,7 @@ impl RuntimeSettings {
             learning_enabled: AtomicBool::new(learning_enabled),
             provider_fallback_enabled: AtomicBool::new(provider_fallback_enabled),
             aux_provider_id: RwLock::new(aux_provider_id),
+            island_provider_id: RwLock::new(island_provider_id),
             subagent_limits: RwLock::new(subagent_limits),
             web_config: RwLock::new(web_config),
             bot_contributor_enabled: AtomicBool::new(bot_contributor_enabled),
@@ -463,6 +468,24 @@ impl RuntimeSettings {
             .filter(|raw| !raw.is_empty());
         *self
             .aux_provider_id
+            .write()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = normalized;
+    }
+
+    /// 悬浮岛模型：`None` = 跟随会话当前模型（Node 的 `null`）。
+    pub fn island_provider(&self) -> Option<String> {
+        self.island_provider_id
+            .read()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone()
+    }
+
+    pub fn set_island_provider(&self, value: Option<String>) {
+        let normalized = value
+            .map(|raw| js_trim(&raw).to_owned())
+            .filter(|raw| !raw.is_empty());
+        *self
+            .island_provider_id
             .write()
             .unwrap_or_else(|poisoned| poisoned.into_inner()) = normalized;
     }
@@ -665,6 +688,7 @@ mod tests {
         assert!(!settings.learning_enabled());
         assert!(!settings.provider_fallback_enabled());
         assert_eq!(settings.aux_provider(), None);
+        assert_eq!(settings.island_provider(), None);
         assert!(settings.subagent_limits().is_empty());
         assert_eq!(settings.web_options(), WebConfig::default());
         assert!(!settings.bot_contributor());
@@ -727,12 +751,14 @@ mod tests {
     fn aux_provider_and_limits_come_from_env() {
         let settings = RuntimeSettings::from_lookup(lookup_from(&[
             ("MEOWCODE_AUX_PROVIDER_ID", "  aux  "),
+            ("MEOWCODE_ISLAND_PROVIDER_ID", "  island  "),
             (
                 "MEOWCODE_AGENT_LIMITS",
                 r#"{"standard":7,"minimal":0.5,"complex":42,"other":9}"#,
             ),
         ]));
         assert_eq!(settings.aux_provider().as_deref(), Some("aux"));
+        assert_eq!(settings.island_provider().as_deref(), Some("island"));
         assert_eq!(
             settings.subagent_limits(),
             vec![("standard", 7), ("minimal", 1), ("complex", 10)]

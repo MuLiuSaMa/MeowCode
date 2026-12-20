@@ -31,7 +31,8 @@
 //!   [`tool_catalog_with_task`]；
 //! - `routes_review::review_start`：`production_for_review(...)` 后派发一次 `task` 调用。
 
-use std::path::Path;
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
 
 use meow_agents::{
     AgentDefinition, AgentProfileDefinition, agent_profile_for, agent_role_hints, definition_for,
@@ -141,7 +142,8 @@ fn build(
         allowed_roles: profile.allowed_roles.clone(),
         plan_steps: plan_steps(store.entries()),
     };
-    let catalog = crate::routes_prompt::tool_catalog();
+    // 架构图角色节点的提示词 / 工具白名单覆盖（Node `createSubagentRuntime` 的 `workflow.roleOverride`）。
+    let overrides = role_overrides(store);
     let mut roles = Vec::new();
     for role in profile.allowed_roles.iter() {
         let Some(definition) = definition_for(role).definition() else {
@@ -152,6 +154,8 @@ fn build(
         } else {
             &root_provider
         };
+        // 每个角色按自己服务商的能力裁剪工具目录（根 / reviewer / 其他角色可能不同模型）。
+        let catalog = crate::routes_prompt::tool_catalog_for(Some(provider));
         roles.push((
             role.clone(),
             role_config(
@@ -161,13 +165,106 @@ fn build(
                 &approval_mode,
                 &catalog,
                 &config,
+                overrides.get(role),
             ),
         ));
     }
-    TaskRuntime::new(config, roles)
+    let mut runtime = TaskRuntime::new(config, roles);
+    runtime.profile_tools = profile.tools.clone();
+    runtime.root_provider = Some(root_provider);
+    runtime
 }
 
 /// `createSubagentRuntime` 的静态输入：角色提示词、工具白名单、provider 与审批模式。
+/// 架构图角色覆盖（`HarnessRoleOverride` 的局部镜像：只取提示词与工具白名单）。
+#[derive(Clone, Debug, Default)]
+struct RoleOverride {
+    system_prompt: Option<String>,
+    tools: Option<Vec<String>>,
+}
+
+fn session_cwd(store: &SessionStore) -> PathBuf {
+    store
+        .entries()
+        .first()
+        .and_then(|header| header.get("cwd"))
+        .and_then(JsValue::as_string)
+        .map(JsString::to_string_lossy)
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("."))
+}
+
+/// 当前生效的架构图 id：`harnessArchitecture || agentProfile`（与 `routes_prompt` 同口径）。
+fn harness_architecture_id(store: &SessionStore) -> String {
+    if let Some(architecture) = last_setting(store.entries(), "harnessArchitecture")
+        .and_then(|value| value.as_string().map(JsString::to_string_lossy))
+        .filter(|value| !value.is_empty())
+    {
+        return architecture;
+    }
+    match last_setting(store.entries(), "agentProfile")
+        .and_then(|value| value.as_string().map(JsString::to_string_lossy))
+        .as_deref()
+    {
+        Some(profile @ ("standard" | "minimal" | "complex")) => profile.to_owned(),
+        _ => "standard".to_owned(),
+    }
+}
+
+/// `workflow.roleOverride(role)`：架构图里 `type="role"` 节点的 `systemPrompt` / `tools` 覆盖。
+fn role_overrides(store: &SessionStore) -> HashMap<String, RoleOverride> {
+    let document = meow_store::harness_document::load_document(
+        &session_cwd(store),
+        &harness_architecture_id(store),
+    );
+    derive_role_overrides(&document)
+}
+
+/// `deriveRoleOverrides`：按节点顺序收集，同角色类型后者整体覆盖（不是合并）。
+fn derive_role_overrides(document: &Value) -> HashMap<String, RoleOverride> {
+    let mut overrides = HashMap::new();
+    let Some(nodes) = document.get("nodes").and_then(Value::as_array) else {
+        return overrides;
+    };
+    for node in nodes {
+        if node.get("type").and_then(Value::as_str) != Some("role") {
+            continue;
+        }
+        let Some(data) = node.get("data") else {
+            continue;
+        };
+        let system_prompt = data
+            .get("systemPrompt")
+            .and_then(Value::as_str)
+            .map(ToOwned::to_owned);
+        let tools = data.get("tools").and_then(Value::as_array).map(|tools| {
+            tools
+                .iter()
+                .filter_map(Value::as_str)
+                .map(ToOwned::to_owned)
+                .collect::<Vec<_>>()
+        });
+        if system_prompt.is_none() && tools.is_none() {
+            continue;
+        }
+        let role = match data.get("role") {
+            Some(Value::String(role)) => Some(role.as_str()),
+            _ => node.get("id").and_then(Value::as_str),
+        };
+        if let Some(role) = role {
+            overrides.insert(
+                role.to_owned(),
+                RoleOverride {
+                    system_prompt,
+                    tools,
+                },
+            );
+        }
+    }
+    overrides
+}
+
+#[allow(clippy::too_many_arguments)]
 fn role_config(
     definition: &AgentDefinition,
     provider: &Value,
@@ -175,15 +272,26 @@ fn role_config(
     parent_approval_mode: &str,
     catalog: &[Value],
     config: &TaskConfig,
+    override_role: Option<&RoleOverride>,
 ) -> SubagentRoleConfig {
+    let override_tools = override_role.and_then(|item| item.tools.as_deref());
+    let override_prompt = override_role
+        .and_then(|item| item.system_prompt.as_deref())
+        .map(str::trim)
+        .filter(|prompt| !prompt.is_empty());
     let mut tools: Vec<Value> = catalog
         .iter()
         .filter(|tool| {
             let name = tool_name(tool);
-            let role_allows = definition
-                .tools
-                .as_ref()
-                .is_none_or(|allowed| allowed.contains(name));
+            // 覆盖白名单就是角色白名单（Node 用 `new Set(override.tools.filter(t => t !== "task"))`），
+            // 但 writeDenied 角色连覆盖也不能放开写类工具。
+            let role_allows = match override_tools {
+                Some(tools) => tools.iter().any(|tool| tool == name) && name != "task",
+                None => definition
+                    .tools
+                    .as_ref()
+                    .is_none_or(|allowed| allowed.contains(name)),
+            };
             let profile_allows = profile.tools.as_ref().is_none_or(|allowed| {
                 allowed.iter().any(|tool| tool == name) || name == "task" || name == "admit"
             });
@@ -192,16 +300,20 @@ fn role_config(
         .cloned()
         .collect();
     // general / custom 没有工具白名单：动态工具（MCP / 插件注册的工具）与嵌套 task
-    // 都挂上；schema 里对 general 的承诺是 "full tools"。
-    if definition.tools.is_none() && profile.tools.is_none() {
+    // 都挂上；schema 里对 general 的承诺是 "full tools"。架构图覆盖了角色工具表时不放开。
+    if override_tools.is_none() && definition.tools.is_none() && profile.tools.is_none() {
         tools.extend(crate::routes_prompt::plugin_tool_definitions());
         if child_can_dispatch(config) {
             insert_task_definition(&mut tools, task_tool_definition_from(config));
         }
     }
+    let system_prompt = match override_prompt {
+        Some(prompt) => format!("{}\n\n{prompt}", definition.system_prompt),
+        None => definition.system_prompt.to_string(),
+    };
     SubagentRoleConfig {
         provider: provider.clone(),
-        system_prompt: definition.system_prompt.to_string(),
+        system_prompt,
         tools,
         // `runtime.ts`：`definitionFor(agentType).readOnly ? "read-only" : approvalMode`
         approval_mode: if definition.is_read_only() {
@@ -209,6 +321,8 @@ fn role_config(
         } else {
             parent_approval_mode.to_owned()
         },
+        // 验证角色：能跑命令但禁止 run_code 的宿主写桥（Node `denyHostWrites`）。
+        deny_host_writes: definition.write_denied == Some(true),
     }
 }
 
@@ -222,9 +336,22 @@ fn child_can_dispatch(config: &TaskConfig) -> bool {
 /// `task` 在 Node 的 `toolDefinitions` 里位于 `run_command` 之后、`update_plan` 之前；
 /// 追加到末尾会让模型请求的工具前缀与 Node 漂移，所以按原位置插入。
 pub fn tool_catalog_with_task(runtime: &TaskRuntime) -> Vec<Value> {
-    let mut catalog = crate::routes_prompt::tool_catalog();
+    let mut catalog = crate::routes_prompt::tool_catalog_for(runtime.root_provider.as_ref());
+    // 档位白名单（Node `computeTools` 的 `profileTools` 过滤）：极简档只留 read_file /
+    // run_command；task / admit 是编排通道，始终保留。
+    if let Some(profile_tools) = runtime.profile_tools.as_deref() {
+        catalog.retain(|tool| profile_allows_name(Some(profile_tools), tool_name(tool)));
+    }
     insert_task_definition(&mut catalog, task_tool_definition(runtime));
     catalog
+}
+
+/// `profileAllowsTool` 按名字判定（`task` / `admit` 始终放行）；`None` = 档位不裁剪。
+pub fn profile_allows_name(profile_tools: Option<&[String]>, name: &str) -> bool {
+    match profile_tools {
+        None => true,
+        Some(tools) => name == "task" || name == "admit" || tools.iter().any(|tool| tool == name),
+    }
 }
 
 /// `task` 工具定义（`meow-tools` 的静态版本）叠加 Node 的三段动态改写。
@@ -353,7 +480,7 @@ fn append_description(definition: &mut Value, suffix: &str) {
     }
 }
 
-fn tool_name(tool: &Value) -> &str {
+pub(crate) fn tool_name(tool: &Value) -> &str {
     tool.get("function")
         .and_then(|function| function.get("name"))
         .and_then(Value::as_str)
@@ -521,6 +648,25 @@ mod tests {
     }
 
     #[test]
+    fn minimal_profile_filters_the_root_tool_catalog() {
+        let (dir, store) =
+            session_with_settings("minimal", &[serde_json::json!({"agentProfile":"minimal"})]);
+        let runtime = production(&store, &dir, stub_provider());
+        assert_eq!(
+            runtime.profile_tools,
+            Some(vec!["read_file".to_owned(), "run_command".to_owned()])
+        );
+        let catalog = tool_catalog_with_task(&runtime);
+        let names: Vec<&str> = catalog.iter().map(tool_name).collect();
+        assert!(names.contains(&"read_file"));
+        assert!(names.contains(&"run_command"));
+        assert!(names.contains(&"task"));
+        assert!(!names.contains(&"write_file"));
+        assert!(!names.contains(&"grep"));
+        assert!(!names.contains(&"web_fetch"));
+    }
+
+    #[test]
     fn reviewer_role_carries_the_node_prompt_tools_and_read_only_mode() {
         let (dir, store) = session_with_settings("reviewer", &[]);
         let runtime = production(&store, &dir, stub_provider());
@@ -644,5 +790,100 @@ mod tests {
         );
         // 空表 → 原样回落父 provider。
         assert_eq!(resolve_provider(&[], &root, None)["id"], "root");
+    }
+
+    #[test]
+    fn derive_role_overrides_follows_node_order_and_role_type_fallback() {
+        let document = json!({
+            "nodes": [
+                { "id": "a", "type": "role", "data": { "role": "general", "systemPrompt": "first" } },
+                { "id": "b", "type": "role", "data": { "role": "general", "tools": ["read_file", 5] } },
+                { "id": "verifier-node", "type": "role", "data": { "systemPrompt": "  " } },
+                { "id": "empty", "type": "role", "data": { "name": "no override" } },
+                { "id": "not-role", "type": "gate", "data": { "role": "general", "systemPrompt": "x" } }
+            ]
+        });
+        let overrides = derive_role_overrides(&document);
+        assert_eq!(overrides.len(), 2);
+        // 同角色后者整体覆盖（不是合并）：first 的提示词不再保留。
+        assert_eq!(overrides["general"].system_prompt, None);
+        assert_eq!(
+            overrides["general"].tools,
+            Some(vec!["read_file".to_owned()])
+        );
+        // 无 `data.role` 时回落节点 id；仅空白提示词也会被收集，但消费端 trim 后为空即忽略。
+        assert_eq!(
+            overrides["verifier-node"].system_prompt.as_deref(),
+            Some("  ")
+        );
+        assert!(overrides["verifier-node"].tools.is_none());
+        assert!(!overrides.contains_key("empty"));
+    }
+
+    #[test]
+    fn role_override_changes_subagent_prompt_and_tools() {
+        let root = temp_dir("role-override");
+        let workspace = root.join("workspace");
+        std::fs::create_dir_all(&workspace).expect("workspace");
+        let mut document = meow_store::harness_document::builtin_seed("standard");
+        let nodes = document
+            .get_mut("nodes")
+            .and_then(Value::as_array_mut)
+            .expect("seed nodes");
+        let general = nodes
+            .iter_mut()
+            .find(|node| {
+                node.get("type").and_then(Value::as_str) == Some("role")
+                    && (node.get("id").and_then(Value::as_str) == Some("general")
+                        || node.pointer("/data/role").and_then(Value::as_str) == Some("general"))
+            })
+            .expect("standard seed carries a general role node");
+        let data = general
+            .get_mut("data")
+            .and_then(Value::as_object_mut)
+            .expect("role data");
+        data.insert(
+            "systemPrompt".to_owned(),
+            Value::String("Custom general prompt".to_owned()),
+        );
+        data.insert("tools".to_owned(), json!(["read_file", "task"]));
+        let saved = meow_store::harness_document::save_document(&workspace, &document, "custom-1")
+            .expect("save harness");
+        assert!(
+            saved.valid,
+            "seed override document must stay valid: {:?}",
+            saved.errors
+        );
+
+        let path = root.join("sessions").join("parent.jsonl");
+        std::fs::create_dir_all(path.parent().expect("session dir")).expect("sessions dir");
+        let mut store = SessionStore::create(
+            &path,
+            workspace.to_str().expect("workspace utf8"),
+            &CreateOptions::default(),
+        )
+        .expect("create session");
+        let setting = JsValue::parse(&json!({ "harnessArchitecture": "custom-1" }).to_string())
+            .expect("setting");
+        store
+            .append_session_settings(&setting)
+            .expect("append settings");
+        store.flush().expect("flush");
+
+        let runtime = production(&store, root.join("sessions").as_path(), stub_provider());
+        let general = runtime.roles.get("general").expect("general role");
+        assert!(general.system_prompt.ends_with("Custom general prompt"));
+        assert!(
+            general.system_prompt.len() > "Custom general prompt".len() + 2,
+            "baseline prompt stays before the override segment"
+        );
+        let names: Vec<&str> = general.tools.iter().map(tool_name).collect();
+        assert_eq!(
+            names,
+            vec!["read_file"],
+            "override allowlist + task stripped"
+        );
+        let _ = store.close();
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

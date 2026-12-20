@@ -126,6 +126,10 @@ pub fn router_with_settings(state: AppState, settings: Arc<RuntimeSettings>) -> 
             get(get_provider_fallback).put(put_provider_fallback),
         )
         .route("/config/aux-model", get(get_aux_model).put(put_aux_model))
+        .route(
+            "/config/island-model",
+            get(get_island_model).put(put_island_model),
+        )
         .route("/config/agent-limits", put(put_agent_limits))
         .route("/config/web-options", put(put_web_options))
         .route("/config/bot-contributor", put(put_bot_contributor))
@@ -247,6 +251,37 @@ async fn put_aux_model(
     };
     settings.set_aux_provider(value);
     aux_body(settings.aux_provider().as_deref())
+}
+
+// ---------------------------------------------------------------------------
+// 悬浮岛模型
+// ---------------------------------------------------------------------------
+
+async fn get_island_model(Extension(settings): Extension<Arc<RuntimeSettings>>) -> Response {
+    aux_body(settings.island_provider().as_deref())
+}
+
+async fn put_island_model(
+    Extension(settings): Extension<Arc<RuntimeSettings>>,
+    body: Bytes,
+) -> Response {
+    let body = match parse_body(&body) {
+        Ok(body) => body,
+        Err(response) => return response,
+    };
+    match body.get("providerId") {
+        Some(Value::Null) | Some(Value::String(_)) => {}
+        _ => return invalid_request("providerId must be a string or null"),
+    }
+    let value = match body.get("providerId") {
+        Some(Value::String(raw)) => {
+            let trimmed = meow_sandbox::jsstr::js_trim(raw);
+            (!trimmed.is_empty()).then(|| trimmed.to_owned())
+        }
+        _ => None,
+    };
+    settings.set_island_provider(value);
+    aux_body(settings.island_provider().as_deref())
 }
 
 // ---------------------------------------------------------------------------

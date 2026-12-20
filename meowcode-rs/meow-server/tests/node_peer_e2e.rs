@@ -37,6 +37,13 @@ fn app() -> Router {
             }),
         )
         .route(
+            "/internal/hooks/has",
+            post(|Json(body): Json<Value>| async move {
+                let name = body.get("name").and_then(Value::as_str).unwrap_or("");
+                Json(json!({ "has": name == "tool_call" }))
+            }),
+        )
+        .route(
             "/internal/tools/execute",
             post(|Json(body): Json<Value>| async move {
                 let name = body.get("name").and_then(Value::as_str).unwrap_or("");
@@ -116,6 +123,9 @@ async fn plugin_host_bridge_round_trips_and_falls_back() {
         meow_server::node_peer::dynamic_tool_approval("stringy_tool"),
         Some(true)
     );
+    // hook 订阅查询：只有宿主声明装了的 event 才返回 true
+    assert!(meow_server::node_peer::has_hook("tool_call"));
+    assert!(!meow_server::node_peer::has_hook("tool_result"));
     // 宿主拒绝：错误文案取 `{ error: { message } }`
     let rejected =
         meow_server::node_peer::execute_dynamic_tool("reject_tool", "{}", "/tmp", true, false)

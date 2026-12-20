@@ -765,3 +765,229 @@ async fn ask_mode_waits_for_the_approval_route_before_writing() {
         "tool lifecycle: {types:?}"
     );
 }
+
+fn tool_round(call_id: &str, name: &str, arguments: &str) -> Vec<Value> {
+    vec![
+        json!({"choices": [{"delta": {"role": "assistant", "content": "Calling."}}]}),
+        json!({"choices": [{"delta": {"tool_calls": [{
+            "index": 0,
+            "id": call_id,
+            "type": "function",
+            "function": {"name": name, "arguments": arguments}
+        }]}}]}),
+        json!({
+            "choices": [{"delta": {}, "finish_reason": "tool_calls"}],
+            "usage": {"prompt_tokens": 50, "completion_tokens": 10, "total_tokens": 60}
+        }),
+    ]
+}
+
+fn text_round() -> Vec<Value> {
+    vec![
+        json!({"choices": [{"delta": {"role": "assistant", "content": "Done."}}]}),
+        json!({
+            "choices": [{"delta": {}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 80, "completion_tokens": 4, "total_tokens": 84}
+        }),
+    ]
+}
+
+fn host_with_rounds(
+    root: &Path,
+    workspace: &Path,
+    rounds: Vec<Vec<Value>>,
+    approval: Box<dyn meow_server::turn_host::ApprovalPolicy>,
+) -> (Arc<EventHub>, HostSession, ServerTurnHost) {
+    let clock = ScriptedClock::new();
+    let session = session_for(root, workspace, clock.clone());
+    let hub = Arc::new(EventHub::new());
+    let transport = Arc::new(ReplayTransport::new(rounds));
+    let client = Client::with_request_ids(transport, Arc::new(|| "req-policy".to_owned()));
+    let host = ServerTurnHost::with_client(hub.clone(), client)
+        .with_clock(Box::new(clock))
+        .with_ids(Box::new(CounterIds::new("round")))
+        .with_approval(approval);
+    (hub, session, host)
+}
+
+#[tokio::test]
+async fn auto_mode_auto_approves_in_workspace_writes_and_records_reason() {
+    let root = temp_dir("auto-write");
+    let workspace = root.join("workspace");
+    std::fs::create_dir_all(&workspace).expect("create workspace");
+    let (hub, mut session, mut host) = host_with_rounds(
+        &root,
+        &workspace,
+        vec![
+            tool_round(
+                "call_auto",
+                "write_file",
+                r#"{"path":"auto.txt","content":"hi"}"#,
+            ),
+            text_round(),
+        ],
+        Box::new(meow_server::turn_host::DenyAll),
+    );
+    let plan = TurnPlan {
+        session_id: session.id().expect("session id"),
+        turn_id: "turn-auto".to_owned(),
+        queue_id: None,
+        text: "write auto.txt".to_owned(),
+        provider: provider(),
+        messages: vec![json!({"role": "system", "content": "You are a test."})],
+        tools: write_file_definition(),
+        approval_mode: "auto".to_owned(),
+        workspace: Some(workspace.to_string_lossy().into_owned()),
+        images: Vec::new(),
+        documents: Vec::new(),
+    };
+    let runner = host.runner(&workspace, "auto");
+    let outcome = session.run_turn(&mut host, &runner, &plan).await;
+    assert_eq!(outcome.status, "completed");
+    let _ = session.store_mut().flush();
+    let _ = session.close();
+
+    assert_eq!(
+        std::fs::read_to_string(workspace.join("auto.txt")).expect("auto file"),
+        "hi"
+    );
+    let events = published(&hub);
+    assert!(
+        !field_types(&events).contains(&"approval_required"),
+        "writable-root write must not prompt in auto mode"
+    );
+    let entries = read_entries(&root.join("sessions").join("turn.jsonl"));
+    let approval = entries
+        .iter()
+        .find(|entry| entry["type"] == "approval")
+        .expect("approval entry");
+    assert_eq!(approval["approved"], true);
+    assert_eq!(approval["reason"], "writable_root");
+}
+
+#[tokio::test]
+async fn remembered_command_rule_skips_the_approval_prompt() {
+    let root = temp_dir("remembered-rule");
+    let workspace = root.join("workspace");
+    std::fs::create_dir_all(workspace.join(".meowcode")).expect("workspace");
+    std::fs::write(
+        workspace.join(".meowcode").join("approvals.json"),
+        r#"{"version":1,"rules":[{"id":"echo-rule","tool":"run_command","match":{"kind":"command-exact","value":"echo rule-ok"},"createdAt":"2026-01-01T00:00:00.000Z"}]}"#,
+    )
+    .expect("write rules");
+    let (hub, mut session, mut host) = host_with_rounds(
+        &root,
+        &workspace,
+        vec![
+            tool_round("call_echo", "run_command", r#"{"command":"echo rule-ok"}"#),
+            text_round(),
+        ],
+        Box::new(meow_server::turn_host::DenyAll),
+    );
+    let plan = TurnPlan {
+        session_id: session.id().expect("session id"),
+        turn_id: "turn-rule".to_owned(),
+        queue_id: None,
+        text: "echo".to_owned(),
+        provider: provider(),
+        messages: vec![json!({"role": "system", "content": "You are a test."})],
+        tools: meow_tools::tool_definitions()
+            .as_array()
+            .map(|tools| {
+                tools
+                    .iter()
+                    .filter(|tool| tool["function"]["name"] == "run_command")
+                    .cloned()
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default(),
+        approval_mode: "ask".to_owned(),
+        workspace: Some(workspace.to_string_lossy().into_owned()),
+        images: Vec::new(),
+        documents: Vec::new(),
+    };
+    let runner = host.runner(&workspace, "ask");
+    let outcome = session.run_turn(&mut host, &runner, &plan).await;
+    assert_eq!(outcome.status, "completed");
+    let _ = session.store_mut().flush();
+    let _ = session.close();
+
+    let events = published(&hub);
+    assert!(
+        !field_types(&events).contains(&"approval_required"),
+        "remembered rule must skip the prompt: {events:?}"
+    );
+    let entries = read_entries(&root.join("sessions").join("turn.jsonl"));
+    let approval = entries
+        .iter()
+        .find(|entry| entry["type"] == "approval")
+        .expect("approval entry");
+    assert_eq!(approval["approved"], true);
+    assert_eq!(approval["reason"], "rule");
+    let tool = entries
+        .iter()
+        .find(|entry| entry["type"] == "message" && entry["message"]["role"] == "tool")
+        .expect("tool message");
+    assert!(
+        tool["message"]["content"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("rule-ok")
+    );
+}
+
+#[tokio::test]
+async fn auto_mode_still_confirms_delete_file() {
+    let root = temp_dir("auto-delete");
+    let workspace = root.join("workspace");
+    std::fs::create_dir_all(&workspace).expect("workspace");
+    let target = workspace.join("del.txt");
+    std::fs::write(&target, "keep").expect("write file");
+    let (hub, mut session, mut host) = host_with_rounds(
+        &root,
+        &workspace,
+        vec![
+            tool_round("call_del", "delete_file", r#"{"path":"del.txt"}"#),
+            text_round(),
+        ],
+        Box::new(meow_server::turn_host::DenyAll),
+    );
+    let plan = TurnPlan {
+        session_id: session.id().expect("session id"),
+        turn_id: "turn-del".to_owned(),
+        queue_id: None,
+        text: "delete del.txt".to_owned(),
+        provider: provider(),
+        messages: vec![json!({"role": "system", "content": "You are a test."})],
+        tools: meow_tools::tool_definitions()
+            .as_array()
+            .map(|tools| {
+                tools
+                    .iter()
+                    .filter(|tool| tool["function"]["name"] == "delete_file")
+                    .cloned()
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default(),
+        approval_mode: "auto".to_owned(),
+        workspace: Some(workspace.to_string_lossy().into_owned()),
+        images: Vec::new(),
+        documents: Vec::new(),
+    };
+    let runner = host.runner(&workspace, "auto");
+    let outcome = session.run_turn(&mut host, &runner, &plan).await;
+    assert_eq!(outcome.status, "completed");
+    let _ = session.store_mut().flush();
+    let _ = session.close();
+
+    assert!(
+        target.exists(),
+        "delete must be denied while awaiting confirmation"
+    );
+    let events = published(&hub);
+    let required = events
+        .iter()
+        .find(|event| event["type"] == "approval_required")
+        .expect("delete_file must ask even in auto mode");
+    assert_eq!(required["tool"], "delete_file");
+}

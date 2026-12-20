@@ -96,6 +96,11 @@ impl Governance {
         self.mode
     }
 
+    /// 同步当前会话模式（Node `setSessionMode` 更新 `this.chatMode`，治理门禁按新模式判定）。
+    pub fn set_chat_mode(&mut self, chat_mode: impl Into<String>) {
+        self.chat_mode = chat_mode.into();
+    }
+
     /// `governanceApplies()`：off 永不；always 恒生效；goal 仅 goal 模式。
     pub fn applies(&self) -> bool {
         match self.mode {
@@ -111,6 +116,11 @@ impl Governance {
 
     pub fn workflow_ref(&self) -> &WorkflowRuntime {
         &self.workflow
+    }
+
+    /// 主 Agent 工具白名单覆盖（架构图 `rootAgentTools`；`None` = 跟随档位）。
+    pub fn root_agent_tools(&self) -> Option<&[String]> {
+        self.workflow.root_agent_tools()
     }
 
     pub fn state(&self) -> Option<&WorkflowRun> {

@@ -6,10 +6,11 @@
 //! - `task`（子 Agent）先于其它工具启动，但结果最后回填——这一层只做占位，子 Agent 编排由宿主实现；
 //! - 回合被中止后，剩余调用不再执行，但必须补一条配对的 tool 结果（`Tool call not executed: the turn was aborted.`）。
 
-use std::path::PathBuf;
-use std::sync::Mutex;
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
 
-use meow_tool_read::{ReadState, ToolResult};
+use meow_tool_read::{ReadCoverage, ReadState, ToolResult};
 use serde_json::Value;
 
 /// 一次工具调用（流式结束后闭合的形态）。
@@ -70,12 +71,13 @@ impl ToolOutcome {
 /// 所以先排队，由 [`crate::turn`] 在 `execute` 返回后收割并落盘。
 #[derive(Debug, Clone, PartialEq)]
 pub enum ApprovalLogRecord {
-    /// `appendApprovalRequested`：`{ turnId, callId, tool, input, diff? }`。
+    /// `appendApprovalRequested`：`{ turnId, callId, tool, input, diff?, risk? }`。
     Requested {
         call_id: String,
         tool: String,
         input: Value,
         diff: Option<String>,
+        risk: Option<meow_approval::CommandRisk>,
     },
     /// `appendApproval`：`{ callId, tool, input, approved, turnId, reason? }`。
     Resolved {
@@ -95,6 +97,27 @@ pub trait ToolRunner: Sync {
     }
 
     fn execute(&self, call: &ToolCallInput) -> ToolOutcome;
+
+    /// 子 Agent 执行入口：默认同 [`ToolRunner::execute`]；宿主 runner 用它在子回合里
+    /// 去掉只属于根 runtime 的白名单（架构图 `rootAgentTools` / 根档位），由子角色的
+    /// `AllowedToolsRunner` 负责白名单。`deny_host_writes` 对应验证角色的
+    /// `denyHostWrites`（禁 `run_code` 的宿主写桥）。
+    fn execute_child(&self, call: &ToolCallInput, _deny_host_writes: bool) -> ToolOutcome {
+        self.execute(call)
+    }
+
+    /// 回合层审批门禁已放行这次调用：执行器不必再为同一调用重复弹审批（动态工具）。
+    fn mark_approved(&self, _call_id: &str) {}
+
+    /// 子 Agent 的沙箱降级重跑（同上，不带根 runtime 白名单）。
+    fn execute_sandbox_override_child(
+        &self,
+        call: &ToolCallInput,
+        bypass: bool,
+        _deny_host_writes: bool,
+    ) -> ToolOutcome {
+        self.execute_sandbox_override(call, bypass)
+    }
 
     /// 收割 runner 内积压的桥接审批记录（`run_code` 子调用的审批条目）。
     /// 普通 runner 不桥接子调用，默认没有记录。
@@ -258,6 +281,10 @@ pub struct ReadOnlyRunner {
     pub allow_outside_workspace: bool,
     pub state: &'static Mutex<ReadState>,
     pub vision: bool,
+    /// 用户显式附加的文件 / 文件夹（本回合只读工具可直接打开，工作区外也放行）。
+    pub extra_read_roots: Vec<String>,
+    /// 已读区间覆盖表（read_many 去重）：`None` = 不启用。
+    pub coverage: Option<Arc<Mutex<ReadCoverageTracker>>>,
 }
 
 impl ReadOnlyRunner {
@@ -267,7 +294,147 @@ impl ReadOnlyRunner {
             allow_outside_workspace: false,
             state: meow_tool_read::read_state::shared(),
             vision: false,
+            extra_read_roots: Vec::new(),
+            coverage: None,
         }
+    }
+
+    /// 启用已读区间覆盖追踪（与 Node `loopGuard.fullyCovered` 同口径）。
+    pub fn with_read_coverage(mut self) -> Self {
+        self.coverage = Some(Arc::new(Mutex::new(ReadCoverageTracker::default())));
+        self
+    }
+}
+
+/// 已读区间追踪：按文件记录版本、总行数与已读区间，文件变化即作废。
+#[derive(Debug, Default)]
+pub struct ReadCoverageTracker {
+    files: HashMap<String, CoverageFile>,
+}
+
+#[derive(Debug)]
+struct CoverageFile {
+    version: String,
+    total: f64,
+    ranges: Vec<(f64, f64)>,
+}
+
+impl ReadCoverageTracker {
+    fn key(file: &Path) -> String {
+        let text = file.to_string_lossy().replace('\\', "/");
+        if cfg!(windows) {
+            text.to_lowercase()
+        } else {
+            text
+        }
+    }
+
+    /// 登记一段已读区间（1-based，含端点）。
+    pub fn record(&mut self, file: &Path, version: String, total: f64, start: f64, end: f64) {
+        if !start.is_finite() || !end.is_finite() || end < start || total <= 0.0 {
+            return;
+        }
+        let key = Self::key(file);
+        let same_version = self
+            .files
+            .get(&key)
+            .is_some_and(|entry| entry.version == version);
+        let mut ranges = if same_version {
+            self.files
+                .remove(&key)
+                .map(|entry| entry.ranges)
+                .unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        ranges.push((start, end));
+        ranges.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
+        let mut merged: Vec<(f64, f64)> = Vec::new();
+        for (range_start, range_end) in ranges {
+            if let Some(last) = merged.last_mut()
+                && range_start <= last.1 + 1.0
+            {
+                if range_end > last.1 {
+                    last.1 = range_end;
+                }
+                continue;
+            }
+            merged.push((range_start, range_end));
+        }
+        if merged.len() > 8 {
+            let drop = merged.len() - 8;
+            merged.drain(..drop);
+        }
+        if self.files.len() >= 64
+            && !self.files.contains_key(&key)
+            && let Some(oldest) = self.files.keys().next().cloned()
+        {
+            self.files.remove(&oldest);
+        }
+        self.files.insert(
+            key,
+            CoverageFile {
+                version,
+                total,
+                ranges: merged,
+            },
+        );
+    }
+
+    /// 该文件当前版本是否已被完整读过。
+    pub fn is_fully_covered(&self, file: &Path, current_version: &str) -> bool {
+        let Some(entry) = self.files.get(&Self::key(file)) else {
+            return false;
+        };
+        if entry.version != current_version || entry.version == "absent" {
+            return false;
+        }
+        entry
+            .ranges
+            .iter()
+            .any(|(start, end)| *start <= 1.0 && *end >= entry.total)
+    }
+}
+
+fn record_read_coverage(
+    tracker: Option<&Arc<Mutex<ReadCoverageTracker>>>,
+    workspace: &Path,
+    allow_outside_workspace: bool,
+    extra_read_roots: &[String],
+    tool: &str,
+    result: &ToolResult,
+) {
+    let Some(tracker) = tracker else {
+        return;
+    };
+    if !result.ok() || tool != "read_many" {
+        return;
+    }
+    let Some(entries) = result.as_map().get("readRanges").and_then(Value::as_array) else {
+        return;
+    };
+    let mut guard = tracker.lock().unwrap_or_else(|p| p.into_inner());
+    for entry in entries {
+        let Some(path) = entry.get("path").and_then(Value::as_str) else {
+            continue;
+        };
+        let number = |key: &str| entry.get(key).and_then(Value::as_f64).unwrap_or(f64::NAN);
+        let Ok(file) = meow_tool_read::resolve_tool_path(
+            workspace,
+            path,
+            allow_outside_workspace,
+            extra_read_roots,
+        ) else {
+            continue;
+        };
+        let version = meow_tool_read::read_state::file_version(&file);
+        guard.record(
+            &file,
+            version,
+            number("total"),
+            number("start"),
+            number("end"),
+        );
     }
 }
 
@@ -280,13 +447,70 @@ impl ToolRunner for ReadOnlyRunner {
             .state
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let coverage_closure = self.coverage.as_ref().map(|tracker| {
+            let tracker = tracker.clone();
+            let workspace = self.workspace.clone();
+            let extra = self.extra_read_roots.clone();
+            let allow = self.allow_outside_workspace;
+            move |target: &str| -> bool {
+                let Ok(file) = meow_tool_read::resolve_tool_path(&workspace, target, allow, &extra)
+                else {
+                    return false;
+                };
+                let version = meow_tool_read::read_state::file_version(&file);
+                tracker
+                    .lock()
+                    .unwrap_or_else(|poisoned| poisoned.into_inner())
+                    .is_fully_covered(&file, &version)
+            }
+        });
+        let coverage_ref: Option<&dyn ReadCoverage> = coverage_closure
+            .as_ref()
+            .map(|closure| closure as &dyn ReadCoverage);
         let options = meow_tool_read::ToolRunOptions {
             allow_outside_workspace: self.allow_outside_workspace,
+            extra_read_roots: &self.extra_read_roots,
             vision: self.vision,
+            read_coverage: coverage_ref,
             ..Default::default()
         };
         let result =
             meow_tool_read::execute_tool(&call.name, &input, &self.workspace, &options, &mut state);
+        if self.coverage.is_some()
+            && call.name == "read_file"
+            && result.ok()
+            && let Some(range) = result.as_map().get("readRange")
+            && let Some(path) = input.get("path").and_then(Value::as_str)
+            && let Ok(file) = meow_tool_read::resolve_tool_path(
+                &self.workspace,
+                path,
+                self.allow_outside_workspace,
+                &self.extra_read_roots,
+            )
+        {
+            let version = meow_tool_read::read_state::file_version(&file);
+            let number = |key: &str| range.get(key).and_then(Value::as_f64).unwrap_or(f64::NAN);
+            self.coverage
+                .as_ref()
+                .expect("coverage was just checked")
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner())
+                .record(
+                    &file,
+                    version,
+                    number("total"),
+                    number("start"),
+                    number("end"),
+                );
+        }
+        record_read_coverage(
+            self.coverage.as_ref(),
+            &self.workspace,
+            self.allow_outside_workspace,
+            &self.extra_read_roots,
+            &call.name,
+            &result,
+        );
         outcome_of(result)
     }
 }
@@ -321,6 +545,43 @@ mod panic_tests {
         fn execute(&self, _call: &ToolCallInput) -> ToolOutcome {
             panic!("boom")
         }
+    }
+
+    #[test]
+    fn read_many_reuses_a_fully_read_file_until_it_changes() {
+        let dir = std::env::temp_dir().join(format!("meow-core-coverage-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("a.txt"), "one\ntwo\n").unwrap();
+        let runner = ReadOnlyRunner::new(&dir).with_read_coverage();
+        let first = runner.execute(&ToolCallInput {
+            id: "c1".to_owned(),
+            name: "read_file".to_owned(),
+            arguments: r#"{"path":"a.txt"}"#.to_owned(),
+        });
+        assert!(first.ok, "{}", first.output);
+        let second = runner.execute(&ToolCallInput {
+            id: "c2".to_owned(),
+            name: "read_many".to_owned(),
+            arguments: r#"{"paths":["a.txt"]}"#.to_owned(),
+        });
+        assert!(second.ok, "{}", second.output);
+        assert!(
+            second
+                .output
+                .contains("already read in full earlier this session"),
+            "{}",
+            second.output
+        );
+        // 文件变了，旧覆盖区间作废
+        std::fs::write(dir.join("a.txt"), "three\nfour\nfive\n").unwrap();
+        let third = runner.execute(&ToolCallInput {
+            id: "c3".to_owned(),
+            name: "read_many".to_owned(),
+            arguments: r#"{"paths":["a.txt"]}"#.to_owned(),
+        });
+        assert!(third.output.contains("three"), "{}", third.output);
+        std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]

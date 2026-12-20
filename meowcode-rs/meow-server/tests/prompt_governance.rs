@@ -154,6 +154,19 @@ fn serve_provider(mut stream: TcpStream) {
         }
     }
     let body = String::from_utf8_lossy(&buffer).into_owned();
+    // 回合结束后会自动发一条辅助标题请求：它不是本回合的模型轮次，不记进请求序列。
+    if body.contains("Generate a concise title for this coding session.") {
+        let payload = sse(&[
+            json!({"choices": [{"delta": {"role": "assistant", "content": "{\"title\":\"Gov\"}"}}]}),
+            json!({"choices": [{"delta": {}, "finish_reason": "stop"}]}),
+        ]);
+        let response = format!(
+            "HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\ncache-control: no-cache\r\nconnection: close\r\n\r\n{payload}"
+        );
+        let _ = stream.write_all(response.as_bytes());
+        let _ = stream.flush();
+        return;
+    }
     requests()
         .lock()
         .expect("requests mutex")

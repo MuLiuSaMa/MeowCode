@@ -382,6 +382,7 @@ fn role_configs(recorded: &Value, case: &Value) -> HashMap<String, SubagentRoleC
                 system_prompt: request.0,
                 tools: request.1.as_array().cloned().unwrap_or_default(),
                 approval_mode,
+                deny_host_writes: false,
             },
         );
     }

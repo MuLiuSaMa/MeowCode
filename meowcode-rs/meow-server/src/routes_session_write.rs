@@ -19,20 +19,21 @@
 //! - `/session/export` 支持 `markdown`（缺省）/ `html` / `json`，内容是
 //!   `src/agent/session-export{,-markdown,-html}.ts` 的逐行移植，响应头带 `content-length`。
 //!
+//! - `/session/new` 带 `worktree: true` 时按 Node 的顺序建 worktree（`autoCleanup` 先按
+//!   `maxKeep` 清理旧 worktree）→ 在 worktree 里建会话并写进头部 → 失败时回滚刚建的分支/目录；
+//!   主工作区脏时响应多一个 `worktreeDirty: true`。
+//!
 //! # 刻意没接的部分（照实记录）
 //!
-//! 1. **`/session/new` 的 `worktree`**：Node 会 `git worktree add` 一份独立检出
-//!    （`src/server/worktree.ts`，401 行）。Rust 返回 400 `worktree_failed` 而不是假装建好；
-//!    因此这条路由**没有**进 `desktop/rust-sidecar.cjs` 的路由表。
-//! 2. **`/session/answer` 的作用域**：答案只送进**本进程**的挂起表（[`crate::ask_broker`]）。
+//! 1. **`/session/answer` 的作用域**：答案只送进**本进程**的挂起表（[`crate::ask_broker`]）。
 //!    Node 里挂起的提问在这里永远等不到答案，所以旁路接管要等 `POST /session/prompt`
 //!    一起切（同一个进程里的回合 + 问答才是自洽的）。
-//! 3. **`queue/*`**：接在 `routes_prompt` 的排队队列上（`SessionQueue`，↔ Node 的 `promptQueue`）：
+//! 2. **`queue/*`**：接在 `routes_prompt` 的排队队列上（`SessionQueue`，↔ Node 的 `promptQueue`）：
 //!    排队项可移除 / 排序 / 编辑，改动经会话线程写进会话文件（`queued_prompt` /
 //!    `queued_prompt_removed`）。本进程里这条会话还没有排队状态（没投递过 prompt）或队列里没有
 //!    该 id → 404 `not_queued`；带 `sessionId` 且不是当前会话 → 404 `session_not_found`。
 //!    没进旁路路由表（队列与回合同属一个进程，要和 `POST /session/prompt` 一起切）。
-//! 4. **`/session/switch` 对 Node runtime 的影响**：Rust 只写 `state.json`，Node 内存里的
+//! 3. **`/session/switch` 对 Node runtime 的影响**：Rust 只写 `state.json`，Node 内存里的
 //!    `runtime.current` 不会跟着换。这是旁路阶段的已知边界（与 `/session/rewind` 的派生会话
 //!    相同）。
 //!
@@ -128,6 +129,15 @@ pub async fn session_abort(State(state): State<AppState>, body: Bytes) -> Respon
         // 子 Agent 的流只认自己的 CancelToken：父回合停止时一并取消，
         // 否则界面看起来「主回合停了，子 Agent 还在输出」。
         crate::turn_host::cancel_children_of(&target);
+        crate::node_peer::emit_hook(
+            "interrupt",
+            serde_json::json!({
+                "hook": "interrupt",
+                "sessionId": target,
+                "reason": "user_abort",
+                "source": "user",
+            }),
+        );
         success()
     } else {
         error(
@@ -219,13 +229,21 @@ pub async fn session_title(State(state): State<AppState>, body: Bytes) -> Respon
 
     let event = meow_events::MeowEvent::new(meow_events::EventPayload::SessionTitle(
         meow_events::SessionTitle {
-            session_id,
+            session_id: session_id.clone(),
             title: title.clone(),
         },
     ));
     if let Ok(value) = serde_json::from_str::<serde_json::Value>(&event.to_json_string()) {
         state.inner.events.publish(&value);
     }
+    crate::node_peer::emit_hook(
+        "session_info_changed",
+        serde_json::json!({
+            "hook": "session_info_changed",
+            "sessionId": session_id,
+            "title": title.as_str(),
+        }),
+    );
 
     let mut object = meow_session::json::JsObject::new();
     object.set("title", JsValue::string(title));
@@ -460,6 +478,42 @@ fn normalize_approval_mode(value: &str) -> &str {
     }
 }
 
+/// `MEOWCODE_WORKTREES_DIR ?? path.join(path.dirname(sessionsDir), "worktrees")`。
+fn session_worktrees_dir(sessions_dir: &Path) -> PathBuf {
+    if let Ok(value) = std::env::var("MEOWCODE_WORKTREES_DIR") {
+        return PathBuf::from(value);
+    }
+    sessions_dir
+        .parent()
+        .map(|parent| parent.join("worktrees"))
+        .unwrap_or_else(|| PathBuf::from("worktrees"))
+}
+
+/// `SessionWorktree` 的 JSON 形态：键序与 Node 对象字面量一致。
+fn worktree_js(worktree: &meow_git::worktree::SessionWorktree) -> JsValue {
+    let mut object = JsObject::new();
+    object.set("sourceCwd", JsValue::from(worktree.source_cwd.clone()));
+    object.set("repoRoot", JsValue::from(worktree.repo_root.clone()));
+    object.set("path", JsValue::from(worktree.path.clone()));
+    object.set("branch", JsValue::from(worktree.branch.clone()));
+    object.set("baseSha", JsValue::from(worktree.base_sha.clone()));
+    object.set("createdAt", JsValue::from(worktree.created_at.clone()));
+    JsValue::Object(object)
+}
+
+/// Node `sendError` 的 `worktree_failed` 文案：`detail && detail !== message ? `${message}\n${detail}` : message`。
+fn worktree_error_message(failure: &meow_git::GitError) -> String {
+    match failure.detail.as_deref() {
+        Some(detail) if detail != failure.message => format!("{}\n{detail}", failure.message),
+        _ => failure.message.clone(),
+    }
+}
+
+/// 会话文件创建失败时回滚刚建的 worktree（`removeSessionWorktree`，失败一律吞掉）。
+fn rollback_worktree(created: meow_git::worktree::CreatedSessionWorktree) {
+    meow_git::worktree::remove_session_worktree(&created.worktree);
+}
+
 /// `POST /session/new { cwd?, worktree?, approvalMode?, worktreeSettings? }`。
 pub async fn session_new(State(state): State<AppState>, body: Bytes) -> Response {
     let value = match parse_body(&body) {
@@ -474,13 +528,6 @@ pub async fn session_new(State(state): State<AppState>, body: Bytes) -> Response
             ));
         }
     }
-    if value.get("worktree") == Some(&serde_json::Value::Bool(true)) {
-        return error(
-            StatusCode::BAD_REQUEST,
-            "worktree_failed",
-            "Session worktrees are not available on the Rust server.",
-        );
-    }
     let cwd = match value.get("cwd") {
         Some(serde_json::Value::String(text)) => match meow_store::js::resolve_path(text) {
             Some(resolved) => resolved,
@@ -491,11 +538,95 @@ pub async fn session_new(State(state): State<AppState>, body: Bytes) -> Response
         Some(_) => return invalid_request("cwd must be a path."),
     };
     let sessions_dir = state.inner.catalog.sessions_dir().to_path_buf();
+    let mut created_worktree: Option<meow_git::worktree::CreatedSessionWorktree> = None;
+    let cwd = if value.get("worktree") == Some(&serde_json::Value::Bool(true)) {
+        let settings = value.get("worktreeSettings");
+        let setting = |key: &str| {
+            settings
+                .and_then(|settings| settings.get(key))
+                .and_then(serde_json::Value::as_bool)
+                == Some(true)
+        };
+        let auto_cleanup = setting("autoCleanup");
+        let fetch_upstream = setting("fetchUpstream");
+        let requested_max_keep = settings
+            .and_then(|settings| settings.get("maxKeep"))
+            .and_then(serde_json::Value::as_f64)
+            .filter(|value| value.is_finite())
+            .unwrap_or(15.0);
+        // `Math.max(1, Math.min(100, Math.floor(requestedMaxKeep)))`
+        let max_keep = requested_max_keep.floor().clamp(1.0, 100.0) as i64;
+        let worktrees_dir = session_worktrees_dir(&sessions_dir);
+        let catalog = state.inner.catalog.clone();
+        let source_cwd = cwd.clone();
+        let outcome = tokio::task::spawn_blocking(
+            move || -> Result<meow_git::worktree::CreatedSessionWorktree, meow_git::GitError> {
+                if auto_cleanup {
+                    let referenced: Vec<String> = catalog
+                        .list_sessions()
+                        .into_iter()
+                        .filter_map(|session| session.worktree.map(|worktree| worktree.path))
+                        .collect();
+                    let dir_text = worktrees_dir.to_string_lossy().into_owned();
+                    let cleanup = meow_git::worktree::prune_session_worktrees(
+                        meow_git::worktree::PruneWorktreesOptions {
+                            worktrees_dir: &dir_text,
+                            max_keep,
+                            referenced_paths: &referenced,
+                        },
+                    );
+                    if cleanup.removed > 0 || cleanup.failed > 0 {
+                        eprintln!(
+                            "[worktree] cleanup removed={} skippedDirty={} skippedReferenced={} failed={}",
+                            cleanup.removed,
+                            cleanup.skipped_dirty,
+                            cleanup.skipped_referenced,
+                            cleanup.failed
+                        );
+                    }
+                }
+                meow_git::worktree::create_session_worktree(
+                    &source_cwd,
+                    &worktrees_dir.to_string_lossy(),
+                    meow_git::worktree::CreateWorktreeOptions { fetch_upstream },
+                )
+            },
+        )
+        .await;
+        let created = match outcome {
+            Ok(Ok(created)) => created,
+            Ok(Err(failure)) => {
+                return error(
+                    StatusCode::BAD_REQUEST,
+                    "worktree_failed",
+                    worktree_error_message(&failure),
+                );
+            }
+            Err(join_error) => {
+                return error(
+                    StatusCode::BAD_REQUEST,
+                    "worktree_failed",
+                    join_error.to_string(),
+                );
+            }
+        };
+        let session_cwd = created.cwd.clone();
+        created_worktree = Some(created);
+        session_cwd
+    } else {
+        cwd
+    };
+    let create_options = CreateOptions {
+        worktree: created_worktree
+            .as_ref()
+            .map(|created| worktree_js(&created.worktree)),
+        ..CreateOptions::default()
+    };
     let mut file_path = sessions_dir.join(session_file_name(&cwd, &file_stamp()));
     let mut ids = meow_session::RandomIds::default();
     let mut created = None;
     for attempt in 0..4 {
-        match SessionStore::create(&file_path, &cwd, &CreateOptions::default()) {
+        match SessionStore::create(&file_path, &cwd, &create_options) {
             Ok(store) => {
                 created = Some(store);
                 break;
@@ -511,11 +642,17 @@ pub async fn session_new(State(state): State<AppState>, body: Bytes) -> Response
                 file_path = sessions_dir.join(format!("{base}_{suffix}.jsonl"));
             }
             Err(failure) => {
+                if let Some(worktree) = created_worktree.take() {
+                    rollback_worktree(worktree);
+                }
                 return invalid_request(session_failure_message(&file_path, &failure));
             }
         }
     }
     let Some(mut store) = created else {
+        if let Some(worktree) = created_worktree.take() {
+            rollback_worktree(worktree);
+        }
         return invalid_request("Failed to create the session file.");
     };
     let id = store.id().unwrap_or_default();
@@ -540,6 +677,7 @@ pub async fn session_new(State(state): State<AppState>, body: Bytes) -> Response
             failure.to_string(),
         );
     }
+    crate::node_peer::emit_session_start(&id, &cwd);
 
     let mut object = JsObject::new();
     object.set("id", JsValue::from(id));
@@ -549,6 +687,12 @@ pub async fn session_new(State(state): State<AppState>, body: Bytes) -> Response
         JsValue::from(file_path.to_string_lossy().into_owned()),
     );
     object.set("messages", JsValue::Array(Vec::new()));
+    if let Some(created) = &created_worktree {
+        object.set("worktree", worktree_js(&created.worktree));
+        if created.dirty {
+            object.set("worktreeDirty", JsValue::Bool(true));
+        }
+    }
     match JsValue::Object(object).stringify() {
         Some(text) => json_text(StatusCode::OK, text),
         None => invalid_request("failed to serialize"),
@@ -585,6 +729,19 @@ pub async fn session_switch(State(state): State<AppState>, body: Bytes) -> Respo
 
     let state_store =
         meow_store::session_state::SessionStateStore::new(state.inner.catalog.sessions_dir());
+    if let Some(previous_path) = meow_store::history::current_session_file(&sessions_dir)
+        && previous_path != file_path
+    {
+        if let Ok(mut previous_store) = SessionStore::load(&previous_path) {
+            let previous_id = previous_store.id().unwrap_or_default();
+            let previous_cwd =
+                text_of(header_field(previous_store.entries(), "cwd")).unwrap_or_default();
+            let _ = previous_store.close();
+            if !previous_id.is_empty() {
+                crate::node_peer::emit_session_end(&previous_id, &previous_cwd, "switch");
+            }
+        }
+    }
     if let Err(failure) = state_store.remember_active_session(&file_path) {
         return error(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -592,6 +749,7 @@ pub async fn session_switch(State(state): State<AppState>, body: Bytes) -> Respo
             failure.to_string(),
         );
     }
+    crate::node_peer::emit_session_start(&id, &cwd);
 
     let mut object = JsObject::new();
     object.set("id", JsValue::from(id));
@@ -647,13 +805,21 @@ pub async fn sessions_title(State(state): State<AppState>, body: Bytes) -> Respo
 
     let event = meow_events::MeowEvent::new(meow_events::EventPayload::SessionTitle(
         meow_events::SessionTitle {
-            session_id,
+            session_id: session_id.clone(),
             title: title.clone(),
         },
     ));
     if let Ok(event_value) = serde_json::from_str::<serde_json::Value>(&event.to_json_string()) {
         state.inner.events.publish(&event_value);
     }
+    crate::node_peer::emit_hook(
+        "session_info_changed",
+        serde_json::json!({
+            "hook": "session_info_changed",
+            "sessionId": session_id,
+            "title": title.as_str(),
+        }),
+    );
 
     let mut object = JsObject::new();
     object.set("title", JsValue::string(title));
@@ -732,10 +898,9 @@ fn queue_target_missing(state: &AppState, body: &serde_json::Value) -> Option<Re
 }
 
 fn required_id(body: &serde_json::Value) -> Result<String, Response> {
+    // Node 只用 `trim()` 判空，随后把原始 id 交给队列查找（带空白的 id 找不到 → 404）。
     match body.get("id") {
-        Some(serde_json::Value::String(text)) if !text.trim().is_empty() => {
-            Ok(text.trim().to_owned())
-        }
+        Some(serde_json::Value::String(text)) if !text.trim().is_empty() => Ok(text.clone()),
         _ => Err(invalid_request("id must be a non-empty string")),
     }
 }
@@ -787,11 +952,8 @@ pub async fn queue_reorder(State(state): State<AppState>, body: Bytes) -> Respon
     let Some(queue) = resolve_queue(&state, &value).await else {
         return not_queued();
     };
-    // `beforeId` 缺省与 `null` 都是队尾
-    let before_id = value
-        .get("beforeId")
-        .and_then(serde_json::Value::as_str)
-        .map(str::trim);
+    // `beforeId` 缺省与 `null` 都是队尾；与 Node 一样按原字符串匹配锚点。
+    let before_id = value.get("beforeId").and_then(serde_json::Value::as_str);
     let id = required_id(&value).expect("id was validated");
     if !queue.reorder(&id, before_id) {
         return not_queued();
@@ -814,11 +976,10 @@ pub async fn queue_edit(State(state): State<AppState>, body: Bytes) -> Response 
     let message = value
         .get("message")
         .and_then(|message| message.as_str())
-        .map(str::trim)
-        .unwrap_or_default();
-    if message.is_empty() {
+        .filter(|message| !message.trim().is_empty());
+    let Some(message) = message else {
         return invalid_request("message must be a non-empty string");
-    }
+    };
     if let Some(response) = queue_target_missing(&state, &value) {
         return response;
     }
@@ -962,7 +1123,20 @@ pub async fn session_steer(State(state): State<AppState>, body: Bytes) -> Respon
             crate::turn_host::cancel_children_of(session_id);
         }
     }) {
-        Ok(_) => success(),
+        Ok(_) => {
+            if let Some(session_id) = session_id.as_deref() {
+                crate::node_peer::emit_hook(
+                    "interrupt",
+                    serde_json::json!({
+                        "hook": "interrupt",
+                        "sessionId": session_id,
+                        "reason": "steer",
+                        "source": "user",
+                    }),
+                );
+            }
+            success()
+        }
         Err(message) => error(StatusCode::CONFLICT, "not_steerable", message),
     }
 }

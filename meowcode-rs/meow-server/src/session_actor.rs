@@ -294,6 +294,13 @@ fn actor_thread(
             }
         }
         let session_cwd = session_cwd(&session);
+        crate::node_peer::emit_session_start(
+            &session_id,
+            &session_cwd
+                .as_ref()
+                .map(|path| path.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+        );
         if ready.send(Ok(session_id.clone())).is_err() {
             // 调用方没等启动握手就走了：按关停处理
             let _ = session.close();
@@ -315,14 +322,33 @@ fn actor_thread(
                     let _ = reply.send(result);
                 }
                 Command::Shutdown { reply } => {
+                    emit_session_end(&session_id, session_cwd.as_deref());
                     let _ = reply.send(session.close());
                     return;
                 }
             }
         }
         // 所有句柄都 drop 了：把会话文件关掉再结束线程
+        emit_session_end(&session_id, session_cwd.as_deref());
         let _ = session.close();
     });
+}
+
+/// 会话关闭前的观察 hook：`interrupt(shutdown)` + `session_end(shutdown)`。
+fn emit_session_end(session_id: &str, cwd: Option<&std::path::Path>) {
+    let cwd = cwd
+        .map(|path| path.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    crate::node_peer::emit_hook(
+        "interrupt",
+        serde_json::json!({
+            "hook": "interrupt",
+            "sessionId": session_id,
+            "reason": "shutdown",
+            "source": "system",
+        }),
+    );
+    crate::node_peer::emit_session_end(session_id, &cwd, "shutdown");
 }
 
 async fn run_one(
@@ -345,10 +371,26 @@ async fn run_one(
         .map(PathBuf::from)
         .or_else(|| session_cwd.map(std::path::Path::to_path_buf))
         .unwrap_or_else(|| PathBuf::from("."));
-    let runner = host
+    let vision = crate::provider_registry::accepts_images(Some(&plan.provider));
+    let pdf_documents = crate::provider_registry::accepts_pdf(Some(&plan.provider));
+    let read_roots = crate::turn_host::attachment_read_roots(&plan.messages, &plan.text);
+    host.set_hook_modes(
+        &plan.approval_mode,
+        &crate::routes_prompt::chat_mode(session.store()),
+    );
+    let mut runner = host
         .runner(&workspace, &plan.approval_mode)
         .with_chat_mode(&crate::routes_prompt::chat_mode(session.store()))
-        .with_session_id(&session.id().unwrap_or_default());
+        .with_session_id(&session.id().unwrap_or_default())
+        .with_vision(vision)
+        .with_pdf_documents(pdf_documents)
+        .with_extra_read_roots(read_roots)
+        .with_remote_jobs_if_configured();
+    if let Ok(sessions_dir) = std::env::var("MEOWCODE_SESSIONS_DIR") {
+        if !sessions_dir.trim().is_empty() {
+            runner = runner.with_session_search(sessions_dir, Some(plan.session_id.clone()));
+        }
+    }
     Ok(session.run_turn(host, &runner, &plan).await)
 }
 

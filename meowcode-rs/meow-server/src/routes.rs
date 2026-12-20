@@ -195,24 +195,35 @@ pub async fn event_stream(
 
 /// GET /session/messages：当前会话的历史与各投影。
 ///
-/// 「当前会话」取自 Node 落盘的 `state.json`。带 `sessionId` 的查询要在 Node 的活跃 runtime
-/// 里找，Rust 这边无从判断，所以明确拒绝——路由表写错时应该在这里报出来，而不是悄悄给出
-/// 另一段历史。空白值与缺省等价（Node 端 trim 后为空也当作没传）。
+/// 空白 `sessionId` 与缺省等价（Node 端 trim 后为空也当作没传）。
+/// 带 `sessionId` 时按 Node `resolveRuntime` 的口径：当前会话或本进程里活跃的会话
+/// （后台会话 / 排队 / 等审批）返回它的历史；找不到对应活跃会话时返回空响应（200），
+/// 而不是把另一个会话的历史塞回去。
 pub async fn session_messages(
     State(state): State<AppState>,
     RawQuery(query): RawQuery,
 ) -> Response {
     let requested = query_param(query.as_deref(), "sessionId").unwrap_or_default();
-    if !js::trim_js(&requested).is_empty() {
-        return json_response(
-            StatusCode::BAD_REQUEST,
-            &ErrorBody::new(
-                "invalid_request",
-                "sessionId lookup is only available on the Node server.",
-            ),
-        );
-    }
+    let requested = js::trim_js(&requested).to_owned();
     let sessions_dir = state.inner.catalog.sessions_dir().to_path_buf();
+    if !requested.is_empty() {
+        let Ok(path) = crate::routes_prompt::resolve_session(&state, Some(&requested)).await else {
+            return json_response(StatusCode::OK, &SessionMessagesResponse::empty());
+        };
+        let projected =
+            tokio::task::spawn_blocking(move || meow_store::history::project(&path)).await;
+        return match projected {
+            Ok(Some(history)) => crate::json_text(StatusCode::OK, history),
+            Ok(None) => json_response(StatusCode::OK, &SessionMessagesResponse::empty()),
+            Err(error) => json_response(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                &ErrorBody::new(
+                    "internal",
+                    format!("failed to read the session history: {error}"),
+                ),
+            ),
+        };
+    }
     let history =
         tokio::task::spawn_blocking(move || meow_store::history::history(&sessions_dir)).await;
     match history {

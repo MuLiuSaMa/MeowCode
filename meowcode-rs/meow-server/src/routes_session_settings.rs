@@ -265,23 +265,11 @@ fn is_agent_profile(value: Option<&str>) -> bool {
 }
 
 // ---------------------------------------------------------------------------
-// provider（`readProvidersFromEnv` + magpie 覆盖层）
+// provider（运行态注册表，支持 `PUT /config/providers` 热更新）
 // ---------------------------------------------------------------------------
 
-/// `readProvidersFromEnv()`：**每次请求重读环境变量**。
-///
-/// 契约钉住了这一点：同一个会话里连发两次 `PUT /session/model`，第二次落的仍是 env 里的
-/// 基线模型（见 `tests/session_settings.rs` 的 `reasoning_effort_appends_a_second_entry`）。
-/// 回合层读的是 `provider_registry`（`PUT` 会把热替换后的表写进去），两条路径刻意分开。
-fn env_providers() -> Vec<Value> {
-    let raw = std::env::var("MEOWCODE_PROVIDERS").unwrap_or_default();
-    serde_json::from_str::<Value>(&raw)
-        .ok()
-        .and_then(|value| value.as_array().cloned())
-        .unwrap_or_default()
-}
-
 /// `^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)`（大小写不敏感）。
+#[cfg(test)]
 fn is_loopback_base_url(url: &str) -> bool {
     let lower = url.to_ascii_lowercase();
     let Some(rest) = lower
@@ -313,101 +301,10 @@ fn is_loopback_base_url(url: &str) -> bool {
     tail.is_empty() || tail.starts_with('/')
 }
 
-fn js_string_field(record: &Map<String, Value>, key: &str) -> String {
-    record
-        .get(key)
-        .and_then(Value::as_str)
-        .map(meow_store::js::trim_js)
-        .unwrap_or_default()
-        .to_owned()
-}
-
-/// `readMagpieProviders()`：只保留选择 provider / 落盘真正读到的字段
-/// （id / model / baseUrl / protocol / enabled / reasoningEffort）。
-fn magpie_providers() -> Vec<Value> {
-    let Ok(file) = std::env::var("MEOWCODE_MAGPIE_FILE") else {
-        return Vec::new();
-    };
-    if file.is_empty() {
-        return Vec::new();
-    }
-    let Ok(raw) = std::fs::read_to_string(&file) else {
-        return Vec::new();
-    };
-    let Ok(Value::Object(root)) = serde_json::from_str::<Value>(&raw) else {
-        return Vec::new();
-    };
-    let Some(list) = root.get("providers").and_then(Value::as_array) else {
-        return Vec::new();
-    };
-    let prefs = std::env::var("MEOWCODE_PROVIDER_PREFS")
-        .ok()
-        .and_then(|raw| serde_json::from_str::<Value>(&raw).ok())
-        .filter(Value::is_object);
-
-    let mut out: Vec<Value> = Vec::new();
-    let mut seen: Vec<String> = Vec::new();
-    for item in list {
-        let Some(record) = item.as_object() else {
-            continue;
-        };
-        let id = js_string_field(record, "id");
-        let model = js_string_field(record, "model");
-        let base_url = js_string_field(record, "baseUrl");
-        if !id.starts_with("magpie/")
-            || seen.contains(&id)
-            || model.is_empty()
-            || !is_loopback_base_url(&base_url)
-        {
-            continue;
-        }
-        seen.push(id.clone());
-        let mut provider = Map::new();
-        provider.insert("id".to_owned(), Value::String(id.clone()));
-        provider.insert("baseUrl".to_owned(), Value::String(base_url));
-        provider.insert("model".to_owned(), Value::String(model));
-        provider.insert(
-            "protocol".to_owned(),
-            Value::String("openai-chat-completions".to_owned()),
-        );
-        provider.insert(
-            "enabled".to_owned(),
-            Value::Bool(record.get("enabled").and_then(Value::as_bool) != Some(false)),
-        );
-        // `prefs[id]?.reasoningEffort || undefined`：空串不落键
-        if let Some(effort) = prefs
-            .as_ref()
-            .and_then(|prefs| prefs.get(id.as_str()))
-            .and_then(|preference| preference.get("reasoningEffort"))
-            .filter(|effort| js_truthy(effort))
-        {
-            provider.insert("reasoningEffort".to_owned(), effort.clone());
-        }
-        out.push(Value::Object(provider));
-    }
-    out
-}
-
-/// `readProvidersFromEnv()`：env 列表 + magpie 覆盖层（同 id 后者胜）。
+/// 当前服务商表：走进程内 [`crate::provider_registry::providers`]（含 magpie 覆盖层），
+/// 设置页 `PUT /config/providers` 热更新后立刻可见。
 fn read_providers() -> Vec<Value> {
-    let mut providers = env_providers();
-    let magpie = magpie_providers();
-    if magpie.is_empty() {
-        return providers;
-    }
-    let ids: Vec<String> = magpie
-        .iter()
-        .filter_map(|provider| provider.get("id").and_then(Value::as_str))
-        .map(str::to_owned)
-        .collect();
-    providers.retain(|provider| {
-        provider
-            .get("id")
-            .and_then(Value::as_str)
-            .is_none_or(|id| !ids.iter().any(|magpie_id| magpie_id == id))
-    });
-    providers.extend(magpie);
-    providers
+    crate::provider_registry::providers()
 }
 
 fn provider_enabled(provider: &Value) -> bool {
@@ -422,9 +319,9 @@ fn provider_index(providers: &[Value], id: Option<&Value>) -> Option<usize> {
         .position(|provider| provider.get("id").and_then(Value::as_str) == Some(id))
 }
 
-/// 根 runtime 的 `providerId` 初值（`server.ts:941` 的 `MEOWCODE_PROVIDER_ID`）。
+/// 根 runtime 当前选中的 provider id（来自运行态注册表，支持热更新）。
 fn configured_provider_index(providers: &[Value]) -> Option<usize> {
-    let id = std::env::var("MEOWCODE_PROVIDER_ID").unwrap_or_default();
+    let id = crate::provider_registry::active_id().unwrap_or_default();
     providers
         .iter()
         .position(|provider| provider.get("id").and_then(Value::as_str) == Some(id.as_str()))
@@ -480,7 +377,7 @@ fn approval_settings(mode: &str, provider: &Value) -> JsValue {
 }
 
 /// `persistSessionSettings` 的落盘对象：`approvalMode, providerId, model[, reasoningEffort]`。
-fn persist_settings(approval: &str, provider: &Value) -> JsValue {
+pub(crate) fn persist_settings(approval: &str, provider: &Value) -> JsValue {
     let effort = provider
         .get("reasoningEffort")
         .filter(|effort| js_truthy(effort))
@@ -575,7 +472,10 @@ fn native_compaction_replayable(entries: &[JsValue]) -> bool {
     if entry_type(&entries[index]).as_deref() != Some("native_compaction") {
         return true;
     }
-    let (Some(native), Some(provider)) = (entries[index].get("native"), active_provider()) else {
+    let (Some(native), Some(provider)) = (
+        entries[index].get("native"),
+        crate::routes_prompt::provider_for_entries(entries),
+    ) else {
         return false;
     };
     can_replay_native(native, &provider)
@@ -654,8 +554,8 @@ fn has_mode_note(entries: &[JsValue], mode: &str, native_replayable: bool) -> bo
                     return true;
                 }
             }
-            Some("context_note") => {
-                return content_has_prefix(entry, &prefix);
+            Some("context_note") if content_has_prefix(entry, &prefix) => {
+                return true;
             }
             _ => {}
         }
@@ -670,6 +570,17 @@ fn mode_note_needed(store: &SessionStore, mode: &str) -> bool {
     let entries = store.entries();
     let replayable = native_compaction_replayable(entries);
     !has_mode_note(entries, mode, replayable)
+}
+
+/// 回合开始时补齐模式注记（Node `runTurn` → `ensureModeContext`，`runtime.ts:9679`）：
+/// 压缩后位于压缩点之前的旧注记已不在有效历史里，这里重新追加一条，避免 plan/goal
+/// 模式指令丢失。
+pub(crate) fn ensure_mode_context(store: &mut SessionStore) {
+    let mode = crate::routes_prompt::chat_mode(store);
+    if mode == "default" || !mode_note_needed(store, &mode) {
+        return;
+    }
+    let _ = store.append_context_note(mode_note_text(&mode), "plan");
 }
 
 // ---------------------------------------------------------------------------
@@ -727,7 +638,9 @@ pub async fn session_permissions_put(State(state): State<AppState>, body: Bytes)
         return mode_response(normalized);
     };
     // `activeProvider()` 在 append 之前调用；没有配置任何 provider 时 Node 抛错（400）。
-    let Some(provider) = active_provider() else {
+    // 这里取会话自己的模型（Node 的 runtime 就是按会话切 provider），不能拿全局激活项
+    // 覆盖掉会话里记住的 providerId/model。
+    let Some(provider) = crate::routes_prompt::provider_for_entries(store.entries()) else {
         let _ = store.close();
         return invalid_request("No configured model provider.");
     };
@@ -932,6 +845,7 @@ pub async fn session_model_put(State(state): State<AppState>, body: Bytes) -> Re
     let provider_value = value.get("provider");
     let model_id = value.get("modelId");
     let has_model = model_id.is_some_and(js_truthy);
+    let before_provider = active_provider();
 
     let providers = read_providers();
     let Some(index) = provider_index(&providers, provider_value) else {
@@ -951,6 +865,10 @@ pub async fn session_model_put(State(state): State<AppState>, body: Bytes) -> Re
         synchronize_registry(&working, index, true);
         return success_response();
     };
+    // `model_switch` 的 from 是目标会话当前使用的模型，不是全局激活项。
+    let before_provider =
+        crate::routes_prompt::provider_for_entries(store.entries()).or(before_provider);
+    let session_id = store.id().unwrap_or_default();
     let approval = approval_mode(&store);
     let mut lines: Vec<JsValue> = Vec::new();
     if has_model && let Some(active) = resolve_active(&working, Some(index)) {
@@ -985,7 +903,42 @@ pub async fn session_model_put(State(state): State<AppState>, body: Bytes) -> Re
     }
     let _ = store.flush();
     let _ = store.close();
+    let after_provider = active_provider();
+    emit_model_switch(
+        &session_id,
+        before_provider.as_ref(),
+        after_provider.as_ref(),
+        "user",
+    );
     success_response()
+}
+
+fn provider_brief(provider: Option<&Value>) -> Value {
+    match provider {
+        Some(provider) => serde_json::json!({
+            "providerId": provider.get("id").cloned().unwrap_or(Value::Null),
+            "model": provider.get("model").cloned().unwrap_or(Value::Null),
+        }),
+        None => serde_json::json!({}),
+    }
+}
+
+pub(crate) fn emit_model_switch(
+    session_id: &str,
+    before: Option<&Value>,
+    after: Option<&Value>,
+    source: &str,
+) {
+    crate::node_peer::emit_hook(
+        "model_switch",
+        serde_json::json!({
+            "hook": "model_switch",
+            "sessionId": session_id,
+            "from": provider_brief(before),
+            "to": provider_brief(after),
+            "source": source,
+        }),
+    );
 }
 
 // ---------------------------------------------------------------------------

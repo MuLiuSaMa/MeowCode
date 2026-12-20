@@ -61,6 +61,8 @@ pub enum SpooledWrite {
     QueuedPrompt { queue_id: String, text: String },
     /// `appendQueuedPromptRemoved(queueId, reason)`。
     QueuedPromptRemoved { queue_id: String, reason: String },
+    /// `appendContextNote(content, source)`：后台 job 退出等异步注记由其它线程投递。
+    ContextNote { content: String, source: String },
 }
 
 /// 代写槽：其它线程投递、写者线程取走的条目队列（先进先出）。
@@ -395,6 +397,11 @@ impl SessionStore {
         self.write_spool = Some(spool);
     }
 
+    /// 当前挂着的代写槽（回合线程给工具执行器 / 后台 watcher 用）。
+    pub fn write_spool(&self) -> Option<SessionWriteSpool> {
+        self.write_spool.clone()
+    }
+
     /// 把代写槽里积压的条目落盘。写失败的条目被丢弃并记日志——它们来自别的线程，
     /// 不该让正在跑的回合跟着失败（Node 的 `removeQueuedPrompt` / `editQueuedPrompt` 同样吞错）。
     pub fn drain_write_spool(&mut self) {
@@ -418,6 +425,9 @@ impl SessionStore {
                     SpooledWrite::QueuedPromptRemoved { queue_id, reason } => {
                         self.append_queued_prompt_removed(queue_id, reason)
                     }
+                    SpooledWrite::ContextNote { content, source } => {
+                        self.append_context_note(content, source)
+                    }
                 };
                 if let Err(error) = result {
                     eprintln!("[meowcode] dropped a spooled session write: {error}");
@@ -429,6 +439,64 @@ impl SessionStore {
 
     pub fn file_path(&self) -> &Path {
         &self.file_path
+    }
+
+    /// 把磁盘上其他写者（设置路由等只开临时 [`SessionStore`] 的路由）追加的新条目并入内存，
+    /// 保留内存里已带的富条目（图片 / 文档原文）。
+    ///
+    /// 返回补入的条数。会话 actor 跨回合持有同一个 store，若不合并会把外部写入的
+    /// `session_settings`（模型 / 模式 / 权限）看不到。
+    pub fn sync_from_disk(&mut self) -> Result<usize, SessionError> {
+        if self.closed {
+            return Ok(0);
+        }
+        let bytes = match fs::read(&self.file_path) {
+            Ok(bytes) => bytes,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(0),
+            Err(error) => return Err(SessionError::io(error)),
+        };
+        let content = String::from_utf8_lossy(&bytes);
+        let mut known: std::collections::HashSet<String> = self
+            .entries
+            .iter()
+            .map(|entry| {
+                entry
+                    .get("id")
+                    .and_then(JsValue::as_string)
+                    .map(JsString::to_string_lossy)
+                    .unwrap_or_else(|| stringify_entry(entry))
+            })
+            .collect();
+        let mut merged = 0usize;
+        let mut last_id: Option<JsValue> = None;
+        for line in split_lines(&content) {
+            if meow_store::js::is_blank_js(line) {
+                continue;
+            }
+            let Ok(entry) = JsValue::parse(line) else {
+                continue;
+            };
+            if is_session_entry(&entry) {
+                continue;
+            }
+            // Node 加载时对每条非头部条目都无条件赋 `currentId = entry.id`：缺 id 的条目
+            // （如 fixture 里手写的 `session_settings`）会把 currentId 变成 undefined，
+            // 下一条新条目因此不带 `parentId`。这里必须覆盖，不能沿用上一条的 id。
+            last_id = Some(entry.get("id").cloned().unwrap_or(JsValue::Undefined));
+            let key = entry
+                .get("id")
+                .and_then(JsValue::as_string)
+                .map(JsString::to_string_lossy)
+                .unwrap_or_else(|| stringify_entry(&entry));
+            if known.insert(key) {
+                self.entries.push(entry);
+                merged += 1;
+            }
+        }
+        if let Some(id) = last_id {
+            self.current_id = id;
+        }
+        Ok(merged)
     }
 
     /// 内存条目（追加顺序）。带内联资产的消息在这里保留了图片 / 文档，落盘副本里没有。
@@ -1497,6 +1565,51 @@ mod tests {
         let lines: Vec<&str> = content.lines().collect();
         assert!(lines[1].contains("\"parentId\":null"), "{}", lines[1]);
         assert!(lines[2].contains("\"parentId\":\"0000000100004000\""));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn sync_from_disk_merges_entries_written_by_other_stores() {
+        let dir = temp_dir("sync");
+        let file = dir.join("s.jsonl");
+        let options = CreateOptions {
+            id: Some("s".to_owned()),
+            ..CreateOptions::default()
+        };
+        let mut first = SessionStore::create_with(
+            &file,
+            "D:/work",
+            &options,
+            env(&[UUID, UUID, UUID, UUID], &[DATE, DATE, DATE, DATE]),
+        )
+        .unwrap();
+        first.append_title("一").unwrap();
+        first.flush().unwrap();
+
+        let mut second = SessionStore::load_with(
+            &file,
+            env(
+                &["00000002-0000-4000-8000-000000000000"],
+                &[DATE, DATE, DATE],
+            ),
+        )
+        .unwrap();
+        second.append_title("二").unwrap();
+        second.close().unwrap();
+
+        assert_eq!(first.sync_from_disk().unwrap(), 1);
+        let entries = first.entries();
+        assert_eq!(entries.len(), 3);
+        assert!(
+            entries
+                .last()
+                .unwrap()
+                .stringify()
+                .unwrap()
+                .contains("\"title\":\"二\"")
+        );
+        // 再同步不会重复并入
+        assert_eq!(first.sync_from_disk().unwrap(), 0);
         let _ = fs::remove_dir_all(&dir);
     }
 

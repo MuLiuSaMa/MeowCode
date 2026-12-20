@@ -145,6 +145,11 @@ pub fn capture_version(file: &Path) -> String {
     lock_shared().capture_version(file)
 }
 
+/// 不取共享表锁的版本键（调用方已持有 `ReadState` 锁时用它，避免自锁）。
+pub fn file_version(file: &Path) -> String {
+    stat_of(file).map_or_else(|| "absent".to_owned(), |state| state.key)
+}
+
 /// `read_file` 成功后登记，作为「模型看过这一版」的基准。
 pub fn record_read(file: &Path) {
     lock_shared().record_read(file);

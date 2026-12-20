@@ -736,6 +736,7 @@ async fn task_turn_reports_through_the_subagent_instead_of_unknown_tool() {
             .as_array()
             .cloned()
             .expect("子请求缺 tools"),
+        deny_host_writes: false,
         approval_mode: child_lines
             .iter()
             .find(|entry| entry["type"] == "session_settings")

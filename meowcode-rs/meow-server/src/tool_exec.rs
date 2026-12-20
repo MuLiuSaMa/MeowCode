@@ -170,6 +170,29 @@ pub fn run_code_tool_with_approval(
     chat_mode: &str,
     approval: Option<&BridgeApproval>,
 ) -> ToolOutcome {
+    run_code_tool_with_approval_policy(
+        workspace,
+        call,
+        aborted,
+        jobs,
+        approval_mode,
+        chat_mode,
+        approval,
+        false,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn run_code_tool_with_approval_policy(
+    workspace: &Path,
+    call: &ToolCallInput,
+    aborted: Arc<AtomicBool>,
+    jobs: Option<&Arc<dyn JobManager>>,
+    approval_mode: &str,
+    chat_mode: &str,
+    approval: Option<&BridgeApproval>,
+    deny_host_writes: bool,
+) -> ToolOutcome {
     let args: Value = serde_json::from_str(&call.arguments)
         .ok()
         .filter(Value::is_object)
@@ -199,6 +222,16 @@ pub fn run_code_tool_with_approval(
                     let seq = sequence.fetch_add(1, Ordering::Relaxed) + 1;
                     format!("{}:host:{seq}", channel.parent_call_id)
                 });
+                // 验证角色（verifier / fresh-verifier）的写后门：run_code 的
+                // meow.write/edit/multiEdit 走的就是这里；不拦的话 full 模式下能先改绿再 PASS。
+                if deny_host_writes && tool != "run_command" {
+                    return Ok(meow_tool_exec::HostToolResult {
+                        ok: false,
+                        output: format!(
+                            "Tool {tool} blocked: this agent role may run checks but must not modify files. Report the failure instead of fixing it."
+                        ),
+                    });
+                }
                 let plan_paths = if chat_mode == "plan" && is_writable_root_tool(tool) {
                     within_plans_dir(&workspace, tool, &bridge_args)
                 } else {
@@ -261,13 +294,20 @@ pub fn run_code_tool_with_approval(
                         settings.enabled && settings.confirm_delete
                     }
                     && meow_approval::is_file_deletion_command(command);
+                let force_background_confirm = tool == "run_command"
+                    && bridge_args.get("background").and_then(Value::as_bool) == Some(true)
+                    && approval_mode != "full";
+                let force_git_confirm = tool == "git"
+                    && meow_tool_misc::git::is_force_approval_git_action(&input_value);
+                let force_confirm =
+                    force_delete_confirm || force_background_confirm || force_git_confirm;
                 let risk_high = command_risk
                     .as_ref()
                     .is_some_and(|risk| matches!(risk.level, meow_approval::CommandRiskLevel::High));
                 // 计划模式的 plans/ 写入不需要审批；其余按 Node 的顺序逐条判「要不要问」。
                 let mut needs_ask = plan_paths.is_none();
                 // 免审批分支落 `appendApproval` 时带的 `reason`（policy / auto 原因 / rule）；
-                // forceDeleteConfirm 与普通 ask 分支不带。
+                // forceConfirm 与普通 ask 分支不带。
                 let mut approval_reason: Option<&'static str> = None;
                 // 询问分支决定后的 `reason`：policy ask 分支带 "policy"，其余不带
                 // （`runtime.ts:8567/8583/8631`）。
@@ -281,9 +321,19 @@ pub fn run_code_tool_with_approval(
                     }) && !risk_high;
                     let auto_reason =
                         auto_approval_reason(tool, writable_target, command_risk.as_ref());
-                    if force_delete_confirm || policy_asks {
+                    let remembered = !force_confirm
+                        && !risk_high
+                        && meow_core::approval::try_remembered_rule(
+                            &workspace,
+                            tool,
+                            &input_value,
+                            command_risk.as_ref(),
+                            allow_outside,
+                        )
+                        .is_some();
+                    if force_confirm || policy_asks {
                         // 保持要问
-                        ask_reason = (!force_delete_confirm && policy_asks).then_some("policy");
+                        ask_reason = (!force_confirm && policy_asks).then_some("policy");
                     } else if policy_allows {
                         needs_ask = false;
                         approval_reason = Some("policy");
@@ -292,7 +342,7 @@ pub fn run_code_tool_with_approval(
                     } else if approval_mode == "auto" && auto_reason.is_some() {
                         needs_ask = false;
                         approval_reason = auto_reason;
-                    } else if !risk_high && remembered_approval(&workspace, tool, command) {
+                    } else if remembered {
                         needs_ask = false;
                         approval_reason = Some("rule");
                     }
@@ -314,15 +364,32 @@ pub fn run_code_tool_with_approval(
                             let call_id = bridge_call_id
                                 .clone()
                                 .expect("a bridge channel always allocates a call id");
+                            let targets = if meow_core::approval::is_writable_root_tool(tool) {
+                                meow_core::approval::approval_target_files(
+                                    &workspace,
+                                    tool,
+                                    &input_value,
+                                    allow_outside,
+                                )
+                            } else {
+                                Vec::new()
+                            };
+                            let versions = meow_core::approval::capture_versions(&targets);
                             let diff =
                                 meow_core::approval::preview_diff(tool, &input_value, &workspace);
-                            let request = meow_core::approval::ApprovalRequest {
+                            let mut request = meow_core::approval::ApprovalRequest {
                                 call_id: call_id.clone(),
                                 session_id: channel.session_id.clone(),
                                 workspace: Some(workspace.to_string_lossy().to_string()),
                                 tool: tool.to_owned(),
                                 input: input_value.clone(),
                                 diff: diff.clone(),
+                                risk: command_risk
+                                    .as_ref()
+                                    .map(meow_core::approval::event_risk),
+                                stale: false,
+                                hook_reason: None,
+                                sandbox_escape: None,
                             };
                             // `appendApprovalRequested`（`awaitApproval` 里、发事件之前）。
                             push_approval_record(
@@ -332,16 +399,80 @@ pub fn run_code_tool_with_approval(
                                     tool: tool.to_owned(),
                                     input: input_value.clone(),
                                     diff: diff.clone(),
+                                    risk: command_risk.clone(),
                                 },
                             );
                             emit_event(
                                 channel,
-                                &meow_core::approval::approval_required_event(
+                                &meow_core::approval::approval_required_event_with_risk(
                                     &request,
                                     diff.as_deref(),
+                                    command_risk.as_ref(),
                                 ),
                             );
-                            let decision = (channel.decider)(&request);
+                            let mut decision = (channel.decider)(&request);
+                            let mut rechecked = false;
+                            if decision.is_approved() && !targets.is_empty() {
+                                let current = meow_core::approval::capture_versions(&targets);
+                                if current != versions {
+                                    // 文件在审批期间被外部改动：重算预览并只重问一次。
+                                    rechecked = true;
+                                    let diff = meow_core::approval::preview_diff(
+                                        tool,
+                                        &input_value,
+                                        &workspace,
+                                    );
+                                    request.diff = diff.clone();
+                                    push_approval_record(
+                                        channel,
+                                        ApprovalLogRecord::Requested {
+                                            call_id: call_id.clone(),
+                                            tool: tool.to_owned(),
+                                            input: input_value.clone(),
+                                            diff: diff.clone(),
+                                            risk: command_risk.clone(),
+                                        },
+                                    );
+                                    emit_event(
+                                        channel,
+                                        &meow_core::approval::approval_required_event_with_risk(
+                                            &request,
+                                            diff.as_deref(),
+                                            command_risk.as_ref(),
+                                        ),
+                                    );
+                                    decision = (channel.decider)(&request);
+                                    if decision.is_approved()
+                                        && meow_core::approval::capture_versions(&targets)
+                                            != current
+                                    {
+                                        emit_event(
+                                            channel,
+                                            &meow_core::approval::approval_resolved_event(
+                                                &channel.session_id,
+                                                &call_id,
+                                                &meow_core::approval::ApprovalDecision::Denied {
+                                                    feedback: None,
+                                                },
+                                            ),
+                                        );
+                                        push_approval_record(
+                                            channel,
+                                            ApprovalLogRecord::Resolved {
+                                                call_id: call_id.clone(),
+                                                tool: tool.to_owned(),
+                                                input: input_value.clone(),
+                                                approved: false,
+                                                reason: Some("stale".to_owned()),
+                                            },
+                                        );
+                                        return Ok(meow_tool_exec::HostToolResult {
+                                            ok: false,
+                                            output: "The target file kept changing while the approval was open, so nothing was written. Re-read the file and retry.".to_owned(),
+                                        });
+                                    }
+                                }
+                            }
                             emit_event(
                                 channel,
                                 &meow_core::approval::approval_resolved_event(
@@ -350,8 +481,21 @@ pub fn run_code_tool_with_approval(
                                     &decision,
                                 ),
                             );
+                            if decision.is_approved() && !rechecked && !force_confirm {
+                                if let Some(scope) = decision.remember_scope() {
+                                    // 规则写入失败不打断回合（Node `.catch(() => undefined)`）。
+                                    let _ = meow_core::approval::remember_approval(
+                                        &workspace,
+                                        tool,
+                                        &input_value,
+                                        scope,
+                                        &targets,
+                                        &versions,
+                                    );
+                                }
+                            }
                             // `appendApproval`：policy ask 分支带 `reason: "policy"`，
-                            // forceDeleteConfirm 与普通 ask 不带（`runtime.ts:8567/8583/8631`）。
+                            // forceConfirm 与普通 ask 不带（`runtime.ts:8567/8583/8631`）。
                             push_approval_record(
                                 channel,
                                 ApprovalLogRecord::Resolved {
@@ -359,7 +503,11 @@ pub fn run_code_tool_with_approval(
                                     tool: tool.to_owned(),
                                     input: input_value.clone(),
                                     approved: decision.is_approved(),
-                                    reason: ask_reason.map(str::to_owned),
+                                    reason: if rechecked {
+                                        Some("stale_rechecked".to_owned())
+                                    } else {
+                                        ask_reason.map(str::to_owned)
+                                    },
                                 },
                             );
                             if !decision.is_approved() {
@@ -426,7 +574,7 @@ pub fn run_code_tool_with_approval(
 }
 
 /// `WRITABLE_ROOT_TOOLS`（`runtime.ts:508`）：目标路径可校验的写类工具。
-fn is_writable_root_tool(tool: &str) -> bool {
+pub(crate) fn is_writable_root_tool(tool: &str) -> bool {
     matches!(
         tool,
         "write_file" | "edit_file" | "multi_edit" | "delete_file" | "move_file" | "apply_patch"
@@ -434,7 +582,7 @@ fn is_writable_root_tool(tool: &str) -> bool {
 }
 
 /// `writablePaths`（`runtime.ts:562`）：这次调用要动的全部路径。
-fn writable_paths(tool: &str, args: &serde_json::Map<String, Value>) -> Vec<String> {
+pub(crate) fn writable_paths(tool: &str, args: &serde_json::Map<String, Value>) -> Vec<String> {
     if tool == "multi_edit" {
         let paths = meow_patch::multi_edit_paths(Some(&Value::Object(args.clone())));
         if !paths.is_empty() {
@@ -470,7 +618,7 @@ fn writable_paths(tool: &str, args: &serde_json::Map<String, Value>) -> Vec<Stri
 }
 
 /// `withinPlansDir`（`runtime.ts:585`）：全部路径 realpath 后都在 `<workspace>/plans` 内才放行。
-fn within_plans_dir(
+pub(crate) fn within_plans_dir(
     workspace: &Path,
     tool: &str,
     args: &serde_json::Map<String, Value>,
@@ -500,42 +648,7 @@ fn load_command_policy(workspace: &Path) -> Option<meow_approval::CommandPolicy>
     meow_approval::parse_command_policy(&raw).ok()
 }
 
-/// `tryRememberedApproval`（`runtime.ts:1625`）的保守版：只认命令规则与工具级规则。
-///
-/// 写类工具的规则带 `fileSha` 版本校验，Rust 侧还没接「批准时写规则」，版本串口径无法保证，
-/// 所以写类工具**不**走已记住的审批（宁可多问一次）。
-fn remembered_approval(workspace: &Path, tool: &str, command: &str) -> bool {
-    if is_writable_root_tool(tool) {
-        return false;
-    }
-    let Ok(text) = std::fs::read_to_string(crate::routes_approval::rules_file(workspace)) else {
-        return false;
-    };
-    let Ok(document) = serde_json::from_str::<Value>(&text) else {
-        return false;
-    };
-    let rules: Vec<meow_approval::ApprovalRule> = document
-        .get("rules")
-        .and_then(Value::as_array)
-        .map(|items| {
-            items
-                .iter()
-                .filter_map(|item| serde_json::from_value(item.clone()).ok())
-                .collect()
-        })
-        .unwrap_or_default();
-    if rules.is_empty() {
-        return false;
-    }
-    let input = meow_approval::ApprovalRuleMatchInput {
-        tool: tool.to_owned(),
-        command: (tool == "run_command").then(|| command.to_owned()),
-        targets: None,
-    };
-    meow_approval::match_approval_rule(&rules, &input).is_some()
-}
-
-/// `autoApprovalReason`（`runtime.ts:541`）：`COMMAND_RISK_POLICY` 当前所有类别都是 `ask`。
+/// `autoApprovalReason`（`runtime.ts:534`）：`COMMAND_RISK_POLICY` 当前所有类别都是 `ask`。
 fn auto_approval_reason(
     tool: &str,
     writable_target: bool,
@@ -583,7 +696,7 @@ pub(crate) fn push_approval_record(channel: &BridgeApproval, record: ApprovalLog
 }
 
 /// `planModeRejection`（`runtime.ts:610`）
-fn plan_mode_rejection(tool: &str) -> String {
+pub(crate) fn plan_mode_rejection(tool: &str) -> String {
     format!(
         "Tool {tool} blocked: plan mode only allows writing plan documents under plans/. Do not run commands, spawn subagents, or modify other files; finish the plan document and wait for the user to confirm it."
     )
@@ -968,6 +1081,34 @@ mod approval_tests {
     }
 
     #[test]
+    fn verifier_host_file_writes_are_blocked_but_commands_remain_bridgeable() {
+        let dir = temp_dir("deny-host-writes");
+        let outcome = run_code_tool_with_approval_policy(
+            &dir,
+            &write_call(),
+            AbortFlag::new().handle(),
+            None,
+            "full",
+            "chat",
+            None,
+            true,
+        );
+        assert!(!outcome.output.is_empty());
+        assert!(
+            outcome
+                .output
+                .contains("this agent role may run checks but must not modify files"),
+            "{}",
+            outcome.output
+        );
+        assert!(
+            !dir.join("code.txt").exists(),
+            "验证角色不能经 run_code 写文件"
+        );
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
     fn auto_mode_asks_only_when_the_target_is_not_auto_approvable() {
         let dir = temp_dir("auto");
         let events: Arc<Mutex<Vec<Value>>> = Arc::new(Mutex::new(Vec::new()));
@@ -1291,7 +1432,7 @@ mod records_tests {
         assert!(
             matches!(
                 &drained[0],
-                ApprovalLogRecord::Requested { call_id, tool, input: recorded, diff }
+                ApprovalLogRecord::Requested { call_id, tool, input: recorded, diff, .. }
                     if call_id == "call-1:host:1" && tool == "write_file" && recorded == &input
                         && diff.is_some()
             ),

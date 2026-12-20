@@ -273,6 +273,20 @@ pub fn create_local_job_manager() -> LocalJobManager {
     LocalJobManager::new()
 }
 
+/// 进程内按工作区共享的本地 job 管理器：后台任务跨回合仍在同一张表里，
+/// 下一回合的 `job output/wait/kill` 与退出 watcher 才能找到它。
+pub fn shared_local_job_manager(workspace: &std::path::Path) -> Arc<dyn JobManager> {
+    static SHARED: std::sync::OnceLock<Mutex<HashMap<std::path::PathBuf, Arc<dyn JobManager>>>> =
+        std::sync::OnceLock::new();
+    let key = workspace.to_path_buf();
+    let mut table = lock(SHARED.get_or_init(|| Mutex::new(HashMap::new())));
+    Arc::clone(
+        table
+            .entry(key)
+            .or_insert_with(|| Arc::new(LocalJobManager::new()) as Arc<dyn JobManager>),
+    )
+}
+
 impl LocalJobManager {
     pub fn new() -> Self {
         Self {

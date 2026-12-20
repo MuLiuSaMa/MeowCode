@@ -150,6 +150,11 @@ pub fn collect_attachment_roots(messages: &[Value], platform: Platform) -> Vec<S
     roots
 }
 
+/// `path.isAbsolute`（导出给注入执行器用）。
+pub fn is_absolute_path(value: &str, platform: Platform) -> bool {
+    is_absolute(value, platform)
+}
+
 /// `path.isAbsolute`
 fn is_absolute(value: &str, platform: Platform) -> bool {
     match platform {
@@ -262,6 +267,18 @@ fn head_is_references(text: &str) -> Option<ReferenceHead> {
         head: head.to_owned(),
         body,
     })
+}
+
+/// 首部引用块（空行之前）里任一行以 `【技能引用】` 开头：该回合按完全访问执行。
+pub fn has_skill_reference(text: &str) -> bool {
+    const SKILL_REFERENCE_PREFIX: &str = "【技能引用】";
+    let trimmed = text.trim_start();
+    if !trimmed.starts_with('【') {
+        return false;
+    }
+    let head = trimmed.split("\n\n").next().unwrap_or(trimmed);
+    head.lines()
+        .any(|line| line.starts_with(SKILL_REFERENCE_PREFIX))
 }
 
 /// 去掉首部引用块，返回用户真正写下的正文（可能为空）。
@@ -410,6 +427,18 @@ mod tests {
             extract_attachment_paths(text),
             vec!["D:/w/a.ts".to_owned(), "D:/w/b.pdf".to_owned()]
         );
+    }
+
+    #[test]
+    fn skill_reference_is_detected_only_in_the_head_block() {
+        assert!(has_skill_reference(
+            "【技能引用】前端规范 · skill-1\n\n请按这个规范改"
+        ));
+        assert!(has_skill_reference(
+            "【附件】a.ts · D:/w/a.ts\n【技能引用】x · skill\n\n正文"
+        ));
+        assert!(!has_skill_reference("普通消息里提到【技能引用】不算"));
+        assert!(!has_skill_reference("正文\n\n【技能引用】x · skill"));
     }
 
     #[test]

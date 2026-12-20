@@ -302,6 +302,32 @@ pub fn active_id() -> Option<String> {
         .and_then(|state| state.active_id.clone())
 }
 
+/// 工具结果能否带图片：只看模型是否声明了 `image` 模态
+/// （对齐 Node `toolVisionEnabled()`）。
+pub fn accepts_images(provider: Option<&Value>) -> bool {
+    provider
+        .and_then(|provider| provider.get("inputModalities"))
+        .and_then(Value::as_array)
+        .is_some_and(|list| list.iter().any(|item| item == "image"))
+}
+
+/// 工具结果能否带 PDF 文档块：模型声明了 `pdf` 模态，且协议能承载
+/// （chat completions 没有可移植的 file 块；对齐 Node `toolPdfEnabled()`）。
+pub fn accepts_pdf(provider: Option<&Value>) -> bool {
+    let Some(provider) = provider else {
+        return false;
+    };
+    let has_pdf = provider
+        .get("inputModalities")
+        .and_then(Value::as_array)
+        .is_some_and(|list| list.iter().any(|item| item == "pdf"));
+    let protocol = provider
+        .get("protocol")
+        .and_then(Value::as_str)
+        .unwrap_or("openai-chat-completions");
+    has_pdf && protocol != "openai-chat-completions"
+}
+
 /// 激活项：`activeProvider()` 的选择顺序，逐条对齐 Node。
 pub fn active_provider() -> Option<Value> {
     let providers = providers();
@@ -392,6 +418,9 @@ pub(crate) fn reset_for_test(providers: Vec<Value>, active: Option<String>) {
 mod tests {
     use super::*;
 
+    /// 注册表是进程级全局状态：同一测试二进制里两条用例并行会互相覆盖。
+    static REGISTRY_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
     fn provider(id: &str, enabled: Option<bool>) -> Value {
         match enabled {
             Some(enabled) => serde_json::json!({ "id": id, "enabled": enabled }),
@@ -401,6 +430,9 @@ mod tests {
 
     #[test]
     fn active_falls_back_in_the_node_order() {
+        let _guard = REGISTRY_LOCK
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
         reset_for_test(
             vec![provider("a", Some(false)), provider("b", None)],
             Some("a".into()),
@@ -426,6 +458,9 @@ mod tests {
 
     #[test]
     fn replace_keeps_the_old_selection_when_active_is_blank() {
+        let _guard = REGISTRY_LOCK
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
         reset_for_test(vec![provider("a", None)], Some("a".into()));
         replace(
             vec![provider("b", None), provider("a", None)],
