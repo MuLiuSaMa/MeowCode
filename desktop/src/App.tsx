@@ -6400,6 +6400,8 @@ export default function App() {
           >
             <MessageList
               items={timeline}
+              workspace={session?.cwd ?? settings?.workspace}
+              onToast={showToast}
               scrollApiRef={chatScrollApiRef}
               onScrolledAwayChange={setChatScrolledAway}
               canUse={canUse}

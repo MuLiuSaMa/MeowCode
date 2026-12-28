@@ -20,6 +20,7 @@ import { useActiveWallpaperVideo } from "./AppBackground";
 import { PlanDocCard } from "./PlanDocCard";
 import { PluginSlot, PluginSlotSingle } from "../plugins/PluginSlot";
 import { AssistantMessage, ThinkingRow } from "./AssistantMessage";
+import { useChatFileMenu } from "./useChatFileMenu";
 import { AssistantStatusLine, type AssistantStatus } from "./AssistantStatusLine";
 import { CheckpointMarker } from "./CheckpointMarker";
 import { CompactionBanner } from "./CompactionBanner";
@@ -130,6 +131,8 @@ function EmptyState({ canUse }: { canUse: boolean }) {
 
 export function MessageList({
   items,
+  workspace,
+  onToast,
   canUse,
   waiting,
   turnStartedAt,
@@ -157,6 +160,8 @@ export function MessageList({
   reconnect,
 }: {
   items: TimelineItem[];
+  workspace?: string | null;
+  onToast?: (message: string) => void;
   canUse: boolean;
   /** 等待模型响应：发送后首字未到 / 工具执行间隙 */
   waiting?: boolean;
@@ -211,6 +216,7 @@ export function MessageList({
 }) {
   const { t } = useTranslation("chat");
   const scrollRef = useRef<HTMLDivElement>(null);
+  const fileMenu = useChatFileMenu(workspace, onToast);
   /* 视频壁纸当前文件：非空时在蒙版根里渲染 <video> 副本，供流内玻璃的 backdrop-filter 采样 */
   const wallpaperVideo = useActiveWallpaperVideo();
   const stickRef = useRef(true);
@@ -864,7 +870,13 @@ export function MessageList({
 
   return (
     <div className="mc-streamwrap">
-      <div className="mc-stream" ref={scrollRef} onScroll={handleScroll}>
+      {fileMenu.menu}
+      <div
+        className="mc-stream"
+        ref={scrollRef}
+        onScroll={handleScroll}
+        onContextMenu={fileMenu.onContextMenu}
+      >
         {/* 壁纸副本容器：必须住在滚动容器内部。合成滚动会把滚动子树变成玻璃的
             「背板根」，副本留在外层（streamwrap）玻璃就会糊到空背板——这也是
             壁纸模式此前滚动卡顿的根源：为了保玻璃只能放弃合成滚动，每帧主线程

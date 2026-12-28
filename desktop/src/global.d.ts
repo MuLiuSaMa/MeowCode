@@ -385,7 +385,7 @@ declare global {
       /** 用检测到的具体应用打开文件 */
       openWithApp(exe: string, target: string): Promise<string | null>;
       /** 在系统文件管理器中定位文件 */
-      showInFolder(target: string): Promise<string | null>;
+      showInFolder(target: string, workspace?: string): Promise<string | null>;
       /** 文件页签右键菜单：删除到回收站；返回错误信息或 null */
       workspaceTrash(relative: string): Promise<string | null>;
       /** 文件页签右键菜单：把复制过的文件粘贴到目标目录 */

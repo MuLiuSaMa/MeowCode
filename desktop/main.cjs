@@ -4953,11 +4953,14 @@ ipcMain.handle("meow:open-with", async (_event, target) => {
   }
 });
 
-/** 在系统文件管理器中定位文件。 */
-ipcMain.handle("meow:show-in-folder", (_event, target) => {
+const { resolveChatFile } = require("./chat-file.cjs");
+
+/** 聊天链接还需在定位前确认真实路径没有通过目录链接离开当前工作区。 */
+ipcMain.handle("meow:show-in-folder", async (_event, target, workspace) => {
   if (typeof target !== "string" || !target.trim()) return "invalid path";
-  if (!fs.existsSync(target)) return "file not found";
-  shell.showItemInFolder(target);
+  const file = workspace === undefined ? target : await resolveChatFile(workspace, target);
+  if (!file || !fs.existsSync(file)) return "file not found";
+  shell.showItemInFolder(file);
   return null;
 });
 
