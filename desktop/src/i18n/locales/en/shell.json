@@ -170,13 +170,15 @@
       "completed": "Completed",
       "failed": "Failed",
       "aborted": "Stopped",
-      "interrupted": "Interrupted"
+      "interrupted": "Interrupted",
+      "awaitingApproval": "Awaiting approval"
     },
     "background": "Background",
     "open": "Open subagent: {{name}}",
     "durationUnderSecond": "<1s",
     "durationSeconds": "{{value}}s",
-    "durationMinutes": "{{minutes}}m {{seconds}}s"
+    "durationMinutes": "{{minutes}}m {{seconds}}s",
+    "reviewApproval": "Review approval"
   },
   "closeDialog": {
     "title": "What should MeowCode do when you close the window?",

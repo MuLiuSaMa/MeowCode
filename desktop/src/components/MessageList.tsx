@@ -11,7 +11,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { LuCircleAlert, LuInfo } from "react-icons/lu";
-import type { PlanState, SubagentRun, TimelineCompaction, TimelineItem, TimelineMessage } from "../api";
+import type { PendingApproval, PlanState, SubagentRun, TimelineCompaction, TimelineItem, TimelineMessage } from "../api";
 import { wallpaperUrl } from "../api";
 import logo from "../assets/logo-cat.webp";
 import { planDocPathOf, samePlanDocPath } from "../plan-doc";
@@ -141,7 +141,9 @@ export function MessageList({
   loading,
   subagentsByCallId,
   subagentsById,
+  subagentApprovals,
   onOpenSubagent,
+  onReviewSubagentApproval,
   onOpenFile,
   onRestoreCheckpoint,
   onRewindCheckpoint,
@@ -186,7 +188,10 @@ export function MessageList({
   subagentsByCallId?: Record<string, SubagentRun>;
   /** 续聊 task 行没有新 callId：按输入里的 agent_id 回落到原子 Agent */
   subagentsById?: Record<string, SubagentRun>;
+  /** 子 Agent 待审批项（按 agentId）：任务卡显示「等待审批」与「查看审批」 */
+  subagentApprovals?: Record<string, PendingApproval>;
   onOpenSubagent?: (agentId: string) => void;
+  onReviewSubagentApproval?: (callId: string) => void;
   /** read_file 工具行点击 → 右侧「文件」页签打开（不传则回落为展开输入/输出） */
   onOpenFile?: (path: string) => void;
   /** 检查点「恢复」：从该检查点截断分支出新会话 */
@@ -791,7 +796,14 @@ export function MessageList({
             ? (subagentsByCallId?.[item.callId] ?? (resumeId ? subagentsById?.[resumeId] : undefined))
             : undefined;
         return agent && onOpenSubagent ? (
-          <TaskToolRow key={item.key} item={item} agent={agent} onOpen={onOpenSubagent} />
+          <TaskToolRow
+            key={item.key}
+            item={item}
+            agent={agent}
+            pendingApproval={subagentApprovals?.[agent.agentId]}
+            onReviewApproval={onReviewSubagentApproval}
+            onOpen={onOpenSubagent}
+          />
         ) : (
           <ToolRow key={item.key} item={item} onOpenFile={openFile} />
         );

@@ -170,13 +170,15 @@
       "completed": "पूर्ण",
       "failed": "विफल",
       "aborted": "रोका गया",
-      "interrupted": "बाधित"
+      "interrupted": "बाधित",
+      "awaitingApproval": "अनुमोदन प्रतीक्षारत"
     },
     "background": "पृष्ठभूमि",
     "open": "सबएजेंट खोलें: {{name}}",
     "durationUnderSecond": "<1 सेकंड",
     "durationSeconds": "{{value}} सेकंड",
-    "durationMinutes": "{{minutes}} मिनट {{seconds}} सेकंड"
+    "durationMinutes": "{{minutes}} मिनट {{seconds}} सेकंड",
+    "reviewApproval": "समीक्षा करें"
   },
   "closeDialog": {
     "title": "विंडो बंद करने पर MeowCode को क्या करना चाहिए?",

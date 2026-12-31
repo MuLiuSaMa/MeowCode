@@ -224,6 +224,9 @@ fn approval_events_carry_the_recorded_preview() {
             stale: false,
             hook_reason: None,
             sandbox_escape: None,
+            parent_session_id: None,
+            agent_id: None,
+            agent_description: None,
         };
         let event = approval_required_event(&request, Some(&diff));
         let value = serde_json::to_value(&event).expect("事件必须能序列化");

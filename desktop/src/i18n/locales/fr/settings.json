@@ -852,7 +852,8 @@
       "title": "Utilisation par modèle",
       "other": "Autres modèles"
     },
-    "unknownModel": "Modèle inconnu"
+    "unknownModel": "Modèle inconnu",
+    "cacheNote": "Statistiques locales (sessions principales et sous-agents) : les jetons d'entrée incluent déjà les lectures de cache ({{cache}}), sans double comptage ; ce n'est pas une facture du fournisseur."
   },
   "webSearch": {
     "section": "Recherche et récupération web",

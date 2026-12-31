@@ -170,13 +170,15 @@
       "completed": "Completado",
       "failed": "Fallido",
       "aborted": "Detenido",
-      "interrupted": "Interrumpido"
+      "interrupted": "Interrumpido",
+      "awaitingApproval": "Esperando aprobación"
     },
     "background": "Segundo plano",
     "open": "Abrir subagente: {{name}}",
     "durationUnderSecond": "<1 s",
     "durationSeconds": "{{value}} s",
-    "durationMinutes": "{{minutes}} min {{seconds}} s"
+    "durationMinutes": "{{minutes}} min {{seconds}} s",
+    "reviewApproval": "Revisar"
   },
   "closeDialog": {
     "title": "¿Qué debe hacer MeowCode al cerrar la ventana?",

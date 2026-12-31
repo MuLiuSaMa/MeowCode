@@ -90,6 +90,16 @@ pub enum ApprovalLogRecord {
 }
 
 /// 宿主提供的工具执行器。`execute` 需要 `&self`（并发批要跨线程共享）。
+/// 子回合调用工具时的会话归属（用于 `run_code` / 动态工具的桥接审批挂回父会话）。
+#[derive(Debug, Clone, Default)]
+pub struct ChildToolScope {
+    /// 子 Agent 的会话 id（`agentId`）。
+    pub session_id: String,
+    pub meta: meow_events::AgentEventMeta,
+    pub deny_host_writes: bool,
+    pub cancel: Option<meow_providers::net::CancelToken>,
+}
+
 pub trait ToolRunner: Sync {
     /// 该工具是否可以进并发批（`isParallelSafe`，覆盖内置与动态工具）。
     fn is_parallel_safe(&self, name: &str) -> bool {
@@ -104,6 +114,16 @@ pub trait ToolRunner: Sync {
     /// `denyHostWrites`（禁 `run_code` 的宿主写桥）。
     fn execute_child(&self, call: &ToolCallInput, _deny_host_writes: bool) -> ToolOutcome {
         self.execute(call)
+    }
+
+    /// 带子会话来源作用的子执行入口：默认同 [`ToolRunner::execute_child`]；宿主 runner
+    /// 用它给桥接审批补上 `agentId` / `parentSessionId` 与子中止信号。
+    fn execute_child_with_scope(
+        &self,
+        call: &ToolCallInput,
+        scope: &crate::tools::ChildToolScope,
+    ) -> ToolOutcome {
+        self.execute_child(call, scope.deny_host_writes)
     }
 
     /// 回合层审批门禁已放行这次调用：执行器不必再为同一调用重复弹审批（动态工具）。

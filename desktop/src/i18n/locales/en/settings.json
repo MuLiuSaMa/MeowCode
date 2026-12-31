@@ -852,7 +852,8 @@
       "title": "Usage by model",
       "other": "Other models"
     },
-    "unknownModel": "Unknown model"
+    "unknownModel": "Unknown model",
+    "cacheNote": "Local usage (main chats and subagents): input tokens already include cache reads ({{cache}}), not added twice; not a provider bill."
   },
   "webSearch": {
     "section": "Web search & fetch",

@@ -19,7 +19,7 @@
 
 use serde_json::Value;
 
-use crate::approval::{ApprovalDecision, ApprovalRequest, approval_resolved_event};
+use crate::approval::{ApprovalDecision, ApprovalRequest};
 use crate::session_log::SessionLog;
 use crate::tools::ToolOutcome;
 use crate::turn::TurnHost;
@@ -113,6 +113,9 @@ pub fn plan(context: &EscapeContext<'_>, first: &ToolOutcome) -> Option<EscapePl
             stale: false,
             hook_reason: None,
             sandbox_escape: Some(escape.clone()),
+            parent_session_id: None,
+            agent_id: None,
+            agent_description: None,
         },
         call_id,
         escape,
@@ -256,10 +259,16 @@ impl<H: TurnHost + ?Sized> EscapeEffects for SessionEscape<'_, '_, H> {
     fn ask(&mut self, context: &EscapeContext<'_>, plan: &EscapePlan) -> bool {
         self.host.emit(required_event(context, plan));
         let decision: ApprovalDecision = self.host.approve(&plan.request);
-        self.host.emit(approval_resolved_event(
+        let by = if !decision.is_approved() && self.host.aborted() {
+            meow_events::ApprovalBy::Abort
+        } else {
+            meow_events::ApprovalBy::User
+        };
+        self.host.emit(crate::approval::approval_resolved_event_by(
             context.session_id,
             &plan.call_id,
             &decision,
+            by,
         ));
         decision.is_approved()
     }

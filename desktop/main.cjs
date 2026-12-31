@@ -2859,6 +2859,7 @@ const sessionPreviews = new Map();
 const turnDedupe = createDedupe({ windowMs: TURN_DEDUPE_MS });
 /** 审批通知去重：同一个 callId 只提示一次（子 Agent 也复用同一事件类型）。 */
 const approvalDedupe = createDedupe();
+const childApprovalReminders = new Map();
 /** toast tag → 会话：点击/回复时用它找回 sessionId（冷启动也能从 arguments 的 sid 还原）。 */
 const replyRoutes = createReplyRoutes();
 /** 回复去重：WinRT 激活事件与实例 reply 事件可能同时到达，同一条只投递一次。 */
@@ -3278,11 +3279,42 @@ function notifyTurnComplete(payload) {
   });
 }
 
+function clearChildApprovalReminder(callId) {
+  const timer = childApprovalReminders.get(callId);
+  if (timer) {
+    clearTimeout(timer);
+    childApprovalReminders.delete(callId);
+  }
+}
+
 function notifyApprovalRequired(payload) {
   const callId = String(payload?.callId ?? "");
   // 子 Agent 的审批复用同一事件类型：标题取父会话的
   const sessionId = String(payload?.parentSessionId ?? payload?.sessionId ?? "");
   if (!callId || !sessionId) return;
+  if ((payload.parentSessionId || payload.agentId) && !childApprovalReminders.has(callId)) {
+    const timer = setTimeout(() => {
+      childApprovalReminders.delete(callId);
+      if (isQuitting || readSettings().notifications === false || !Notification.isSupported()) return;
+      const labels = notificationLabels();
+      const agentName =
+        typeof payload.agentDescription === "string" && payload.agentDescription.trim()
+          ? payload.agentDescription.trim()
+          : "";
+      showNotification({
+        title: `${labels.approval}${agentName ? ` · ${agentName}` : ""}`,
+        body: describeApproval({
+          tool: payload.tool,
+          command: payload.command,
+          input: payload.input,
+          labels,
+        }),
+        sessionId,
+      });
+    }, 60_000);
+    timer.unref?.();
+    childApprovalReminders.set(callId, timer);
+  }
   if (!shouldNotifyNow(sessionId)) return;
   if (!approvalDedupe.accept(callId)) return;
   const labels = notificationLabels();
@@ -3341,6 +3373,7 @@ function notifyAskUser(payload) {
       notifyApprovalRequired(payload);
       return;
     case "approval_resolved":
+      clearChildApprovalReminder(String(payload.callId ?? ""));
       approvalDedupe.release(payload.callId);
       return;
     case "ask_user":
@@ -5266,179 +5299,19 @@ let usageStatsCache = null;
  * 只认落盘的最终 usage 条目（流中样本与 retracted 不落盘）；
  * 结果缓存 60 秒，刷新按钮传 force 强制重扫。
  */
+/**
+ * 设置 → 使用统计：扫描本地会话 JSONL 里的 usage 记录聚合（主会话 + `subagents/` 子 Agent）。
+ * 只认落盘的最终 usage 条目（流中样本与 retracted 不落盘）；
+ * 结果缓存 60 秒，刷新按钮传 force 强制重扫。
+ */
+const { collectUsageStats } = require("./usage-stats.cjs");
+
 ipcMain.handle("meow:usage-stats", async (_event, force) => {
   if (!force && usageStatsCache && Date.now() - usageStatsCache.at < USAGE_STATS_TTL) {
     return usageStatsCache.data;
   }
   ensureDirs();
-  let files = [];
-  try {
-    files = await fs.promises.readdir(sessionsDir);
-  } catch {
-    files = [];
-  }
-  let inputTokens = 0;
-  let outputTokens = 0;
-  let cacheReadTokens = 0;
-  let cacheWriteTokens = 0;
-  const dayMap = new Map();
-  const modelMap = new Map();
-  /** 每天 → 每个模型的 token，用于趋势图的多条折线 */
-  const dayModelMap = new Map();
-  const sessions = [];
-  let longestChatMs = 0;
-  for (const name of files) {
-    if (!name.endsWith(".jsonl")) continue;
-    const full = path.join(sessionsDir, name);
-    let text = "";
-    try {
-      text = await fs.promises.readFile(full, "utf8");
-    } catch {
-      continue;
-    }
-    let sessionCwd = "";
-    let sessionCreatedAt = "";
-    let sessionTokens = 0;
-    let sessionLastUsageAt = 0;
-    for (const line of text.split("\n")) {
-      if (!line) continue;
-      if (!line.includes('"type":"usage"')) {
-        if (!sessionCreatedAt && line.includes('"type":"session"')) {
-          try {
-            const header = JSON.parse(line);
-            sessionCwd = typeof header.cwd === "string" ? header.cwd : "";
-            sessionCreatedAt = typeof header.createdAt === "string" ? header.createdAt : "";
-          } catch {
-            // 头部损坏时按无信息处理
-          }
-        }
-        continue;
-      }
-      let entry;
-      try {
-        entry = JSON.parse(line);
-      } catch {
-        continue;
-      }
-      if (entry.type !== "usage") continue;
-      const input = Number(entry.inputTokens) || 0;
-      const output = Number(entry.outputTokens) || 0;
-      const tokens = input + output;
-      if (tokens <= 0) continue;
-      inputTokens += input;
-      outputTokens += output;
-      cacheReadTokens += Number(entry.cacheReadTokens) || 0;
-      cacheWriteTokens += Number(entry.cacheWriteTokens) || 0;
-      sessionTokens += tokens;
-      const model =
-        typeof entry.model === "string" && entry.model.trim()
-          ? entry.model.trim()
-          : "unknown";
-      modelMap.set(model, (modelMap.get(model) || 0) + tokens);
-      const at = entry.timestamp ? new Date(entry.timestamp) : null;
-      if (at && !Number.isNaN(at.getTime())) {
-        const key = localDayKey(at);
-        dayMap.set(key, (dayMap.get(key) || 0) + tokens);
-        let dayModels = dayModelMap.get(key);
-        if (!dayModels) {
-          dayModels = new Map();
-          dayModelMap.set(key, dayModels);
-        }
-        dayModels.set(model, (dayModels.get(model) || 0) + tokens);
-        sessionLastUsageAt = Math.max(sessionLastUsageAt, at.getTime());
-      }
-    }
-    if (sessionTokens > 0) {
-      sessions.push({
-        name: path.win32.basename(sessionCwd) || name,
-        tokens: sessionTokens,
-        date: sessionCreatedAt ? localDayKey(new Date(sessionCreatedAt)) : "",
-      });
-      // 最长聊天时长 = 会话创建到最后一条 usage 记录
-      if (sessionCreatedAt) {
-        const startedAt = new Date(sessionCreatedAt).getTime();
-        if (Number.isFinite(startedAt) && sessionLastUsageAt > startedAt) {
-          longestChatMs = Math.max(longestChatMs, sessionLastUsageAt - startedAt);
-        }
-      }
-    }
-  }
-
-  // 最近 30 天（含今天）补齐零值，并带每天的模型拆分
-  const daily = [];
-  const today = new Date();
-  today.setHours(12, 0, 0, 0);
-  for (let offset = 29; offset >= 0; offset -= 1) {
-    const day = new Date(today);
-    day.setDate(day.getDate() - offset);
-    const key = localDayKey(day);
-    const dayModels = dayModelMap.get(key);
-    daily.push({
-      date: key,
-      tokens: dayMap.get(key) || 0,
-      models: dayModels
-        ? [...dayModels.entries()].map(([model, tokens]) => ({ model, tokens }))
-        : [],
-    });
-  }
-
-  // Token 活动：最近 52 周（364 天）含零值，供热力图使用
-  const activity = [];
-  for (let offset = 363; offset >= 0; offset -= 1) {
-    const day = new Date(today);
-    day.setDate(day.getDate() - offset);
-    const key = localDayKey(day);
-    activity.push({ date: key, tokens: dayMap.get(key) || 0 });
-  }
-
-  const peakDailyTokens = [...dayMap.values()].reduce((max, value) => Math.max(max, value), 0);
-
-  // 连续活跃：从今天（今天没用量则从昨天）往前数连续有记录的天数
-  let streakDays = 0;
-  const cursor = new Date(today);
-  if (!dayMap.get(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
-  while (dayMap.get(localDayKey(cursor))) {
-    streakDays += 1;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-
-  // 历史最长连续活跃
-  let longestStreakDays = 0;
-  let streakRun = 0;
-  let previousDay = null;
-  for (const key of [...dayMap.keys()].sort()) {
-    const date = new Date(`${key}T12:00:00`);
-    if (previousDay && Math.round((date - previousDay) / 86_400_000) === 1) streakRun += 1;
-    else streakRun = 1;
-    longestStreakDays = Math.max(longestStreakDays, streakRun);
-    previousDay = date;
-  }
-
-  const models = [...modelMap.entries()]
-    .map(([model, tokens]) => ({ model, tokens }))
-    .sort((a, b) => b.tokens - a.tokens);
-  const longest = sessions.reduce(
-    (best, item) => (!best || item.tokens > best.tokens ? item : best),
-    null,
-  );
-  const data = {
-    totalTokens: inputTokens + outputTokens,
-    inputTokens,
-    outputTokens,
-    cacheReadTokens,
-    cacheWriteTokens,
-    sessions: sessions.length,
-    activeDays: dayMap.size,
-    streakDays,
-    longestStreakDays,
-    peakDailyTokens,
-    longestChatMs,
-    topModel: models[0] ?? null,
-    longestSession: longest,
-    activity,
-    daily,
-    models,
-  };
+  const data = await collectUsageStats({ sessionsDir, localDayKey });
   usageStatsCache = { at: Date.now(), data };
   return data;
 });

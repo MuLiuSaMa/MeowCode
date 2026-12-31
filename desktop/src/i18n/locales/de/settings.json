@@ -852,7 +852,8 @@
       "title": "Nutzung nach Modell",
       "other": "Andere Modelle"
     },
-    "unknownModel": "Unbekanntes Modell"
+    "unknownModel": "Unbekanntes Modell",
+    "cacheNote": "Lokale Statistik (Haupt- und Sub-Agent-Sitzungen): Eingabe-Tokens enthalten Cache-Lesevorgänge bereits ({{cache}}), keine Doppelzählung; keine Anbieterabrechnung."
   },
   "webSearch": {
     "section": "Websuche & -abruf",

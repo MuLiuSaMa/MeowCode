@@ -170,13 +170,15 @@
       "completed": "Завершено",
       "failed": "Ошибка",
       "aborted": "Остановлен",
-      "interrupted": "Прервано"
+      "interrupted": "Прервано",
+      "awaitingApproval": "Ожидание одобрения"
     },
     "background": "В фоне",
     "open": "Открыть субагента: {{name}}",
     "durationUnderSecond": "<1 с",
     "durationSeconds": "{{value}} с",
-    "durationMinutes": "{{minutes}} мин {{seconds}} с"
+    "durationMinutes": "{{minutes}} мин {{seconds}} с",
+    "reviewApproval": "Проверить"
   },
   "closeDialog": {
     "title": "Что делать MeowCode при закрытии окна?",

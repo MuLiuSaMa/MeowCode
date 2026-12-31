@@ -69,7 +69,7 @@ use crate::session_log::{SessionLog, TurnStartInput};
 use crate::task::{
     self, TaskContext, TaskDispatch, TaskMode, TaskPreparation, TaskResult, TaskState,
 };
-use crate::tools::{self, ToolCallInput, ToolRunner};
+use crate::tools::{self, ChildToolScope, ToolCallInput, ToolRunner};
 use std::path::PathBuf;
 
 /// fork 契约：子 Agent 复制父历史后追加在尾部（不动前缀），只约束交互方式。
@@ -2126,6 +2126,9 @@ pub async fn run_turn(
                             stale: false,
                             hook_reason: hook_ask.clone(),
                             sandbox_escape: None,
+                            parent_session_id: None,
+                            agent_id: None,
+                            agent_description: None,
                         };
                         if let Err(error) = log.approval_requested(
                             &plan.turn_id,
@@ -2252,6 +2255,8 @@ pub async fn run_turn(
                             }
                         }
                         if !stale_aborted {
+                            let aborted_wait =
+                                !decision.is_approved() && !decided_by_hook && host.aborted();
                             if decision.is_approved()
                                 && !rechecked
                                 && !force_confirm
@@ -2274,6 +2279,8 @@ pub async fn run_turn(
                                     Some("stale_rechecked")
                                 } else if decided_by_hook {
                                     Some("permission_request_hook")
+                                } else if aborted_wait {
+                                    Some("aborted")
                                 } else {
                                     ask_reason
                                 },
@@ -2282,6 +2289,8 @@ pub async fn run_turn(
                             }
                             let by = if decided_by_hook && !rechecked {
                                 meow_events::ApprovalBy::Hook
+                            } else if aborted_wait {
+                                meow_events::ApprovalBy::Abort
                             } else {
                                 meow_events::ApprovalBy::User
                             };
@@ -3708,6 +3717,7 @@ struct AllowedToolsRunner<'a> {
     allowed: Vec<String>,
     available: Vec<String>,
     deny_host_writes: bool,
+    scope: Option<ChildToolScope>,
 }
 
 impl AllowedToolsRunner<'_> {
@@ -3744,7 +3754,11 @@ impl ToolRunner for AllowedToolsRunner<'_> {
         if !self.allows(&call.name) {
             return self.denied(&call.name);
         }
-        self.inner.execute_child(call, self.deny_host_writes)
+        if let Some(scope) = &self.scope {
+            self.inner.execute_child_with_scope(call, scope)
+        } else {
+            self.inner.execute_child(call, self.deny_host_writes)
+        }
     }
 
     fn take_approval_records(&self) -> Vec<crate::tools::ApprovalLogRecord> {
@@ -3893,6 +3907,12 @@ async fn run_child_agent(
         allowed: child_tools.clone(),
         available: child_tools,
         deny_host_writes: run.role.deny_host_writes,
+        scope: Some(ChildToolScope {
+            session_id: dispatch.agent_id.clone(),
+            meta: meta.clone(),
+            deny_host_writes: run.role.deny_host_writes,
+            cancel: child_cancel.clone(),
+        }),
     };
     let child_outcome = {
         let mut child_host = SubagentHost {
@@ -4923,6 +4943,9 @@ fn approve_hook_ask(
         stale: false,
         hook_reason: Some(hook_reason.to_owned()),
         sandbox_escape: None,
+        parent_session_id: None,
+        agent_id: None,
+        agent_description: None,
     };
     log.approval_requested(
         &plan.turn_id,
@@ -4964,12 +4987,15 @@ fn approve_hook_ask(
     if !by_hook {
         decision = host.approve(&request);
     }
+    let aborted_wait = !decision.is_approved() && !by_hook && host.aborted();
     host.emit(crate::approval::approval_resolved_event_by(
         &plan.session_id,
         &call.id,
         &decision,
         if by_hook {
             meow_events::ApprovalBy::Hook
+        } else if aborted_wait {
+            meow_events::ApprovalBy::Abort
         } else {
             meow_events::ApprovalBy::User
         },
@@ -4980,7 +5006,13 @@ fn approve_hook_ask(
         &to_js(input),
         decision.is_approved(),
         &plan.turn_id,
-        by_hook.then_some("permission_request_hook"),
+        if by_hook {
+            Some("permission_request_hook")
+        } else if aborted_wait {
+            Some("aborted")
+        } else {
+            None
+        },
     )
     .map_err(|error| error.to_string())?;
     if decision.is_approved() {
@@ -5881,7 +5913,21 @@ impl TurnHost for SubagentHost<'_> {
         &mut self,
         request: &crate::approval::ApprovalRequest,
     ) -> crate::approval::ApprovalDecision {
-        self.inner.approve(request)
+        // 桥接进 `ApprovalBroker` 的快照只有 ApprovalRequest：把来源 meta 一并带上，
+        // 否则 `/session` 对账会按子 sessionId 重建出父会话匹配不到的审批。
+        let mut scoped = request.clone();
+        scoped.parent_session_id = self
+            .meta
+            .parent_session_id
+            .clone()
+            .or(scoped.parent_session_id);
+        scoped.agent_id = self.meta.agent_id.clone().or(scoped.agent_id);
+        scoped.agent_description = self
+            .meta
+            .agent_description
+            .clone()
+            .or(scoped.agent_description);
+        self.inner.approve(&scoped)
     }
 
     fn task_config(&self) -> Option<TaskConfig> {
@@ -6946,6 +6992,63 @@ mod tests {
         fn client(&self) -> Client {
             Client::new(std::sync::Arc::new(UnusedTransport))
         }
+    }
+
+    #[test]
+    fn subagent_host_tags_approval_required_meta() {
+        struct CaptureHost {
+            events: std::cell::RefCell<Vec<String>>,
+        }
+        impl TurnHost for CaptureHost {
+            fn emit(&mut self, event: MeowEvent) {
+                self.events.borrow_mut().push(event.to_json_string());
+            }
+            fn now_ms(&self) -> f64 {
+                0.0
+            }
+            fn now_iso(&mut self) -> String {
+                "2026-01-01T00:00:00.000Z".to_owned()
+            }
+            fn next_uuid(&mut self) -> String {
+                "id".to_owned()
+            }
+            fn client(&self) -> Client {
+                Client::new(std::sync::Arc::new(UnusedTransport))
+            }
+        }
+        let mut inner = CaptureHost {
+            events: std::cell::RefCell::new(Vec::new()),
+        };
+        {
+            let meta = AgentEventMeta {
+                agent_id: Some("agent-1".to_owned()),
+                parent_session_id: Some("parent-1".to_owned()),
+                agent_description: Some("Implementer".to_owned()),
+            };
+            let mut child = SubagentHost::for_child(&mut inner, meta, None, None, None);
+            let req = crate::approval::ApprovalRequest {
+                call_id: "c1".to_owned(),
+                session_id: "agent-1".to_owned(),
+                workspace: Some("D:/work".to_owned()),
+                tool: "run_command".to_owned(),
+                input: json!({"command": "echo hi"}),
+                diff: None,
+                risk: None,
+                stale: false,
+                hook_reason: None,
+                sandbox_escape: None,
+                parent_session_id: None,
+                agent_id: None,
+                agent_description: None,
+            };
+            child.emit(crate::approval::approval_required_event(&req, None));
+        }
+        let events = inner.events.borrow();
+        eprintln!("CAPTURED={}", events[0]);
+        let value: Value = serde_json::from_str(&events[0]).unwrap();
+        assert_eq!(value["agentId"], "agent-1");
+        assert_eq!(value["parentSessionId"], "parent-1");
+        assert_eq!(value["agentDescription"], "Implementer");
     }
 
     #[test]

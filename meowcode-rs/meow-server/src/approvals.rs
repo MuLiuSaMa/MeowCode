@@ -30,9 +30,22 @@ const POLL: Duration = Duration::from_millis(50);
 /// 挂起中的审批登记表：`callId` → 等待方。
 ///
 /// 进程级单例（放进 [`AppState`](crate::AppState)），回合线程与 HTTP 线程通过它对接。
+pub struct PendingApprovalEntry {
+    pub request: ApprovalRequest,
+    pub requested_at_ms: u64,
+}
+
+fn now_ms() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|duration| duration.as_millis() as u64)
+        .unwrap_or(0)
+}
+
 struct PendingApproval {
     sender: Sender<ApprovalDecision>,
     session_id: Option<String>,
+    requested_at_ms: u64,
     /// 审批详情（`/session` 快照的 `pendingApproval` / `pendingApprovals` 需要它）。
     request: Option<ApprovalRequest>,
 }
@@ -64,6 +77,7 @@ impl ApprovalBroker {
             PendingApproval {
                 sender,
                 session_id: session_id.map(str::to_owned),
+                requested_at_ms: now_ms(),
                 request: None,
             },
         );
@@ -79,6 +93,7 @@ impl ApprovalBroker {
             PendingApproval {
                 sender,
                 session_id,
+                requested_at_ms: now_ms(),
                 request: Some(request.clone()),
             },
         );
@@ -87,15 +102,28 @@ impl ApprovalBroker {
 
     /// 当前挂起的所有审批详情（按登记顺序：std 哈希表无序，这里按 callId 稳定排序）。
     pub fn pending_requests(&self) -> Vec<ApprovalRequest> {
-        let mut requests: Vec<ApprovalRequest> = self
+        self.pending_entries()
+            .into_iter()
+            .map(|entry| entry.request)
+            .collect()
+    }
+
+    /// 带登记时间戳的挂起审批快照（前端任务卡据此算「已等待时长」）。
+    pub fn pending_entries(&self) -> Vec<PendingApprovalEntry> {
+        let mut entries: Vec<PendingApprovalEntry> = self
             .pending
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
             .values()
-            .filter_map(|entry| entry.request.clone())
+            .filter_map(|entry| {
+                entry.request.clone().map(|request| PendingApprovalEntry {
+                    request,
+                    requested_at_ms: entry.requested_at_ms,
+                })
+            })
             .collect();
-        requests.sort_by(|left, right| left.call_id.cmp(&right.call_id));
-        requests
+        entries.sort_by(|left, right| left.request.call_id.cmp(&right.request.call_id));
+        entries
     }
 
     /// 结算一条审批。返回 `false` 表示这个 `callId` 不在挂起表里（↔ Node 的 `handled`）。
@@ -143,11 +171,21 @@ pub fn shared() -> Arc<ApprovalBroker> {
 pub struct InteractiveApproval {
     broker: Arc<ApprovalBroker>,
     abort: AbortFlag,
+    cancel: Option<meow_providers::net::CancelToken>,
 }
 
 impl InteractiveApproval {
     pub fn new(broker: Arc<ApprovalBroker>, abort: AbortFlag) -> Self {
-        Self { broker, abort }
+        Self {
+            broker,
+            abort,
+            cancel: None,
+        }
+    }
+
+    pub fn with_cancel(mut self, cancel: Option<meow_providers::net::CancelToken>) -> Self {
+        self.cancel = cancel;
+        self
     }
 }
 
@@ -155,7 +193,12 @@ impl ApprovalPolicy for InteractiveApproval {
     fn decide(&mut self, request: &ApprovalRequest) -> ApprovalDecision {
         let receiver = self.broker.register_request(request);
         loop {
-            if self.abort.is_aborted() {
+            if self.abort.is_aborted()
+                || self
+                    .cancel
+                    .as_ref()
+                    .is_some_and(meow_providers::net::CancelToken::is_cancelled)
+            {
                 self.broker.forget(&request.call_id);
                 return ApprovalDecision::Denied { feedback: None };
             }
@@ -190,7 +233,53 @@ mod tests {
             stale: false,
             hook_reason: None,
             sandbox_escape: None,
+            parent_session_id: None,
+            agent_id: None,
+            agent_description: None,
         }
+    }
+
+    #[test]
+    fn pending_entries_keep_child_origin_and_timestamp() {
+        let broker = ApprovalBroker::default();
+        let mut req = request("child-call");
+        req.session_id = "agent-1".to_owned();
+        req.parent_session_id = Some("parent-1".to_owned());
+        req.agent_id = Some("agent-1".to_owned());
+        req.agent_description = Some("Worker".to_owned());
+        let _rx = broker.register_request(&req);
+        let entries = broker.pending_entries();
+        assert_eq!(entries.len(), 1);
+        assert_eq!(
+            entries[0].request.parent_session_id.as_deref(),
+            Some("parent-1")
+        );
+        assert_eq!(entries[0].request.agent_id.as_deref(), Some("agent-1"));
+        assert!(entries[0].requested_at_ms > 0);
+        assert!(broker.resolve("child-call", ApprovalDecision::Approved));
+        assert!(broker.pending_entries().is_empty());
+    }
+
+    #[test]
+    fn child_cancel_token_interrupts_interactive_approval() {
+        let broker = ApprovalBroker::new();
+        let token = meow_providers::net::CancelToken::new();
+        let (tx, rx) = mpsc::channel();
+        let b2 = broker.clone();
+        let t2 = token.clone();
+        let handle = thread::spawn(move || {
+            let mut policy = InteractiveApproval::new(b2, AbortFlag::new()).with_cancel(Some(t2));
+            let decision = policy.decide(&request("cancel-call"));
+            let _ = tx.send(decision);
+        });
+        thread::sleep(Duration::from_millis(80));
+        token.cancel();
+        let decision = rx
+            .recv_timeout(Duration::from_secs(3))
+            .expect("cancel settles approval");
+        assert!(!decision.is_approved());
+        handle.join().expect("join approval thread");
+        assert_eq!(broker.pending(), 0);
     }
 
     #[test]

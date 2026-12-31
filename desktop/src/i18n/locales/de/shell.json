@@ -170,13 +170,15 @@
       "completed": "Abgeschlossen",
       "failed": "Fehlgeschlagen",
       "aborted": "Gestoppt",
-      "interrupted": "Unterbrochen"
+      "interrupted": "Unterbrochen",
+      "awaitingApproval": "Wartet auf Freigabe"
     },
     "background": "Hintergrund",
     "open": "Subagent öffnen: {{name}}",
     "durationUnderSecond": "<1 s",
     "durationSeconds": "{{value}} s",
-    "durationMinutes": "{{minutes}} min {{seconds}} s"
+    "durationMinutes": "{{minutes}} min {{seconds}} s",
+    "reviewApproval": "Freigabe prüfen"
   },
   "closeDialog": {
     "title": "Was soll MeowCode beim Schließen des Fensters tun?",

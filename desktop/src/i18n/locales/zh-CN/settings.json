@@ -852,7 +852,8 @@
       "title": "模型用量",
       "other": "其他模型"
     },
-    "unknownModel": "未知模型"
+    "unknownModel": "未知模型",
+    "cacheNote": "本地统计（含主会话与子 Agent）：输入 Token 已包含缓存读取（当前缓存读取 {{cache}}），未重复累加；非服务商账单。"
   },
   "webSearch": {
     "section": "网页搜索与获取",

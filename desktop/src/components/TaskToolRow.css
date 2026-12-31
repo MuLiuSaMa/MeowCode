@@ -122,3 +122,35 @@
 .mc-taskrow:focus-visible .mc-taskrow__open {
   opacity: 1;
 }
+
+.mc-taskrow[data-awaiting-approval="true"] {
+  background: var(--surface-hover);
+  border-color: var(--border-strong, var(--border));
+}
+
+.mc-taskrow__tool {
+  max-width: 180px;
+  overflow: hidden;
+  color: var(--fg-subtle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-taskrow__approval {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.mc-taskrow__approval:hover,
+.mc-taskrow__approval:focus-visible {
+  background: var(--surface-hover);
+  border-color: var(--border-strong, var(--border));
+  outline: none;
+}

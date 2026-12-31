@@ -58,7 +58,9 @@ function localKey(date: Date): string {
 function formatPercent(value: number): string {
   if (!Number.isFinite(value) || value <= 0) return "0%";
   if (value >= 10) return `${Math.round(value)}%`;
-  return `${(Math.round(value * 10) / 10).toFixed(1)}%`;
+  const rounded = Math.round(value * 10) / 10;
+  if (rounded <= 0) return "<0.1%";
+  return `${rounded.toFixed(1)}%`;
 }
 
 function linePath(values: number[], max: number): string {
@@ -300,6 +302,9 @@ export function UsageStatsSection() {
                 <span className="mc-usage__metriclabel">{metric.label}</span>
               </div>
             ))}
+            <p className="mc-usage__metricnote">
+              {t("usage.cacheNote", { cache: formatTokens(stats?.cacheReadTokens ?? 0) })}
+            </p>
           </section>
 
           <section className="mc-usage__panel">

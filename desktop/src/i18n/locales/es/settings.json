@@ -852,7 +852,8 @@
       "title": "Uso por modelo",
       "other": "Otros modelos"
     },
-    "unknownModel": "Modelo desconocido"
+    "unknownModel": "Modelo desconocido",
+    "cacheNote": "Estadísticas locales (sesiones principales y subagentes): los tokens de entrada ya incluyen lecturas de caché ({{cache}}), sin duplicarlos; no es la factura del proveedor."
   },
   "webSearch": {
     "section": "Búsqueda y obtención web",

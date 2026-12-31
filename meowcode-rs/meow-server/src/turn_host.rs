@@ -1677,6 +1677,10 @@ pub struct HostToolRunner {
     trace_id: Option<String>,
     /// 会话 id：桥接审批事件的 `sessionId`。
     session_id: Option<String>,
+    /// 子 Agent 来源 meta（后台/并行子 Agent 的 runner 单独装配时注入）。
+    agent_meta: meow_events::AgentEventMeta,
+    /// 子 Agent 独立中止信号（桥接审批等待同时响应它）。
+    child_cancel: Option<meow_providers::net::CancelToken>,
     /// 侧栏会话标记：`job_exited` 等 runner 直发事件也要带 `side: true`。
     side: bool,
     /// 会话代写槽：后台 job 退出的上下文注记由 watcher 线程投递到这里落盘。
@@ -1757,6 +1761,16 @@ impl HostToolRunner {
         self
     }
 
+    pub fn with_agent_meta(mut self, meta: meow_events::AgentEventMeta) -> Self {
+        self.agent_meta = meta;
+        self
+    }
+
+    pub fn with_child_cancel(mut self, cancel: Option<meow_providers::net::CancelToken>) -> Self {
+        self.child_cancel = cancel;
+        self
+    }
+
     pub fn new(workspace: impl AsRef<Path>, approval_mode: &str, abort: AbortFlag) -> Self {
         let workspace = workspace.as_ref().to_path_buf();
         let allow_outside_workspace = approval_mode == "full";
@@ -1798,6 +1812,8 @@ impl HostToolRunner {
             events: None,
             trace_id: None,
             session_id: None,
+            agent_meta: meow_events::AgentEventMeta::default(),
+            child_cancel: None,
             side: false,
             write_spool: None,
             approval_records: Arc::new(std::sync::Mutex::new(Vec::new())),
@@ -1928,7 +1944,11 @@ impl HostToolRunner {
     /// 语义对齐 Node `executeTool`：动态工具先于内置分发；`requiresApproval` 的调用
     /// 在非 `full` 档逐调用问用户（与 `run_code` 同一个 broker、同一组事件与日志），
     /// 只读会话里这类调用直接拒绝。宿主离线 / 工具未注册 → `None`，交给本地分发。
-    fn plugin_dynamic(&self, call: &ToolCallInput) -> Option<ToolOutcome> {
+    fn plugin_dynamic(
+        &self,
+        call: &ToolCallInput,
+        child_scope: Option<&meow_core::tools::ChildToolScope>,
+    ) -> Option<ToolOutcome> {
         let requires_approval = crate::node_peer::dynamic_tool_approval(&call.name)?;
         // 统一审批门禁（core）已经为这次调用放行：不再重复弹窗。
         let approved_by_gate = self
@@ -1967,6 +1987,17 @@ impl HostToolRunner {
                     false,
                 ));
             };
+            let session_id = child_scope
+                .map(|scope| scope.session_id.clone())
+                .filter(|id| !id.is_empty())
+                .unwrap_or(session_id);
+            let bridge_meta = child_scope
+                .map(|scope| scope.meta.clone())
+                .unwrap_or_else(|| self.agent_meta.clone());
+            let bridge_cancel = child_scope
+                .and_then(|scope| scope.cancel.clone())
+                .or_else(|| self.child_cancel.clone());
+            let decider_cancel = bridge_cancel.clone();
             let abort = self.abort.clone();
             let trace_id = self.trace_id.clone();
             let diagnostics = self.diagnostics.clone();
@@ -1974,11 +2005,13 @@ impl HostToolRunner {
             let channel = crate::tool_exec::BridgeApproval {
                 session_id: session_id.clone(),
                 parent_call_id: call.id.clone(),
+                meta: bridge_meta.clone(),
                 decider: Arc::new(move |request| {
                     let mut policy = crate::approvals::InteractiveApproval::new(
                         crate::approvals::shared(),
                         abort.clone(),
-                    );
+                    )
+                    .with_cancel(decider_cancel.clone());
                     policy.decide(request)
                 }),
                 emitter: Arc::new(move |value: &Value| {
@@ -2002,6 +2035,9 @@ impl HostToolRunner {
                 call_id: call.id.clone(),
                 session_id,
                 workspace: Some(self.workspace.to_string_lossy().into_owned()),
+                parent_session_id: bridge_meta.parent_session_id.clone(),
+                agent_id: bridge_meta.agent_id.clone(),
+                agent_description: bridge_meta.agent_description.clone(),
                 tool: call.name.clone(),
                 input: input_value.clone(),
                 diff: None,
@@ -2074,6 +2110,13 @@ impl HostToolRunner {
                     &decision,
                     if by_hook {
                         meow_events::ApprovalBy::Hook
+                    } else if !decision.is_approved()
+                        && (self.abort.is_aborted()
+                            || bridge_cancel
+                                .as_ref()
+                                .is_some_and(meow_providers::net::CancelToken::is_cancelled))
+                    {
+                        meow_events::ApprovalBy::Abort
                     } else {
                         meow_events::ApprovalBy::User
                     },
@@ -2099,7 +2142,18 @@ impl HostToolRunner {
                     tool: call.name.clone(),
                     input: input_value,
                     approved: decision.is_approved(),
-                    reason: by_hook.then_some("permission_request_hook".to_owned()),
+                    reason: if by_hook {
+                        Some("permission_request_hook".to_owned())
+                    } else if !decision.is_approved()
+                        && (self.abort.is_aborted()
+                            || bridge_cancel
+                                .as_ref()
+                                .is_some_and(meow_providers::net::CancelToken::is_cancelled))
+                    {
+                        Some("aborted".to_owned())
+                    } else {
+                        None
+                    },
                 },
             );
             if !decision.is_approved() {
@@ -2169,11 +2223,19 @@ impl ToolRunner for HostToolRunner {
     }
 
     fn execute(&self, call: &ToolCallInput) -> ToolOutcome {
-        self.execute_guarded(call, true, false)
+        self.execute_guarded(call, true, false, None)
     }
 
     fn execute_child(&self, call: &ToolCallInput, deny_host_writes: bool) -> ToolOutcome {
-        self.execute_guarded(call, false, deny_host_writes)
+        self.execute_guarded(call, false, deny_host_writes, None)
+    }
+
+    fn execute_child_with_scope(
+        &self,
+        call: &ToolCallInput,
+        scope: &meow_core::tools::ChildToolScope,
+    ) -> ToolOutcome {
+        self.execute_guarded(call, false, scope.deny_host_writes, Some(scope))
     }
 
     fn execute_sandbox_override(&self, call: &ToolCallInput, bypass: bool) -> ToolOutcome {
@@ -2191,6 +2253,10 @@ impl ToolRunner for HostToolRunner {
 
     fn should_abort(&self) -> bool {
         self.abort.is_aborted()
+            || self
+                .child_cancel
+                .as_ref()
+                .is_some_and(meow_providers::net::CancelToken::is_cancelled)
     }
 
     fn take_approval_records(&self) -> Vec<ApprovalLogRecord> {
@@ -2215,12 +2281,13 @@ impl HostToolRunner {
         call: &ToolCallInput,
         enforce_root_guards: bool,
         deny_host_writes: bool,
+        child_scope: Option<&meow_core::tools::ChildToolScope>,
     ) -> ToolOutcome {
         let input: Value =
             serde_json::from_str(&call.arguments).unwrap_or_else(|_| serde_json::json!({}));
         // 插件 `tool_call` / `tool_result` hooks 由回合层执行（先于审批门禁，且覆盖
         // `task` / `update_plan` / `ask_user` / `admit`）；这里只保留执行后的宿主副作用。
-        let outcome = self.execute_inner(call, enforce_root_guards, deny_host_writes);
+        let outcome = self.execute_inner(call, enforce_root_guards, deny_host_writes, child_scope);
         let effective_input: Value =
             serde_json::from_str(&call.arguments).unwrap_or_else(|_| serde_json::json!({}));
         // `noteMutatedPath`：写成功就登记，下一轮 @ 同一文件不能再用「已读」占位
@@ -2306,7 +2373,7 @@ impl HostToolRunner {
                 bypass,
             )
         } else {
-            self.execute_inner(call, enforce_root_guards, deny_host_writes)
+            self.execute_inner(call, enforce_root_guards, deny_host_writes, None)
         }
     }
 
@@ -2315,6 +2382,7 @@ impl HostToolRunner {
         call: &ToolCallInput,
         enforce_root_guards: bool,
         deny_host_writes: bool,
+        child_scope: Option<&meow_core::tools::ChildToolScope>,
     ) -> ToolOutcome {
         let input: Value = serde_json::from_str(&call.arguments).unwrap_or(Value::Null);
         let empty = serde_json::Map::new();
@@ -2409,25 +2477,41 @@ impl HostToolRunner {
             // 有事件出口 + 会话 id 时逐调用走审批（`ask` 档也桥接）。
             let approval = match (self.events.clone(), self.session_id.clone()) {
                 (Some(events), Some(session_id)) => {
+                    let session_id = child_scope
+                        .map(|scope| scope.session_id.clone())
+                        .filter(|id| !id.is_empty())
+                        .unwrap_or(session_id);
+                    let bridge_meta = child_scope
+                        .map(|scope| scope.meta.clone())
+                        .unwrap_or_else(|| self.agent_meta.clone());
+                    let bridge_cancel = child_scope
+                        .and_then(|scope| scope.cancel.clone())
+                        .or_else(|| self.child_cancel.clone());
                     let abort = self.abort.clone();
                     let trace_id = self.trace_id.clone();
                     let diagnostics = self.diagnostics.clone();
+                    let side = self.side;
                     Some(crate::tool_exec::BridgeApproval {
                         session_id,
                         parent_call_id: call.id.clone(),
+                        meta: bridge_meta,
                         decider: Arc::new(move |request| {
                             let mut policy = crate::approvals::InteractiveApproval::new(
                                 crate::approvals::shared(),
                                 abort.clone(),
-                            );
+                            )
+                            .with_cancel(bridge_cancel.clone());
                             policy.decide(request)
                         }),
                         emitter: Arc::new(move |value: &Value| {
                             let mut value = value.clone();
-                            if let (Some(trace_id), Some(object)) =
-                                (trace_id.as_deref(), value.as_object_mut())
-                            {
-                                object.insert("traceId".to_owned(), Value::from(trace_id));
+                            if let Some(object) = value.as_object_mut() {
+                                if let Some(trace_id) = trace_id.as_deref() {
+                                    object.insert("traceId".to_owned(), Value::from(trace_id));
+                                }
+                                if side {
+                                    object.insert("side".to_owned(), Value::Bool(true));
+                                }
                             }
                             events.publish(&value);
                         }),
@@ -2457,12 +2541,12 @@ impl HostToolRunner {
         } else if let Some(mcp) = &self.mcp {
             if mcp.handles(&call.name) {
                 mcp.execute(call, &self.workspace)
-            } else if let Some(outcome) = self.plugin_dynamic(call) {
+            } else if let Some(outcome) = self.plugin_dynamic(call, child_scope) {
                 outcome
             } else {
                 self.write.execute(call)
             }
-        } else if let Some(outcome) = self.plugin_dynamic(call) {
+        } else if let Some(outcome) = self.plugin_dynamic(call, child_scope) {
             outcome
         } else {
             self.write.execute(call)
@@ -2654,10 +2738,18 @@ fn run_background_child(
         };
         let read_roots =
             crate::turn_host::attachment_read_roots(&request.initial_messages, &request.prompt);
+        let meta = meow_events::AgentEventMeta {
+            agent_id: Some(request.agent_id.clone()),
+            parent_session_id: Some(request.parent_session_id.clone()),
+            agent_description: Some(request.description.clone()),
+        };
+        let cancel = child_token(&request.agent_id);
         let mut runner = inner
             .runner(&workspace, &request.role.approval_mode)
             .with_web_provider(&request.role.provider, Some(&request.prompt))
             .with_session_id(&request.agent_id)
+            .with_agent_meta(meta.clone())
+            .with_child_cancel(cancel.clone())
             .with_vision(crate::provider_registry::accepts_images(Some(
                 &request.role.provider,
             )))
@@ -2674,12 +2766,6 @@ fn run_background_child(
                     .with_session_search(sessions_dir, Some(request.parent_session_id.clone()));
             }
         }
-        let meta = meow_events::AgentEventMeta {
-            agent_id: Some(request.agent_id.clone()),
-            parent_session_id: Some(request.parent_session_id.clone()),
-            agent_description: Some(request.description.clone()),
-        };
-        let cancel = child_token(&request.agent_id);
         let steer = child_steer_receiver(&request.agent_id);
         let mut child_host = meow_core::turn::SubagentHost::for_child(
             &mut inner,

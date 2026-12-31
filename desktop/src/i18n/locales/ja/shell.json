@@ -170,13 +170,15 @@
       "completed": "完了",
       "failed": "失敗",
       "aborted": "停止済み",
-      "interrupted": "中断済み"
+      "interrupted": "中断済み",
+      "awaitingApproval": "承認待ち"
     },
     "background": "バックグラウンド",
     "open": "サブエージェントを開く：{{name}}",
     "durationUnderSecond": "1 秒未満",
     "durationSeconds": "{{value}} 秒",
-    "durationMinutes": "{{minutes}} 分 {{seconds}} 秒"
+    "durationMinutes": "{{minutes}} 分 {{seconds}} 秒",
+    "reviewApproval": "承認を確認"
   },
   "closeDialog": {
     "title": "ウィンドウを閉じるとき、MeowCode をどうしますか？",

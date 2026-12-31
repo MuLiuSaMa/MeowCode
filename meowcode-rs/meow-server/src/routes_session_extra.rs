@@ -244,19 +244,19 @@ async fn get_session(State(state): State<AppState>) -> Response {
                 .collect(),
         ),
     );
-    let pending_requests = crate::approvals::shared().pending_requests();
-    let current_pending = pending_requests
+    let pending_entries = crate::approvals::shared().pending_entries();
+    let current_pending = pending_entries
         .iter()
-        .find(|request| request.session_id == session_id)
-        .map(pending_approval_value)
+        .find(|entry| entry.request.session_id == session_id && entry.request.agent_id.is_none())
+        .map(|entry| pending_approval_value(&entry.request, entry.requested_at_ms))
         .unwrap_or(JsValue::Null);
     out.set("pendingApproval", current_pending);
     out.set(
         "pendingApprovals",
         JsValue::array(
-            pending_requests
+            pending_entries
                 .iter()
-                .map(pending_approval_value)
+                .map(|entry| pending_approval_value(&entry.request, entry.requested_at_ms))
                 .collect(),
         ),
     );
@@ -341,10 +341,38 @@ async fn get_session(State(state): State<AppState>) -> Response {
 }
 
 /// `PendingApproval` 的线上形状（`/session` 快照里的待审批项）。
-fn pending_approval_value(request: &meow_core::approval::ApprovalRequest) -> JsValue {
+fn pending_approval_value(
+    request: &meow_core::approval::ApprovalRequest,
+    requested_at_ms: u64,
+) -> JsValue {
     let mut object = JsObject::new();
     object.set("callId", JsValue::from(request.call_id.as_str()));
-    object.set("sessionId", JsValue::from(request.session_id.as_str()));
+    // 子 Agent 审批在前端挂在父会话名下展示（与 SSE `handleSubagentEvent` 的 sessionId 口径一致）。
+    let child_parent_id = if request.agent_id.is_some() {
+        Some(
+            request
+                .parent_session_id
+                .as_deref()
+                .unwrap_or(request.session_id.as_str()),
+        )
+    } else {
+        None
+    };
+    object.set(
+        "sessionId",
+        JsValue::from(child_parent_id.unwrap_or(request.session_id.as_str())),
+    );
+    if let Some(parent_id) = child_parent_id {
+        object.set("parentSessionId", JsValue::from(parent_id));
+    }
+    if let Some(agent_id) = request.agent_id.as_deref() {
+        object.set("agentId", JsValue::from(agent_id));
+    }
+    if request.agent_id.is_some() {
+        if let Some(description) = request.agent_description.as_deref() {
+            object.set("agentDescription", JsValue::from(description));
+        }
+    }
     object.set(
         "workspace",
         request
@@ -379,6 +407,7 @@ fn pending_approval_value(request: &meow_core::approval::ApprovalRequest) -> JsV
     {
         object.set("sandboxEscape", value);
     }
+    object.set("requestedAt", JsValue::number(requested_at_ms as f64));
     JsValue::Object(object)
 }
 
@@ -672,5 +701,52 @@ async fn provider_models(State(_state): State<AppState>, body: Bytes) -> Respons
             respond(JsValue::Object(out))
         }
         Err(message) => error(StatusCode::BAD_GATEWAY, "provider_models_failed", message),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn child_pending_approval_snapshot_uses_parent_session_id() {
+        let mut req = meow_core::approval::ApprovalRequest {
+            call_id: "c1".to_owned(),
+            session_id: "child-1".to_owned(),
+            workspace: Some("D:/w".to_owned()),
+            parent_session_id: Some("parent-1".to_owned()),
+            agent_id: Some("child-1".to_owned()),
+            agent_description: Some("Implementer".to_owned()),
+            tool: "run_command".to_owned(),
+            input: serde_json::json!({"command": "echo"}),
+            diff: None,
+            risk: None,
+            stale: false,
+            hook_reason: None,
+            sandbox_escape: None,
+        };
+        let value = pending_approval_value(&req, 12345);
+        assert_eq!(text_of(&value, "sessionId").as_deref(), Some("parent-1"));
+        assert_eq!(
+            text_of(&value, "parentSessionId").as_deref(),
+            Some("parent-1")
+        );
+        assert_eq!(text_of(&value, "agentId").as_deref(), Some("child-1"));
+        assert_eq!(
+            text_of(&value, "agentDescription").as_deref(),
+            Some("Implementer")
+        );
+        assert_eq!(number_of(&value, "requestedAt"), Some(12345.0));
+
+        req.agent_id = None;
+        req.parent_session_id = None;
+        req.agent_description = None;
+        let main_value = pending_approval_value(&req, 99);
+        assert_eq!(
+            text_of(&main_value, "sessionId").as_deref(),
+            Some("child-1")
+        );
+        assert!(text_of(&main_value, "agentId").is_none());
+        assert_eq!(number_of(&main_value, "requestedAt"), Some(99.0));
     }
 }

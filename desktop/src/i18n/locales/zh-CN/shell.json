@@ -170,13 +170,15 @@
       "completed": "已完成",
       "failed": "失败",
       "aborted": "已停止",
-      "interrupted": "已中断"
+      "interrupted": "已中断",
+      "awaitingApproval": "等待审批"
     },
     "background": "后台",
     "open": "打开子 Agent：{{name}}",
     "durationUnderSecond": "不足 1 秒",
     "durationSeconds": "{{value}} 秒",
-    "durationMinutes": "{{minutes}} 分 {{seconds}} 秒"
+    "durationMinutes": "{{minutes}} 分 {{seconds}} 秒",
+    "reviewApproval": "查看审批"
   },
   "closeDialog": {
     "title": "关闭窗口时，希望 MeowCode 如何表现？",

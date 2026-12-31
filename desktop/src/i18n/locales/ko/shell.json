@@ -170,13 +170,15 @@
       "completed": "완료됨",
       "failed": "실패",
       "aborted": "중지됨",
-      "interrupted": "중단됨"
+      "interrupted": "중단됨",
+      "awaitingApproval": "승인 대기"
     },
     "background": "백그라운드",
     "open": "하위 Agent 열기: {{name}}",
     "durationUnderSecond": "1초 미만",
     "durationSeconds": "{{value}}초",
-    "durationMinutes": "{{minutes}}분 {{seconds}}초"
+    "durationMinutes": "{{minutes}}분 {{seconds}}초",
+    "reviewApproval": "승인 검토"
   },
   "closeDialog": {
     "title": "창을 닫을 때 MeowCode가 어떻게 동작할까요?",

@@ -1348,7 +1348,9 @@ export default function App() {
   }, []);
   const upsertApproval = useCallback((pending: PendingApproval) => {
     if (!pending.callId) return;
-    const next = { ...approvalsRef.current, [pending.callId]: pending };
+    const prev = approvalsRef.current[pending.callId];
+    const requestedAt = pending.requestedAt ?? prev?.requestedAt ?? Date.now();
+    const next = { ...approvalsRef.current, [pending.callId]: { ...pending, requestedAt } };
     approvalsRef.current = next;
     setApprovals(next);
   }, []);
@@ -1393,15 +1395,37 @@ export default function App() {
     approvalsRef.current = next;
     setApprovals(next);
   }, []);
+  /** 「查看审批」点名的 callId：多子任务同时待审时优先展示被点的那条。 */
+  const [focusedApprovalCallId, setFocusedApprovalCallId] = useState<string | null>(null);
   const approval = session
     ? (() => {
         const pending = Object.values(approvals).filter(
           (item) => item.sessionId === session.id,
         );
-        // hook 命令审批优先：否则工具弹窗会挡住「运行 hook 命令」的确认，两边互相等待。
-        return pending.find((item) => item.kind === "hook") ?? pending[0] ?? null;
+        // 点名项 > hook 命令审批 > 首条：避免工具弹窗挡住「运行 hook 命令」确认。
+        return (
+          pending.find((item) => item.callId === focusedApprovalCallId) ??
+          pending.find((item) => item.kind === "hook") ??
+          pending[0] ??
+          null
+        );
       })()
     : null;
+  /** 子 Agent 当前待审批项（按 agentId 归并，任务卡据此显示等待审批而非运行中）。 */
+  const subagentApprovals = useMemo(() => {
+    const map: Record<string, PendingApproval> = {};
+    for (const item of Object.values(approvals)) {
+      if (!item.agentId) continue;
+      const prev = map[item.agentId];
+      if (!prev || (item.requestedAt ?? 0) < (prev.requestedAt ?? 0)) {
+        map[item.agentId] = item;
+      }
+    }
+    return map;
+  }, [approvals]);
+  const reviewSubagentApproval = useCallback((callId: string) => {
+    setFocusedApprovalCallId(callId);
+  }, []);
 
   /** 子 Agent 运行状态：按 agentId 累积，跨父会话保留，页签按 parentSessionId 过滤。 */
   const [subagentRuns, setSubagentRuns] = useState<Record<string, SubagentRun>>({});
@@ -6414,6 +6438,8 @@ export default function App() {
               reconnect={reconnectView}
               subagentsByCallId={subagentsByCallId}
               subagentsById={subagentsById}
+              subagentApprovals={subagentApprovals}
+              onReviewSubagentApproval={reviewSubagentApproval}
               onOpenSubagent={openSubagentById}
               onOpenFile={(path) => {
                 sideTabs.openFile(path);

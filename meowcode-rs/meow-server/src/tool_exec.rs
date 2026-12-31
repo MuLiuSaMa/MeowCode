@@ -141,6 +141,8 @@ pub struct BridgeApproval {
             + Sync,
     >,
     pub emitter: Arc<dyn Fn(&Value) + Send + Sync>,
+    /// 子 Agent 来源元数据（桥接审批不经过 `SubagentHost`，由这里补进线上事件）。
+    pub meta: meow_events::AgentEventMeta,
     /// 桥接审批的会话日志记录（`approval_requested` / `approval`）：runner 拿不到
     /// `SessionStore`，先排进这条共享队列，由 `meow-core` 在 `execute` 返回后收割写盘。
     pub records: Option<Arc<Mutex<Vec<ApprovalLogRecord>>>>,
@@ -155,6 +157,7 @@ impl Clone for BridgeApproval {
             parent_call_id: self.parent_call_id.clone(),
             decider: Arc::clone(&self.decider),
             emitter: Arc::clone(&self.emitter),
+            meta: self.meta.clone(),
             records: self.records.clone(),
             diagnostics: self.diagnostics.clone(),
         }
@@ -381,6 +384,9 @@ pub fn run_code_tool_with_approval_policy(
                                 call_id: call_id.clone(),
                                 session_id: channel.session_id.clone(),
                                 workspace: Some(workspace.to_string_lossy().to_string()),
+                                parent_session_id: channel.meta.parent_session_id.clone(),
+                                agent_id: channel.meta.agent_id.clone(),
+                                agent_description: channel.meta.agent_description.clone(),
                                 tool: tool.to_owned(),
                                 input: input_value.clone(),
                                 diff: diff.clone(),
@@ -473,12 +479,19 @@ pub fn run_code_tool_with_approval_policy(
                                     }
                                 }
                             }
+                            let aborted_now = !decision.is_approved()
+                                && bridge_abort.load(std::sync::atomic::Ordering::SeqCst);
                             emit_event(
                                 channel,
-                                &meow_core::approval::approval_resolved_event(
+                                &meow_core::approval::approval_resolved_event_by(
                                     &channel.session_id,
                                     &call_id,
                                     &decision,
+                                    if aborted_now {
+                                        meow_events::ApprovalBy::Abort
+                                    } else {
+                                        meow_events::ApprovalBy::User
+                                    },
                                 ),
                             );
                             if decision.is_approved() && !rechecked && !force_confirm {
@@ -505,6 +518,8 @@ pub fn run_code_tool_with_approval_policy(
                                     approved: decision.is_approved(),
                                     reason: if rechecked {
                                         Some("stale_rechecked".to_owned())
+                                    } else if aborted_now {
+                                        Some("aborted".to_owned())
                                     } else {
                                         ask_reason.map(str::to_owned)
                                     },
@@ -680,7 +695,24 @@ pub(crate) fn emit_event(channel: &BridgeApproval, event: &meow_events::MeowEven
     if let Some(diagnostics) = channel.diagnostics.as_ref() {
         diagnostics.on_event(event);
     }
-    if let Ok(value) = serde_json::from_str::<Value>(&event.to_json_string()) {
+    if let Ok(mut value) = serde_json::from_str::<Value>(&event.to_json_string()) {
+        if let Some(object) = value.as_object_mut() {
+            if let Some(agent_id) = channel.meta.agent_id.as_deref() {
+                object.insert("agentId".to_owned(), Value::from(agent_id.to_owned()));
+            }
+            if let Some(parent_session_id) = channel.meta.parent_session_id.as_deref() {
+                object.insert(
+                    "parentSessionId".to_owned(),
+                    Value::from(parent_session_id.to_owned()),
+                );
+            }
+            if let Some(agent_description) = channel.meta.agent_description.as_deref() {
+                object.insert(
+                    "agentDescription".to_owned(),
+                    Value::from(agent_description.to_owned()),
+                );
+            }
+        }
         (channel.emitter)(&value);
     }
 }
@@ -1024,6 +1056,7 @@ mod approval_tests {
             emitter: Arc::new(move |value: &Value| sink.lock().unwrap().push(value.clone())),
             records: None,
             diagnostics: None,
+            meta: Default::default(),
         }
     }
 
@@ -1206,6 +1239,7 @@ mod policy_tests {
             emitter: Arc::new(move |value: &Value| sink.lock().unwrap().push(value.clone())),
             records: None,
             diagnostics: None,
+            meta: Default::default(),
         }
     }
 
@@ -1317,6 +1351,7 @@ mod remembered_tests {
             emitter: Arc::new(move |value: &Value| sink.lock().unwrap().push(value.clone())),
             records: None,
             diagnostics: None,
+            meta: Default::default(),
         }
     }
 
@@ -1407,6 +1442,7 @@ mod records_tests {
             emitter: Arc::new(|_: &Value| {}),
             records: Some(sink),
             diagnostics: None,
+            meta: Default::default(),
         }
     }
 

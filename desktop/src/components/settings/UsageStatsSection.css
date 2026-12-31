@@ -419,3 +419,14 @@
   color: var(--fg-subtle);
   font-variant-numeric: tabular-nums;
 }
+
+.mc-usage__metricnote {
+  grid-column: 1 / -1;
+  margin: 12px 8px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--fg-tertiary);
+  font-size: var(--fs-xs, 12px);
+  line-height: 1.5;
+  text-align: center;
+}

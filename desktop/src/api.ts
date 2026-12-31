@@ -256,6 +256,8 @@ export type PendingApproval = ApprovalRequest & {
   parentSessionId?: string;
   agentId?: string;
   agentDescription?: string;
+  /** 审批登记时间（epoch ms）：任务卡展示「已等待时长」的起点 */
+  requestedAt?: number;
 };
 
 /** ask_user 的一题：options 为纯文本，descriptions 与 options 同下标（可为空串） */

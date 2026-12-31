@@ -44,6 +44,12 @@ pub struct ApprovalRequest {
     pub call_id: String,
     pub session_id: String,
     pub workspace: Option<String>,
+    /// 子 Agent 发起的审批指向其父会话；普通会话审批为 `None`。
+    pub parent_session_id: Option<String>,
+    /// 子 Agent 的 id（`task` 的子会话 id）；普通会话审批为 `None`。
+    pub agent_id: Option<String>,
+    /// 子 Agent 的任务描述（审批弹窗与任务卡展示来源）。
+    pub agent_description: Option<String>,
     pub tool: String,
     pub input: Value,
     pub diff: Option<String>,
