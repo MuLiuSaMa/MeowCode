@@ -35,3 +35,55 @@ export function decorateFileLinks(doc: Document, interactive: boolean): boolean 
   }
   return touched;
 }
+
+/** 右键定位只看链接目标，不把描述文字或外链里的文件按钮当成本地路径。 */
+export function revealPathForLink(
+  target: Element,
+  workspace: string | null | undefined,
+): string | null {
+  if (!workspace || target.closest("pre")) return null;
+  const raw =
+    target.closest("a[href]")?.getAttribute("href") ??
+    target.closest("button.mc-mdfile[data-open-file]")?.getAttribute("data-open-file");
+  if (!raw) return null;
+
+  // 先解码再检查边界，避免漏掉编码的分隔符和 ..。
+  let path: string;
+  try {
+    path = decodeURIComponent(raw.trim()).replace(/\\/g, "/");
+  } catch {
+    return null;
+  }
+  path = path.replace(/^\/(?=[a-z]:\/)/i, "").replace(/(?::\d+(?::\d+)?|#L\d+)$/i, "");
+  if (path.startsWith("//") || path.startsWith("~/")) return null;
+
+  const root = workspace.replace(/\\/g, "/");
+  const windows = /^[a-z]:\//i.test(root);
+  if (!windows && !/^\/(?!\/)/.test(root)) return null;
+  const prefix = root.replace(/\/+$/, "") + "/";
+  // 绝对路径必须匹配整个工作区目录，不能仅匹配到同名前缀。
+  if (/^(?:[a-z]:)?\//i.test(path)) {
+    const head = path.slice(0, prefix.length);
+    if (windows ? head.toLowerCase() !== prefix.toLowerCase() : head !== prefix) return null;
+    path = path.slice(prefix.length);
+  }
+
+  // 去掉盘符和行列号后仍有冒号的（含 URL scheme）不是本地文件链接。
+  if (/[<>:"|?*#\p{Cc}]|%[\da-f]{2}/iu.test(path) || /[/.]$/.test(path)) return null;
+  const parts: string[] = [];
+  for (const part of path.split("/")) {
+    if (!part || part === ".") continue;
+    if (part === "..") {
+      if (!parts.pop()) return null;
+      continue;
+    }
+    if (/[. ]$/.test(part)) return null;
+    if (windows && /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part)) return null;
+    parts.push(part);
+  }
+  // 无扩展名时沿用文件按钮的约定文件名（如 Dockerfile），不把普通目录当文件。
+  const name = parts.at(-1);
+  if (!name || (!name.includes(".") && !inlineFilePathOf(name))) return null;
+  const absolute = prefix + parts.join("/");
+  return windows ? absolute.replace(/\//g, "\\") : absolute;
+}

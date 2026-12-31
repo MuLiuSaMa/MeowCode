@@ -317,7 +317,7 @@ contextBridge.exposeInMainWorld("meow", {
   detectOpenWith: (target) => ipcRenderer.invoke("meow:detect-open-with", target),
   openWithIcons: (exes) => ipcRenderer.invoke("meow:open-with-icons", exes),
   openWithApp: (exe, target) => ipcRenderer.invoke("meow:open-with-app", exe, target),
-  showInFolder: (target) => ipcRenderer.invoke("meow:show-in-folder", target),
+  showInFolder: (target, workspace) => ipcRenderer.invoke("meow:show-in-folder", target, workspace),
   /** 文件页签右键菜单：删除到回收站；返回错误信息或 null */
   workspaceTrash: (relative) => ipcRenderer.invoke("meow:workspace-trash", relative),
   /** 文件页签右键菜单：把复制过的文件粘贴到目标目录 */
