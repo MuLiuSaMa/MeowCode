@@ -822,7 +822,7 @@ mod policy_tests {
 
     #[test]
     fn path_rule_with_file_sha_expires_when_the_file_changes() {
-        let workspace = temp_workspace("path-rule");
+        let workspace = meow_tool_read::paths::canonical_path_sync(&temp_workspace("path-rule"));
         let file = workspace.join("a.txt");
         std::fs::write(&file, "one").expect("write file");
         let input = json!({"path": "a.txt", "content": "two"});

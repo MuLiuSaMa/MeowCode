@@ -3156,7 +3156,7 @@ mod tests {
 
     #[test]
     fn successful_writes_record_mutated_paths_for_mention_reinjection() {
-        let dir = temp_dir("mutated");
+        let dir = meow_tool_read::paths::canonical_path_sync(&temp_dir("mutated"));
         let runtime: SharedRuntime = Arc::new(std::sync::Mutex::new(Default::default()));
         let mut runner = HostToolRunner::new(&dir, "auto", AbortFlag::new());
         runner.runtime = Some(runtime.clone());

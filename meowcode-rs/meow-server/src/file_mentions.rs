@@ -583,7 +583,7 @@ mod tests {
 
     #[test]
     fn mutated_files_are_reinjected_and_cleared() {
-        let workspace = temp_dir("mutated");
+        let workspace = meow_tool_read::paths::canonical_path_sync(&temp_dir("mutated"));
         let file = workspace.join("a.ts");
         std::fs::write(&file, "old content\n").unwrap();
         let text = "看看 @a.ts";
